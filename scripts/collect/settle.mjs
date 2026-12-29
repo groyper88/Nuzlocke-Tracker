@@ -12,7 +12,7 @@ I['renegade-platinum']=(()=>{let t;return(i,ix,g)=>{t??=j(HOME+'/work/sinnoh/rp_
   i.from=r[0];i.confidence=V
   i.how=i.how.replace(/\. (The area has water|The document does not).*/,'')+(r[1]?'. Spot checked on the Platinum maps':'. Exact spot not stated, so it is listed once every item spot in the area can be reached')}})()
 P['renegade-platinum']=(p,a)=>{if(['lake-acuity','sendoff-spring','turnback-cave'].includes(a.id)&&p.from==='volkner')p.confidence=V
-  if(a.id==='snowpoint-temple'){p.from='volkner'}}
+  if(a.id==='snowpoint-temple'&&p.from==='candice'){p.from='volkner';p.note='Listed by the author between Acuity Lakefront and Lake Acuity, so it is placed after Candice';p.confidence=V}}
 const RS_LATE='after Winona, but it can be walked to before'
 const RS_AREAS=new Set(['route-121','route-122','route-123','route-134','safari-zone','mt-pyre','lilycove-city'])
 I['rising-ruby-sinking-sapphire']=i=>{
