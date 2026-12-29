@@ -1,17 +1,21 @@
 """Original Platinum: which split first reaches each map, item, person, grass and water tile.
-Blockades are the game's own people and flags. python3 -I sinnoh_vanilla.py <pokeplatinum> <out.json>"""
+Blockades are the game's own people and flags. python3 -I sinnoh_vanilla.py <pokeplatinum> <out.json>
+Diamond/Pearl: python3 -I sinnoh_vanilla.py <pokediamond> <out.json> <dp.json from dp_convert.py>"""
 import json,struct,sys,os,collections,re
-R,OUT=sys.argv[1:3];RP=False
+R,OUT=sys.argv[1:3];RP=False;DP=json.load(open(sys.argv[3])) if len(sys.argv)>3 else None
 M=R+'/res/field/maps/'
-ST='roark gardenia fantina maylene wake byron candice volkner league postgame'.split()
-grp={g['id']:g for g in json.load(open(M+'groups.json'))}
+ST=('roark gardenia maylene wake fantina byron candice volkner league postgame' if DP else 'roark gardenia fantina maylene wake byron candice volkner league postgame').split()
+LAND=R+'/files/fielddata/land_data/land_data_release/narc_%04d.bin' if DP else R+'/res/field/mapmodels/data/map_data_%03d.bin'
+grp={(k if k!='0' else 'TownsAndRoutes'):g for k,g in DP['mats'].items()} if DP else {g['id']:g for g in json.load(open(M+'groups.json'))}
 bins={}
 def tiles(n):
     if n not in bins:
-        b=open(f'{R}/res/field/mapmodels/data/map_data_{n:03d}.bin','rb').read(); bins[n]=struct.unpack('<1024H',b[16:2064])
+        b=open(LAND%n,'rb').read(); bins[n]=struct.unpack('<1024H',b[16:2064])
     return bins[n]
 maps={}
-for d in os.listdir(M):
+if DP:
+    for v in DP['maps']: maps['MAP_HEADER_'+v['d'].upper()]=dict(d=v['d'],g='TownsAndRoutes' if v['matrix']==0 else str(v['matrix']),e=v['events'],t=v['type'])
+for d in [] if DP else os.listdir(M):
     if os.path.exists(M+d+'/header.json') and os.path.exists(M+d+'/events.json'):
         h=json.load(open(M+d+'/header.json'));e=json.load(open(M+d+'/events.json'))
         maps['MAP_HEADER_'+d.upper()]=dict(d=d,g=h['mapGroup'],e=e)
@@ -37,6 +41,9 @@ OV=dict(lake_valor='volkner',valor_cavern='volkner',lake_acuity='volkner',acuity
  pokemon_league='league',route_222='volkner',sunyshore='volkner',route_216='candice',route_217='candice',acuity_lakefront='candice',snowpoint='candice',team_galactic_eterna_building='fantina',cycle_shop='fantina',
  # open once Veilstone is reached; listed after Maylene, the order of the level caps
  route_214='wake',maniac_tunnel='wake',ruin_maniac='wake',solaceon_ruins_maniac_tunnel='wake',valor_lakefront='wake',route_213='wake',pastoria='wake',great_marsh='wake',route_212='wake',grand_lake='wake',pokemon_mansion='wake',trophy_garden='wake',restaurant='wake',route_206='fantina',old_chateau='fantina')
+if DP: # bike, Cut and Hearthome come before Maylene, Fantina is fifth and there is no Distortion World
+    OV={k:{'fantina':'maylene'}.get(v,v) for k,v in OV.items()};OV.pop('route_212')
+    OV.update(route_212_south='wake',spring_path='postgame',sendoff_spring='postgame',turnback_cave='postgame',lake_valor='volkner',iron_island='byron',canalave='byron')
 for n in range(225,231): OV[f'route_{n}']='postgame'
 def opens(m):
     d=maps[m]['d'];c=[k for k in OV if d.startswith(k)]
@@ -46,6 +53,9 @@ OPEN={m:opens(m) for m in maps}
 GATE={'HEARTHOME_CITY_ROUTE_209_BLOCKADE':'maylene','ROUTE_212_BLOCKADE':'wake','ROUTE_210_SOUTH_PSYDUCK':'byron','ROUTE_218_BLOCKADE':'byron','VALOR_LAKEFRONT_COLLECTOR':'volkner',
  'MT_CORONET_1F_NORTH_ROOM_1_GRUNTS_M':'candice','VICTORY_ROAD_1F_COLLECTOR':'postgame','VEILSTONE_GALACTIC_GRUNTS':'volkner','ROUTE_206_CYCLING_ROAD_NORTH_GATE_SCIENTIST_M':'fantina','ETERNA_CITY_GALACTIC_GRUNTS':'gardenia'}
 USE=dict(bike='fantina',rocksmash='gardenia',cut='fantina',surf='byron',strength='candice',climb='volkner',waterfall='league')
+if DP:
+    USE.update(bike='maylene',cut='maylene',surf='fantina')
+    GATE.update(ROUTE_210_SOUTH_PSYDUCK='fantina',ROUTE_212_BLOCKADE='maylene',ROUTE_218_BLOCKADE='byron',ROUTE_206_CYCLING_ROAD_NORTH_GATE_SCIENTIST_M='maylene')
 if RP: USE.update(rocksmash='roark',cut='roark',strength='roark')
 blk={};warp={};wid={};items=[]
 for m,v in maps.items():
@@ -58,9 +68,9 @@ for m,v in maps.items():
         for k,st in GATE.items():
             if f.endswith(k): blk[gk+(o['x'],o['z'])]=st
         if o['graphics_id']=='OBJ_EVENT_GFX_POKEBALL' and str(o.get('script','')).startswith('VisibleItems'):
-            items.append((m,o['script'].split('_',2)[-1],'ball',o['x'],o['z'])); blk[gk+(o['x'],o['z'])]='item'
+            items.append((m,o['script'].split('ITEM_')[-1] if DP else o['script'].split('_',2)[-1],'ball',o['x'],o['z'])); blk[gk+(o['x'],o['z'])]='item'
     for b in v['e'].get('bg_events') or []:
-        if b.get('hidden_item'): items.append((m,b['hidden_item'],'hidden',b['x'],b['z']))
+        if b.get('hidden_item'): items.append((m,b.get('item') or b['hidden_item'],'hidden',b['x'],b['z']))
     for i,w in enumerate(v['e'].get('warp_events') or []):
         warp[gk+(w['x'],w['z'])]=w; wid[(m,w['id'])]=(w['x'],w['z']); wid[(m,i)]=(w['x'],w['z'])
 DIR=dict(E=(1,0),W=(-1,0),N=(0,-1),S=(0,1))
@@ -142,11 +152,11 @@ def run(have,stage,free=()):
 if __name__=='__main__':
     first={};got={};npc={};land={};water={};honey={}
     # honey trees are models placed on the map: 48-byte records after the tiles
-    HID=[l.strip() for l in open(R+'/res/field/props/models/map_prop_models.order')].index('honey_tree.nsbmd');trees={}
+    HID=[l.strip() for l in open(R+'/res/field/props/models/map_prop_models.order')].index('honey_tree.nsbmd') if not DP else 26;trees={}
     for r,row in enumerate(grp[W]['maps']):
         for c,mm in enumerate(row):
             if mm=='MAP_NONE': continue
-            b=open(f'{R}/res/field/mapmodels/data/map_data_{int(mm[4:]):03d}.bin','rb').read();a,p=struct.unpack('<2I',b[:8])
+            b=open(LAND%int(mm[4:]),'rb').read();a,p=struct.unpack('<2I',b[:8])
             for o in range(16+a,16+a+p,48):
                 i,x,y,z=struct.unpack('<I3i',b[o:o+16])
                 if i==HID: trees[wh[r][c]]=(c*32+16+x//65536,r*32+16+z//65536)
