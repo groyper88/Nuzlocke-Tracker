@@ -1354,7 +1354,18 @@
   "urshifu-rapid-strike": {"learnset":[{"move":"drain-punch","level":1},{"move":"close-combat","level":50},{"move":"aqua-jet","level":60},{"move":"liquidation","level":70},{"move":"coaching","level":80},{"move":"surging-strikes","level":90}],"tms":["waterfall","dive","rock-tomb","smart-strike","rock-smash","body-press","aura-sphere","facade","aerial-ace"]},
   "calyrex-ice": {"abilitySlots":[["As One"]],"learnset":[],"tms":["life-dew","psychic","smart-strike","heal-pulse","body-press","solar-blade","icy-wind","skill-swap","solar-beam","ice-beam","heavy-slam","magical-leaf","facade","draining-kiss"]},
   "calyrex-shadow": {"abilitySlots":[["As One"]],"learnset":[],"tms":["dark-pulse","shadow-ball","life-dew","psychic","night-shade","heal-pulse","will-o-wisp","solar-blade","skill-swap","solar-beam","magical-leaf","facade","draining-kiss"]},
-  "enamorus-therian": {"learnset":[{"move":"disarming-voice","level":1},{"move":"attract","level":1},{"move":"scary-face","level":7},{"move":"healing-wish","level":13},{"move":"draining-kiss","level":19},{"move":"air-slash","level":25},{"move":"flatter","level":31},{"move":"dazzling-gleam","level":37},{"move":"superpower","level":43},{"move":"fly","level":49},{"move":"tailwind","level":55},{"move":"play-rough","level":60},{"move":"mystical-fire","level":67},{"move":"hurricane","level":74},{"move":"moonblast","level":81}],"tms":["earth-power","defog","rock-tomb","rock-smash","fly","misty-explosion","strength","weather-ball","facade","sludge-bomb","explosion","swagger","psychic","earthquake"]}
+  "enamorus-therian": {"learnset":[{"move":"disarming-voice","level":1},{"move":"attract","level":1},{"move":"scary-face","level":7},{"move":"healing-wish","level":13},{"move":"draining-kiss","level":19},{"move":"air-slash","level":25},{"move":"flatter","level":31},{"move":"dazzling-gleam","level":37},{"move":"superpower","level":43},{"move":"fly","level":49},{"move":"tailwind","level":55},{"move":"play-rough","level":60},{"move":"mystical-fire","level":67},{"move":"hurricane","level":74},{"move":"moonblast","level":81}],"tms":["earth-power","defog","rock-tomb","rock-smash","fly","misty-explosion","strength","weather-ball","facade","sludge-bomb","explosion","swagger","psychic","earthquake"]},
+  "deerling": {"abilitySlots":[["Chlorophyll","Serene Grace"]]},
+  "sawsbuck": {"abilitySlots":[["Chlorophyll","Serene Grace"]]},
+  "pumpkaboo": {"abilitySlots":[["Frisk","Insomnia"]]},
+  "gourgeist": {"abilitySlots":[["Frisk","Insomnia"]]},
+  "toxtricity": {"abilitySlots":[["Punk Rock","Technician"]]},
+  "pumpkaboo-small": {"abilitySlots":[["Frisk","Insomnia"]]},
+  "pumpkaboo-large": {"abilitySlots":[["Frisk","Insomnia"]]},
+  "pumpkaboo-super": {"abilitySlots":[["Frisk","Insomnia"]]},
+  "gourgeist-small": {"abilitySlots":[["Frisk","Insomnia"]]},
+  "gourgeist-large": {"abilitySlots":[["Frisk","Insomnia"]]},
+  "gourgeist-super": {"abilitySlots":[["Frisk","Insomnia"]]}
  },
  "moves": {
   "double-slap": {"accuracy":100},
@@ -1568,6 +1579,7 @@
  {"label":"dekzeh/runandbundex, the author's data files","url":"https://github.com/dekzeh/runandbundex","note":"Encounters, species, moves and abilities."},
  {"label":"dekzeh/calc, the author's calculator","url":"https://github.com/dekzeh/calc","note":"All teams. It lists every Trainer in the order they are met, which is what the splits follow."},
  {"label":"SeatGem item locations","url":"https://seatgem.com/2023/03/pokemon-run-bun-item-locations.html","note":"Item, TM and HM places. Split of each item, checked against when the data of the author opens the area."},
- {"label":"Nuzlify guide","url":"https://nuzlify.com/guides/run-and-bun","note":"Level caps."}
+ {"label":"Nuzlify guide","url":"https://nuzlify.com/guides/run-and-bun","note":"Level caps."},
+ {"label":"The game file itself","url":"https://github.com/groyper88/Nuzlocke-Tracker/blob/main/docs/live-link.md","note":"Types, base stats, abilities and moves were checked against 1.07."}
 ]
 }
