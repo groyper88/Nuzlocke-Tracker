@@ -7,6 +7,7 @@ A fork of [nuzlocke.app](https://github.com/Bassel-T/nuzlocke.app) (BSD 3-Clause
 - a "Before each split" tab with the encounters, TMs and items that open before each gym
 - typings, type charts and moves per game, so no Fairy before gen 6 unless a hack adds it
 - an exact damage calculator, and an optional link to DeSmuME or mGBA (`docs/live-link.md`)
+- an optional Windows app that shows this site and connects to the emulator by itself (`docs/desktop-app.md`)
 
 Static site, no server or accounts. Runs are saved in the browser and can be exported.
 

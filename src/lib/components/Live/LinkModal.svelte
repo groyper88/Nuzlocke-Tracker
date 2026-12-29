@@ -6,11 +6,12 @@
   import { Button, Icon, IconButton } from '$c/core'
   import { Connect, X } from '$icons'
   import { activeGame } from '$lib/store'
-  import { LINKABLE, connect, disconnect, live } from '$lib/live'
+  import { LINKABLE, connect, disconnect, inDesktopApp, live } from '$lib/live'
 
   const { close } = getContext('simple-modal')
   const { emulator, tested } = LINKABLE[game]
 
+  const desktop = inDesktopApp()
   let error = ''
   const start = (again) => async () => {
     error = ''
@@ -32,6 +33,12 @@
     Pokémon's name, ability, nature, level, IVs, EVs and moves. It only reads the game.
   </p>
 
+  {#if desktop}
+    <p>
+      Set up {emulator} once, and it connects by itself every time you open a game.
+      <button class="font-bold underline" on:click={() => window.nuzlockeDesktop.setup()}>Set up your emulator</button>
+    </p>
+  {:else}
   <ol>
     {#if emulator === 'Azahar'}
       <li>In Azahar, open Emulation, Configure, Debug, and turn on "Enable RPC server".</li>
@@ -53,6 +60,7 @@
       Press Connect and choose <code>nuzlocke-link.json</code>, which appears next to the {emulator === 'Azahar' ? 'helper' : 'script'}.
     </li>
   </ol>
+  {/if}
 
   {#if !tested}
     <p class="note">This game has not been tried with the link yet. If its data looks wrong, the link shows an error and changes nothing.</p>
@@ -64,7 +72,7 @@
       <Button rounded on:click={() => { disconnect(); close() }}>Disconnect</Button>
     {:else}
       <Button rounded solid on:click={start(false)}>Connect</Button>
-      <Button rounded on:click={start(true)}>Reconnect last file</Button>
+      {#if !desktop}<Button rounded on:click={start(true)}>Reconnect last file</Button>{/if}
     {/if}
   </div>
 </section>

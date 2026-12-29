@@ -1,0 +1,17 @@
+{
+  "name": "nuzlocke-tracker-desktop",
+  "productName": "Nuzlocke Tracker",
+  "private": true,
+  "version": "0.1.0",
+  "description": "The Nuzlocke Tracker website in its own window, connected to DeSmuME or mGBA by itself",
+  "license": "BSD-3-Clause",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "@electron/packager": "20.3.1"
+  }
+}
