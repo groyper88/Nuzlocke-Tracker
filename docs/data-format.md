@@ -33,7 +33,7 @@ gives pre-gen-6 typings). Do not copy unchanged species or moves. For a gen 3 ha
 
 ## How a game appears in the app
 - `logo`: file in `static/assets/img/logos`, without `-small.png`. Reuse the original game's logo where there is one.
-- `replaces`: key of the entry in `data/original/games.json` that this file supersedes (e.g. `renplat`). The old entry
+- `replaces`: key of the entry in `data/original/games.json` that this file supersedes (e.g. `renplat`), or a list of keys when one file covers paired versions. The old entry
   leaves the new-game list; runs already saved under it keep the old data.
 - boss `group`: `gym-leader`, `elite-four`, `rival`, `evil-team` or `mini-boss`. `image`: trainer picture name.
 - `npm run data` rebuilds the app's files after a change.

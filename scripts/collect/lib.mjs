@@ -49,8 +49,26 @@ export function diffSpecies(poks,gen,{learnsets=true}={}){
   return out}
 const one=x=>JSON.stringify(x)
 const fmt=g=>'{\n'+Object.entries(g).map(([k,v])=>one(k)+': '+(Array.isArray(v)&&v.length?'[\n '+v.map(one).join(',\n ')+'\n]':k==='changes'?'{\n'+Object.entries(v).map(([a,b])=>' '+one(a)+': {'+(Object.keys(b).length?'\n  '+Object.entries(b).map(([x,y])=>one(x)+': '+one(y)).join(',\n  ')+'\n ':'')+'}').join(',\n')+'\n}':one(v))).join(',\n')+'\n}'
-export const write=(g,extra=[])=>{fs.mkdirSync('/home/user/nuzlocke-tracker/data/games',{recursive:true});fs.writeFileSync(`/home/user/nuzlocke-tracker/data/games/${g.id}.json`,fmt(g)+'\n')
+export const write=(g,extra=[])=>{g={format:g.format,id:g.id,title:g.title,region:g.region,...META[g.id],...g};tagStarters(g);fs.mkdirSync('/home/user/nuzlocke-tracker/data/games',{recursive:true});fs.writeFileSync(`/home/user/nuzlocke-tracker/data/games/${g.id}.json`,fmt(g)+'\n')
   console.log(g.id,'areas',g.areas.length,'pools',g.areas.reduce((a,x)=>a+x.pools.length,0),'unverified',g.areas.flatMap(a=>a.pools).filter(p=>p.confidence!=='verified').length,'items',g.items.length,'unv',g.items.filter(i=>i.confidence!=='verified').length,'bosses',g.bosses.length,'sp',Object.keys(g.changes.species).length,'mv',Object.keys(g.changes.moves).length)
   console.log('problems',[...new Set(problems)].slice(0,14))}
 /** Item slug, using the modern spelling when the item is known (DeepSeaTooth -> deep-sea-tooth). */
 export const it=name=>{const i=Dex.items.get(norm(name));return i.exists?kebab(i.name):kebab(name)}
+
+/** entry of the original app each file supersedes, and its logo */
+export const META={"renegade-platinum": {"replaces": "renplat", "logo": "renegade-platinum-logo"}, "sacred-gold-storm-silver": {"replaces": ["sacredgold", "stormsilv"], "logo": "sacred-gold-logo"}, "blaze-black-volt-white": {"replaces": ["blaze", "volt"], "logo": "blaze-black-logo"}, "blaze-black-2-volt-white-2-redux": {"replaces": "blazevolt2", "logo": "blaze-black-volt-white-2-redux"}, "blaze-black-2-volt-white-2-redux-challenge": {"replaces": "blazevolt2", "logo": "blaze-black-volt-white-2-redux"}, "rising-ruby-sinking-sapphire": {"replaces": ["rrss", "ssaph"], "logo": "rising-sinking-logo"}, "emerald": {"replaces": "em", "logo": "emerald-logo"}, "firered": {"replaces": "fr", "logo": "fire-red-logo"}, "leafgreen": {"replaces": "lg", "logo": "leaf-green-logo"}, "fire-red-omega": {"logo": "fire-red-logo"}}
+
+const LINES={grass:'bulbasaur ivysaur venusaur chikorita bayleef meganium treecko grovyle sceptile turtwig grotle torterra snivy servine serperior',fire:'charmander charmeleon charizard cyndaquil quilava typhlosion torchic combusken blaziken chimchar monferno infernape tepig pignite emboar',water:'squirtle wartortle blastoise totodile croconaw feraligatr mudkip marshtomp swampert piplup prinplup empoleon oshawott dewott samurott'}
+const slotOf=n=>Object.keys(LINES).find(k=>LINES[k].split(' ').includes(n.toLowerCase()))
+// Fire Red Omega puts Smoochum, Magby and Elekid where Squirtle, Bulbasaur and Charmander were
+const FRO={Smoochum:'water',Magby:'grass',Elekid:'fire'},BEATEN={fire:'grass',water:'fire',grass:'water'},BEATS={fire:'water',water:'grass',grass:'fire'}
+/** Which starter slot the player picked for each version of a team, worked out from `when` and the rival's own starter. */
+export const tagStarters=g=>{for(const b of g.bosses)for(const v of b.variants){if(!v.when)continue
+  let m=v.when.match(/(?:you chose|you picked) (\w+)/i),s
+  if(m)s=slotOf(m[1])??FRO[m[1]]
+  else{m=v.when.match(/(?:They have|Blue took|Rival line of) (\w+)/);const his=m?slotOf(m[1])??FRO[m[1]]:/by your starter/.test(v.when)?v.team.map(x=>slotOf(x.species)).find(Boolean):null
+    if(his){s=(b.name==='Bianca'?BEATS:BEATEN)[his]
+      if(FRO[m?.[1]])v.when=`You chose ${Object.keys(FRO).find(k=>FRO[k]===s)}, ${v.when}`}}
+  if(s)v.starter=s
+  else if(m)problems.push('starter? '+v.when)}
+  return g}

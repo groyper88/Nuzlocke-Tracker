@@ -67,7 +67,7 @@ const trainerMeta = (k, g) => {
 
 // ---------- games that came with nuzlocke.app
 const own = fs.readdirSync('data/games').filter((f) => f.endsWith('.json')).sort().map((f) => read(`data/games/${f}`))
-const replaced = Object.fromEntries(own.filter((g) => g.replaces).map((g) => [g.replaces, g.id]))
+const replaced = Object.fromEntries(own.flatMap((g) => [g.replaces ?? []].flat().map((k) => [k, g.id])))
 for (const [key, g] of Object.entries(originalGames)) {
   const variants = (g.difficulty ?? [':']).map((d) => key + (d.split(':')[1] ?? ''))
   const t = trainerMeta(key, g)
@@ -116,14 +116,22 @@ for (const [key, g] of Object.entries(originalGames)) {
 
 // ---------- split-aware games
 const leaders = [...new Set(fs.readdirSync('static/assets/img/leaders').map((f) => f.replace(/\.\w+$/, '')))]
-const PREFIX = { sinnoh: ['dp'], hoenn: ['rs', 'em'], kanto: ['frlg', 'rb', 'yel'], johto: ['hgss', 'gsc'], unova: ['blwh', 'b2w2'], kalos: ['xy'] }
+const PREFIX = { sinnoh: ['dp'], hoenn: ['rs', 'em'], kanto: ['frlg', 'rb', 'yel'], johto: ['gs'], unova: ['blwh', 'blazevolt'], kalos: ['xy'] }
+const IMAGE = { n: 'n-2', 'liza-tate': 'tate-liza', cilan: 'ccc', chili: 'ccc', cress: 'ccc' }
 const imageOf = (g, b) => {
   if (b.image) return `/leaders/${b.image}`
-  const n = kebab(b.name.replace(/\(.*\)/, '').replace(/^(Commander|Crasher|Leader|Champion|Admin) /, ''))
-  for (const p of PREFIX[lc(g.region)] ?? []) if (leaders.includes(`${p}-${n}`)) return `/leaders/${p}-${n}`
+  // 'Brendan or May' takes the first picture found; a name from another region uses that region's picture
+  const names = b.name.replace(/\(.*\)/, '').split(/ or |, /).map((n) => kebab(n.replace(/^(Commander|Crasher|Leader|Champion|Admin|Rival|Subway Bosses|Lt\.) /, '').replace(/ (and|&) /, ' ')))
+    .flatMap((n) => [IMAGE[n] ?? n, `${n}-1`, `${n}2`])
+  const own = PREFIX[lc(g.region)] ?? [], all = [...own, 'rs', 'frlg', 'gs', 'dp', 'blwh', 'blazevolt']
+  for (const p of all) for (const n of names) {
+    if (g.id.startsWith('rising') && leaders.includes(`${p}-${n}-oras`)) return `/leaders/${p}-${n}-oras`
+    if (leaders.includes(`${p}-${n}`)) return `/leaders/${p}-${n}`
+  }
 }
 const groupOf = (b) => b.group ?? (/^(elite-four|champion)/.test(b.id) ? 'elite-four' : /^leader/.test(b.id) ? 'gym-leader'
   : /^(rival|barry|may|brendan|wally|silver|gary|blue)/.test(b.id) ? 'rival' : /^(commander|cyrus|archie|maxie|admin|giovanni|executive)/.test(b.id) ? 'evil-team' : 'mini-boss')
+const itemName = (id) => { const x = Dex.items.get(id); return x.exists ? x.name : /^[th]m\d+$/.test(id) ? id.toUpperCase() : id.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ').replace(/^Hp Up$/, 'HP Up').replace(/^Pp /, 'PP ').replace(/ Tv$/, ' TV') }
 const tidy = (s) => s.replace(/\bHq\b/, 'HQ')
 const METHOD = { gift: 'gift', static: 'static', fossil: 'fossil', egg: 'egg', trade: 'trade', 'game-corner': 'Game Corner', other: 'special' }
 
@@ -133,7 +141,7 @@ for (const g of own) {
   const full = await resolve(g), { dex } = full
   write(`static/games/${g.id}.json`, full)
   games[g.id] = {
-    pid: g.id, lid: g.id, logo: g.logo ?? 'platinum-logo', title: g.title, gen: 'romhack', supported: true, region: lc(g.region), splitData: true,
+    pid: g.id, lid: g.id, logo: g.logo ?? 'platinum-logo', title: g.title, gen: originalGames[[g.replaces].flat()[0]]?.gen ?? 'romhack', supported: true, region: lc(g.region), splitData: true,
     typing: { gen: g.baseGen, fairy: g.mechanics.fairy, chart: g.id, abilitySlots: g.mechanics.activeAbilities }
   }
 
@@ -192,10 +200,14 @@ for (const g of own) {
   const itemDesc = (i) => { const x = gens.get(g.baseGen).items.get(i) ?? Dex.items.get(i); return x?.shortDesc || x?.desc || '' }
   for (const st of STARTERS) {
     write(`static/api/league/${g.id}.${st}.json`, Object.fromEntries(g.bosses.map((b) => {
-      const v = b.variants.find((v) => !v.when || lc(dex.species[norm(v.when)].types[0]) === st) ?? b.variants[0]
+      const v = b.variants.find((v) => (v.starter ?? (v.when && dex.species[norm(v.when)] ? lc(dex.species[norm(v.when)].types[0]) : null)) === st) ?? b.variants[0]
+      // Versions that do not follow the starter (game version, random teams): show the first and name the others
+      const other = v.when && !v.starter && !dex.species[norm(v.when)] ? b.variants.filter((x) => x !== v && !x.starter) : []
+      const info = [b.confidence === 'unverified' ? 'This team has not been confirmed by a second source.' : '',
+        ...(other.length ? [`Shown: ${v.when}.`, ...other.map((x) => `${x.when}: ${x.team.map((m) => `${dex.species[norm(m.species)]?.name ?? m.species} ${m.level}`).join(', ')}.`)] : [])].filter(Boolean).join(' ')
       return [b.id, {
-        name: b.name, speciality: b.specialty ? lc(b.specialty) : '', img: imageOf(g, b) ?? '', ...(b.double ? { doubleBattle: true } : {}),
-        ...(b.confidence === 'unverified' ? { info: 'This team has not been confirmed by a second source.' } : {}),
+        name: b.name, speciality: b.specialty ? lc(b.specialty) : '', ...(imageOf(g, b) ? { img: imageOf(g, b) } : {}), ...(b.double ? { doubleBattle: true } : {}),
+        ...(info ? { info } : {}),
         pokemon: v.team.map((m) => {
           const p = find(m.species), s = dex.species[norm(m.species)]
           const ab = m.abilities.map((a) => ({ name: a, effect: dex.abilities[norm(a)]?.desc ?? '' }))
@@ -214,7 +226,7 @@ for (const g of own) {
       id: s.id, name: s.name, boss: s.boss, levelCap: s.levelCap,
       areas: g.areas.map((a) => ({ name: a.name, pools: a.pools.filter((p) => p.from === s.id).map((p) => ({ method: p.method, confidence: p.confidence, ...(p.note ? { note: p.note } : {}), ...(p.requires.length ? { requires: p.requires } : {}),
         mons: p.mons.map((m) => ({ id: aliasOf(m.species), name: find(m.species)?.label ?? nameOf(m.species), rate: m.rate, min: m.min, max: m.max, ...(m.time ? { time: m.time } : {}) })) })) })).filter((a) => a.pools.length),
-      items: g.items.filter((i) => i.from === s.id).map((i) => ({ item: i.item, kind: i.kind, area: areaName[i.area] ?? i.area, how: i.how, qty: i.qty, confidence: i.confidence, ...(i.requires.length ? { requires: i.requires } : {}), ...(i.move ? { move: mv(i.move) } : {}) }))
+      items: g.items.filter((i) => i.from === s.id).map((i) => ({ item: itemName(i.item), kind: i.kind, area: areaName[i.area] ?? i.area, how: i.how, qty: i.qty, confidence: i.confidence, ...(i.requires.length ? { requires: i.requires } : {}), ...(i.move ? { move: mv(i.move) } : {}) }))
     }))
   })
   // Lookups the tracker needs: ability texts and the move changes list

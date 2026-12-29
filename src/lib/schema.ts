@@ -10,8 +10,8 @@ export interface Game {
   region: string
   /** Logo in static/assets/img/logos, without '-small.png'. */
   logo?: string
-  /** Key of the nuzlocke.app game this file takes over from. */
-  replaces?: string
+  /** Key, or keys, of the nuzlocke.app games this file takes over from. */
+  replaces?: string | string[]
   platform: 'gb' | 'gbc' | 'gba' | 'nds' | '3ds' | 'switch'
   /** Generation whose species, moves, abilities, learnsets and type chart are the starting point. */
   baseGen: number
@@ -110,7 +110,8 @@ export interface Boss {
   /** Trainer picture in static/assets/img/leaders, without extension. Left out: matched on region and name. */
   image?: string
   /** Set when the team depends on the player's starter. */
-  variants: { when?: string; team: BossMon[] }[]
+  /** `starter`: the starter slot the player picked, when the team depends on it. */
+  variants: { when?: string; starter?: 'grass' | 'fire' | 'water'; team: BossMon[] }[]
   confidence: Confidence
 }
 export interface BossMon {

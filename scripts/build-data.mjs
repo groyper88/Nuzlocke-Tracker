@@ -30,6 +30,11 @@ export async function resolve(g){
     species[id]={...b,name:c.name??b.name,num:c.num??b.num,types:c.types??b.types,stats:{...b.stats,...c.baseStats},slots:c.abilitySlots??b.slots,
       evos:c.evolutions?.map(e=>({to:norm(e.to),how:e.how}))??b.evos,learnset:c.learnset?.map(l=>[l.level,norm(l.move)])??b.learnset,...(c.tms?{tms:c.tms.map(norm)}:{}),changed:Object.keys(c)}
   }
+  // Hacks use moves, abilities and Pokemon newer than their base game: take those from the current games unless the hack says otherwise
+  const need=[...g.bosses.flatMap(b=>b.variants.flatMap(v=>v.team))],removed=new Set((g.changes.removedMoves??[]).map(norm))
+  for(const id of [...need.map(m=>m.species),...g.areas.flatMap(a=>a.pools.flatMap(p=>p.mons.map(m=>m.species)))].map(norm))if(!species[id]){const s=Dex.species.get(id);if(s.exists){const t=s.types.filter(t=>types.includes(t)),a=[s.abilities[0],s.abilities[1],g.mechanics.hiddenAbilities?s.abilities.H:null].filter(Boolean);species[id]={name:s.name,num:s.num,types:t.length?t:['Normal'],stats:s.baseStats,slots:[a],evos:[],learnset:[]}}}
+  for(const id of [...need.flatMap(m=>m.moves),...g.items.map(i=>i.move).filter(Boolean),...Object.values(species).flatMap(s=>[...s.learnset.map(l=>l[1]),...(s.tms??[])])].map(norm))if(!moves[id]&&!removed.has(id)){const m=fromAny(id);if(m.name)moves[id]=m}
+  for(const id of [...need.flatMap(m=>m.abilities),...Object.values(species).flatMap(s=>s.slots.flat())].map(norm))if(!abilities[id]){const a=Dex.abilities.get(id);if(a.exists)abilities[a.id]={name:a.name,desc:a.shortDesc||a.desc}}
   const{changes,...rest}=g
   return{...rest,dex:{species,moves,abilities,chart,types}}
 }
