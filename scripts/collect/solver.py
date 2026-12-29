@@ -41,7 +41,7 @@ if os.path.exists(R+'src/data/tilesets/headers.h'):
     for m in re.finditer(r'const struct Tileset (gTileset_\w+)\s*=\s*\{(.*?)\};',rd('src/data/tilesets/headers.h'),re.S):
         a=re.search(r'gMetatileAttributes_(\w+)',m[2]);TA[m[1]]=AT.get(a[1]) if a else None
 else:
-    AT={m[1]:m[2] for m in re.finditer(r'gMetatileAttributes_(\w+)::?\s*\n(?:\s*\.align.*\n)?\s*\.incbin "([^"]+)"',mt)}
+    AT={m[1]:m[2] for m in re.finditer(r'gMetatileAttributes_(\w+)::?[^\n]*\n(?:\s*\.align.*\n)?\s*\.incbin "([^"]+)"',mt)}
     for blk in re.split(r'\n(?=gTileset_\w+::)',rd('data/tilesets/headers.inc')):
         n=re.search(r'^(gTileset_\w+)::',blk,re.M);a=re.search(r'gMetatileAttributes_(\w+)',blk)
         if n:TA[n[1]]=AT.get(a[1]) if a else None
