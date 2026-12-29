@@ -28,7 +28,15 @@ const check = async (id) => {
     if (dir) await p.screenshot({ path: `${dir}/${id}-bosses.png` })
     await p.click('text=Before each gym')
     await p.locator(`#guide-${g.splits[0].id} h5`).first().waitFor()
-    if (dir) { await p.waitForTimeout(500); await p.screenshot({ path: `${dir}/${id}-guide.png` }) }
+    const unsure = [...g.items, ...g.areas.flatMap((a) => a.pools)].filter((x) => x.confidence !== 'verified').length
+    assert.equal(await p.locator('#guide-unconfirmed').count(), unsure ? 1 : 0, 'unconfirmed things have their own list')
+    const first = g.splits[0], sure = g.items.filter((i) => i.from === first.id && i.confidence === 'verified')
+    const heading = await p.locator(`#guide-${first.id} button`).first().innerText()
+    const n = heading.match(/(\d+) TMs and moves, (\d+) items/)
+    assert.equal(+n[1] + +n[2], sure.length, 'a gym lists confirmed items only')
+    assert(!(await p.locator(`#guide-${first.id}`).innerText()).includes('Probably before'))
+    if (unsure) { await p.locator('#guide-unconfirmed button').first().click(); await p.locator('#guide-unconfirmed >> text=Probably').first().waitFor() }
+    if (dir) { await p.waitForTimeout(500); await p.screenshot({ path: `${dir}/${id}-guide.png`, fullPage: id === 'platinum-kaizo' }) }
 
     // Give the box one Pokemon and put it against every boss and every team
     const mon = g.areas.flatMap((a) => a.pools).find((x) => x.mons.length).mons[0].species
