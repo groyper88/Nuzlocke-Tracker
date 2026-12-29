@@ -1,11 +1,31 @@
 # Nuzlocke Tracker
 
-A rewrite of [Bassel-T/nuzlocke.app](https://github.com/Bassel-T/nuzlocke.app) (BSD 3-Clause, notice in `LICENSE-original`).
-Static site, no server; runs are saved in the browser and can be exported.
+A fork of [nuzlocke.app](https://github.com/Bassel-T/nuzlocke.app) (BSD 3-Clause, see `LICENSE`) with the same look, plus:
+
+- an ability for every Pokemon, chosen from what it can really have in that game
+- encounters listed only once they are really obtainable, with later ones marked (Rustboro's fossil comes after the 4th gym)
+- a "Before each gym" tab with the encounters, TMs and items that open before each gym
+- typings, type charts and moves per game, so no Fairy before gen 6 unless a hack adds it
+- an exact damage calculator, and an optional link to DeSmuME or mGBA (`docs/live-link.md`)
+
+Static site, no server or accounts. Runs are saved in the browser and can be exported.
+
+## Run it
+
+Needs Node 20 or newer.
 
     npm install
-    npm run games     # checks data/games and builds public/games
-    npm run dev
+    npm run dev       # then open the address it prints
+    npm run build     # writes the finished site to build/, for any static host at a domain root
+    npm run validate  # checks data/games
     npm test
+    npm run build && node tests/browser.mjs   # clicks through the built app, needs Playwright's Chromium
 
-Game files: see `docs/data-format.md`. Sprites load from PokeAPI's sprites repository.
+## Where things are
+
+- `data/games/<id>.json`: games with split-aware data (`docs/data-format.md`)
+- `data/original/`: the original app's lists for every other game. `typing.json` says which hacks have Fairy.
+- `scripts/build-app.mjs`: turns both into the files the app loads. Runs before `dev` and `build`; its output is not committed.
+- `src/calc`, `src/link`, `static/lua`: damage calculator and emulator link
+
+Games still on the original lists get corrected typings and abilities, but their rod and Surf encounters are not split by gym and they have no TM or item lists yet.

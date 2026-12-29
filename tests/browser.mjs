@@ -1,28 +1,152 @@
-// Drives the built app in Chrome with the test game. Usage: node scripts/build-data.mjs <fixture dir>; vite build; node tests/browser.mjs [screenshot dir]
+// Drives the built site in Chrome with Platinum Kaizo. Usage: npm run build; node tests/browser.mjs [screenshot dir]
 import assert from 'node:assert/strict'
+import fs from 'node:fs'
 import { chromium } from 'playwright-core'
 import { preview } from 'vite'
-const s=await preview({preview:{port:4179}}),b=await chromium.launch({channel:'chrome',args:['--no-sandbox']}),p=await b.newPage({viewport:{width:1100,height:900}})
-const errs=[];p.on('pageerror',e=>errs.push(e.message))
-const shot=n=>process.argv[2]?p.screenshot({path:`${process.argv[2]}/${n}.png`,fullPage:true}):null
-try{
-  await p.goto('http://localhost:4179');await p.getByLabel('Game').selectOption('test-emerald');await p.getByLabel('Run name').fill('Test');await p.getByText('Start run').click()
-  const order=await p.locator('[data-slot],[data-boss]').evaluateAll(e=>e.map(x=>x.dataset.slot??x.dataset.boss))
-  assert(order.findIndex(x=>x.startsWith('rustboro'))>order.indexOf('flannery'),'Rustboro is after Flannery')
-  const row=p.locator('[data-slot="route-102"]')
-  await row.getByLabel(/^Encounter/).click();await shot('menu');await row.getByRole('button',{name:/Ralts/}).click()
-  assert(!(await row.innerText()).includes('Fairy'))
-  await row.getByLabel('Ability').selectOption('Trace');await row.getByLabel('Nickname').fill('Momo');await row.getByLabel('Nickname').blur()
-  await row.getByLabel('More about').click();await p.getByRole('button',{name:/Evolve to Kirlia/}).click()
-  assert.equal(await row.getByLabel('Ability').inputValue(),'Trace','ability survives evolution')
-  await p.getByLabel('In party').check()
-  await p.locator('[data-boss=roxanne]').getByText('Mark defeated').click();await shot('tracker')
-  await p.reload();await p.getByText('Open',{exact:true}).click()
-  assert.equal(await p.locator('[data-slot="route-102"]').getByLabel('Nickname').inputValue(),'Momo')
-  await p.getByRole('tab',{name:'Before each gym'}).click();await shot('guide')
-  await p.getByRole('tab',{name:'Team'}).click();assert((await p.locator('main').innerText()).includes('Momo'));await shot('team')
-  await p.getByRole('tab',{name:'Pokédex'}).click();await p.getByLabel('List').selectOption('moves');await p.getByPlaceholder('Search by name').fill('cut');await shot('moves')
-  await p.setViewportSize({width:390,height:800});await p.getByRole('tab',{name:'Tracker'}).click();await shot('phone')
-  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'no sideways scroll on a phone')
-  assert.deepEqual(errs,[]);console.log('browser test passed')
-}finally{await b.close();await new Promise(r=>s.httpServer.close(r))}
+
+const s = await preview({ preview: { port: 4179 } })
+const proxy = process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypass: 'localhost' } : undefined
+const b = await chromium.launch({ channel: 'chrome', args: ['--no-sandbox'], proxy })
+const p = await b.newPage({ viewport: { width: 1400, height: 950 }, colorScheme: 'dark' })
+p.setDefaultTimeout(8000)
+p.on('dialog', (d) => d.accept())
+const errs = []
+p.on('pageerror', (e) => errs.push(e.message))
+p.on('response', (r) => r.url().includes('localhost') && r.status() >= 400 && errs.push(`${r.status()} ${r.url()}`))
+const dir = process.argv[2]
+const shot = async (n) => { if (dir) { await p.waitForTimeout(600); await p.screenshot({ path: `${dir}/${n}.png` }) } }
+const save = () => p.evaluate(() => JSON.parse(localStorage['nuzlocke.' + localStorage.nuzlocke]))
+const field = (loc, f) => p.locator(`input[name="${loc} ${f}"], input[id="${loc} ${f}"]`)
+const pick = async (loc, f, text, option = text) => {
+  await field(loc, f).click()
+  await field(loc, f).fill(text)
+  await p.waitForTimeout(300) // the list is redrawn shortly after typing
+  await p.locator('.results li', { hasText: option }).first().click()
+}
+const route = JSON.parse(fs.readFileSync('static/api/route/platinum-kaizo.json', 'utf8'))
+
+try {
+  await p.goto('http://localhost:4179/new')
+  await p.click('button[title="Pokemon Platinum Kaizo"]')
+  await p.click('text=Create game')
+  await p.waitForURL('**/game')
+  await field('Route 201', 'Encounter').waitFor()
+
+  // Only what the first split really offers is suggested
+  await field('Route 201', 'Encounter').click()
+  await p.locator('.results li').first().waitFor()
+  const offered = await p.locator('.results li').count()
+  assert.equal(offered, route.find((r) => r.name === 'Route 201').encounters.length)
+  await shot('suggestions')
+  await p.locator('.results li', { hasText: 'Starly' }).click()
+  await p.click('button[title="Capture Starly"]')
+  await field('Route 201', 'Nickname').fill('Momo')
+  await pick('Route 201', 'Nature', 'Jolly')
+
+  // Abilities: only the ones this species has, and evolving keeps the slot
+  await field('Route 201', 'Ability').click()
+  await p.locator('.results li').first().waitFor()
+  await shot('abilities')
+  const own = await p.locator('.results li').count()
+  const starly = JSON.parse(fs.readFileSync('static/games/platinum-kaizo.json', 'utf8')).dex.species
+  assert.equal(own, starly.starly.slots[0].length)
+  await p.locator('.results li').first().click()
+  assert.equal((await save())['Route 201'].ability, starly.starly.slots[0][0])
+  await p.click('button[title="Evolve Starly"]')
+  await shot('evolve')
+  await p.click('button[title="Evolve Starly into Staravia"]')
+  await p.waitForFunction(() => JSON.parse(localStorage['nuzlocke.' + localStorage.nuzlocke])['Route 201'].pokemon === 'staravia')
+  assert.equal((await save())['Route 201'].ability, starly.staravia.slots[0][0])
+  await pick('Route 202', 'Encounter', route.find((r) => r.name === 'Route 202').encounters[0].slice(0, 5), '')
+  await p.locator('button[title^="Capture"]').first().click()
+  await p.locator('button[title*="to your team"]').first().click()
+  await shot('game')
+
+  // Survives a reload
+  await p.reload()
+  await field('Route 201', 'Nickname').waitFor()
+  assert.equal(await field('Route 201', 'Nickname').inputValue(), 'Momo')
+  await p.waitForFunction(() => document.querySelector('input[name="Route 201 Ability"]').value)
+
+  // Compare against a boss, then mark it beaten: the next split opens
+  const later = route.find((r) => r.type === 'later' && r.split === 1)
+  const boss = p.locator('li.boss', { hasText: 'Roark' })
+  await boss.scrollIntoViewIfNeeded()
+  await shot('boss')
+  await boss.locator('button[title*="Roark"]').last().click()
+  await p.locator('text=Compare').last().click()
+  await p.waitForTimeout(1500)
+  await p.locator('button[aria-label="Open accordion"]', { hasText: 'Info' }).last().dispatchEvent('click')
+  await shot('compare')
+  await p.keyboard.press('Escape')
+
+  await p.goto('http://localhost:4179/calc')
+  await p.locator('text=attacking').first().waitFor()
+  assert((await p.locator('main').innerText()).match(/\d+ to \d+/), 'damage is shown')
+  assert.equal(await p.locator('main input[name=Ability]').nth(1).inputValue(), 'Rock Head', "the boss's ability is filled in")
+  await shot('calc')
+
+  await p.goto('http://localhost:4179/box')
+  await p.locator('text=Staravia').first().waitFor()
+  assert(!(await p.content()).includes('type:fairy'), 'no Fairy filter in a gen 4 game')
+  await shot('box')
+
+  await p.goto('http://localhost:4179/game')
+  await p.click('text=Before each gym')
+  await p.locator('#guide-roark h5').first().waitFor()
+  await shot('guide')
+
+  // Beating Roark opens what the second split adds
+  await p.evaluate(() => { const k = 'nuzlocke.' + localStorage.nuzlocke, d = JSON.parse(localStorage[k]); d.__teams = [{ id: 'leader-roark', name: 'Roark', group: 'gym-leader', type: 'rock', team: [] }]; localStorage[k] = JSON.stringify(d) })
+  await p.reload()
+  await field(later.route, 'Encounter').click()
+  await p.waitForFunction((n) => document.querySelectorAll('.results li').length === n, route.find((r) => r.name === later.route).encounters.length + later.encounters.length)
+  await shot('later')
+
+  await p.setViewportSize({ width: 390, height: 800 })
+  await p.reload()
+  await field('Route 201', 'Nickname').waitFor()
+  await shot('phone')
+  assert.equal(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false, 'no sideways scroll on a phone')
+
+  // The emulator link, fed a file the real script wrote from a fake game
+  const file = fs.readFileSync('tests/link-file.json', 'utf8')
+  await p.addInitScript((text) => { window.showOpenFilePicker = async () => [{ getFile: async () => new File([text], 'nuzlocke-link.json', { lastModified: Date.now() }) }] }, file)
+  await p.setViewportSize({ width: 1400, height: 950 })
+  await p.goto('http://localhost:4179/new')
+  await p.click('button[title="Pokemon Platinum Kaizo"]')
+  await p.click('text=Create game')
+  await p.click('button[title^="Connect your emulator"]')
+  await p.locator('section button', { hasText: /^\s*Connect\s*$/ }).click()
+  await p.locator('text=Connected to your game').waitFor()
+  await p.locator('text=Where did').waitFor()
+  await p.locator('aside >> text=attacking').first().waitFor()
+  await shot('link')
+  await p.locator('aside button', { hasText: 'Add' }).click()
+  await p.waitForFunction(() => JSON.parse(localStorage['nuzlocke.' + localStorage.nuzlocke]).Starter?.pokemon === 'turtwig')
+  const linked = (await save())['Route 201']
+  assert.deepEqual([linked.pokemon, linked.ability, linked.level, linked.ivs.atk, linked.evs.atk, linked.status], ['bidoof', 'Simple', 14, 5, 252, 1])
+  await field('Route 201', 'Nickname').fill('Chief')
+  await p.waitForTimeout(400)
+  assert.equal((await save())['Route 201'].ivs.atk, 5, 'editing by hand keeps what the game reported')
+
+  // An older game still works
+  await p.setViewportSize({ width: 1400, height: 950 })
+  await p.goto('http://localhost:4179/new')
+  await p.click('button[title="Pokemon Emerald"]')
+  await p.click('text=Create game')
+  await field('Route 102', 'Encounter').waitFor()
+  await p.click('text=Before each gym')
+  await p.locator('text=Before Roxanne').waitFor()
+  assert(!(await p.locator('#guide-1').innerText()).includes('fossil') && (await p.locator('#guide-5').count()), 'fossils come after Flannery')
+  await shot('emerald')
+  assert.deepEqual(errs, [])
+  console.log('browser test passed')
+} catch (e) {
+  if (dir) await p.screenshot({ path: `${dir}/failed.png` })
+  console.error([...new Set(errs)])
+  throw e
+} finally {
+  await b.close()
+  await new Promise((r) => s.httpServer.close(r))
+}

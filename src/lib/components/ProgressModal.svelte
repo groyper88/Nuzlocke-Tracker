@@ -15,11 +15,13 @@
     patch,
     readdata,
     readTeam,
+    readStarter,
     readTeams,
     readBox
   } from '$lib/store'
 
   import calcAdvice from '$utils/advice'
+  import { preciseCalc } from '$utils/damage'
   import { toList, regionise, capitalise } from '$utils/string'
   import { locid } from '$utils/pokemon'
   import { nonnull } from '$utils/obj'
@@ -116,13 +118,19 @@
   let loading = true
   let analysisResult
   onMount(async () => {
-    setup(async (_, boxData) => {
+    setup(async (save, boxData) => {
       const boxMons = await fetchPkmnSet(boxData)
       const gymMons = await fetchPkmnSet(boss.pokemon, 'name')
 
       const advice = calcAdvice(boxMons, gymMons)
+      const [, key] = readdata()
+      const calc = await preciseCalc(key, boss.id, readStarter(save), boxMons, gymMons, advice.calc).catch((e) => {
+        console.error(e)
+        return advice.calc
+      })
       analysisResult = {
         ...advice,
+        calc,
         box: boxMons,
         gym: gymMons,
         mons: boxMons.concat(gymMons)

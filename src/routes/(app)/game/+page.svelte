@@ -6,6 +6,7 @@
   import { Loader, Tabs } from '$lib/components/core'
 
   import { GameRoute, GymGuide, Search } from '$lib/components/Game'
+  import { LinkButton, LinkPanel } from '$lib/components/Live'
   import { Settings } from '$lib/components/Settings'
 
   import Icon from '@iconify/svelte/dist/OfflineIcon.svelte'
@@ -198,7 +199,8 @@
             {/if}
           </div>
 
-          <div class="inline-flex">
+          <div class="inline-flex gap-x-2">
+            <LinkButton game={gameKey} />
             <Settings />
 
             <div class="fixed bottom-6 max-md:z-[8888] md:relative md:bottom-0">
@@ -206,6 +208,8 @@
             </div>
           </div>
         </div>
+
+        <LinkPanel game={gameKey} />
 
         {#if filter === 'guide'}
           <GymGuide {route} {search} game={gameKey} data={gameData} />

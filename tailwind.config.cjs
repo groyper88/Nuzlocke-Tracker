@@ -21,6 +21,9 @@ const config = {
       },
       gridTemplateColumns: {
         '20': 'repeat(20, minmax(0, 1fr))',
+        // location, encounter, nickname, status, nature, ability, actions
+        'row': 'minmax(0,1.2fr) minmax(0,2fr) minmax(0,1.5fr) minmax(0,1.65fr) minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1.5fr)',
+        'row-short': 'minmax(0,1.2fr) minmax(0,2fr) minmax(0,1.35fr) minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1.5fr)',
       },
       animation: {
         'ping-slow': 'ping 3s ease infinite',

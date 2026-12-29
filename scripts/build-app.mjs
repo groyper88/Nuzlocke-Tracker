@@ -46,7 +46,18 @@ const chartOf = (gen, fairy) => {
   return out
 }
 
-const games = {}, log = { types: 0, moves: 0, stats: 0 }
+// The Hoenn fossils need the desert, so they cannot be revived in Rustboro until the Go-Goggles come after the 4th gym.
+const placeFossils = (g, list) => {
+  const isFossil = (e) => ['lileep', 'anorith'].includes(e), at = list.findIndex((r) => r.name === 'Rustboro City' && r.encounters?.some(isFossil))
+  const gym = list.findIndex((r) => r.type === 'gym' && r.group === 'gym-leader' && r.value === '4')
+  if (g.region !== 'hoenn' || at < 0 || gym < at) return list
+  const out = list.map((r, i) => (i === at ? { ...r, encounters: r.encounters.filter((e) => !isFossil(e)) } : r))
+  out.splice(gym + 1, 0, { type: 'route', name: 'Rustboro City (fossil)', encounters: list[at].encounters.filter(isFossil) })
+  log.fossils.push(g.pid)
+  return out.filter((r) => r.type !== 'route' || r.name !== 'Rustboro City' || r.encounters.length)
+}
+
+const games = {}, log = { types: 0, moves: 0, stats: 0, fossils: [] }
 const trainerMeta = (k, g) => {
   const root = Object.keys(typing.hacks).find((h) => k === h || k.startsWith(h + '_'))
   if (g.gen === 'romhack') return { ...typing.hacks[root ?? k], official: false }
@@ -78,7 +89,7 @@ for (const [key, g] of Object.entries(originalGames)) {
   }).concat(Object.values(patch.fakemon ?? {}))
   for (const v of variants) {
     write(`static/api/pokemon/${v}.json`, list)
-    if (routes[v]) write(`static/api/route/${v}.json`, routes[v])
+    if (routes[v]) write(`static/api/route/${v}.json`, placeFossils(g, routes[v]))
     for (const st of STARTERS) {
       const f = `${O}/league/${v}.${st}.json`
       if (!fs.existsSync(f)) continue
@@ -222,4 +233,4 @@ write('src/lib/data/charts.json', { 1: chartOf(1, false), 2: chartOf(2, false), 
 const clean = new CleanCSS({ level: 1 })
 for (const [n, f] of Object.entries({ badges: '_badges.css', pokemon: '_pokemon.css', 'pokemon-blazingem': '_pokemon-blazingem.css', 'pokemon-radicalred': '_pokemon-radicalred.css', items: 'items.css' }))
   write(`static/assets/css/${n}.css`, clean.minify(fs.readFileSync(`src/styles/${f}`, 'utf8')).styles.replace(/url\(\.\.\/img\//g, 'url(/assets/img/'))
-console.log(`built ${Object.keys(games).length} games (${own.map((g) => g.id).join(', ')} with split data); corrected ${log.types} boss Pokémon typings, ${log.moves} boss moves and ${log.stats} stat blocks in the older games`)
+console.log(`built ${Object.keys(games).length} games (${own.map((g) => g.id).join(', ')} with split data); corrected ${log.types} boss Pokémon typings, ${log.moves} boss moves and ${log.stats} stat blocks in the older games; moved Rustboro fossils in ${log.fossils.join(', ')}`)

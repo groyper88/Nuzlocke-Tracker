@@ -1,0 +1,97 @@
+import { browser } from '$app/environment'
+import { get, writable } from 'svelte/store'
+import { getGameStore, patch } from '$lib/store'
+import { toMons, toSave, newMon } from '$utils/live-save'
+import { fetchAbilities, fetchData, fetchRoute } from '$utils/fetchers'
+import { Expanded as Games } from '$lib/data/games.js'
+import { normalise } from '$utils/string'
+
+/** Games the emulator script can read, and whether that has been seen working in the real game. */
+export const LINKABLE = {
+  'platinum-kaizo': { emulator: 'DeSmuME', tested: true },
+  renplat: { emulator: 'DeSmuME', tested: false },
+  pt: { emulator: 'DeSmuME', tested: false },
+  emkaizo: { emulator: 'mGBA', tested: false },
+  em: { emulator: 'mGBA', tested: false }
+}
+export const canLink = (game) => browser && !!LINKABLE[game] && 'showOpenFilePicker' in window
+
+/** { status, data, unplaced, fainted } */
+export const live = writable({ status: null })
+let connection
+
+const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '')
+
+const apply = (gameId, gameKey) => async (data) => {
+  const store = getGameStore(gameId)
+  const [{ mergeLinked }, route, dex, abilities] = await Promise.all([
+    import('../link/merge.ts'), fetchRoute(Games[gameKey].pid), fetchData(), fetchAbilities(gameKey)
+  ])
+  const save = JSON.parse(get(store) || '{}')
+  const find = (s) => dex.aliasMap[normalise(s)] || Object.values(dex.aliasMap).find((p) => norm(p.alias) === norm(s) || norm(p.name) === norm(s))
+  const names = Object.fromEntries(Object.keys(abilities).map((a) => [norm(a), a]))
+  const abilityName = (a) => names[norm(a)] || a
+
+  const rows = route.filter((r) => r.type === 'route')
+  const areas = rows.map((r) => ({ id: r.name, name: r.name })).concat((save.__custom || []).map((c) => ({ id: c.id, name: c.name })))
+  const before = toMons(save)
+  const linked = data.party.concat(data.boxes || [])
+  const res = mergeLinked(before, linked, areas, newMon)
+
+  // The game calls the first partner's meeting place a normal town, so it is matched on species instead
+  const starter = rows.find((r) => r.name === 'Starter')
+  const rest = res.unplaced.filter((l) => !(save.__skipLink || []).includes(l.personality))
+  const changes = {}
+  for (const key of res.added.concat(res.updated)) {
+    const p = find(res.mons[key].species)
+    if (p) changes[key] = toSave(res.mons[key], key, { old: save[key], id: route.findIndex((r) => r.name === key), alias: p.alias, abilityName })
+  }
+  const team = Object.entries(res.mons).filter(([k, m]) => m.party && m.personality !== undefined && (save[k]?.pokemon || changes[k]) && save[k]?.status !== 5).map(([k]) => k).slice(0, 6)
+  if (team.length && [...team].sort().join() !== [...(save.__team || [])].sort().join()) changes.__team = team
+  if (Object.keys(changes).length) store.update(patch(changes))
+
+  live.update((l) => ({
+    ...l, data, fainted: res.fainted,
+    unplaced: rest.map((mon) => {
+      const pokemon = find(mon.species)
+      const family = pokemon && starter?.encounters.some((e) => find(e)?.evoline === pokemon.evoline)
+      return { mon, pokemon, suggest: family && !save.Starter?.pokemon ? 'Starter' : null }
+    }),
+    free: rows.filter((r) => !(save[r.name]?.pokemon || changes[r.name])).map((r) => r.name)
+  }))
+}
+
+/** Puts a Pokémon the link could not place at a location the player chose. */
+export const place = async (gameId, gameKey, { mon, pokemon }, location) => {
+  const store = getGameStore(gameId)
+  const [route, abilities] = await Promise.all([fetchRoute(Games[gameKey].pid), fetchAbilities(gameKey)])
+  const names = Object.fromEntries(Object.keys(abilities).map((a) => [norm(a), a]))
+  store.update(patch({ [location]: toSave(mon, location, { id: route.findIndex((r) => r.name === location), alias: pokemon.alias, abilityName: (a) => names[norm(a)] || a }) }))
+  live.update((l) => ({ ...l, unplaced: l.unplaced.filter((u) => u.mon.personality !== mon.personality), free: l.free.filter((f) => f !== location) }))
+}
+/** Leaves a Pokémon out of the run, e.g. one that is only there for an HM. */
+export const skip = (gameId, { mon }) => {
+  const store = getGameStore(gameId)
+  const save = JSON.parse(get(store) || '{}')
+  store.update(patch({ __skipLink: (save.__skipLink || []).concat(mon.personality) }))
+  live.update((l) => ({ ...l, unplaced: l.unplaced.filter((u) => u.mon.personality !== mon.personality) }))
+}
+
+const options = (gameId, gameKey) => ({
+  gameId: gameKey,
+  onData: (d) => apply(gameId, gameKey)(d).catch((e) => console.error(e)),
+  onStatus: (status) => live.update((l) => ({ ...l, status }))
+})
+/** Both must be called from a click, because the browser asks the player which file to read. */
+export const connect = async (gameId, gameKey, again = false) => {
+  const link = await import('../link/connect.ts')
+  disconnect()
+  connection = await (again ? link.reconnectGame : link.connectGame)(options(gameId, gameKey))
+  if (connection) live.update((l) => ({ ...l, status: l.status || { state: 'waiting' } }))
+  return !!connection
+}
+export const disconnect = () => {
+  connection?.stop()
+  connection = null
+  live.set({ status: null })
+}

@@ -53,12 +53,16 @@
 
   import ThemeToggle from '$lib/components/theme-toggle.svelte'
   import { Icon, Logo, Button, Popover } from '$lib/components/core'
-  import { Box, Save, Game, Grave, Caret, CaretRight, Dots } from '$icons'
+  import { Box, Save, Game, Grave, Caret, CaretRight, Dots, Calculator } from '$icons'
 
-  const pages = [
+  import { Expanded as Games } from '$lib/data/games.js'
+
+  $: pages = [
     { name: 'Game', link: '/game', icon: Game },
     { name: 'Box', link: '/box', icon: Box },
-    { name: 'Grave', link: '/graveyard', icon: Grave }
+    { name: 'Grave', link: '/graveyard', icon: Grave },
+    // Needs the full data file, which the older games do not have yet
+    ...(Games[game?.game]?.splitData ? [{ name: 'Calc', link: '/calc', icon: Calculator }] : [])
   ]
 </script>
 
@@ -81,7 +85,7 @@
 
           <h1
             in:fade
-            class="hidden group-hover:border-black dark:group-hover:border-white lg:block lg:line-clamp-1"
+            class="hidden group-hover:border-black dark:group-hover:border-white lg:line-clamp-1"
             class:sm:text-xl={game?.name?.length <= 20}
             class:sm:text-lg={game?.name?.length > 20}
           >

@@ -17,6 +17,7 @@
   import { IconButton, Input } from '$lib/components/core'
   import { Wrapper as SettingsWrapper } from '$lib/components/Settings'
 
+  import { linkedData } from '$utils/live-save'
   import { choicesOf, innatesOf, evolveAbility } from '$utils/ability'
   import { fetchAbilities } from '$utils/fetchers'
 
@@ -45,6 +46,12 @@
 
   let selected, nickname, status, nature, ability, hidden, death
   let prevstatus = 'loading'
+
+  // Level, IVs, EVs and moves read from the game: this row does not edit them, but must not drop them
+  let extra = {}
+
+  let abilityText = {},
+    abilityFor
 
   // Search text bindings for ACs
   let search, statusSearch, natureSearch, abilitySearch
@@ -85,6 +92,8 @@
   const { getAllPkmn, getPkmn, getPkmns, getEncounterablePkmn } = getContext('game')
   const dispatch = createEventDispatcher()
 
+  // True while a change made elsewhere (the emulator link) is still being looked up
+  let syncing = false
   let loading = true
   let dupelines = new Set(),
     misslines = new Set()
@@ -120,6 +129,8 @@
 
         const pkmn = data[location]
         if (!pkmn) return
+        if (pkmn.pokemon && pkmn.pokemon !== selected?.alias) syncing = true
+        extra = linkedData(pkmn)
 
         resetd = pkmn
 
@@ -134,13 +145,12 @@
             selected = p
             abilityFor = p?.alias
             loading = false
+            syncing = false
           })
       })
     )
 
   // Abilities this Pokémon can really have in this game
-  let abilityText = {},
-    abilityFor
   $: abilityChoices = choicesOf(selected?.abilities)
   $: innates = innatesOf(selected?.abilities)
   const abilityF = (_) =>
@@ -154,11 +164,13 @@
     const choices = choicesOf(p.abilities)
     if (!choices.includes(ability)) ability = choices.length === 1 ? choices[0] : null
     abilityFor = p.alias
+    extra = {}
   }
   $: onencounter(selected)
 
   $: {
     const topatch = nonnull({
+    ...extra,
     id,
     pokemon: selected?.alias,
     status: status?.id,
@@ -171,7 +183,7 @@
     ...(status?.id === 5 && death ? { death } : {})
   });
 
-  if (selected && !oEqual(topatch, resetd)) {
+  if (selected && !syncing && !oEqual(topatch, resetd)) {
     console.log('Patching', location);
     store.update(patch({ [location]: topatch }));
 
@@ -226,6 +238,7 @@
 
   function handleClear() {
     status = nickname = selected = death = resetd = nature = ability = abilityFor = null
+    extra = {}
     search = statusSearch = natureSearch = abilitySearch = null
     store.update(
       patch({
@@ -303,9 +316,9 @@
 
 <SettingsWrapper id="nickname-clause" let:setting={nicknames}>
   <div
-    class:lg:grid-cols-9={nicknames}
-    class:lg:grid-cols-7={!nicknames}
-    class="relative flex grid w-full grid-cols-2 gap-y-3 gap-x-2 md:grid-cols-4 md:gap-y-2 lg:gap-y-0"
+    class:lg:grid-cols-row={nicknames}
+    class:lg:grid-cols-row-short={!nicknames}
+    class="relative flex grid w-full grid-cols-2 gap-y-3 gap-x-2 md:grid-cols-4 md:gap-y-2 lg:items-center lg:gap-y-0"
   >
     <span class="location group relative z-50">
       {#if $$slots.location}
@@ -320,7 +333,7 @@
         <SettingsWrapper id="missed-dupes" let:setting={missdupes}>
           {#if selected && (selected.hidden || hidden)}
             <button
-              class="group relative col-span-2 m-0 inline-flex w-11/12 items-center justify-between overflow-hidden rounded-lg border-2 pr-3 transition-colors hover:border-lime-500 dark:border-gray-600 dark:bg-transparent dark:hover:border-lime-400 dark:hover:bg-gray-700/25 sm:w-full sm:text-xs"
+              class="group relative col-span-2 m-0 inline-flex w-11/12 lg:col-span-1 items-center justify-between overflow-hidden rounded-lg border-2 pr-3 transition-colors hover:border-lime-500 dark:border-gray-600 dark:bg-transparent dark:hover:border-lime-400 dark:hover:bg-gray-700/25 sm:w-full sm:text-xs"
               on:click={handleReveal}
             >
               <div
@@ -365,7 +378,7 @@
               id="{location} Encounter"
               name="{location} Encounter"
               placeholder="Find encounter"
-              class="col-span-2 w-11/12 sm:w-full"
+              class="col-span-2 w-11/12 sm:w-full lg:col-span-1"
             >
               <span
                 class="flex h-8 items-center px-4 py-5 md:py-6"
@@ -427,7 +440,7 @@
         bind:value={nickname}
         name="{location} Nickname"
         placeholder="Nickname"
-        className="col-span-2 {!selected || hidden || status?.id === 4
+        className="col-span-2 lg:col-span-1 {!selected || hidden || status?.id === 4
           ? 'hidden sm:block'
           : ''}"
       />

@@ -3,9 +3,11 @@
     pokemon = []
   const [team, opp] = pokemon
 
-  $: teamId = team.alias
+  $: teamId = calc?.[locid(team.original)] ? locid(team.original) : team.alias
+  $: exact = Object.values(calc?.[teamId] || {}).flat().some((m) => m.exact)
   $: oppId = `${opp.alias}-${opp.id}`
 
+  import { locid } from '$utils/pokemon'
   import TypeBadge from '$lib/components/type-badge.svelte'
   import { Tooltip } from '$lib/components/core'
   import { CompareSummary } from './'
@@ -26,6 +28,11 @@
   >
     <Icon inline={true} icon={Info} class="fill-current" />
     <Tooltip>
+      {#if exact}
+        Worst case damage, counting both abilities, the held item, natures and
+        types as they are in this game. IVs and EVs are the real ones when the
+        game is connected, otherwise 31 IVs and 0 EVs at the level cap.
+      {:else}
       Damage calculations are estimates of maximum
       {#if lvl.startsWith('+') || lvl.startsWith('-')}
         with the team and relative levels being at Level 50
@@ -33,6 +40,7 @@
         with the team being at the Level Cap.
       {/if}
       with 0EVs and max IVs. It does not take into account items, abilities, or weather.
+      {/if}
     </Tooltip>
   </div>
 
@@ -65,7 +73,7 @@
       </p>
 
       {#if move.range}
-        {@const dmg = Math.ceil(move.range[1] / 5) * 5}
+        {@const dmg = move.exact ? move.range[1] : Math.ceil(move.range[1] / 5) * 5}
         {@const pct = parseInt(move.desc[1])}
         <p
           class="text-gray-500"
@@ -74,7 +82,7 @@
           class:text-orange-400={pct >= 50}
           class:text-red-600={pct >= 100}
         >
-          <strong class="sm:-ml-2">~{dmg}</strong>
+          <strong class="sm:-ml-2">{move.exact ? '' : '~'}{dmg}</strong>
           <span>dmg</span>
           <br class="hidden sm:block" />
           <small>({pct}%)</small>
