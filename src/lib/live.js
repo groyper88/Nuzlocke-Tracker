@@ -7,17 +7,16 @@ import { Expanded as Games } from '$lib/data/games.js'
 import { normalise } from '$utils/string'
 
 /** Games the emulator script can read, and whether that has been seen working in the real game. */
-export const LINKABLE = {
-  'platinum-kaizo': { emulator: 'DeSmuME', tested: true },
-  'renegade-platinum': { emulator: 'DeSmuME', tested: false },
-  emerald: { emulator: 'mGBA', tested: false },
-  'emerald-kaizo': { emulator: 'mGBA', tested: false },
-  // Keys of runs started on the original lists
-  renplat: { emulator: 'DeSmuME', tested: false },
-  pt: { emulator: 'DeSmuME', tested: false },
-  emkaizo: { emulator: 'mGBA', tested: false },
-  em: { emulator: 'mGBA', tested: false }
-}
+const linkable = (emulator, tested, keys) => keys.split(' ').map((k) => [k, { emulator, tested }])
+export const LINKABLE = Object.fromEntries([
+  ...linkable('DeSmuME', true, 'platinum-kaizo sacred-gold-storm-silver sacredgold stormsilv'),
+  ...linkable('DeSmuME', false, 'renegade-platinum renplat platinum pt diamond d pearl p hg heartgold ss soulsilver bl wh bl2n bl2c wh2n wh2c'),
+  ...linkable('DeSmuME', false, 'blaze-black-volt-white blaze volt blaze-black-2-volt-white-2-redux blaze-black-2-volt-white-2-redux-challenge blazevolt2_n blazevolt2_c'),
+  ...linkable('mGBA', true, 'emerald em emerald-kaizo emkaizo firered fr run-and-bun emrunbun inclement-emerald incem emerald-seaglass gaia emerald-rogue elite-redux'),
+  ...linkable('mGBA', true, 'unbound-difficult unbound-expert unbound-insane unbound-vanilla unbound unbound_exp'),
+  ...linkable('mGBA', true, 'radical-red radical-red-hardcore radred radred_hard'),
+  ...linkable('mGBA', false, 'leafgreen lg fire-red-omega ruby-version ruby sapphire-version saph')
+])
 export const canLink = (game) => browser && !!LINKABLE[game] && 'showOpenFilePicker' in window
 
 /** { status, data, unplaced, fainted } */

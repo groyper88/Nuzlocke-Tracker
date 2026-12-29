@@ -19,11 +19,12 @@ The validator fails when `from` is earlier than a gate. Example, vanilla Emerald
     area rustboro-city: pools [{ method: "fossil", from: "norman", requires: ["go-goggles"], ... }]
 
 So Rustboro never appears before Roxanne. If you cannot establish timing from a source, set
-`confidence: "unverified"` and say why in `note`. Never guess and mark it verified. The "Before each gym" tab moves
+`confidence: "unverified"` and say why in `note`. Never guess and mark it verified. The "Before each split" tab moves
 unverified entries out of the gym lists into "Not confirmed". When sources leave two splits open, use the later one.
 
 An area with grass now and water later is ONE area with two pools with different `from`. It appears at its
-earliest split and the app marks the later pool when it opens.
+earliest split. Every pool of an area, static and gift Pokémon included, is one encounter: one row in the app, whose
+dropdown says how each Pokémon is met and, for later pools, after which boss it opens.
 
 ## Only differences
 `changes` holds only what differs from `baseGen` (data comes from @pkmn/dex for that generation, which already

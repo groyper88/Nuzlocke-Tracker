@@ -1,4 +1,4 @@
-const TYPES = { ROUTE: 'route', GYM: 'gym', CUSTOM: 'custom', LATER: 'later' }
+const TYPES = { ROUTE: 'route', GYM: 'gym', CUSTOM: 'custom' }
 const STARTER_ID = 'starter'
 
 /**
@@ -38,7 +38,6 @@ export const isStarter = (route) => {
 
 export const isRoute = (route) => route.type === TYPES.ROUTE
 export const isCustom = (route) => route.type === TYPES.CUSTOM
-export const isLater = (route) => route.type === TYPES.LATER
 export const isGym = (route) => route.type === TYPES.GYM
 
 /**
@@ -74,12 +73,6 @@ export const showCustom = (route, filters, hideRoute = (_) => false) => {
     !hideRoute(route, filters)
   )
 }
-
-/** Pokémon that a later split opens at a route: only worth showing while that route has no catch */
-export const showLater = (route, filters, data = {}) =>
-  ['nuzlocke', 'upcoming'].includes(filters.main) &&
-  !data?.[route.route]?.pokemon &&
-  !(data?.__hidden || []).includes(route.route)
 
 export const showGym = (route, filters, hideRoute = (_) => false) => {
   const { type, group } = route

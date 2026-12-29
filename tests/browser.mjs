@@ -70,7 +70,19 @@ try {
   await p.waitForFunction(() => document.querySelector('input[name="Route 201 Ability"]').value)
 
   // Compare against a boss, then mark it beaten: the next split opens
-  const later = route.find((r) => r.type === 'later' && r.split === 1)
+  const later = route.find((r) => r.split === 0 && r.unlocks?.[0]?.split === 1), all = later.encounters.concat(...later.unlocks.map((u) => u.encounters)).length
+  assert(!route.some((r) => / \((static|gift|egg|trade|fossil)\)/.test(r.name)), 'one encounter per area')
+  await field(later.name, 'Encounter').click()
+  await p.waitForFunction((n) => document.querySelectorAll('.results li').length === n, all)
+  assert.equal(await p.locator('.results li', { hasText: 'after Roark' }).count(), later.unlocks[0].encounters.length, 'says when a Pokemon opens')
+  assert(!/after|Tree/i.test(await p.locator('.results li').first().innerText()) && /after/.test(await p.locator('.results li').last().innerText()), 'open ones first')
+  await shot('later')
+  await p.keyboard.press('Escape')
+  const still = route.find((r) => r.how && r.encounters.length > 1 && r.encounters.some((e) => r.how[e] === 'static'))
+  await field(still.name, 'Encounter').click()
+  await p.locator('.results li', { hasText: 'Static' }).first().waitFor()
+  await shot('static')
+  await p.keyboard.press('Escape')
   const boss = p.locator('li.boss', { hasText: 'Roark' })
   await boss.scrollIntoViewIfNeeded()
   await shot('boss')
@@ -93,16 +105,17 @@ try {
   await shot('box')
 
   await p.goto(site + '/game')
-  await p.click('text=Before each gym')
+  await p.click('text=Before each split')
   await p.locator('#guide-roark h5').first().waitFor()
   await shot('guide')
 
   // Beating Roark opens what the second split adds
-  await p.evaluate(() => { const k = 'nuzlocke.' + localStorage.nuzlocke, d = JSON.parse(localStorage[k]); d.__teams = [{ id: 'leader-roark', name: 'Roark', group: 'gym-leader', type: 'rock', team: [] }]; localStorage[k] = JSON.stringify(d) })
+  await p.evaluate((old) => { const k = 'nuzlocke.' + localStorage.nuzlocke, d = JSON.parse(localStorage[k]); d[old] = { id: 1, pokemon: 'drifloon', status: 1, location: old }; d.__teams = [{ id: 'leader-roark', name: 'Roark', group: 'gym-leader', type: 'rock', team: [] }]; localStorage[k] = JSON.stringify(d) }, later.name + ' (static)')
   await p.reload()
-  await field(later.route, 'Encounter').click()
-  await p.waitForFunction((n) => document.querySelectorAll('.results li').length === n, route.find((r) => r.name === later.route).encounters.length + later.encounters.length)
-  await shot('later')
+  await field(later.name, 'Encounter').click()
+  await p.waitForFunction((n) => document.querySelectorAll('.results li').length === n, all)
+  assert.equal(await p.locator('.results li', { hasText: 'after Roark' }).count(), 0, 'open now')
+  assert.equal(await field(later.name + ' (static)', 'Encounter').inputValue(), 'Drifloon', 'a catch from an old extra row is still there')
 
   await p.setViewportSize({ width: 390, height: 800 })
   await p.reload()
@@ -131,13 +144,26 @@ try {
   await p.waitForTimeout(400)
   assert.equal((await save())['Route 201'].ivs.atk, 5, 'editing by hand keeps what the game reported')
 
+  // A game where the script cannot read weather and screens: the player sets them
+  await p.addInitScript((text) => { window.showOpenFilePicker = async () => [{ getFile: async () => new File([text], 'nuzlocke-link.json', { lastModified: Date.now() }) }] }, fs.readFileSync('tests/link-file-gba.json', 'utf8'))
+  await p.goto(site + '/new')
+  await p.click('button[title="Pokemon Elite Redux"]')
+  await p.click('text=Create game')
+  await p.click('button[title^="Connect your emulator"]')
+  await p.locator('section button', { hasText: /^\s*Connect\s*$/ }).click()
+  const hit = p.locator('aside li', { hasText: 'Cut' }).first().locator('b')
+  const open = +(await hit.innerText()).split(' to ')[1]
+  await p.locator('aside input[name=foe-reflect]').check()
+  await p.waitForFunction((n) => +document.querySelector('aside li b').innerText.split(' to ')[1] < n, open)
+  await shot('link-gba')
+
   // An older game still works
   await p.setViewportSize({ width: 1400, height: 950 })
   await p.goto(site + '/new')
   await p.click('button[title="Pokemon Omega Ruby"]')
   await p.click('text=Create game')
   await field('Route 102', 'Encounter').waitFor()
-  await p.click('text=Before each gym')
+  await p.click('text=Before each split')
   await p.locator('text=Before Roxanne').waitFor()
   assert(!(await p.locator('#guide-1').innerText()).includes('fossil') && (await p.locator('#guide-5').count()), 'fossils come after Flannery')
   await shot('emerald')

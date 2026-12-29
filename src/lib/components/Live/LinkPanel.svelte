@@ -4,7 +4,7 @@
   import { slide } from 'svelte/transition'
   import { Button, PIcon } from '$c/core'
   import { activeGame, getGameStore, patch, read } from '$lib/store'
-  import { live, place, skip } from '$lib/live'
+  import { LINKABLE, live, place, skip } from '$lib/live'
   import { loadCalc } from '$utils/damage'
   import { regionise, capitalise } from '$utils/string'
   import Battle from './Battle.svelte'
@@ -13,7 +13,9 @@
   $: if ($activeGame) getGameStore($activeGame).subscribe(read((d) => (data = d)))
 
   const PROBLEMS = {
-    'no-game': 'The script is running, but no save is loaded in the game yet.',
+    'no-game': LINKABLE[game]?.emulator === 'mGBA'
+      ? 'Reading the game, which takes a few seconds. If this stays, load your save in the game.'
+      : 'The script is running, but no save is loaded in the game yet.',
     'unsupported-game': 'The script does not know this game.',
     unreadable: "This game's data is laid out differently, so nothing was read."
   }

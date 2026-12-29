@@ -144,7 +144,6 @@ const groupOf = (b, g) => {
 }
 const itemName = (id) => { const x = Dex.items.get(id); return x.exists ? x.name : /^[th]m\d+$/.test(id) ? id.toUpperCase() : id.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ').replace(/^Hp Up$/, 'HP Up').replace(/^Pp /, 'PP ').replace(/ Tv$/, ' TV') }
 const tidy = (s) => s.replace(/\bHq\b/, 'HQ')
-const METHOD = { gift: 'gift', static: 'static', fossil: 'fossil', egg: 'egg', trade: 'trade', 'game-corner': 'Game Corner', other: 'special' }
 
 // A game whose map is drawn per run: what each stage can hold, for the player to narrow down as they go
 const runGuide = (g, { aliasOf, mv }) => {
@@ -203,43 +202,36 @@ for (const g of own) {
   }
   write(`static/api/pokemon/${g.id}.json`, list)
 
-  // Route rows. A pool opens in the split where it can really be reached; later pools of the same catch get a note row there.
-  const splitNo = Object.fromEntries(g.splits.map((s, i) => [s.id, i])), rows = g.splits.map(() => ({ routes: [], later: [] }))
+  // Route rows: one encounter per area, whatever the method. Pokemon that a later split adds stay in the same row, marked with when they open.
+  const splitNo = Object.fromEntries(g.splits.map((s, i) => [s.id, i])), rows = g.splits.map(() => [])
+  const opens = (i) => /^after/i.test(g.splits[i].name) ? lc(g.splits[i].name[0]) + g.splits[i].name.slice(1) : `after ${g.splits[i - 1].name.replace(/^Before /, '')}`
   const names = new Map()
-  const addSlot = (a, name, pools) => {
+  const addRow = (name, pools) => {
     if (!pools.length) return
     while (names.has(name)) name += ' 2'
     names.set(name, 1)
     const by = new Map()
     for (const p of pools) for (const m of p.mons) {
-      const i = splitNo[p.from], al = aliasOf(m.species)
-      if (!by.has(al) || by.get(al).split > i) by.set(al, { split: i, method: p.method })
+      const i = splitNo[p.from], al = aliasOf(m.species), old = by.get(al)
+      if (!old || old.split > i || (old.split === i && p.method === 'walk')) by.set(al, { split: i, method: p.method })
     }
+    const at = (i) => [...by].filter(([, x]) => x.split === i).map(([k]) => k)
     const first = Math.min(...[...by.values()].map((x) => x.split))
-    const row = { type: 'route', name, area: a.id, split: first, encounters: [...by].filter(([, x]) => x.split === first).map(([k]) => k), unlocks: [] }
-    for (let i = first + 1; i < g.splits.length; i++) {
-      const enc = [...by].filter(([, x]) => x.split === i).map(([k]) => k)
-      if (!enc.length) continue
-      const methods = [...new Set([...by.values()].filter((x) => x.split === i).map((x) => x.method))]
-      row.unlocks.push({ split: i, encounters: enc })
-      rows[i].later.push({ type: 'later', name: `${name} later ${i}`, route: name, split: i, encounters: enc, methods })
-    }
-    const starter = pools.every((p) => p.method === 'starter')
-    if (starter) rows[first].routes.unshift({ ...row, name: 'Starter' })
-    else rows[first].routes.push(row)
+    const row = { type: 'route', name, split: first, encounters: at(first), unlocks: [], how: Object.fromEntries([...by].filter(([, x]) => !['walk', 'starter'].includes(x.method)).map(([k, x]) => [k, x.method])) }
+    for (let i = first + 1; i < g.splits.length; i++) if (at(i).length) row.unlocks.push({ split: i, opens: opens(i), encounters: at(i) })
+    if (pools.every((p) => p.method === 'starter')) rows[first].unshift(row)
+    else rows[first].push(row)
   }
   for (const a of g.areas) {
-    addSlot(a, a.name, a.pools.filter((p) => !p.separateCatch))
-    const sep = new Map()
-    for (const p of a.pools.filter((p) => p.separateCatch)) sep.set(p.method, (sep.get(p.method) ?? []).concat(p))
-    for (const [m, ps] of sep) addSlot(a, a.pools.some((p) => !p.separateCatch) || sep.size > 1 ? `${a.name} (${METHOD[m] ?? m})` : a.name, ps)
+    addRow('Starter', a.pools.filter((p) => p.method === 'starter'))
+    addRow(a.name, a.pools.filter((p) => p.method !== 'starter'))
   }
   const gym = (b) => ({ type: 'gym', name: tidy(b.title), value: b.id, group: groupOf(b, g), boss: b.name, split: splitNo[b.split], ends: b.endsSplit })
   write(`static/api/route/${g.id}.json`, g.splits.flatMap((s, i) => {
     const bosses = g.bosses.filter((b) => b.split === s.id)
     // The first partner is the only catch every generated run shares; the player adds the rest
     const first = g.run === 'generated' && i === 0 ? [{ type: 'route', name: 'First partner', split: 0, encounters: [], unlocks: [] }] : []
-    return [...first, ...rows[i].routes, ...rows[i].later, ...bosses.filter((b) => !b.endsSplit), ...bosses.filter((b) => b.endsSplit)].map((x) => x.type ? x : gym(x))
+    return [...first, ...rows[i], ...bosses.filter((b) => !b.endsSplit), ...bosses.filter((b) => b.endsSplit)].map((x) => x.type ? x : gym(x))
   }))
 
   // Boss teams
@@ -267,7 +259,7 @@ for (const g of own) {
     })))
   }
 
-  // "Before each gym": everything that opens in one split
+  // "Before each split": everything that opens in one split
   const areaName = Object.fromEntries(g.areas.map((a) => [a.id, a.name]))
   write(`static/api/guide/${g.id}.json`, {
     splits: g.splits.map((s) => ({

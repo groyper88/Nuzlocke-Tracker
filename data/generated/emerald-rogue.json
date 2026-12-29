@@ -5,7 +5,7 @@
 "region": "Any",
 "platform": "gba",
 "baseGen": 9,
-"gameVersion": "2.x, September 2026 source",
+"gameVersion": "2.2.1-EX",
 "mechanics": {"fairy":true,"physicalSpecialSplit":true,"activeAbilities":1,"hiddenAbilities":true},
 "logo": "emerald-logo",
 "run": "generated",
