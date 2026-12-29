@@ -196,7 +196,7 @@ function open3(raw: DataView, size: number, plain: boolean): Raw3 | null | undef
   if (size === 58) return { raw, pid, blocks: small(raw) }
   const d = new DataView(new ArrayBuffer(48))
   for (let i = 0; i < 48; i += 4) d.setUint32(i, (u32(raw, 32 + i) ^ key) >>> 0, true)
-  if (sum16(d) !== u16(raw, 28)) return plain ? { raw, pid, blocks: cut(raw, 32, 48) } : undefined
+  if (sum16(d) !== u16(raw, 28)) return plain || u16(raw, 28) === 0 ? { raw, pid, blocks: cut(raw, 32, 48) } : undefined // Gaia leaves the checksum at zero and does not scramble either
   const order = ORDER[pid % 24], blocks = new DataView(new ArrayBuffer(48))
   ;[...'ABCD'].forEach((k, i) => { for (let j = 0; j < 12; j++) blocks.setUint8(i * 12 + j, u8(d, order.indexOf(k) * 12 + j)) })
   return { raw, pid, blocks }
@@ -214,19 +214,61 @@ const PACKS: Record<string, Pack> = {
   // Newer pokeemerald-expansion: the spare bits hold the Tera type, evolution counters and longer nicknames.
   packed: { species: (b) => u16(b, 0) & 2047, item: (b) => u16(b, 2) & 1023, exp: (b) => u32(b, 4) & 0x1fffff, move: (n) => n & 2047 },
   // Emerald Rogue
-  rogue: { species: (b) => u32(b, 0) & 2047, item: (b) => (u32(b, 0) >>> 11) & 1023, exp: (b) => u32(b, 4) & 0x1fffff, move: (n) => n }
+  rogue: { species: (b) => u32(b, 0) & 2047, item: (b) => (u32(b, 0) >>> 11) & 2047, exp: (b) => u32(b, 4) & 0x1fffff, move: (n) => n }
 }
-interface Style { pack: Pack; ability: (b: DataView, pid: number) => number; nature: 'personality' | 'stored' }
+interface Style { pack: Pack; ability: (b: DataView, pid: number) => number; nature: 'personality' | 'stored'; late: boolean }
+const BARE_STYLE: Style = { pack: PACKS.classic, ability: () => 0, nature: 'personality', late: false }
 const statsOf = (base: number[], iv: Stats, ev: Stats, level: number, nature: number): number[] =>
   (['atk', 'def', 'spe', 'spa', 'spd'] as const).map((k, i) => {
     const n = Math.floor(((2 * base[i + 1] + iv[k] + (ev[k] >> 2)) * level) / 100) + 5
     const up = Math.floor(nature / 5), down = nature % 5
     return up === down ? n : i === up ? Math.floor((n * 110) / 100) : i === down ? Math.floor((n * 90) / 100) : n
   })
+const ivWord = (b: DataView, late: boolean) => (late ? ((u32(b, 40) >>> 1) | ((u8(b, 44) & 1) << 31)) >>> 0 : u32(b, 40))
 const evsOf = (b: DataView): Stats => ({ hp: u8(b, 24), atk: u8(b, 25), def: u8(b, 26), spe: u8(b, 27), spa: u8(b, 28), spd: u8(b, 29) })
+/** Elite Redux since 2.5: 76 bytes in the party and 52 in a box, not scrambled, every number squeezed into as few bits as it needs. */
+const BARE = 76, BARE_BOX = 52
+const bits = (d: DataView, bit: number, n: number) => { let v = 0; for (let i = 0; i < n; i++) v += ((u8(d, (bit + i) >> 3) >> ((bit + i) & 7)) & 1) * 2 ** i; return v }
+const ivsBare = (d: DataView): Stats => ({ hp: 31, atk: 31, def: 31, spe: bits(d, 405, 1) ? 0 : 31, spa: 31, spd: 31 })
+function monBare(c: Ctx, g: GbaGame, raw: DataView, party: boolean, slot: number): LinkedMon | null | undefined {
+  const num = u16(raw, 16)
+  if (num === 0) return null
+  const species = g.species[num], nature = NATURES[bits(raw, 170, 5)], own = g.slots(num), rate = g.growth(num), loc = u8(raw, 30)
+  if (!species || !nature) return undefined
+  const mon: LinkedMon = {
+    personality: u32(raw, 0), species, nickname: text3(c, raw, 38, 10), nature,
+    abilities: [...new Set([own[bits(raw, 190, 2)] ?? own[0], ...g.innates(num)].filter((x): x is string => !!x))],
+    level: rate === null ? null : levelFromExp(rate, bits(raw, 75, 21)), ivs: ivsBare(raw), evs: evsOf(raw),
+    moves: [64, 96, 107, 144].map((o) => g.moves[bits(raw, o, 11)]).filter((x): x is string => !!x),
+    item: g.items[bits(raw, 160, 10)] ?? null, isEgg: !!bits(raw, 175, 1),
+    metLocation: place(g, loc) ?? c.t.locations[loc] ?? null, metLocationId: loc, metLevel: bits(raw, 179, 7), party, slot
+  }
+  if (party) {
+    mon.status = statusOf(u32(raw, 56)); mon.level = u8(raw, 60); mon.hp = u16(raw, 62)
+    mon.stats = { hp: u16(raw, 64), atk: u16(raw, 66), def: u16(raw, 68), spe: u16(raw, 70), spa: u16(raw, 72), spd: u16(raw, 74) }
+  }
+  return mon
+}
+function activeBare(g: GbaGame, d: DataView, known: LinkedMon[]): ActiveMon | null {
+  const base = known.find((m) => m.personality === u32(d, 0)), species = g.species[u16(d, 16)]
+  if (!base || !species) return null
+  // Newer versions put more abilities in front of the hit points, so count back from the level: it follows eight stages, three types and the PP.
+  let lv = 0x3c
+  const stages = (at: number) => [0, 1, 2, 3, 4, 5, 6, 7].every((i) => u8(d, at - 15 + i) <= 12)
+  while (lv < d.byteLength - 16 && !(u8(d, lv) === base.level && u16(d, lv - 19) === base.stats?.hp && stages(lv))) lv++
+  if (lv >= d.byteLength - 16) return null
+  const abilities = [36, 38, 40, 42].map((o) => g.abilities[u16(d, o)])
+  return {
+    ...base, species, hp: u16(d, lv - 21), item: g.items[u16(d, lv - 17)] ?? null, status: statusOf(u32(d, 4)),
+    abilities: [...new Set(abilities.filter((x): x is string => !!x))],
+    types: [...new Set([7, 6, 5].map((o) => g.type(u8(d, lv - o))).filter((x): x is string => !!x))],
+    moves: [28, 30, 32, 34].map((o) => g.moves[u16(d, o)]).filter((x): x is string => !!x),
+    stats: { hp: u16(d, lv - 19), atk: u16(d, 18), def: u16(d, 20), spe: u16(d, 22), spa: u16(d, 24), spd: u16(d, 26) }, boosts: boosts(d, lv - 15)
+  }
+}
 const shown = (raw: DataView) => [90, 92, 94, 96, 98].map((o) => u16(raw, o))
 /** Works out the packing from the party: only the right one gives known Pokemon, known moves and a level that matches. */
-function style3(g: GbaGame, mons: Raw3[]): Style {
+function style3(g: GbaGame, mons: Raw3[], lateHint = false): Style {
   let pack = PACKS.classic, top = -1
   for (const p of Object.values(PACKS)) {
     let n = 0
@@ -242,22 +284,32 @@ function style3(g: GbaGame, mons: Raw3[]): Style {
   }
   // Where the ability slot is kept. Three slots need two bits, and hacks put them in two different places.
   let ability = (b: DataView) => u32(b, 40) >>> 31
-  let nature: Style['nature'] = 'personality'
+  let nature: Style['nature'] = 'personality', late = false
   if (g.hiddenApart) ability = ((b: DataView, pid: number) => (u32(b, 40) >>> 31 ? 2 : pid & 1)) as typeof ability
   else if (g.wide && pack !== PACKS.rogue) {
     // In one family the ball type sits in front of the ability slot, and the nature is stored on its own.
     const balls = mons.filter((m) => u32(m.blocks, 44) & 31).length
-    if (pack === PACKS.classic && balls * 2 > mons.length) { ability = (b) => (u32(b, 44) >>> 5) & 3; nature = 'stored' }
-    else ability = (b) => (u32(b, 44) >>> 29) & 3
+    // Mints aside, a stored nature is the one the personality value gives.
+    const stored = mons.filter((m) => ((u16(m.blocks, 38) >>> 10) & 31) === m.pid % 25).length
+    if (pack === PACKS.classic && (balls * 2 > mons.length || stored * 2 >= mons.length)) { ability = (b) => (u32(b, 44) >>> 5) & 3; nature = 'stored' }
+    else {
+      ability = (b) => (u32(b, 44) >>> 29) & 3
+      // Run & Bun starts the IVs one bit later, behind the trainer's gender. Its table sizes give it away; in an unknown hack the stats decide.
+      if (pack === PACKS.classic) {
+        const fit = (late: boolean) => mons.filter((m) => { const s = g.stats(pack.species(m.blocks)); return s && NATURES.some((_, n) => statsOf(s, ivs(ivWord(m.blocks, late)), evsOf(m.blocks), u8(m.raw, 84), n).join() === shown(m.raw).join()) }).length
+        const early = fit(false), after = fit(true)
+        late = after > early || (after === early && lateHint)
+      }
+    }
   }
-  return { pack, ability, nature }
+  return { pack, ability, nature, late }
 }
 function mon3(c: Ctx, g: GbaGame, st: Style, m: Raw3, party: boolean, slot: number): LinkedMon | null | undefined {
   const { raw, pid, blocks: b } = m, num = st.pack.species(b)
   if (num === 0) return null
   const species = g.species[num]
   if (!species) return undefined
-  const word = u32(b, 40), rate = g.growth(num), loc = u8(b, 37), own = g.slots(num), pick = own[st.ability(b, pid)] ?? own[0]
+  const word = ivWord(b, st.late), rate = g.growth(num), loc = u8(b, 37), own = g.slots(num), pick = own[st.ability(b, pid)] ?? own[0]
   const iv = ivs(word), evs = evsOf(b)
   let nature = st.nature === 'stored' ? (u16(b, 38) >>> 10) & 31 : pid % 25
   if (st.pack === PACKS.packed || st.pack === PACKS.rogue) nature = nature ^ (u8(raw, 18) >>> 3)
@@ -285,10 +337,15 @@ function mon3(c: Ctx, g: GbaGame, st: Style, m: Raw3, party: boolean, slot: numb
 }
 /** Names in capitals are the original game's, which our own list spells better. */
 const place = (g: GbaGame, n: number) => { const s = g.places?.[n - 88]; return s && s !== s.toUpperCase() ? s : null }
-function list3(c: Ctx, g: GbaGame, st: Style | null, hex: string, size: number, party: boolean) {
+function list3(c: Ctx, g: GbaGame, st: Style | null, hex: string, size: number, party: boolean, lateHint = false) {
   const d = fromHex(hex), raws: (Raw3 | null | undefined)[] = []
+  if (size === BARE || size === BARE_BOX) {
+    const read = []
+    for (let at = 0; at + size <= d.byteLength; at += size) read.push(monBare(c, g, cut(d, at, size), party, at / size))
+    return { mons: read.filter((m): m is LinkedMon => !!m), bad: read.filter((m) => m === undefined).length, style: BARE_STYLE }
+  }
   for (let at = 0; at + size <= d.byteLength; at += size) raws.push(open3(cut(d, at, size), size, g.hiddenApart))
-  const good = raws.filter((r): r is Raw3 => !!r), style = st ?? style3(g, good)
+  const good = raws.filter((r): r is Raw3 => !!r), style = st ?? style3(g, good, lateHint)
   const read = raws.map((r, i) => (r ? mon3(c, g, style, r, party, i) : r))
   return { mons: read.filter((m): m is LinkedMon => !!m), bad: read.filter((m) => m === undefined).length, style }
 }
@@ -368,18 +425,19 @@ function battleOf(mine: (ActiveMon | null)[], theirs: (ActiveMon | null)[], foeP
   if (!player.length && !foe.length) return null
   return { player, foe, foeParty, ...(field ?? { weather: '' as Weather, gravity: false, sides: { player: side4(0), foe: side4(0) }, manualField: true }) }
 }
+const isRunAndBun = (rom: any) => rom.stats?.d.length / 2 / rom.stats?.size === 1238 && rom.movedata?.d.length / 2 / rom.movedata?.size === 780
 function decodeGba(f: any, code: string, tables: Tables): LinkResult {
   if (!f.party || !f.rom) return { ok: false, problem: 'no-game', code } // title screen, or the script is still looking through the cartridge
   const g = learn(f.rom, tables.gen3.chars, tables.dex)
   if (!g) return { ok: false, problem: 'unsupported-game', code }
   const c: Ctx = { gen: 3, t: tables.gen3, slots: {}, growth: g.growth }
-  const party = list3(c, g, null, f.party.d, f.party.size, true)
+  const party = list3(c, g, null, f.party.d, f.party.size, true, isRunAndBun(f.rom))
   if (party.bad && !party.mons.length) return { ok: false, problem: 'unreadable', code }
   const boxes = f.boxes ? list3(c, g, party.mons.length ? party.style : null, f.boxes, f.boxSize ?? 80, false) : null
   let battle: Battle | null = null
   if (f.battle) {
     const b = f.battle, foes = list3(c, g, party.style, b.enemy.d, b.enemy.size, true).mons, d = fromHex(b.mons)
-    const act = [0, 1, 2, 3].map((i) => (b.battlers && i >= b.battlers ? null : active3(g, cut(d, i * b.step, b.step), i % 2 ? foes : party.mons)))
+    const act = [0, 1, 2, 3].map((i) => (b.battlers && i >= b.battlers ? null : (f.party.size === BARE ? activeBare : active3)(g, cut(d, i * b.step, b.step), i % 2 ? foes : party.mons)))
     battle = battleOf([act[0], act[2]], [act[1], act[3]], foes, b.field === null ? null : { weather: weather3(b.field), gravity: false, sides: { player: side3(b.sides[0]), foe: side3(b.sides[1]) } })
   }
   return { ok: true, data: { seq: f.seq, code, party: party.mons, boxes: boxes && boxes.mons, battle, gameMoves: g.gameMoves, gameSpecies: g.gameSpecies } }

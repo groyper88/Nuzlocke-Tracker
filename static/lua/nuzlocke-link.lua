@@ -469,16 +469,47 @@ end
 
 -- Hacks rebuilt from Emerald's source put everything somewhere new, so look for it in memory.
 local spot = {}
+-- Elite Redux since 2.5 keeps a Pokemon unscrambled in 76 bytes (52 in a box), with no checksum. Everything has to look right instead.
+local BARE, BARE_BOX, BARE_BOXES = 76, 52, 26
+local function bareMon(s, i)
+  if s:byte(i + 61) ~= 0xFF or le32(s, i) == 0 then return false end
+  local level, max = s:byte(i + 60), le16(s, i + 64)
+  if level < 1 or level > 100 or max < 10 or max > 999 or le16(s, i + 62) > max or le16(s, i + 16) == 0 then return false end
+  if le16(s, i + 8) % 2048 == 0 or s:byte(i + 38) == 0xFF or s:byte(i + 38) == 0 then return false end
+  for k = 66, 74, 2 do local v = le16(s, i + k); if v < 3 or v > 999 then return false end end
+  return true
+end
+-- Three save pointers sit next to each other: places, trainer, then the boxes. The trainer's block is the lowest in memory, the boxes the highest.
+local function findBoxes(w)
+  for i = 1, #w - 11, 4 do
+    local a, b, c = le32(w, i), le32(w, i + 4), le32(w, i + 8)
+    if inEwram(a) and inEwram(b) and inEwram(c) and a % 4 == 0 and c % 4 == 0 and a - b > 0x900 and a - b < 0x2000 and c - a > 0x2000 and c - a < 0x6000 and c + 80 * 420 < 0x02040000 then
+      spot.boxes = 0x03000000 + i + 7
+      return a, c
+    end
+  end
+end
+local function findBare(e, w)
+  -- The save holds a second, older copy of the party. The game points at the start of that save block.
+  local from, to = findBoxes(w)
+  for i = 1, #e - BARE * 12, 4 do
+    if bareMon(e, i) then
+      local at = 0x02000000 + i - 1
+      if not (from and at >= from and at < to) then
+        spot.party, spot.size = at, BARE
+        return at
+      end
+    end
+  end
+end
 local function findParty()
   local e, w = emu:readRange(0x02000000, 0x40000), emu:readRange(0x03000000, 0x8000)
   local found
-  spot.save = nil
   local copies = {}
   for i = 1, #w - 3, 4 do
     local p = le32(w, i)
     if inEwram(p) and p + 0x238 < 0x02040000 and p % 4 == 0 and monIn(e, p - 0x02000000 + 0x238 + 1) then
       copies[p + 0x238] = i
-      spot.save = 0x03000000 + i - 1
     end
   end
   local skip = 0
@@ -489,7 +520,7 @@ local function findParty()
       else found = at; break end
     end
   end
-  if not found then return end
+  if not found then return findBare(e, w) end
   spot.party = found
   -- Emerald Rogue keeps extra bytes behind each party Pokemon.
   spot.size = 100
@@ -499,8 +530,39 @@ local function findParty()
   end
   return found
 end
-local function ewramMon(at) return monIn(emu:readRange(at, 100), 1) end
+local function ewramMon(at)
+  if spot.size == BARE then return bareMon(emu:readRange(at, BARE), 1) end
+  return monIn(emu:readRange(at, 100), 1)
+end
+local function scanBare(b, n)
+  -- A fighter starts with its personality value; species and Attack follow at 16. The stat stages sit 17 bytes in front of the name.
+  local e = emu:readRange(0x02000000, 0x40000)
+  local function fighter(mon)
+    local pid, i, best = emu:readRange(mon, 4), 1, nil
+    while true do
+      i = e:find(pid, i, true)
+      if not i then return best end
+      if i % 4 == 1 and i + 0x70 < #e and le16(e, i + 16) > 0 and le16(e, i + 16) < 4096 and e:sub(i + 12, i + 15) == emu:readRange(mon + 4, 4) then
+        local name = e:find(emu:readRange(mon + 38, 4), i + 0x38, true)
+        if name and name < i + 0x60 and name - 2 > i then
+          local ok = e:byte(name - 2) == api.u8(mon + 60)
+          for k = 17, 10, -1 do ok = ok and e:byte(name - k) <= 12 end
+          if ok then best = 0x02000000 + i - 1 end
+        end
+      end
+      i = i + 1
+    end
+  end
+  local mine, foe
+  for k = 0, n - 1 do mine = mine or fighter(b + k * BARE) end
+  for k = 6, 11 do if not foe and ewramMon(b + k * BARE) then foe = fighter(b + k * BARE) end end
+  if mine and foe and foe > mine and foe - mine < 0x100 then
+    spot.mons, spot.step = mine, foe - mine
+    return true
+  end
+end
 local function scanBattle(b, n)
+  if spot.size == BARE then return scanBare(b, n) end
   -- A fighter's structure starts with its species and then the same five stats as in the party.
   local e = emu:readRange(0x02000000, 0x40000)
   local function fighter(mon)
@@ -531,7 +593,7 @@ local function findMain()
   local w = emu:readRange(0x03000000, 0x8000)
   local function fn(v) return v == 0 or (v >= 0x08000000 and v < 0x0A000000 and v % 2 == 1) end
   for i = 1, #w - 0x440, 4 do
-    if le32(w, i + 4) ~= 0 and le32(w, i + 12) ~= 0 then
+    if le32(w, i + 4) ~= 0 and le32(w, i + 12) ~= 0 and le32(w, i + 0x1C) < 0x10000 then
       local ok = true
       for k = 0, 6 do if not fn(le32(w, i + k * 4)) then ok = false; break end end
       if ok then
@@ -561,22 +623,17 @@ local rebuilt = {
     return spot.party, countMons(spot.party, spot.size), spot.size
   end,
   boxes = function()
-    if not spot.save then
-      if spot.party and frameCount % 600 < 30 then local keep = spot.party; findParty(); spot.party = spot.party or keep end
-      if not spot.save then return end
-    end
-    -- The three save pointers sit next to each other: trainer, places, then the boxes.
-    for _, d in ipairs({ 8, 4, -4, -8 }) do
-      local p = api.u32(spot.save + d)
-      if inEwram(p) and p % 4 == 0 and p + 80 * 420 < 0x02040000 and api.u32(p) < 32 and p ~= api.u32(spot.save) then
-        local a, b = api.u32(p + 4), api.u8(p + 4 + 18)
-        if a == 0 or b < 10 then return p + 4 end
-      end
-    end
+    if not spot.boxes then findBoxes(emu:readRange(0x03000000, 0x8000)) end
+    local p = spot.boxes and api.u32(spot.boxes)
+    return p and inEwram(p) and p + 4 or nil
   end,
   battle = function()
     if not spot.main then findMain() end
     if not spot.party or (spot.main and math.floor(api.u8(spot.main + 0x439) / 2) % 2 == 0) then return end
+    if spot.size == 100 and not ewramMon(spot.party + 600) then
+      -- With one Pokemon in the party the gap between two is unknown. The other party starts six gaps further.
+      for d = 104, 160, 4 do if ewramMon(spot.party + 6 * d) then spot.size = d; break end end
+    end
     local enemy = spot.party + 6 * spot.size
     local n = countMons(enemy, spot.size)
     if n == 0 or not ewramMon(enemy) then return end
@@ -704,7 +761,7 @@ local function stepBoxes()
   local at, list = game.boxes()
   if not at then box.off, box.parts, box.wait = 0, {}, 60; return end
   if at ~= box.at then box.at, box.off, box.parts = at, 0, {} end   -- the save moved: start again
-  local total = game.boxLen
+  local total = spot.size == BARE and BARE_BOX * 30 * BARE_BOXES or game.boxLen
   if list then
     -- One small box per frame.
     total = #list * 30 * SMALL
@@ -747,7 +804,7 @@ local function onFrame()
     body = '"code":"' .. code .. '","family":"' .. game.family .. '","party":' .. (at and monsJson(at, n, size) or "null")
       .. ',"battle":' .. (at and battleJson(game) or "null")
       .. ',"boxes":' .. (last.boxes and '"' .. last.boxes .. '"' or "null")
-      .. (game.boxPad and ',"boxPad":' .. game.boxPad or "") .. (game.gba and boxList and ',"boxSize":' .. SMALL or "") .. ',"rom":' .. (rom or "null")
+      .. (game.boxPad and ',"boxPad":' .. game.boxPad or "") .. (game.gba and (boxList and ',"boxSize":' .. SMALL or spot.size == BARE and ',"boxSize":' .. BARE_BOX) or "") .. ',"rom":' .. (rom or "null")
   end
   if body ~= written or frameCount - lastWrite >= HEARTBEAT then save(body) end
 end

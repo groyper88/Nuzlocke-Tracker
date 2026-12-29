@@ -118,7 +118,7 @@ export function learn(rom: RomTables, chars: Record<string, string>, dex: DexTab
   const slotScore = (at: number, wide: boolean, which: (a: string[]) => string[]) => known.filter(({ row, e }) => { const n = S[row + at] | (wide ? S[row + at + 1] << 8 : 0), a = n && abilities[n]; return a && which(e[4]).includes(a) }).length
   const open = (a: string[]) => a.filter((x) => x[0] !== '*'), hidden = (a: string[]) => a.filter((x) => x[0] === '*').map((x) => x.slice(1))
   let slot = { at: 22, wide: false, hits: -1 }
-  for (let at = 20; at <= 30; at++) {
+  for (let at = 8; at <= 30; at++) {
     const one = slotScore(at, false, open), two = at % 2 ? -1 : slotScore(at, true, open), wide = two > one * 0.9
     if (Math.max(one, two) > slot.hits) slot = { at, wide, hits: wide ? two : one }
   }
@@ -133,7 +133,7 @@ export function learn(rom: RomTables, chars: Record<string, string>, dex: DexTab
   }
   const extra = slot.at + 10
   const has = (row: number) => [0, 2, 4].map((o) => S[row + extra + o] | (S[row + extra + o + 1] << 8))
-  const innate = slot.wide && size >= extra + 6 && known.filter(({ row }) => { const v = has(row); return v[0] > 0 && v.every((n) => !n || abilities[n]) }).length > known.length * 0.8
+  const innate = slot.wide && size >= extra + 6 && new Set(known.map(({ row }) => has(row)[0])).size > 40 && known.filter(({ row }) => { const v = has(row); return v[0] > 0 && v[1] + v[2] > 0 && v.every((n) => !n || abilities[n]) }).length > known.length * 0.8
 
   // Forms share one name. Types and stats tell them apart.
   const species = plainSpecies.map((s, i) => {
