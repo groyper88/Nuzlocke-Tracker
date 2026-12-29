@@ -7,6 +7,7 @@
 "baseGen": 9,
 "gameVersion": "2.x, September 2026 source",
 "mechanics": {"fairy":true,"physicalSpecialSplit":true,"activeAbilities":1,"hiddenAbilities":true},
+"logo": "emerald-logo",
 "run": "generated",
 "splits": [
  {"id":"gym-1","name":"Gym 1","boss":"boss-gym-1","levelCap":15,"grantsOnClear":["badge-1"],"grantsDuring":[]},

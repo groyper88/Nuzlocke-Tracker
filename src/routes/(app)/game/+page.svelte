@@ -5,7 +5,7 @@
 
   import { Loader, Tabs } from '$lib/components/core'
 
-  import { GameRoute, GymGuide, Search } from '$lib/components/Game'
+  import { GameRoute, GymGuide, RunGuide, Search } from '$lib/components/Game'
   import { LinkButton, LinkPanel } from '$lib/components/Live'
   import { Settings } from '$lib/components/Settings'
 
@@ -32,12 +32,13 @@
   let search = ''
 
   let filter = 'nuzlocke'
-  const filters = [
+  $: generated = Games[gameKey]?.generated
+  $: filters = [
     { label: 'Nuzlocke', val: 'nuzlocke' },
     { label: 'Routes', val: 'route' },
     { label: 'Bosses', val: 'bosses' },
     { label: 'Upcoming', val: 'upcoming' },
-    { label: 'Before each gym', val: 'guide' }
+    { label: generated ? 'This run' : 'Before each gym', val: 'guide' }
   ]
 
   let routeFilter = 'all'
@@ -211,7 +212,9 @@
 
         <LinkPanel game={gameKey} />
 
-        {#if filter === 'guide'}
+        {#if filter === 'guide' && generated}
+          <RunGuide {search} game={gameKey} data={gameData} store={gameStore} />
+        {:else if filter === 'guide'}
           <GymGuide {route} {search} game={gameKey} data={gameData} />
         {/if}
 

@@ -32,7 +32,7 @@
 </Hero>
 
 <main>
-  {#each Object.values(Games) as { logo, difficulty, region, title, gen, pid, lastUpdated = '9th Jan 2022'}}
+  {#each Object.values(Games).filter((g) => !g.generated) as { logo, difficulty, region, title, gen, pid, lastUpdated = '9th Jan 2022'}}
     <a
       title='{title} Guide'
       style='--col1:{Themes?.[pid]?.[0]};--col2:{Themes?.[pid]?.[1]}'

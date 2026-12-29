@@ -4,12 +4,15 @@ import { toSlug, normalise } from '$lib/utils/string'
 import { Expanded as Games } from '$lib/data/games.js'
 import Themes from '$lib/data/theme.json'
 
+// Games that are different every run have their guide inside the run itself
+const Guides = Object.values(Games).filter((g) => !g.generated)
+
 export const csr = true
 export const prerender = true
 
 export async function load({ params, url, fetch }) {
   const { game } = params
-  const gameCfg = Object.values(Games).find((g) => toSlug(g.title) === game)
+  const gameCfg = Guides.find((g) => toSlug(g.title) === game)
 
   if (!gameCfg) {
     throw error(404, {
@@ -27,7 +30,7 @@ export async function load({ params, url, fetch }) {
     html = ''
   }
 
-  const links = Object.values(Games)
+  const links = Guides
     .filter((cfg) => toSlug(cfg.title) !== game)
     .map((g) => ({ ...g, href: `/guides/${toSlug(g.title)}` }))
     .reduce(
