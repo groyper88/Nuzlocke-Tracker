@@ -25,7 +25,7 @@
     ]
   }
 
-  if (key.startsWith('blazingem')) {
+  if (key.startsWith('blazingem') || key === 'blazing-emerald') {
     starters = [
       { col: 'fairy', name: 'fire', picon: 'clefairy' },
       { col: 'normal', name: 'water', picon: 'eevee' },

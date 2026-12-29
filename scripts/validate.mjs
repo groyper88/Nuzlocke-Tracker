@@ -40,7 +40,7 @@ export function validate(g){
     for(const v of b.variants)for(const m of v.team){species(`boss ${b.id}`,m.species);m.moves.forEach(x=>move(`boss ${b.id}`,x))
       if(m.abilities.length>g.mechanics.activeAbilities)e(`boss ${b.id} ${m.species}: too many abilities`)}}
   for(const s of g.splits)if(s.boss&&!bosses.has(s.boss))e(`split ${s.id}: unknown boss ${s.boss}`)
-  const ty=(w,t)=>{if(!TYPES.includes(t))e(`${w}: bad type ${t}`);if(t==='Fairy'&&!g.mechanics.fairy)e(`${w}: Fairy type in a game without it`)}
+  const ty=(w,t)=>{if(!TYPES.includes(t)&&t!=='???')e(`${w}: bad type ${t}`);if(t==='Fairy'&&!g.mechanics.fairy)e(`${w}: Fairy type in a game without it`)}
   for(const[k,c]of Object.entries(g.changes.species)){c.types?.forEach(t=>ty(k,t));c.learnset?.forEach(l=>move(k,l.move));if(!Dex.species.get(k).exists&&!c.name)e(`${k}: new species needs a name`)
     if(c.abilitySlots&&c.abilitySlots.length>g.mechanics.activeAbilities)e(`${k}: more ability slots than activeAbilities`)}
   for(const[k,c]of Object.entries(g.changes.moves)){if(c.type&&c.type!=='???')ty(k,c.type);if(!Dex.moves.get(k).exists&&!c.name)e(`${k}: new move needs a name`)}
