@@ -92,6 +92,10 @@ test('DeSmuME: party with name, ability, IVs, EVs, nature, item, place', () => {
   assert.deepEqual(m.moves, ['tackle', 'water-ball', 'cut']); assert.deepEqual(m.stats, { hp: 45, atk: 30, def: 31, spe: 32, spa: 33, spd: 34 }); assert.equal(m.hp, 40)
   assert.equal(d.party[1].species, 'rotom-wash')
 })
+test('Platinum Kaizo changes the game code; the party position identifies it', () => {
+  const r = platinum([mon4(BID)]); r.text(0x027ffe0c, 'JAK7'); assert.equal(good(script('desmume', r).frames(30)).party[0].species, 'bidoof')
+  const other = new Ram(); other.text(0x027ffe0c, 'IRBO'); assert.equal(decode(script('desmume', other).frames(30), T).problem, 'unsupported-game')
+})
 test('every scramble order decodes, scrambled or not', () => {
   for (let i = 0; i < 32; i++) for (const open of [0, 3]) assert.equal(good(script('desmume', platinum([mon4({ ...BID, pid: ((i << 13) | 5) >>> 0, open })])).frames(30)).party[0]?.nickname, 'Bidoof', `order ${i} open ${open}`)
 })

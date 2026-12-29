@@ -53,8 +53,9 @@ local function text4(addr)
   local s = ""
   for i = 0, 3 do
     local b = api.u8(addr + i)
-    if b < 32 or b > 126 then return nil end
-    s = s .. string.char(b)
+    local c = string.char(b)
+    if not c:match("%w") then return nil end
+    s = s .. c
   end
   return s
 end
@@ -134,7 +135,9 @@ local emerald = {
 local function detect()
   if api.name == "desmume" then
     local code = text4(0x027FFE0C)
-    if code == "CPUE" then return platinum, code end
+    -- Platinum Kaizo changes the game code (it says JAK7), so an unknown code is fine as long as
+    -- the party is exactly where Platinum keeps it.
+    if code == "CPUE" or (code and platinum.party()) then return platinum, code end
     return nil, code
   end
   local code = text4(0x080000AC)
@@ -217,7 +220,7 @@ local function onFrame()
 
   local body
   if not game then
-    body = '"code":"' .. ((code or ""):gsub('[^%w]', "")) .. '","family":null'
+    body = '"code":"' .. (code or "") .. '","family":null'
   else
     if game.rom and not rom then
       rom = '{"moves":"' .. api.hex(game.rom.moves, game.rom.movesLen) .. '","species":"' .. api.hex(game.rom.species, game.rom.speciesLen) .. '"}'

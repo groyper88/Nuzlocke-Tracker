@@ -1,6 +1,13 @@
-import type { Area } from '../lib/schema.ts'
-import type { Mon } from '../lib/store.ts'
+import type { Stats } from '../lib/schema.ts'
 import type { LinkedMon } from './types.ts'
+
+/** The parts of a saved Pokemon this file reads or writes. The app's own type may hold more; everything else is kept. */
+export interface Mon {
+  species: string; nickname: string; status: string; nature: string; abilities: string[]
+  level: number | null; ivs: Stats | null; evs: Stats | null; moves: string[]; item: string | null
+  party: boolean; source: 'manual' | 'link'; personality?: number; updatedAt: string
+}
+interface Area { id: string; name: string }
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '')
 
 export interface MergeResult {

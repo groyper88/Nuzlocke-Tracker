@@ -22,7 +22,7 @@ Load `src/calc/damage.ts` with a dynamic import: `@smogon/calc` is large.
 ## Which games
 | Game | Emulator | State |
 |---|---|---|
-| Platinum Kaizo | DeSmuME 0.9.13 | Party and boxes use addresses that an existing Platinum Kaizo script uses. Battle reading uses addresses for normal Platinum. Untested in the real game. |
+| Platinum Kaizo | DeSmuME 0.9.13 | Works in the real game (Nightmare update final, 2026-12-29): party, boxes, wild battle, switching, stat drops and the move table. The hack's game code is `JAK7`, so the script recognises it by Platinum's party layout. Trainer battles, doubles and weather are not checked yet. |
 | Other hacks of US Platinum (Renegade Platinum) | DeSmuME | Same layout expected. Untested. |
 | Emerald Kaizo | mGBA 0.10+ | Emerald's layout expected. Untested. |
 | Run & Bun, Inclement Emerald, Elite Redux, Emerald Seaglass, Emerald Rogue | mGBA | Not supported yet. Each keeps its data in its own place, which can change with each version. The script says so. |
@@ -30,11 +30,17 @@ Load `src/calc/damage.ts` with a dynamic import: `@smogon/calc` is large.
 | HeartGold/SoulSilver and Black/White hacks | DeSmuME | Not built yet. |
 | 3DS hacks | Azahar | Not built. Azahar can share memory over a local network port (its RPC server setting), which a web page cannot open, so this needs a small helper program. |
 
-## Must be checked in the real game
-1. DeSmuME loads the script (it needs `lua51.dll` beside `DeSmuME.exe`) and the picker accepts the file.
-2. Party and box Pokemon match the summary screen: name, ability, nature, IVs, EVs, item, moves.
-3. In a trainer battle: the opponent appears, stat boosts and weather follow, and `compareWithGame` gives a short, sensible list.
-4. A few hits land inside the calculator's range, including one plate-boosted hit and Triple Kick.
+## Checked in the real game (Platinum Kaizo, DeSmuME 0.9.13)
+- The script loads and reads the game. All 5 party and 5 box Pokemon match the save file, and one was compared with its summary screens: level, nature, met place, stats, ability and moves are the same.
+- Wild battle: the opponent's level, HP, IVs, ability and moves are read, and switching and a -2 Attack drop follow.
+- Damage: Knock Off did 18 (calculated 16 to 19). Quick Attack did 4 (calculated 4 to 6).
+- `docs/platinum-kaizo-moves.json` is the move table read from the running game. It agrees with hzla's list on 462 of 466 moves. The game differs on Pay Day (40, not 70), Thief (40; no power listed), and Triple Kick and Rock Wrecker (30, not 20). Cut is Normal, 50 power.
+
+## Still to check in the real game
+1. The page's Connect picker with the real file.
+2. A trainer battle, a double battle and weather.
+3. Plate-boosted hits and Triple Kick's total.
+4. Everything on mGBA.
 
 ## Tests
 `node --test tests/link.test.mjs tests/calc.test.mjs`. The link tests run the real Lua script against a fake memory image, so they prove the script and decoder agree with the documented layout, not that a hack uses that layout.
