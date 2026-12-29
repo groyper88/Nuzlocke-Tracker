@@ -121,6 +121,8 @@ export interface Changes {
   species: Record<string, SpeciesChange>
   moves: Record<string, MoveChange>
   abilities: Record<string, { name?: string; desc: string }>
+  /** Moves of baseGen that no longer exist in this game. */
+  removedMoves?: string[]
 }
 export interface SpeciesChange {
   /** Required for new forms and fakemon. */
@@ -137,7 +139,8 @@ export interface SpeciesChange {
 }
 export interface MoveChange {
   name?: string
-  type?: TypeName
+  /** '???' is the typeless type of gens 2-4 (Curse, Struggle). */
+  type?: TypeName | '???'
   category?: 'Physical' | 'Special' | 'Status'
   power?: number
   accuracy?: number | null

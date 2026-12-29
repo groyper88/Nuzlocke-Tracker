@@ -10,6 +10,7 @@
   const items = $derived(parts.flatMap((p: any) => p.items))
   const tms = $derived(items.filter((x: any) => ['tm', 'hm', 'tutor'].includes(x.kind)))
   const rest = $derived(items.filter((x: any) => !['tm', 'hm', 'tutor'].includes(x.kind)))
+  const cap = (id: string) => game.splits.find((s: any) => s.id === id)?.levelCap
   const area = (id: string) => game.areas.find((a: any) => a.id === id)?.name ?? id
 </script>
 <div class="row"><label>Split <select aria-label="Split" bind:value={i}>{#each game.splits as s, k}<option value={k}>{s.name}</option>{/each}</select></label>
@@ -21,7 +22,7 @@
 </tbody></table></div>{:else}<p class="dim">None recorded for this split.</p>{/if}
 <h3>Encounters</h3>
 {#if pools.length}<div class="scroll"><table><thead><tr><th>Area</th><th>How</th><th>Pokémon</th></tr></thead><tbody>
-  {#each pools as p}<tr><td>{p.area.name}</td><td>{methodName(p.pool.method)}{#if p.pool.confidence === 'unverified'}<br /><span class="warn">unverified</span>{/if}</td><td>{#each p.pool.mons as m, k}{k ? ', ' : ''}{game.dex.species[norm(m.species)]?.name ?? m.species}{m.rate != null ? ` ${m.rate}%` : ''}{/each}{#if p.pool.note}<br /><span class="dim">{p.pool.note}</span>{/if}</td></tr>{/each}
+  {#each pools as p}<tr><td>{p.area.name}</td><td>{methodName(p.pool.method)}{#if p.pool.confidence === 'unverified'}<br /><span class="warn">unverified</span>{/if}</td><td>{#each p.pool.mons as m, k}{k ? ', ' : ''}{game.dex.species[norm(m.species)]?.name ?? m.species}{m.rate != null ? ` ${m.rate}%` : ''}{m.max ? ` (Lv ${m.min === m.max ? m.min : `${m.min}-${m.max}`}${m.time ? `, ${m.time.join(' or ')}` : ''})` : ''}{#if m.min && cap(p.pool.from) && m.min > cap(p.pool.from)} <span class="warn">above cap</span>{/if}{/each}{#if p.pool.note}<br /><span class="dim">{p.pool.note}</span>{/if}</td></tr>{/each}
 </tbody></table></div>{:else}<p class="dim">None recorded for this split.</p>{/if}
 <h3>Items</h3>
 {#if rest.length}<div class="scroll"><table><thead><tr><th>Item</th><th>Where</th></tr></thead><tbody>

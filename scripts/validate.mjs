@@ -24,9 +24,9 @@ export function validate(g){
     }
     if(!['verified','unverified'].includes(o.confidence))e(`${where}: confidence missing`)
   }
-  const sp=new Set(Object.keys(g.changes.species).map(norm)),mv=new Set(Object.keys(g.changes.moves).map(norm))
+  const sp=new Set(Object.keys(g.changes.species).map(norm)),mv=new Set(Object.keys(g.changes.moves).map(norm)),gone=new Set((g.changes.removedMoves??[]).map(norm))
   const species=(w,s)=>{if(!sp.has(norm(s))&&!Dex.species.get(s).exists)e(`${w}: unknown species "${s}"`)}
-  const move=(w,m)=>{if(!mv.has(norm(m))&&!Dex.moves.get(m).exists)e(`${w}: unknown move "${m}"`)}
+  const move=(w,m)=>{if(gone.has(norm(m)))e(`${w}: move "${m}" was removed from this game`);if(!mv.has(norm(m))&&!Dex.moves.get(m).exists)e(`${w}: unknown move "${m}"`)}
   const areas=new Set()
   for(const a of g.areas){
     if(areas.has(a.id))e(`duplicate area ${a.id}`);areas.add(a.id)
@@ -43,7 +43,7 @@ export function validate(g){
   const ty=(w,t)=>{if(!TYPES.includes(t))e(`${w}: bad type ${t}`);if(t==='Fairy'&&!g.mechanics.fairy)e(`${w}: Fairy type in a game without it`)}
   for(const[k,c]of Object.entries(g.changes.species)){c.types?.forEach(t=>ty(k,t));c.learnset?.forEach(l=>move(k,l.move));if(!Dex.species.get(k).exists&&!c.name)e(`${k}: new species needs a name`)
     if(c.abilitySlots&&c.abilitySlots.length>g.mechanics.activeAbilities)e(`${k}: more ability slots than activeAbilities`)}
-  for(const[k,c]of Object.entries(g.changes.moves)){if(c.type)ty(k,c.type);if(!Dex.moves.get(k).exists&&!c.name)e(`${k}: new move needs a name`)}
+  for(const[k,c]of Object.entries(g.changes.moves)){if(c.type&&c.type!=='???')ty(k,c.type);if(!Dex.moves.get(k).exists&&!c.name)e(`${k}: new move needs a name`)}
   return{err,warn}
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){

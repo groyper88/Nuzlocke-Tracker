@@ -20,7 +20,8 @@ export async function resolve(g){
     species[s.id]={name:s.name,num:s.num,types:s.types.filter(t=>types.includes(t)),stats:s.baseStats,slots:slots.length?[slots]:[],
       evos:(s.evos??[]).filter(e=>gen.species.get(e)).map(e=>({to:norm(e),how:evoText(gen.species.get(e))})),learnset:level.sort((a,b)=>a[0]-b[0])}
   }
-  for(const m of gen.moves)moves[m.id]={name:m.name,type:m.type==='???'?'Normal':m.type,category:m.category,power:m.basePower,accuracy:m.accuracy===true?null:m.accuracy,pp:m.pp,priority:m.priority,desc:m.shortDesc||m.desc}
+  for(const m of gen.moves)moves[m.id]={name:m.name,type:m.type,category:m.category,power:m.basePower,accuracy:m.accuracy===true?null:m.accuracy,pp:m.pp,priority:m.priority,desc:m.shortDesc||m.desc}
+  for(const k of g.changes.removedMoves??[])delete moves[norm(k)]
   for(const a of gen.abilities)abilities[a.id]={name:a.name,desc:a.shortDesc||a.desc}
   for(const[k,c]of Object.entries(g.changes.moves)){const id=norm(k);moves[id]={...(moves[id]??fromAny(id)),...c,changed:Object.keys(c)}}
   for(const[k,c]of Object.entries(g.changes.abilities)){const id=norm(k);abilities[id]={name:abilities[id]?.name??k,...c,changed:true}}
