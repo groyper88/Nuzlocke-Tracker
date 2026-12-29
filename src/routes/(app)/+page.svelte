@@ -14,6 +14,7 @@
   import { Expanded as Games } from '$lib/data/games'
   import { Logo, Picture, PIcon, Icon } from '$lib/components/core'
   import { Deceased } from '$icons'
+  import DesktopApp from '$lib/components/desktop-app.svelte'
 
   const interval = 5000
   const distance = 300
@@ -176,6 +177,8 @@
     insights into team match ups, compare stat blocks and get detail on Gym
     movesets & abilities.
   </p>
+
+  <DesktopApp card />
 </main>
 
 <style lang="postcss">

@@ -1,5 +1,6 @@
 <script>
   import { base } from '$app/paths'
+  import DesktopApp from '$lib/components/desktop-app.svelte'
   export let game
 
   import { getContext } from 'svelte'
@@ -40,6 +41,8 @@
       <button class="font-bold underline" on:click={() => window.nuzlockeDesktop.setup()}>Set up your emulator</button>
     </p>
   {:else}
+  <DesktopApp />
+  <p>Or connect this page yourself:</p>
   <ol>
     {#if emulator === 'Azahar'}
       <li>In Azahar, open Emulation, Configure, Debug, and turn on "Enable RPC server".</li>
