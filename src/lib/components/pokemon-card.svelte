@@ -9,6 +9,8 @@
     maxStat,
     held = '',
     ability = '',
+    /** Shown above the name instead of the ability, which then moves below it */
+    caption = undefined,
     stats,
     nature = undefined,
     minimal = false
@@ -69,7 +71,9 @@
           <p
             class="pointer-events-auto relative z-40 -mb-1 h-4 w-auto text-xs sm:bg-transparent dark:sm:bg-transparent"
           >
-            {#if ability}
+            {#if caption !== undefined}
+              {caption}
+            {:else if ability}
               <span class:cursor-help={!!ability.effect}>
                 {#if ability.effect}
                   <Tooltip>{ability.effect}</Tooltip>
@@ -81,6 +85,18 @@
           </p>
 
           {regionise(capitalise(name))}
+
+          {#if caption !== undefined && ability}
+            <p
+              class="card__ability pointer-events-auto relative z-40 -mt-1 max-w-[9rem] text-xs leading-4 text-gray-500 dark:text-gray-400"
+              class:cursor-help={!!ability.effect}
+            >
+              {#if ability.effect}
+                <Tooltip>{ability.effect}</Tooltip>
+              {/if}
+              {ability.name}
+            </p>
+          {/if}
 
           {#if held}
             <div

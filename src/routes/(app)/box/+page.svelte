@@ -174,6 +174,10 @@
     })
   }
 
+  /** "Chuu the gentle", or as much of it as is known */
+  const captionOf = ({ nickname, nature }) =>
+    nickname && nature ? `${nickname} the ${nature.toLowerCase()}` : nickname || (nature ? capitalise(nature) : '')
+
   /** Level, IVs, EVs, moves and learnset */
   const STATS = { hp: 'HP', atk: 'Atk', def: 'Def', spa: 'SpA', spd: 'SpD', spe: 'Spe' }
   const moveOf = (m) => dex?.moves[m.toLowerCase().replace(/[^a-z0-9]/g, '')] || { name: m }
@@ -446,11 +450,10 @@
                   ...Object.values(Pokemon[p.pokemon].baseStats)
                 )}
                 moves={[]}
-                ability={p.ability || p.nickname
+                caption={captionOf(p)}
+                ability={p.ability
                   ? {
-                      name: p.ability
-                        ? [p.ability, ...innatesOf(Pokemon[p.pokemon].abilities)].join(', ')
-                        : p.nickname + ' the ' + (p.nature || '').toLowerCase(),
+                      name: [p.ability, ...innatesOf(Pokemon[p.pokemon].abilities)].join(', '),
                       effect: abilityText[p.ability]
                     }
                   : null}

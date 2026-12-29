@@ -102,6 +102,9 @@ try {
   await p.goto(site + '/box')
   await p.locator('text=Staravia').first().waitFor()
   assert(!(await p.content()).includes('type:fairy'), 'no Fairy filter in a gen 4 game')
+  const card = await p.locator('.card', { hasText: 'Staravia' }).innerText()
+  assert(/Momo the jolly\s+Staravia\s+Reckless/.test(card), 'nickname and nature above the name, ability below: ' + card.slice(0, 80))
+
   // Moves, IVs and EVs can be typed in without the emulator link, and the learnset is the game's own
   await p.locator('button', { hasText: 'Moves, IVs, EVs and learnset' }).first().click()
   await p.locator('.learnset li').first().waitFor()
