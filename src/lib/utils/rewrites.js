@@ -11,6 +11,7 @@ export const UNOWN = `${SPRITE}/201-question.png`
 
 export const createImgUrl = (p, { ext = 'webp', shiny = false } = {}) => {
   if (!p) return UNOWN
+  if (p.imgUrl?.startsWith('/assets/')) return `${base}${p.imgUrl}.png` // pictures the site holds itself
   if (p.imgUrl) return `${CUSTOM}${p.imgUrl}.${ext}`
 
   const normalId = ('' + (p.imgId || p.sprite || ''))

@@ -243,7 +243,7 @@ function monBare(c: Ctx, g: GbaGame, raw: DataView, party: boolean, slot: number
     level: rate === null ? null : levelFromExp(rate, bits(raw, 75, 21)), ivs: ivsBare(raw), evs: evsOf(raw),
     moves: [64, 96, 107, 144].map((o) => g.moves[bits(raw, o, 11)]).filter((x): x is string => !!x),
     item: g.items[bits(raw, 160, 10)] ?? null, isEgg: !!bits(raw, 175, 1),
-    metLocation: place(g, loc) ?? c.t.locations[loc] ?? null, metLocationId: loc, metLevel: bits(raw, 179, 7), party, slot
+    metLocation: place(g, loc, c.t.locations[loc]) ?? c.t.locations[loc] ?? null, metLocationId: loc, metLevel: bits(raw, 179, 7), party, slot
   }
   if (party) {
     mon.status = statusOf(u32(raw, 56)); mon.level = u8(raw, 60); mon.hp = u16(raw, 62)
@@ -329,7 +329,7 @@ function mon3(c: Ctx, g: GbaGame, st: Style, m: Raw3, party: boolean, slot: numb
     level: rate === null ? null : levelFromExp(rate, st.pack.exp(b)), ivs: iv, evs,
     moves: [12, 14, 16, 18].map((o) => g.moves[st.pack.move(u16(b, o))]).filter((x): x is string => !!x),
     item: g.items[st.pack.item(b)] ?? null, isEgg: !!((word >>> 30) & 1),
-    metLocation: place(g, loc) ?? c.t.locations[loc] ?? null, metLocationId: loc, metLevel: u16(b, 38) & 127, party, slot
+    metLocation: place(g, loc, c.t.locations[loc]) ?? c.t.locations[loc] ?? null, metLocationId: loc, metLevel: u16(b, 38) & 127, party, slot
   }
   if (party) {
     mon.status = statusOf(u32(raw, 80)); mon.level = u8(raw, 84); mon.hp = u16(raw, 86)
@@ -337,8 +337,14 @@ function mon3(c: Ctx, g: GbaGame, st: Style, m: Raw3, party: boolean, slot: numb
   }
   return mon
 }
-/** Names in capitals are the original game's, which our own list spells better. */
-const place = (g: GbaGame, n: number) => { const s = g.places?.[n - 88]; return s && s !== s.toUpperCase() ? s : null }
+const same = (a: string, b: string) => a.toLowerCase().replace(/[^a-z0-9]/g, '') === b.toLowerCase().replace(/[^a-z0-9]/g, '')
+/** The hack's own name of a place. Emerald's list starts at 0, FireRed's at 88. Names in capitals are mostly the original game's, which our own list spells better; Emerald hacks that rename places in capitals (SuperMarioMon) get them in normal letters. */
+function place(g: GbaGame, n: number, official: string | null | undefined): string | null {
+  const emerald = (g.places?.length ?? 0) > 150, s = g.places?.[emerald ? n : n - 88]?.trim()
+  if (!s || s.includes('?')) return null
+  if (s !== s.toUpperCase()) return s
+  return !emerald || (official && same(s, official)) ? null : s.toLowerCase().replace(/(^|[ .-])([a-z])/g, (_, a, b) => a + b.toUpperCase())
+}
 function list3(c: Ctx, g: GbaGame, st: Style | null, hex: string, size: number, party: boolean, lateHint = false) {
   const d = fromHex(hex), raws: (Raw3 | null | undefined)[] = []
   if (size === BARE || size === BARE_BOX) {

@@ -64,6 +64,14 @@ const WEIRD = '\u200b' // hides a name from built-in special cases without chang
 const NEUTRAL = '???'
 const cache = new WeakMap<object, any>()
 
+/** Moves only SuperMarioMon has: how often they hit, from the game's own descriptions. */
+const OWN_MOVES: Record<string, { multihit: number | number[]; note: string }> = {
+  hammerthrow: { multihit: [2, 5], note: 'Hammer Throw hits 2 to 5 times (counted as 3 unless you set it). The weather changes its extra effect, which is not counted' },
+  boomerang: { multihit: 2, note: 'Boomerang hits twice' },
+  fireball: { multihit: 3, note: 'Fire Ball hits up to 3 times (counted as 3 unless you set it)' },
+  icetoss: { multihit: 3, note: 'Ice Toss hits up to 3 times (counted as 3 unless you set it)' }
+}
+
 /** A generation whose species, moves and type chart are this game's. */
 export function generationOf(g: CalcGame): any {
   let gen = cache.get(g.dex)
@@ -83,7 +91,7 @@ export function generationOf(g: CalcGame): any {
     moves: { get(id: string) {
       const m = g.dex.moves[id], b = base.moves.get(id) ?? modern.moves.get(id)
       if (!m) return b
-      const out = { flags: {}, ...b, kind: 'Move', id, name: b?.name ?? m.name, type: m.type, basePower: m.power ?? 0, category: m.category, priority: m.priority ?? 0 }
+      const out = { flags: {}, ...(b ?? (OWN_MOVES[id] && { multihit: OWN_MOVES[id].multihit })), kind: 'Move', id, name: b?.name ?? m.name, type: m.type, basePower: m.power ?? 0, category: m.category, priority: m.priority ?? 0 }
       // Before the physical/special split the type decides, unless the move does no damage.
       if (!g.mechanics.physicalSpecialSplit && m.category !== 'Status') out.category = categoryByType(m.type)
       return out
@@ -170,6 +178,7 @@ export function damage(g: CalcGame, attacker: CalcMon, defender: CalcMon, moveId
   const quirk = QUIRKS[g.id]?.(id, { power, attacker, defender })
   const powers = quirk?.powers?.slice(0, o.hits ?? quirk.powers.length) ?? [power]
   if (quirk?.note) notes.add(quirk.note)
+  if (OWN_MOVES[id]) notes.add(OWN_MOVES[id].note)
 
   const run = (aa?: string, da?: string) => {
     const a = toPokemon(g, gen, attacker, aa, 'Attacker', notes), d = toPokemon(g, gen, defender, da, 'Defender', notes)

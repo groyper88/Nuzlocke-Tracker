@@ -1,4 +1,5 @@
 /** Learns how a Game Boy Advance game stores its data, by comparing the tables found in the cartridge with the official games. */
+import { FIRST, FIRST_NAME, MARIOMON } from './mariomon.ts'
 import type { GameMove, GameSpecies } from './types.ts'
 
 export interface DexTables {
@@ -94,6 +95,7 @@ export function learn(rom: RomTables, chars: Record<string, string>, dex: DexTab
   const list = (k: 'species' | 'moves' | 'abilities' | 'items', known: string[]) => { const m = matcher(known); return rom.names[k] ? namesOf(rom.names[k]!, chars).map((s, i) => (i ? m(s) : null)) : [] }
   const moves = list('moves', dex.moves.map((m) => m[0])), abilities = list('abilities', dex.abilities).map((a) => (a && SHORT[a]) ?? a), items = list('items', dex.items)
   const plainSpecies = list('species', [...new Set(dex.species.map((s) => s[1]))])
+  if (namesOf(rom.names.species, chars)[FIRST] === FIRST_NAME) MARIOMON.forEach((id, i) => { if (plainSpecies[FIRST + i]) plainSpecies[FIRST + i] = id })
 
   const S = bytes(rom.stats.d), size = rom.stats.size, count = Math.floor(S.length / size)
   const byBase = new Map<string, DexTables['species']>()
