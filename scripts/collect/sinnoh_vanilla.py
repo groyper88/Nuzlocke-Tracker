@@ -29,9 +29,9 @@ def owner(node_map,x,z):
             return h[r][c] if h[r][c]!='MAP_HEADER_EVERYWHERE' else node_map
     return node_map
 # maps the story closes until a flag is set (longest name wins); everything else is decided by walking
-OV=dict(lake_valor='candice',valor_cavern='volkner',lake_acuity='volkner',acuity_cavern='volkner',verity_cavern='volkner',lake_verity_low_water='postgame',
+OV=dict(lake_valor='volkner',valor_cavern='volkner',lake_acuity='volkner',acuity_cavern='volkner',verity_cavern='volkner',lake_verity_low_water='postgame',
  mt_coronet_2f='volkner',mt_coronet_3f='volkner',mt_coronet_4f='volkner',mt_coronet_5f='volkner',mt_coronet_6f='volkner',mt_coronet_outside='volkner',mt_coronet_tunnel='volkner',spear_pillar='volkner',
- galactic_hq='volkner',veilstone_city_galactic_warehouse='maylene',spring_path='volkner',sendoff_spring='volkner',turnback_cave='volkner',distortion_world='volkner',
+ galactic_hq='volkner',veilstone_city_galactic_warehouse='wake',spring_path='volkner',sendoff_spring='volkner',turnback_cave='volkner',distortion_world='volkner',
  snowpoint_temple='postgame',route_224='postgame',victory_road_1f_room_2='postgame',victory_road_1f_room_3='postgame',flower_paradise='postgame',seabreak_path='postgame',fight_area='postgame',survival_area='postgame',resort_area='postgame',
  stark_mountain='postgame',newmoon='postgame',fullmoon='postgame',iron_island='byron',iron_ruins='postgame',iceberg_ruins='postgame',rock_peak_ruins='postgame',mt_coronet_iceberg_ruins='postgame',hall_of_origin='postgame',battle='postgame',pal_park='postgame',
  pokemon_league='league',route_222='volkner',sunyshore='volkner',route_216='candice',route_217='candice',acuity_lakefront='candice',snowpoint='candice',team_galactic_eterna_building='fantina',cycle_shop='fantina',
@@ -86,6 +86,12 @@ def run(have,stage,free=()):
         for n in range(1,7):
             m=f'MAP_HEADER_GREAT_MARSH_{n}'
             for w in maps[m]['e'].get('warp_events') or []: push(m,w['x'],w['z'],None)
+            for o in (maps[m]['e'].get('object_events') or [])+(maps[m]['e'].get('bg_events') or []):
+                if 'QuickTramStation' in str(o.get('script')):
+                    for a in range(-3,4):
+                        for c in range(1,4):
+                            t=tile(maps[m]['g'],o['x']+a,o['z']+c)
+                            if t is not None and not t>>15: push(m,o['x']+a,o['z']+c,None)
     while q:
         m,x,z=q.popleft();g=maps[m]['g'];K=maps[m]['k'];me=K+(x,z);t=tile(g,x,z);bh=(t or 0)&0xff
         for d,(dx,dz) in DIR.items():
@@ -134,7 +140,16 @@ def run(have,stage,free=()):
             push(owner(m,nx,nz),nx,nz,me)
     return seen
 if __name__=='__main__':
-    first={};got={};npc={};land={};water={}
+    first={};got={};npc={};land={};water={};honey={}
+    # honey trees are models placed on the map: 48-byte records after the tiles
+    HID=[l.strip() for l in open(R+'/res/field/props/models/map_prop_models.order')].index('honey_tree.nsbmd');trees={}
+    for r,row in enumerate(grp[W]['maps']):
+        for c,mm in enumerate(row):
+            if mm=='MAP_NONE': continue
+            b=open(f'{R}/res/field/mapmodels/data/map_data_{int(mm[4:]):03d}.bin','rb').read();a,p=struct.unpack('<2I',b[:8])
+            for o in range(16+a,16+a+p,48):
+                i,x,y,z=struct.unpack('<I3i',b[o:o+16])
+                if i==HID: trees[wh[r][c]]=(c*32+16+x//65536,r*32+16+z//65536)
     for s,n in enumerate(ST):
         have={k for k,v in USE.items() if ST.index(v)<=s}
         seen=run(have,s);cnt=0
@@ -148,6 +163,8 @@ if __name__=='__main__':
                 w=water.setdefault(m,[None,None])
                 if b in(0x10,0x15) and w[1] is None: w[1]=n
                 if w[0] is None and any(((tile(g,x+a,z+c) or 0)&0xff) in(0x10,0x15) for a,c in DIR.values()): w[0]=n
+        for t,(x,z) in trees.items():
+            if t not in honey and any((W,x+a,z+c) in seen for a in range(-3,4) for c in range(-3,4)): honey[t]=n
         for it in items:
             if it in got: continue
             k=maps[it[0]]['k'];x,z=it[3:]
@@ -157,7 +174,8 @@ if __name__=='__main__':
                 if (m,i) in npc: continue
                 if any(v['k']+(o['x']+a*q,o['z']+c*q) in seen for a,c in DIR.values() for q in(1,2)): npc[m,i]=n
         print(n,len(seen),cnt,file=sys.stderr)
-    out={'maps':{v['d']:dict(group=v['g'],first=first.get(m),opens=ST[OPEN[m]],land=land.get(m),water=water.get(m),
+    print(len(trees),{t[11:]:(p,honey.get(t)) for t,p in trees.items()},file=sys.stderr)
+    out={'honey':{maps[t]['d']:h for t,h in honey.items()},'maps':{v['d']:dict(group=v['g'],first=first.get(m),opens=ST[OPEN[m]],land=land.get(m),water=water.get(m),
         people=[dict(script=o.get('script'),gfx=o['graphics_id'],flag=o.get('hidden_flag'),**{'from':npc.get((m,i))}) for i,o in enumerate(v['e'].get('object_events') or [])]) for m,v in maps.items()},
      'items':[dict(map=maps[i[0]]['d'],item=i[1],kind=i[2],x=i[3],z=i[4],**{'from':got.get(i)}) for i in items]}
     json.dump(out,open(OUT,'w'),indent=0)
