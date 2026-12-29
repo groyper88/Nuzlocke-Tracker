@@ -21,6 +21,7 @@ Needs Node 20 or newer.
     npm test
     npm run build && node tests/browser.mjs   # clicks through the built app, needs Chrome
     node tests/games.mjs                      # opens every split-aware game in the built app
+    node tests/sheet.mjs                      # opens the box sheet in a few games, on a phone screen
     BASE_PATH=/Nuzlocke-Tracker npm run build  # as GitHub Pages serves it; .github/workflows/pages.yml publishes main
 
 ## Where things are

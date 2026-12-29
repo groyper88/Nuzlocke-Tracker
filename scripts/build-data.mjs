@@ -15,10 +15,10 @@ export async function resolve(g){
   for(const s of gen.species){
     const slots=[s.abilities[0],s.abilities[1],g.mechanics.hiddenAbilities?s.abilities.H:null].filter(x=>x&&x!=='No Ability')
     const ls=await gen.learnsets.get(s.name)
-    const level=[]
-    for(const[m,src]of Object.entries(ls?.learnset??{}))for(const x of src){const k=/^(\d)L(\d+)$/.exec(x);if(k&&+k[1]===g.baseGen)level.push([+k[2],m])}
+    const level=[],tms=[]
+    for(const[m,src]of Object.entries(ls?.learnset??{}))for(const x of src){const k=/^(\d)L(\d+)$/.exec(x);if(k&&+k[1]===g.baseGen)level.push([+k[2],m]);if(x===g.baseGen+'M')tms.push(m)}
     species[s.id]={name:s.name,num:s.num,types:s.types.filter(t=>types.includes(t)),stats:s.baseStats,slots:slots.length?[slots]:[],
-      evos:(s.evos??[]).filter(e=>gen.species.get(e)).map(e=>({to:norm(e),how:evoText(gen.species.get(e))})),learnset:level.sort((a,b)=>a[0]-b[0])}
+      evos:(s.evos??[]).filter(e=>gen.species.get(e)).map(e=>({to:norm(e),how:evoText(gen.species.get(e))})),learnset:level.sort((a,b)=>a[0]-b[0]),tms}
   }
   for(const m of gen.moves)moves[m.id]={name:m.name,type:m.type,category:m.category,power:m.basePower,accuracy:m.accuracy===true?null:m.accuracy,pp:m.pp,priority:m.priority,desc:m.shortDesc||m.desc}
   for(const k of g.changes.removedMoves??[])delete moves[norm(k)]

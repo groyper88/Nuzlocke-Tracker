@@ -282,6 +282,15 @@ write('static/api/trainers.json', read('src/lib/data/trainers.json'))
 write('src/lib/data/games.json', Object.fromEntries(Object.entries(games).sort(([, a], [, b]) => (b.splitData ? 1 : 0) - (a.splitData ? 1 : 0))))
 write('src/lib/data/charts.json', { 1: chartOf(1, false), 2: chartOf(2, false), 3: chartOf(3, false), 4: chartOf(4, false), 5: chartOf(5, false), 6: chartOf(6, true) })
 
+// ---------- official moves and learnsets, for games without a full data file
+for (const n of new Set(Object.values(games).filter((g) => !g.splitData).map((g) => g.typing.gen))) {
+  const { dex } = await resolve({ id: `gen${n}`, baseGen: n, mechanics: { fairy: n > 5, hiddenAbilities: n > 4 }, areas: [], bosses: [], items: [], changes: { species: {}, moves: {}, abilities: {} } })
+  write(`static/api/learnset/gen${n}.json`, {
+    species: Object.fromEntries(Object.entries(dex.species).map(([k, s]) => [k, { name: s.name, stats: s.stats, learnset: s.learnset, tms: s.tms }])),
+    moves: Object.fromEntries(Object.entries(dex.moves).map(([k, m]) => [k, { name: m.name, type: m.type, category: m.category, power: m.power }]))
+  })
+}
+
 // ---------- styles and logos by game id
 const clean = new CleanCSS({ level: 1 })
 for (const [n, f] of Object.entries({ badges: '_badges.css', pokemon: '_pokemon.css', 'pokemon-blazingem': '_pokemon-blazingem.css', 'pokemon-radicalred': '_pokemon-radicalred.css', items: 'items.css' }))

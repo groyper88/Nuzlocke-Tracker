@@ -78,6 +78,21 @@ export const fetchAbilities = async (game) => {
   return abilities[id]
 }
 
+const learnsets = {}
+/** { species, moves, own }: moves and learnsets of one game. `own` says whether a Pokémon's list is really this game's. */
+export const fetchLearnsets = async (game) => {
+  if (!browser) return
+  const cfg = Games[game]
+  const uri = cfg?.splitData ? `${base}/games/${cfg.pid}.json` : `${DATA}/learnset/gen${cfg?.typing?.gen ?? 9}.json`
+  if (!learnsets[game])
+    learnsets[game] = fetch(uri).then((res) => res.json()).then((d) => {
+      const { species, moves } = d.dex || d
+      const changed = cfg?.gen === 'romhack' || ['bd', 'sp'].includes(game) || Object.values(species).some((s) => s.changed)
+      return { species, moves, own: (id) => !changed || !!species[id]?.changed?.includes('learnset') }
+    })
+  return learnsets[game]
+}
+
 const guides = {}
 /** What opens in each split. Only games with split data have one. */
 export const fetchGuide = async (game) => {

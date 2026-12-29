@@ -144,8 +144,8 @@ export function learn(rom: RomTables, chars: Record<string, string>, dex: DexTab
     const r = i * size, t = [type(S[r + 6]), type(S[r + 7])]
     let top = forms[0], low = Infinity
     forms.forEach((e, k) => {
-      const own = e[2].split('/'), same = own.every((x) => t.includes(x)) && t.every((x) => !x || own.includes(x))
-      const off = (same ? 0 : 60) + (k ? 1 : 0) + e[3].reduce((n, v, j) => n + Math.abs(v - S[r + j]), 0)
+      const own = e[2].split('/'), shared = own.some((x) => t.includes(x)), same = own.every((x) => t.includes(x)) && t.every((x) => !x || own.includes(x))
+      const off = (same ? 0 : shared && (!k || plainSpecies.indexOf(s) < i) ? 20 : 60) + (k ? 1 : 0) + e[3].reduce((n, v, j) => n + Math.abs(v - S[r + j]), 0)
       if (off < low) { low = off; top = e }
     })
     return top[0]

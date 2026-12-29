@@ -10,6 +10,7 @@
   import { Loader, PIcon, IconButton, Tooltip, Toggle, Icon } from '$c/core'
   import { Ball, Plus, Minus, Shiny, X, Deceased, External } from '$icons'
 
+  import TypeBadge from '$lib/components/type-badge.svelte'
   import TypeLogo from '$lib/components/type-logo.svelte'
   import { Modal as AnalysisModal } from '$lib/components/Analysis'
 
@@ -34,7 +35,7 @@
 
   import { UNOWN, createImgUrl } from '$utils/rewrites'
   import { evolveAbility, innatesOf } from '$utils/ability'
-  import { fetchAbilities } from '$utils/fetchers'
+  import { fetchAbilities, fetchLearnsets } from '$utils/fetchers'
   import { toDb } from '$utils/link'
   import { summarise } from '$utils/badges'
 
@@ -42,6 +43,7 @@
   const { getPkmns, getPkmn } = getContext('game')
   const { open } = getContext('simple-modal')
 
+  let gameKey, dex
   let types = [],
     abilityText = {}
   let minimal = false
@@ -54,7 +56,9 @@
   onMount(() => {
     import('$lib/components/particles').then((m) => (Particles = m.default))
 
-    const [, gameKey, gameId] = readdata()
+    const [, k, gameId] = readdata()
+    gameKey = k
+    fetchLearnsets(gameKey).then((d) => (dex = d))
     types = typesFor(gameKey)
     fetchAbilities(gameKey).then((a) => (abilityText = a))
     gameStore = getGameStore(gameId)
@@ -169,6 +173,14 @@
       open(DeathModal, args)
     })
   }
+
+  /** Level, IVs, EVs, moves and learnset */
+  const STATS = { hp: 'HP', atk: 'Atk', def: 'Def', spa: 'SpA', spd: 'SpD', spe: 'Spe' }
+  const moveOf = (m) => dex?.moves[m.toLowerCase().replace(/[^a-z0-9]/g, '')] || { name: m }
+  const openSheet = (p) => () =>
+    import('$lib/components/PokemonSheet.svelte').then((m) =>
+      open(m.default, { game: gameKey, store: gameStore, pokemon: Pokemon[p.pokemon], key: locid(p) })
+    )
 
   let EvoModal
   const openEvoModal = async (args) => {
@@ -495,6 +507,34 @@
                   slot="footer"
                   let:id
                 >
+                  <div class="sheet">
+                    {#if p.moves?.length}
+                      <ul class="mb-2 grid grid-cols-2 gap-1">
+                        {#each p.moves as m}
+                          {@const move = moveOf(m)}
+                          <li class="flex flex-col items-center gap-y-0.5">
+                            {move.name}
+                            {#if move.type}<TypeBadge type={move.type.toLowerCase()} />{/if}
+                          </li>
+                        {/each}
+                      </ul>
+                    {/if}
+                    {#if p.ivs || p.evs}
+                      <div class="mb-2 grid grid-cols-7 gap-x-1">
+                        <span />
+                        {#each Object.values(STATS) as s}<span>{s}</span>{/each}
+                        {#each [['IV', p.ivs], ['EV', p.evs]] as [label, set]}
+                          {#if set}
+                            <span>{label}</span>
+                            {#each Object.keys(STATS) as s}<b>{set[s] ?? '?'}</b>{/each}
+                          {/if}
+                        {/each}
+                      </div>
+                    {/if}
+                    <button class="mb-2 underline" on:click={openSheet(p)}>
+                      Moves, IVs, EVs and learnset
+                    </button>
+                  </div>
                   {#if p.location === 'Starter'}
                     Met in a fateful encounter
                   {:else if p.status === 2}
@@ -599,6 +639,10 @@
 <style lang="postcss">
   input {
     display: none;
+  }
+
+  .sheet {
+    @apply text-[0.65rem] leading-4 text-gray-600 dark:text-gray-300;
   }
 
   .card-controls {

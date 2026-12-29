@@ -250,12 +250,42 @@ local function findBoxList(f)
   return false
 end
 
+-- Elite Redux keeps mega and regional forms far behind the last name. They have stats but no name of their own;
+-- the list of Pokedex numbers (1, 2, 3 ... for the first Pokemon) says which Pokemon each one is.
+local DEX = (string.char(1, 2, 3, 4, 5, 6, 7, 8, 9, 10):gsub(".", "%0\0"))
+local function addForms(f)
+  local names, stats = f.tables.species, f.tables.stats
+  if not names or not stats then return end
+  local function empty(id) local r = peek(stats.base + id * stats.stride, stats.stride); return #r > 0 and not r:find("[^%z]") end
+  if not empty(names.count) or not empty(names.count + 1) then return end
+  local rows, seen = {}, names.count
+  for id = names.count, 4000 do
+    if not empty(id) then
+      local r = peek(stats.base + id * stats.stride, 8)
+      if #r < 8 or r:byte(1) == 0 or r:byte(7) > 31 or r:byte(8) > 31 then break end   -- the end of the table
+      rows[#rows + 1], seen = id, id
+    elseif id - seen > 600 then break end
+  end
+  for _, h in ipairs(f.hits[DEX]) do
+    local list, first, forms, n, last = peek(h, 8000), {}, {}, 0, 0
+    for id = names.count - 1, 1, -1 do first[le16(list, id * 2 - 1)] = id end
+    first[0] = nil
+    for _, id in ipairs(rows) do
+      local same = id * 2 <= #list and first[le16(list, id * 2 - 1)]
+      if same then forms[id], n, last = same, n + 1, id end
+    end
+    -- More than half must be a known Pokemon; other lists that start 1, 2, 3 say nothing about the forms
+    if n > #rows / 2 and n > (names.known or 0) then names.forms, names.known, names.last = forms, n, last end
+  end
+  if names.forms then names.named, names.count = names.count, names.last + 1 end
+end
+
 local finder
 local function newFinder()
   local f = { at = 0, pass = 1, hits = {}, tables = {}, found = {}, size = emu:romSize() }
   for _, t in ipairs(LISTS) do for _, w in ipairs(t.first) do f.hits[w] = {} end end
   for w in pairs(ANCHORS) do f.hits[w] = {} end
-  f.hits[BOX_LIST] = {}
+  f.hits[BOX_LIST], f.hits[DEX] = {}, {}
   return f
 end
 local function collect(f, words)
@@ -274,6 +304,10 @@ local function collect(f, words)
 end
 -- One name of a table: its text, or nil when there is none.
 local function nameAt(t, id)
+  if t.forms and id >= t.named then
+    if not t.forms[id] then return nil end
+    id = t.forms[id]
+  end
   local at = t.base + id * t.stride
   if t.pointer then at = peek(at, 4); at = #at == 4 and le32(at, 1) or 0 end
   local s = peek(at, 24)
@@ -296,7 +330,8 @@ local function countNames(t)
     local s = nameAt(t, id)
     if s and isName(s) then n, blank, bad = id, 0, 0
     elseif s then bad = bad + 1; if bad > 3 then break end
-    else blank = blank + 1; if blank > 60 then break end end
+    elseif not t.pointer or peek(t.base + id * t.stride, 4) ~= "\0\0\0\0" then blank = blank + 1; if blank > 60 then break end
+    elseif id - n > 600 then break end   -- an empty row: Elite Redux leaves hundreds between its items
   end
   return n + 1
 end
@@ -413,6 +448,8 @@ local function stepFinder(f)
     if not collect(f, f.hits) then return end
     boxList = findBoxList(f)
     resolve(f, false)
+    -- A handful of names in a row is a piece of loose text, not the real list
+    for key, t in pairs(f.tables) do if t.count < 40 then f.tables[key] = nil end end
     for key in pairs(f.tables) do f.found[key] = true end
     f.pass, f.at, f.pointers = 2, 0, {}
     local any = false
@@ -434,7 +471,7 @@ local function stepFinder(f)
     if collect(f, f.pointers) then resolve(f, true); f.pass = 3 end
     return
   end
-  if f.pass == 3 then resolveRows(f); f.pass, f.parts = 4, {}; return end
+  if f.pass == 3 then resolveRows(f); addForms(f); f.pass, f.parts = 4, {}; return end
   local todo = { "species", "moves", "abilities", "items" }
   local key = todo[#f.parts + 1]
   if key then

@@ -33,7 +33,7 @@ Load `src/calc/damage.ts` with a dynamic import: `@smogon/calc` is large.
 | FireRed 1.0, Gaia 3.2 | mGBA | First battle checked. Gaia does not scramble its Pokemon. LeafGreen, Ruby and Sapphire are written but untested. |
 | Unbound 2.1 | mGBA | Six party Pokemon match their summary screens; boxes and a wild battle checked. |
 | Run & Bun 1.07, Inclement Emerald 1.13, Emerald Seaglass 3.0, Emerald Rogue 2.2.1-EX | mGBA | First battle checked. The script cannot read weather and screens here (`battle.field` is null); the player sets them. |
-| Elite Redux 2.5 and 2.65 beta 2 | mGBA | First battle checked, all four abilities included. It has its own packed format (`monBare`). Weather and screens are set by the player. IVs are always 31, with a switch for 0 Speed. |
+| Elite Redux 2.5 and 2.65 beta 2 | mGBA | First battle checked, all four abilities included. Mega, regional and Redux forms have stats but no name in the game, so they get the name of the Pokemon with the same Pokedex number and their own stats, types and abilities. It has its own packed format (`monBare`). Weather and screens are set by the player. IVs are always 31, with a switch for 0 Speed. |
 | Radical Red 4.1 | mGBA | First battle checked. |
 | X, Y, Omega Ruby, Alpha Sapphire, Sun, Moon, Ultra Sun, Ultra Moon and hacks of them | Azahar | Built, tested only against a simulated Azahar (`tests/link-3ds.test.mjs`). The addresses come from other trackers. Nobody has run it with a real game yet. |
 | Switch games | - | Not possible: no emulator we can point to shares its memory. |
