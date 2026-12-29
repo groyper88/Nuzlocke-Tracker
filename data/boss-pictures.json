@@ -958,9 +958,9 @@
   "red": "glazed-78"
  },
  "blazing-emerald": {
-  "Serena": "xy-serena",
-  "Bede": "swsh-bede",
-  "Blake": "blazing-emerald-blake",
-  "Red": "gs-red"
+  "serena": "xy-serena",
+  "bede": "swsh-bede",
+  "blake": "blazing-emerald-blake",
+  "red": "gs-red"
  }
 }
