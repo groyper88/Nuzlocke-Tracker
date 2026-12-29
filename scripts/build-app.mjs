@@ -65,7 +65,22 @@ const trainerMeta = (k, g) => {
   return { gen, fairy: gen >= 6, official: true }
 }
 
+// ---------- pictures of bosses: data/boss-pictures.json (made by scripts/collect/boss_pictures.py) comes first, by game and boss
+const pictures = read('data/boss-pictures.json')
+const leaders = new Set(fs.readdirSync('static/assets/img/leaders').map((f) => f.replace(/\.\w+$/, '')))
+const pictured = (x) => x && (x.src ? { ...x, src: `/leaders/${x.src}` } : `/leaders/${x}`)
+const PREFIX = { sinnoh: ['dp'], hoenn: ['rs', 'em'], kanto: ['frlg', 'rb', 'yel'], johto: ['gs'], unova: ['blwh', 'blazevolt'], kalos: ['xy'] }
+const IMAGE = { n: 'n-2', 'liza-tate': 'tate-liza', cilan: 'ccc', chili: 'ccc', cress: 'ccc' }
+
 // ---------- games that came with nuzlocke.app
+/** The original data misses some pictures and names some files that do not exist */
+const repairImage = (key, g, id, b) => {
+  const src = b.img?.src ?? b.img
+  if (src && (!src.startsWith('/leaders/') || leaders.has(src.split('/').pop()))) return
+  const found = pictured(pictures[key]?.[id] ?? pictures[key]?.[b.name] ?? pictures['*'][src?.split('/').pop()] ?? pictures['*'][b.name]) ?? imageOf({ id: key, region: g.region ?? '' }, b)
+  if (found) b.img = found
+  else delete b.img
+}
 const own = fs.readdirSync('data/games').filter((f) => f.endsWith('.json')).sort().map((f) => read(`data/games/${f}`))
   .concat(fs.readdirSync('data/generated').filter((f) => f.endsWith('.json')).map((f) => read(`data/generated/${f}`)))
 // Runs saved under an original key must keep the data they were started with
@@ -97,6 +112,7 @@ for (const [key, g] of Object.entries(originalGames)) {
       const f = `${O}/league/${v}.${st}.json`
       if (!fs.existsSync(f)) continue
       const league = read(f)
+      for (const [id, b] of Object.entries(league)) if (b?.name) repairImage(v, g, id, b)
       for (const b of Object.values(league)) for (const m of b.pokemon ?? []) {
         if (!m) continue
         const s = dex.species.get(norm(m.name))
@@ -119,19 +135,19 @@ for (const [key, g] of Object.entries(originalGames)) {
 
 // ---------- split-aware games
 const icons = fs.readFileSync('src/styles/_pokemon.css', 'utf8').match(/\.pkm-[a-z0-9-]+/g)
-const leaders = [...new Set(fs.readdirSync('static/assets/img/leaders').map((f) => f.replace(/\.\w+$/, '')))]
-const PREFIX = { sinnoh: ['dp'], hoenn: ['rs', 'em'], kanto: ['frlg', 'rb', 'yel'], johto: ['gs'], unova: ['blwh', 'blazevolt'], kalos: ['xy'] }
-const IMAGE = { n: 'n-2', 'liza-tate': 'tate-liza', cilan: 'ccc', chili: 'ccc', cress: 'ccc' }
-const imageOf = (g, b) => {
+function imageOf(g, b) {
+  const set = pictured(pictures[g.id]?.[b.id])
+  if (set) return set
   if (b.image) return `/leaders/${b.image}`
   // 'Brendan or May' takes the first picture found; a name from another region uses that region's picture
   const names = b.name.replace(/\(.*\)/, '').split(/ or |, /).map((n) => kebab(n.replace(/^(Commander|Crasher|Leader|Champion|Admin|Rival|Subway Bosses|Lt\.) /, '').replace(/ (and|&) /, ' ')))
     .flatMap((n) => [IMAGE[n] ?? n, `${n}-1`, `${n}2`])
   const own = PREFIX[lc(g.region)] ?? [], all = [...own, 'rs', 'frlg', 'gs', 'dp', 'blwh', 'blazevolt']
   for (const p of all) for (const n of names) {
-    if (g.id.startsWith('rising') && leaders.includes(`${p}-${n}-oras`)) return `/leaders/${p}-${n}-oras`
-    if (leaders.includes(`${p}-${n}`)) return `/leaders/${p}-${n}`
+    if (g.id.startsWith('rising') && leaders.has(`${p}-${n}-oras`)) return `/leaders/${p}-${n}-oras`
+    if (leaders.has(`${p}-${n}`)) return `/leaders/${p}-${n}`
   }
+  return pictured(pictures['*'][b.name])
 }
 const groupOf = (b, g) => {
   if (b.group) return b.group
@@ -153,7 +169,7 @@ const runGuide = (g, { aliasOf, mv }) => {
     const region = id.match(REGION)?.[1], x = id.replace(REGION, ''), name = region === 'sinnoh' ? x : x.replace(/\d+$/, '')
     return `${region ? cap(region) + ' ' : ''}${/^\d+$/.test(name) ? `Route ${name}` : name.split('-').map(cap).join(' ').replace('Mt ', 'Mt. ')}`
   }
-  const person = (s) => { const [name, type, region] = s.split('|'); return { name, type: type === 'any' ? '' : type, region } }
+  const person = (s) => { const [name, type, region] = s.split('|'); return { name, type: type === 'any' ? '' : type, region, img: pictured(pictures[g.id]?.[name]) } }
   return {
     generated: true,
     maps: Object.entries(P).filter(([k]) => k.startsWith('route:')).map(([k, v]) => ({ id: k.slice(6), name: place(k.slice(6)), types: v.filter((t) => !t.startsWith('drops-')), drops: +v.find((t) => t.startsWith('drops-')).slice(6) })),
