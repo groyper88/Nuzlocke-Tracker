@@ -39,7 +39,7 @@
     { label: 'Routes', val: 'route' },
     { label: 'Bosses', val: 'bosses' },
     { label: 'Upcoming', val: 'upcoming' },
-    { label: generated ? 'This run' : 'Before each gym', val: 'guide' }
+    { label: generated ? 'This run' : 'Before each split', val: 'guide' }
   ]
 
   let routeFilter = 'all'

@@ -76,7 +76,7 @@ const check = async (id) => {
     await p.click('text=Bosses')
     await p.waitForTimeout(500)
     if (dir) await p.screenshot({ path: `${dir}/${id}-bosses.png` })
-    await p.click('text=Before each gym')
+    await p.click('text=Before each split')
     await p.locator(`#guide-${g.splits[0].id} h5`).first().waitFor()
     const bosses = JSON.parse(fs.readFileSync(`static/api/route/${id}.json`, 'utf8')).filter((r) => r.type === 'gym')
     assert(bosses.filter((r) => r.group === 'gym-leader').length >= 8, 'gym leaders are grouped as such')

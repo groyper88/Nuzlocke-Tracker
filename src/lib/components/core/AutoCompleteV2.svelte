@@ -7,6 +7,9 @@
     max = 20,
     inset = null
 
+  /** Shows the items as they come until something is typed, instead of from A to Z */
+  export let ordered = false
+
   export let debug = false
 
   import { slugify } from '$utils/string'
@@ -24,7 +27,7 @@
   const debouncedItemF = debouncePromise(itemF, search?.length ? delay : 0)
 
   function filterF(items, search) {
-    const filteredItems = matchSorter(items, search ?? '', {
+    const filteredItems = ordered && !search ? items : matchSorter(items, search ?? '', {
       keys: [(item) => labelF(item)]
     })
 

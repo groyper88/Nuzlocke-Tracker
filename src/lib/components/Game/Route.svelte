@@ -26,17 +26,14 @@
     isGym,
     isStarter,
     isCustom,
-    isLater,
 
     showStarterRoute,
     showRoute,
     showGym,
-    showCustom,
-    showLater
+    showCustom
   } from './_predicates'
   import { filterEntry } from './_filters'
-  import LaterEncounters from './LaterEncounters.svelte'
-  import { currentSplit, openEncounters } from '$utils/progress'
+  import { allEncounters, currentSplit, encounterNotes, withOldRows } from '$utils/progress'
 
   export let route,
     game,
@@ -50,6 +47,7 @@
   let element
 
   /** Custom route handlers & Empty routes */
+  let saved = data
   let custom = [],
     hidden = [],
     bossTeamIds = [],
@@ -60,6 +58,7 @@
       if (ids(custom) !== ids(d.__custom)) custom = d.__custom || []
       if (!hidden.length && d.__hidden?.length) hidden = d.__hidden
 
+      saved = d
       bossTeamIds = (d.__teams || []).map((i) => i.id)
       hideRoute = hideRouteF(d)
     })
@@ -125,7 +124,7 @@
   // Locations added from the run guide sit in their own stage, before its boss
   const withStages = (route, staged) =>
     staged.length ? route.flatMap((r) => (r.ends ? [...staged.filter((c) => c.stage === r.value), r] : [r])) : route
-  $: routeList = insertList(withStages(route, custom.filter((c) => c.stage)), custom.filter((c) => !c.stage))
+  $: routeList = insertList(withStages(withOldRows(route, saved), custom.filter((c) => c.stage)), custom.filter((c) => !c.stage))
 </script>
 
 <ul bind:this={ulRef} class="flex flex-col gap-y-0 lg:gap-y-2 {className}">
@@ -143,7 +142,8 @@
         <PokemonSelector
           {id}
           {store}
-          encounters={openEncounters(p, split)}
+          encounters={allEncounters(p)}
+          notes={encounterNotes(p, split)}
           type="starter"
           location="Starter"
           locationName="Starter"
@@ -175,7 +175,8 @@
           {store}
           infolink={toDbLocation(key, p.name)}
           location={p.name}
-          encounters={openEncounters(p, split)}
+          encounters={allEncounters(p)}
+          notes={encounterNotes(p, split)}
           on:hide={onhidelocation}
           on:new={onnewlocation}
         />
@@ -203,16 +204,6 @@
           </svelte:fragment>
         </PokemonSelector>
       </li>
-    {:else if isLater(p)}
-      {#if !hidden && showLater(p, filters, game.data)}
-        <li in:fade class="location">
-          <LaterEncounters
-            {...p}
-            open={p.split <= split}
-            on:goto={() => setloc(`route-${p.route}`)}
-          />
-        </li>
-      {/if}
     {:else if isGym(p)}
       <li
         class="boss -mb-4 md:my-2"
