@@ -525,7 +525,7 @@
  {"item":"moon-stone","kind":"item","area":"ruins-of-alph","from":"chuck","requires":[],"how":"On the ground, Southeast entrance second room","confidence":"verified"},
  {"item":"revival-herb","kind":"item","area":"ruins-of-alph","from":"surge","requires":[],"how":"On the ground, Northwest entrance second room","confidence":"verified"},
  {"item":"charcoal","kind":"item","area":"ruins-of-alph","from":"surge","requires":[],"how":"On the ground, Northwest entrance second room","confidence":"verified"},
- {"item":"life-orb","kind":"key","area":"ruins-of-alph","from":"surge","requires":[],"how":"On the ground, Northwest entrance second room","confidence":"verified"},
+ {"item":"life-orb","kind":"item","area":"ruins-of-alph","from":"surge","requires":[],"how":"On the ground, Northwest entrance second room","confidence":"verified"},
  {"item":"leppa-berry","kind":"berry","area":"ruins-of-alph","from":"surge","requires":[],"how":"On the ground, Northwest entrance second room","confidence":"verified"},
  {"item":"stardust","kind":"item","area":"ruins-of-alph","from":"chuck","requires":[],"how":"On the ground, Southwest entrance second room","confidence":"unverified"},
  {"item":"star-piece","kind":"item","area":"ruins-of-alph","from":"chuck","requires":[],"how":"On the ground, Southwest entrance second room","confidence":"unverified"},
