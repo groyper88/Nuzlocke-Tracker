@@ -2,7 +2,7 @@
   "name": "nuzlocke-tracker-desktop",
   "productName": "Nuzlocke Tracker",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "The Nuzlocke Tracker website in its own window, connected to DeSmuME or mGBA by itself",
   "license": "BSD-3-Clause",
   "main": "main.cjs",

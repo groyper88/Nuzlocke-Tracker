@@ -1,6 +1,6 @@
 /** Translates between a save (keyed by location, status as a number) and the live link's own Pokémon type. */
 
-const FIELDS = ['level', 'ivs', 'evs', 'moves', 'item', 'personality']
+const FIELDS = ['level', 'ivs', 'evs', 'moves', 'item', 'personality', 'stats']
 const DEAD = 5, MISSED = 4, CAPTURED = 1
 
 /** The parts of a saved Pokémon that only the emulator link writes */
@@ -31,8 +31,9 @@ export const toMons = (data = {}) => {
 /** One merged Pokémon back as a save entry. `old` keeps the player's own status, e.g. Shiny or Received. */
 export const toSave = (mon, location, { old = {}, id = 0, alias, abilityName = (a) => a }) => {
   const abilities = mon.abilities.map(abilityName)
+  const { stats: _old, ...kept } = old // outdated unless the link still vouches for them
   return {
-    ...old, id: old.id ?? id, pokemon: alias, location: old.location || location,
+    ...kept, id: old.id ?? id, pokemon: alias, location: old.location || location,
     status: old.status && old.status !== MISSED ? old.status : CAPTURED,
     ...(mon.nickname ? { nickname: mon.nickname } : {}),
     ...(mon.nature ? { nature: mon.nature.toLowerCase() } : {}),

@@ -6,6 +6,7 @@
 
   import PokemonCard from '$lib/components/pokemon-card.svelte'
 
+  import { LinkPanel } from '$lib/components/Live'
   import { Settings } from '$lib/components/Settings'
   import { Loader, PIcon, IconButton, Tooltip, Toggle, Icon } from '$c/core'
   import { Ball, Plus, Minus, Shiny, X, Deceased, External } from '$icons'
@@ -86,9 +87,10 @@
     box = [],
     Pokemon = {}
   getBox((b) => {
-    ogbox = box = b
-    getPkmns(box.map((i) => i.pokemon)).then((data) => {
+    // The emulator link can add a species at any moment, so its data comes first
+    getPkmns(b.map((i) => i.pokemon)).then((data) => {
       Pokemon = data
+      ogbox = box = b
       loading = false
     })
   })
@@ -285,6 +287,8 @@
             </Toggle>
           </div>
         </div>
+
+        {#if gameKey}<LinkPanel game={gameKey} />{/if}
 
         <div
           class="z-50 mt-2 inline-flex flex-wrap gap-y-2 gap-x-4 sm:flex-row sm:items-start md:flex-nowrap"
@@ -522,11 +526,12 @@
                         {/each}
                       </ul>
                     {/if}
-                    {#if p.ivs || p.evs}
+                    {#if p.level}<p class="mb-1">Level <b>{p.level}</b></p>{/if}
+                    {#if p.ivs || p.evs || p.stats}
                       <div class="mb-2 grid grid-cols-7 gap-x-1">
                         <span />
                         {#each Object.values(STATS) as s}<span>{s}</span>{/each}
-                        {#each [['IV', p.ivs], ['EV', p.evs]] as [label, set]}
+                        {#each [['Stat', p.stats], ['IV', p.ivs], ['EV', p.evs]] as [label, set]}
                           {#if set}
                             <span>{label}</span>
                             {#each Object.keys(STATS) as s}<b>{set[s] ?? '?'}</b>{/each}

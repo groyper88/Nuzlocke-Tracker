@@ -6,6 +6,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const { pathToFileURL } = require('node:url')
 const E = require('./emulators.cjs')
+const { readTetherwalk } = require('./tetherwalk.cjs')
 
 const SITE = 'https://groyper88.github.io/Nuzlocke-Tracker'
 const LOCAL = path.join(__dirname, 'site')
@@ -105,7 +106,7 @@ const outside = (url) => { if (/^https?:\/\//.test(url)) shell.openExternal(url)
 const web = { contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false }
 function openMain() {
   win = new BrowserWindow({
-    width: 1360, height: 900, minWidth: 420, title: 'Nuzlocke Tracker', backgroundColor: '#ffffff',
+    width: 1360, height: 900, minWidth: 420, title: 'Nuzlocke Tracker', icon: path.join(__dirname, 'icon.ico'), backgroundColor: '#ffffff',
     webPreferences: { ...web, preload: path.join(__dirname, 'preload.cjs'), backgroundThrottling: false }
   })
   win.webContents.setWindowOpenHandler(({ url }) => { if (ours(url)) win.loadURL(url); else outside(url); return { action: 'deny' } })
@@ -120,7 +121,7 @@ function openMain() {
 function openSetup() {
   if (setup) return setup.focus()
   setup = new BrowserWindow({
-    parent: win, width: 640, height: 520, title: 'Connect your emulator', autoHideMenuBar: true, backgroundColor: '#1f2937',
+    parent: win, width: 640, height: 520, title: 'Connect your emulator', icon: path.join(__dirname, 'icon.ico'), autoHideMenuBar: true, backgroundColor: '#1f2937',
     webPreferences: { ...web, preload: path.join(__dirname, 'setup-preload.cjs') }
   })
   setup.setMenu(null)
@@ -135,6 +136,7 @@ const fromSite = (e) => ours(e.senderFrame?.url.split(/[?#]/)[0])
 const fromSetup = (e) => setup && e.sender === setup.webContents
 const known = (exe) => { if (!list().some((x) => x.exe === exe)) throw new Error('Unknown emulator'); return exe }
 ipcMain.handle('link:read', (e) => (fromSite(e) ? E.current(home()) : null))
+ipcMain.handle('tetherwalk:read', (e, port) => (fromSite(e) ? readTetherwalk(port) : null))
 ipcMain.on('link:setup', (e) => { if (fromSite(e)) openSetup() })
 ipcMain.handle('setup:list', (e) => (fromSetup(e) ? list() : []))
 ipcMain.handle('setup:connect', (e, exe) => fromSetup(e) && connect(known(exe)))

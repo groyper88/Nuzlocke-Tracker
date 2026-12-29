@@ -1,11 +1,11 @@
 <script>
   export let game
 
-  import { onDestroy, onMount } from 'svelte'
+  import { onMount } from 'svelte'
   import { slide } from 'svelte/transition'
   import { Button, PIcon } from '$c/core'
   import { activeGame, getGameStore, patch, read } from '$lib/store'
-  import { LINKABLE, canLink, connect, disconnect, inDesktopApp, live, place, skip } from '$lib/live'
+  import { LINKABLE, autoConnect, canLink, inDesktopApp, live, place, skip } from '$lib/live'
   import { loadCalc } from '$utils/damage'
   import { regionise, capitalise } from '$utils/string'
   import Battle from './Battle.svelte'
@@ -14,8 +14,7 @@
   $: if ($activeGame) getGameStore($activeGame).subscribe(read((d) => (data = d)))
 
   // The desktop app needs no button: opening a run is enough
-  onMount(() => { if (inDesktopApp() && canLink(game)) connect($activeGame, game) })
-  onDestroy(() => { if (inDesktopApp()) disconnect() })
+  onMount(() => (inDesktopApp() && canLink(game) ? autoConnect($activeGame, game) : undefined))
 
   const PROBLEMS = {
     'no-game': LINKABLE[game]?.emulator === 'mGBA'
@@ -43,7 +42,7 @@
 </script>
 
 {#if $live.status}
-  <aside transition:slide class="rounded-lg border-2 border-gray-200 px-4 py-3 text-sm dark:border-gray-600">
+  <aside transition:slide|local class="rounded-lg border-2 border-gray-200 px-4 py-3 text-sm dark:border-gray-600">
     <p class="flex items-center gap-x-2">
       <span class="h-2 w-2 rounded-full {$live.status.state === 'live' && !$live.ask ? 'bg-green-400' : 'bg-orange-400'}" />
       {text($live.status, $live.ask)}

@@ -6,13 +6,14 @@
     search = ''
 
   import { getContext } from 'svelte'
-  import { Accordion, Loader, PIcon, Tooltip } from '$c/core'
+  import { Accordion, Loader, Picture, PIcon, Tooltip } from '$c/core'
   import Label from '$lib/components/label.svelte'
   import TypeBadge from '$lib/components/type-badge.svelte'
   import { addlocation, patch, removelocation } from '$lib/store'
   import { Expanded as Games } from '$lib/data/games.js'
   import { fetchGuide } from '$utils/fetchers'
   import { capitalise } from '$utils/string'
+  import { bossToImage } from '$lib/utils/rewrites.js'
   import { shortuuid } from '$utils/uuid'
 
   const { getPkmns } = getContext('game')
@@ -88,6 +89,11 @@
       {#key `${term !== ''}${i === now}`}
         <Accordion open={i === now}>
           <span slot="heading" class="inline-flex h-14 flex-1 items-center gap-x-2 text-left" class:opacity-50={done}>
+            {#if boss?.img}
+              <span class="relative -mx-5" class:grayscale={done}>
+                <Picture src={bossToImage({ ...boss }).src} alt={boss.name} pixelated className="w-18 md:w-36" aspect="72x52" />
+              </span>
+            {/if}
             <span class="flex flex-1 flex-col">
               <span class="inline-flex items-center gap-x-2">
                 <h4 class="text-xl font-medium">{split.name}{boss ? `: ${boss.name}` : ''}</h4>

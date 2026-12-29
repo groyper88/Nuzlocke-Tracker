@@ -120,6 +120,19 @@ export const connect = async (gameId, gameKey, again = false) => {
   if (connection) live.update((l) => ({ ...l, status: l.status || { state: 'waiting' } }))
   return !!connection
 }
+/** For pages that connect by themselves: the next page may already have connected when this one goes away. */
+let queue = Promise.resolve()
+export const autoConnect = (gameId, gameKey) => {
+  let mine = null, gone = false
+  const end = () => { if (mine && mine === connection) disconnect() }
+  queue = queue.then(async () => {
+    if (gone) return
+    await connect(gameId, gameKey)
+    mine = connection
+    if (gone) end()
+  }).catch((e) => console.error(e))
+  return () => { gone = true; end() }
+}
 export const disconnect = () => {
   connection?.stop()
   connection = null
