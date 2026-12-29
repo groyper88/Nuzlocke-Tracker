@@ -5,7 +5,7 @@ To start
 1. Unpack the whole zip (right-click it, "Extract All"). Don't start the app from inside the zip.
 2. Open "Nuzlocke Tracker.exe".
 3. Windows may show a blue "Windows protected your PC" window, because the app isn't signed.
-   If you downloaded it from https://github.com/groyper88/Nuzlocke-Tracker/releases,
+   If you downloaded it from https://groyper88.github.io/Nuzlocke-Tracker,
    choose "More info", then "Run anyway".
 
 To connect an emulator

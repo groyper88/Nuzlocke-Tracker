@@ -34,6 +34,15 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      # The Windows app, made from the same code, so the download on the site is always the newest
+      - run: npm ci && npm test && node package.mjs
+        working-directory: desktop
+      - run: |
+          mv "dist/Nuzlocke Tracker-win32-x64" "dist/Nuzlocke Tracker"
+          mkdir -p ../build/download
+          (cd dist && zip -qr ../../build/download/Nuzlocke-Tracker-Windows.zip "Nuzlocke Tracker")
+          ls -l ../build/download
+        working-directory: desktop
       - uses: actions/upload-pages-artifact@v4
         with:
           path: build
@@ -50,3 +59,7 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: The Windows download answers
+        run: |
+          curl -fsSL --retry 5 --retry-all-errors -o app.zip "${{ steps.deployment.outputs.page_url }}download/Nuzlocke-Tracker-Windows.zip"
+          unzip -tq app.zip && ls -l app.zip && sha256sum app.zip

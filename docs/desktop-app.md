@@ -31,11 +31,11 @@ The first time a run meets a game, the player confirms that they belong together
 
 `.github/workflows/desktop.yml` does all of this on Windows and keeps the finished app as a download on the run's page. The app is not signed, so Windows shows a SmartScreen warning the first time.
 
-## Publishing a new version
-The download on the website is a release of this repository. Its link always leads to the newest one:
-https://github.com/groyper88/Nuzlocke-Tracker/releases/latest/download/Nuzlocke-Tracker-Windows.zip
+## The download on the website
+`.github/workflows/pages.yml` builds the Windows app from the same code each time the site is published, and puts it on the site itself. This link always leads to the newest version:
+https://groyper88.github.io/Nuzlocke-Tracker/download/Nuzlocke-Tracker-Windows.zip
 
-1. Raise `version` in `desktop/package.json`, merge to `main`, and wait until the site is published: the app shows the site.
-2. Build from `main` as above, rename the folder in `desktop/dist` to `Nuzlocke Tracker` and zip that folder as `Nuzlocke-Tracker-Windows.zip`. The file name must stay the same, or the link breaks.
-3. Check that the zip holds no game files, saves or personal paths.
-4. Create the release `desktop-v<version>` with that one file, marked as latest.
+- After publishing, the same workflow downloads the file and checks that the zip is whole. If the app can't be built, nothing is published and the last site stays.
+- Raise `version` in `desktop/package.json` when something in `desktop/` changes.
+- It is built from the repository alone, which holds no game files or saves. Keep it that way.
+- GitHub Pages allows 1 GB for the whole site and about 100 GB of downloads a month (a soft limit, around 500 downloads of the app). A GitHub release has more room if that gets tight.
