@@ -9,7 +9,7 @@
 }
 
 .pksymbol {
-  background-image: url(../img/symbols.png);
+  background-image: url(/assets/img/symbols.png);
 
   display: inline-block;
   vertical-align: middle;

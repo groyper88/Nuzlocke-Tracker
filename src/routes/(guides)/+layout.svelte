@@ -1,4 +1,5 @@
 <script>
+  import { base } from '$app/paths'
   import { Footer } from '$c/navs'
   import { afterUpdate } from 'svelte'
   import { page } from '$app/stores'
@@ -9,9 +10,9 @@
     const path = $page.url.pathname
 
     if (path.includes('blazing-emerald'))
-      deferStyles('/assets/css/pokemon-blazingem.css')
+      deferStyles(`${base}/assets/css/pokemon-blazingem.css`)
     if (path.includes('radical-red'))
-      deferStyles('/assets/css/pokemon-radicalred.css')
+      deferStyles(`${base}/assets/css/pokemon-radicalred.css`)
   })
 </script>
 

@@ -1,4 +1,5 @@
 <script>
+  import { base } from '$app/paths'
   import { settingsDefault } from '$c/Settings'
 
   export let id,
@@ -48,7 +49,7 @@
   const ondelete = (_) => deleteGame(id)
   const onclick = (_) => {
     activeGame.set(id)
-    window.location = '/game'
+    window.location = `${base}/game`
   }
 
   let downloadAnchor

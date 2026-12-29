@@ -1,3 +1,4 @@
+import { base } from '$app/paths'
 import { error } from '@sveltejs/kit'
 import { toSlug, normalise } from '$lib/utils/string'
 
@@ -25,14 +26,14 @@ export async function load({ params, url, fetch }) {
   try {
     const post = await import(`../../../../docs/${gameCfg.pid}.md`)
     attributes = post.attributes
-    html = post.html.replace(/<img/g, '<img loading="lazy"')
+    html = post.html.replace(/<img/g, '<img loading="lazy"').replace(/(href|src)="\/(?!\/)/g, `$1="${base}/`)
   } catch (e) {
     html = ''
   }
 
   const links = Guides
     .filter((cfg) => toSlug(cfg.title) !== game)
-    .map((g) => ({ ...g, href: `/guides/${toSlug(g.title)}` }))
+    .map((g) => ({ ...g, href: `${base}/guides/${toSlug(g.title)}` }))
     .reduce(
       (acc, g) => ({
         ...acc,
@@ -55,11 +56,11 @@ export async function load({ params, url, fetch }) {
       else return res.json()
     })
   const [pokemon, route, fire, water, grass] = await Promise.all([
-    fetchJson(`/api/pokemon/${gameCfg.pid}.json`),
-    fetchJson(`/api/route/${gameCfg.pid}.json`),
-    fetchJson(`/api/league/${gameCfg.pid}.fire.json`),
-    fetchJson(`/api/league/${gameCfg.pid}.water.json`),
-    fetchJson(`/api/league/${gameCfg.pid}.grass.json`)
+    fetchJson(`${base}/api/pokemon/${gameCfg.pid}.json`),
+    fetchJson(`${base}/api/route/${gameCfg.pid}.json`),
+    fetchJson(`${base}/api/league/${gameCfg.pid}.fire.json`),
+    fetchJson(`${base}/api/league/${gameCfg.pid}.water.json`),
+    fetchJson(`${base}/api/league/${gameCfg.pid}.grass.json`)
   ])
 
   const findPokemon = (id) =>

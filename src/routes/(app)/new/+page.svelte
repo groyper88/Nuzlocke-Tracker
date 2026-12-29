@@ -1,4 +1,5 @@
 <script>
+  import { base } from '$app/paths'
   import { savedGames, createGame } from '$lib/store'
   import { ScreenContainer } from '$lib/components/containers'
 
@@ -33,7 +34,7 @@
       createid += difficultyOptions?.[difficulty]?.id || ''
 
     savedGames.update(createGame(gameName, createid))
-    window.location = '/game'
+    window.location = `${base}/game`
   }
 
   const handleGenGame = () => {
@@ -51,7 +52,7 @@
     ).then(([route, pokemon]) => {
       const data = JSON.stringify(randomise(route, pokemon))
       savedGames.update(createGame(gameName, createid, data))
-      window.location = '/game'
+      window.location = `${base}/game`
     })
   }
 

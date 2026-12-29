@@ -7,7 +7,7 @@ import { preview } from 'vite'
 const s = await preview({ preview: { port: 4180 } })
 const proxy = process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypass: 'localhost' } : undefined
 const b = await chromium.launch({ channel: 'chrome', args: ['--no-sandbox'], proxy })
-const dir = process.argv[2], site = 'http://localhost:4180'
+const dir = process.argv[2], site = 'http://localhost:4180' + (process.env.BASE_PATH || '')
 
 // A game that draws its map per run: add a route, catch something there, meet and beat a leader
 const run = async (p, g, shot) => {

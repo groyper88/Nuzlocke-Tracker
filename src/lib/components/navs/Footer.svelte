@@ -1,4 +1,5 @@
 <script>
+  import { base } from '$app/paths'
   import { Icon } from '$c/core'
   import { GitHub } from '$icons'
 </script>
@@ -16,7 +17,7 @@
 
   <span class='mb-2 inline-block'>Based on <a class=underline href='https://github.com/Bassel-T/nuzlocke.app' rel=noreferrer target=_blank>nuzlocke.app</a>, made by <strong>Domtronn</strong> and maintained by <strong>Bassel</strong></span>
   <br />
-  <a href='/privacy-policy'>Privacy Policy</a>. <a href='/credit'>Credits</a>.
+  <a href='{base}/privacy-policy'>Privacy Policy</a>. <a href='{base}/credit'>Credits</a>.
   <br class='hidden md:block' />
   Pokémon images & names © 1995-2024 Nintendo/Creatures Inc./GAME FREAK inc. TM
 </footer>

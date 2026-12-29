@@ -1,4 +1,5 @@
 <script>
+  import { base } from '$app/paths'
   import { onMount } from 'svelte'
   import { ungzip } from 'pako'
   import { updateGame, savedGames, IDS } from '$lib/store'
@@ -12,7 +13,7 @@
       const { data, save } = JSON.parse(ungzip(bytes, { to: 'string' }))
       window.localStorage.setItem(IDS.game(save.id), JSON.stringify(data))
       savedGames.update(updateGame(save))
-      window.location = '/saves'
+      window.location = `${base}/saves`
     } catch (e) {
       console.error(e)
       failed = true
@@ -26,7 +27,7 @@
 
 {#if failed}
   <p class="p-16 text-center dark:text-gray-200">
-    This link does not hold a readable save. <a class="underline" href="/saves">Go to your saves</a>
+    This link does not hold a readable save. <a class="underline" href="{base}/saves">Go to your saves</a>
   </p>
 {:else}
   <Loader />

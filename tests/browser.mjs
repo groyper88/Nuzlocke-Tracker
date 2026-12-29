@@ -5,6 +5,7 @@ import { chromium } from 'playwright-core'
 import { preview } from 'vite'
 
 const s = await preview({ preview: { port: 4179 } })
+const site = 'http://localhost:4179' + (process.env.BASE_PATH || '')
 const proxy = process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypass: 'localhost' } : undefined
 const b = await chromium.launch({ channel: 'chrome', args: ['--no-sandbox'], proxy })
 const p = await b.newPage({ viewport: { width: 1400, height: 950 }, colorScheme: 'dark' })
@@ -26,7 +27,7 @@ const pick = async (loc, f, text, option = text) => {
 const route = JSON.parse(fs.readFileSync('static/api/route/platinum-kaizo.json', 'utf8'))
 
 try {
-  await p.goto('http://localhost:4179/new')
+  await p.goto(site + '/new')
   await p.click('button[title="Pokemon Platinum Kaizo"]')
   await p.click('text=Create game')
   await p.waitForURL('**/game')
@@ -80,18 +81,18 @@ try {
   await shot('compare')
   await p.keyboard.press('Escape')
 
-  await p.goto('http://localhost:4179/calc')
+  await p.goto(site + '/calc')
   await p.locator('text=attacking').first().waitFor()
   assert((await p.locator('main').innerText()).match(/\d+ to \d+/), 'damage is shown')
   assert.equal(await p.locator('main input[name=Ability]').nth(1).inputValue(), 'Rock Head', "the boss's ability is filled in")
   await shot('calc')
 
-  await p.goto('http://localhost:4179/box')
+  await p.goto(site + '/box')
   await p.locator('text=Staravia').first().waitFor()
   assert(!(await p.content()).includes('type:fairy'), 'no Fairy filter in a gen 4 game')
   await shot('box')
 
-  await p.goto('http://localhost:4179/game')
+  await p.goto(site + '/game')
   await p.click('text=Before each gym')
   await p.locator('#guide-roark h5').first().waitFor()
   await shot('guide')
@@ -113,7 +114,7 @@ try {
   const file = fs.readFileSync('tests/link-file.json', 'utf8')
   await p.addInitScript((text) => { window.showOpenFilePicker = async () => [{ getFile: async () => new File([text], 'nuzlocke-link.json', { lastModified: Date.now() }) }] }, file)
   await p.setViewportSize({ width: 1400, height: 950 })
-  await p.goto('http://localhost:4179/new')
+  await p.goto(site + '/new')
   await p.click('button[title="Pokemon Platinum Kaizo"]')
   await p.click('text=Create game')
   await p.click('button[title^="Connect your emulator"]')
@@ -132,7 +133,7 @@ try {
 
   // An older game still works
   await p.setViewportSize({ width: 1400, height: 950 })
-  await p.goto('http://localhost:4179/new')
+  await p.goto(site + '/new')
   await p.click('button[title="Pokemon Omega Ruby"]')
   await p.click('text=Create game')
   await field('Route 102', 'Encounter').waitFor()

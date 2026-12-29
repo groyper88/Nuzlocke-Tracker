@@ -1,4 +1,5 @@
 <script>
+  import { base } from '$app/paths'
   import { onMount, createEventDispatcher } from 'svelte'
   import { random } from '$lib/utils/arr'
   import deferStyles from '$lib/utils/defer-styles'
@@ -19,7 +20,7 @@
 
   let show = true
   onMount(() => {
-    deferStyles('/assets/css/items.css')
+    deferStyles(`${base}/assets/css/items.css`)
     setTimeout(_ => {
       show = !show
       setTimeout(_ => dispatch('end'), 500)
