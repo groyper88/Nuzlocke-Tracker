@@ -10,7 +10,7 @@ import { normalise } from '$utils/string'
 const linkable = (emulator, tested, keys) => keys.split(' ').map((k) => [k, { emulator, tested }])
 export const LINKABLE = Object.fromEntries([
   ...linkable('DeSmuME', true, 'platinum-kaizo sacred-gold-storm-silver sacredgold stormsilv'),
-  ...linkable('DeSmuME', false, 'renegade-platinum renplat platinum pt diamond d pearl p hg ss bl wh bl2n bl2c wh2n wh2c'),
+  ...linkable('DeSmuME', false, 'renegade-platinum renplat platinum pt diamond d pearl p hg heartgold ss soulsilver bl wh bl2n bl2c wh2n wh2c'),
   ...linkable('DeSmuME', false, 'blaze-black-volt-white blaze volt blaze-black-2-volt-white-2-redux blaze-black-2-volt-white-2-redux-challenge blazevolt2_n blazevolt2_c'),
   ...linkable('mGBA', true, 'emerald em emerald-kaizo emkaizo firered fr run-and-bun emrunbun inclement-emerald incem emerald-seaglass gaia emerald-rogue elite-redux'),
   ...linkable('mGBA', true, 'unbound-difficult unbound-expert unbound-insane unbound-vanilla unbound unbound_exp'),
