@@ -69,7 +69,7 @@ const trainerMeta = (k, g) => {
 const pictures = read('data/boss-pictures.json')
 const leaders = new Set(fs.readdirSync('static/assets/img/leaders').map((f) => f.replace(/\.\w+$/, '')))
 const pictured = (x) => x && (x.src ? { ...x, src: `/leaders/${x.src}` } : `/leaders/${x}`)
-const PREFIX = { sinnoh: ['dp'], hoenn: ['rs', 'em'], kanto: ['frlg', 'rb', 'yel'], johto: ['gs'], unova: ['blwh', 'blazevolt'], kalos: ['xy'] }
+const PREFIX = { sinnoh: ['dp'], hoenn: ['rs', 'em'], kanto: ['frlg', 'rb', 'yel'], johto: ['gs'], unova: ['blwh', 'blazevolt'], kalos: ['xy'], alola: ['sm'] }
 const IMAGE = { n: 'n-2', 'liza-tate': 'tate-liza', cilan: 'ccc', chili: 'ccc', cress: 'ccc' }
 
 // ---------- games that came with nuzlocke.app

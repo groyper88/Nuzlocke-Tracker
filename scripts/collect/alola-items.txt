@@ -1,0 +1,377 @@
+@Trainers' School|ilima
+Exp. Share; From Professor Kukui on your first visit
+TM01; From Rising Star Joseph, after beating him
+Quick Claw; 1F, from the Beauty left of the stairs
+Oran Berry x3; 1F, from Preschooler Mia, after beating her; =usum
+Wise Glasses; From a Preschooler, after solving the mysteries of the school at night; lana; =usum
+Flame Plate; Hidden, next to the furnace; $PONI
+King's Rock; 3F, from the principal, after beating her as the Champion; postgame
+@Iki Town|ilima
+Z-Ring; From Hala, after the festival battle; =sm
+Z-Power Ring; From Hala, after the festival battle; =usum
+Fightinium Z; From Hala, after his grand trial; lana
+Tauros Charge; From Hala, after his grand trial; lana
+TM54; From Professor Kukui, after the grand trial; lana
+Decidium Z, Incinium Z, Primarium Z; From Hala, after beating him again as the Champion; postgame; =usum
+@Mahalo Trail|postgame
+Electric Seed; Plank Bridge, after the Champion; ?
+@Route 1|ilima
+Wide Lens; Hau'oli Outskirts, from the woman with a Corsola, after Lana's trial; kiawe; =sm
+Mind Plate; Hidden, Hau'oli Outskirts, in front of the garage by your house; $PONI
+Earth Plate; Hidden, Hau'oli Outskirts, east end of the beach; $PONI
+TM90; From Professor Kukui at the lab, after the Champion; postgame
+Lucky Egg; From Professor Kukui at the lab, after the Champion with 50 species seen; postgame
+Decidium Z, Incinium Z, Primarium Z; From Hau at your house, after the Champion; postgame; =sm
+PP Up; From Meowth, after Episode RR; postgame; =usum
+@Hau'oli City|ilima
+Silk Scarf; From the woman outside the apparel shop
+TM49; Shopping District, on the ground
+TM48; Shopping mall, from the Janitor at night, after picking up all the trash; lana
+Gracidea; Shopping mall, from the woman in the Gracidea shop; lana; =usum
+Icicle Plate; Hidden, Beachfront, by the southeast stairs; $PONI
+Insect Plate, Meadow Plate, Toxic Plate, Draco Plate; Hidden, Shopping District; $PONI
+Dawn Stone; From Guzma, after beating him as the Champion; postgame; =sm
+@Route 2|ilima
+TM87; From Guzma's mother, after reaching the Pokémon League; postgame
+@Hau'oli Cemetery|ilima
+TM100; East side of the cemetery
+TM56; From the woman riding Machamp, at night, once you have the Ride Pager; lana
+Spooky Plate; Hidden, in front of the dark grave; $PONI
+@Berry Fields|ilima
+Silver Powder; On the ground
+@Big Wave Beach|ilima
+White Herb; Behind the Move Tutor's tent
+@Verdant Cavern|ilima
+TM31; On the ledge northwest of the entrance
+Normalium Z; For completing Ilima's trial; hala
+TM46; Totem's Den, on top of the ledge; +tauros
+@Route 3|hala
+Sharp Beak; Lower path through the rocks
+Soothe Bell; From the Pokémon Breeder north of the bridge
+TM83; North of the Pokémon Breeder; +tauros
+Red Card; From Ace Trainer Makana, after beating everyone on the route; =sm
+TM19; From Ace Trainer Makana, after beating everyone on the route; =usum
+@Melemele Meadow|hala
+Poison Barb; West side, on the cliff
+@Seaward Cave|hala
+Never-Melt Ice; North of the pool near the Kala'e Bay exit
+Expert Belt; Behind the rocks on the way down; +tauros
+TM79; West side, across the water; +lapras; =usum
+@Kala'e Bay|hala
+TM05; Southwest beach; +lapras; =sm
+TM05; Large sand island; +lapras; =usum
+Prism Scale; Southwest beach; +lapras; =usum
+@Ten Carat Hill|lana|tauros
+Hard Stone; Farthest Hollow, west side
+TM62; Farthest Hollow, up the southeast slope; =sm
+TM23; Farthest Hollow, up the southeast slope; =usum
+Protein; Hidden, near the second entrance to the hollow; +machamp; =sm
+Protein; Hidden, near the second entrance to the hollow; =usum
+Flyinium Z; Cliff above the hollow; +machamp
+TM64; Ocean cave, reached from Melemele Sea; +sharpedo
+@Melemele Sea|kiawe|lapras
+Soft Sand; Island east of the lab
+Rare Candy; Hidden, small beach west of Ten Carat Hill
+TM80; Southeast island; +sharpedo; =sm
+@Sandy Cave|kiawe|lapras
+Light Clay; Ledge on the southeast shore; +sharpedo
+TM24; Behind the boulder in the north; +machamp
+@Heahea City|lana
+Rare Candy; From the woman opposite the apparel shop
+TM16, TM17, TM20, TM33, TM70; Poké Mart; mart
+Charcoal; From the Bellhop at Tide Song Hotel, for showing a Magmar; =usum
+Zoom Lens; Dimensional Research Lab, from a scientist, with a team in the Battle Box; =usum
+Oval Charm; Game Freak office, after beating Morimoto; postgame
+Shiny Charm; Game Freak office, for a complete Pokédex; postgame
+Gold Bottle Cap; For the best score on all four Mantine Surf courses; postgame; =usum
+@Pikachu Valley|lana
+Magnet; Left of the trailer
+@Paniola Town|lana
+TM88; Side reached from Route 6; kiawe
+Bottle Cap; From the woman whose Vulpix you rescued, the day after; mina; =usum; ?
+Protector; From Kiawe's father, after the Champion; postgame
+@Paniola Ranch|lana
+Stoutland Search; From Mallow on your first visit
+Scope Lens; From Breeder Wesley, after beating him
+TM10; Pokémon Nursery, from the woman inside
+Amulet Coin; Behind the truck east of the Nursery
+Oval Stone; Hidden, fenced hay area opposite the Nursery; =sm
+Mystic Water; From the kid behind Sudowoodo, needs Waterium Z; kiawe
+Water Stone, Fire Stone, Thunder Stone; From the Breeder in the Nursery, choose one, for an Eevee you hatched; =usum
+@Route 5|lana
+TM41; North end of the rocky ledge in the east
+TM57; End of the narrow path south of the Pokémon Center; =sm
+TM96; From Trial Guide Bronson, after beating him
+PP Up; Hidden, south of the Lush Jungle entrance, reached from Route 8; mallow
+TM59; Highest level in the north, reached from Route 8; mallow
+@Brooklet Hill|lana
+Lapras Paddle; From Lana at the water
+Rare Candy; South beach of the first lake, with Lapras Paddle
+TM55; Southeast side of the third lake, with Lapras Paddle; =sm
+TM57; Southeast side of the third lake, with Lapras Paddle; =usum
+Waterium Z; For completing Lana's trial; kiawe
+Fishing Rod; For completing Lana's trial; kiawe
+@Route 6|kiawe
+Carbos; Hidden, by the southwest grass
+Rare Candy; Between the breakable rocks; +tauros
+@Royal Avenue|kiawe
+HP Up; Behind the Thrifty Megamart
+Rare Candy; Hidden, near the Malasada Shop; =sm
+Rare Candy; Hidden, south of the well; =usum
+TM44; Thrifty Megamart, from the Hypno, for 1,000
+TM07, TM11, TM18, TM37; Poké Mart, 50,000 each; mart
+Dawn Stone; From Youngster Kenway, after beating him; =usum
+Iron; From the man in the well; =usum
+Power Belt; From the Black Belt, once you have TM62; nanu; =usum
+TM08; From the Black Belt with Machamp, for a Coba Berry, after helping the other Black Belt; $PONI; =usum
+Eevium Z; From Kagetora, after beating all Eevee users; postgame
+@Battle Royal Dome|kiawe
+HP Up, Protein, Iron, Calcium, Zinc, Carbos; Prize counter, 2 BP; mart
+Everstone, Power Bracer, Power Belt, Power Lens, Power Band, Power Anklet, Power Weight; Prize counter, 16 BP; mart
+Leftovers, Muscle Band, Wise Glasses, Expert Belt, Scope Lens, Zoom Lens, Shell Bell, Soothe Bell, Quick Claw, Bright Powder, Destiny Knot, Icy Rock, Smooth Rock, Heat Rock, Damp Rock, Float Stone, Binding Band, Rare Candy; Prize counter, 48 BP; mart
+Ability Capsule; Prize counter, 100 BP; mart
+@Route 7|kiawe
+TM73; Island west of the fishing spot; +lapras; =sm
+TM32; Island west of the fishing spot; +lapras; =usum
+@Wela Volcano Park|kiawe
+Charcoal; Third step down from the trial gate; =sm
+Float Stone; Third step down from the trial gate; =usum
+TM39; End of the narrow path along the cliff
+Firium Z; For completing Kiawe's trial; mallow
+Charizard Glide; For completing Kiawe's trial; mallow
+@Route 8|mallow
+TM43; From Colress, past the Aether building
+Miracle Seed; South of the southern grass
+Iron; Hidden, rock north of the Pokémon Center
+Thunder Stone; Behind the trailer; =sm
+Rare Bone; Behind the trailer; =usum
+Rare Candy; From the boy at the Aether building, for showing Passimian; =us
+Rare Candy; From the boy at the Aether building, for showing Oranguru; =um
+Lum Berry; From the Rising Star, after beating Preschooler Kaleb; =usum
+TM58; From Ace Trainer Eileen, after beating her
+Water Stone; Sea floor in the southwest; +lapras
+TM53; Cliff reached through the cave of Lush Jungle; +machamp
+Douse Drive, Shock Drive, Burn Drive, Chill Drive; From Colress, after the Champion; postgame
+@Lush Jungle|mallow
+TM86; North, in the tunnel
+PP Up; Center, narrow eastern path; =usum
+Big Root; Ledge east of the entrance; +tauros
+Grassium Z; For completing Mallow's trial; olivia
+TM67; From Professor Kukui, after the trial; olivia
+Rare Candy; Hidden, cave in the east; +machamp
+@Diglett's Tunnel|olivia
+Fire Stone; End of the path north of the stairs; +tauros
+@Route 9|olivia
+Thunder Stone; From Looker, when you first arrive; =usum
+Focus Band; Police station, after Olivia's grand trial; sophocles; =sm
+Focus Band; Police station, after catching all five Ditto; sophocles; =usum
+@Konikoni City|olivia
+Fire Stone, Thunder Stone, Water Stone, Leaf Stone; Olivia's shop; mart
+Skull Fossil, Armor Fossil, Cover Fossil, Plume Fossil; Olivia's shop, one each; mart
+Helix Fossil, Dome Fossil, Root Fossil, Claw Fossil, Jaw Fossil, Sail Fossil; Olivia's shop, one each; mart; =usum
+Sea Incense, Lax Incense, Rose Incense, Pure Incense, Rock Incense, Odd Incense, Luck Incense, Full Incense, Wave Incense; From the woman at the south entrance; mart
+TM09, TM47; TM shop, 10,000 each; mart
+TM08, TM32, TM65, TM82; TM shop, 10,000 each; mart; =sm
+TM40, TM51, TM78; TM shop, 10,000 each; mart; =usum
+Pikanium Z; Lighthouse Point, from the woman with the Pikachu; +machamp; =sm; ?
+Eviolite; Lighthouse Point, behind a bench; +machamp; ?
+TM61; Next to the lighthouse, reached through Diglett's Tunnel; +machamp
+Soft Sand; Lighthouse Point, from the girl, the day after the first gift; +machamp; =usum; ?
+Muscle Band; From Lana, after beating her; sophocles
+Whipped Dream, Sachet, Dragon Fang; Restaurant, after the Champion; postgame
+Deep Sea Tooth, Deep Sea Scale; From Lana, after beating her again; postgame; =usum
+@Memorial Hill|olivia
+Cleanse Tag; Southeast dead end of the maze
+Spell Tag; Gravestone in the northeast corner
+@Akala Outskirts|olivia
+TM28; North end of the coast
+@Ruins of Life|olivia
+Rockium Z; From Olivia, after her grand trial; sophocles
+@Hano Beach|sophocles
+Black Glasses; Island off the beach; +lapras
+@Hano Grand Resort|sophocles
+TM45, TM92; Inside the resort
+@Aether Paradise|sophocles
+Stick; 1F, from the employee at the north exit
+TM29; B1F, from Wicke, after the Ultra Beast appears
+Rare Candy; B1F, wall north of the elevator; $PONI
+TM06; B1F, southwest corner; $PONI
+Dubious Disc; From Faba, after the Champion; postgame
+DNA Splicers, Prison Bottle, Soul Dew; Secret Lab A, after the Champion; postgame
+@Malie City|sophocles
+TM42, TM69, TM89; Poké Mart, 10,000 each; mart
+TM19, TM23, TM40, TM51, TM66, TM75, TM78; Poké Mart, 10,000 each; mart; =sm
+TM65, TM77; Poké Mart, 10,000 each; mart; =usum
+Icy Rock, Smooth Rock, Heat Rock, Damp Rock; Community Center, weather class, for trying the quiz
+Mental Herb; From the Preschooler west of the library, for her ball; =usum
+TM76; Library, from the Sightseer, for answering her questions
+Twisted Spoon; Recycling Plant, from Janitor Shawn, after beating Ace Trainer Chase
+Lycanium Z; From Hau, after beating him; =usum
+Darkinium Z; From Nanu, after his grand trial; $PONI
+Reaper Cloth; Pokémon Center, from the girl with a Mimikyu; $PONI
+TM21; Malasada Shop, from Oranguru, at night; $PONI
+TM27; From the Police Officer, at night, after TM21; $PONI
+Shiny Stone; Flea market, 3,000; $PONI; mart; =s
+Dusk Stone; Flea market, 3,000; $PONI; mart; =m
+@Malie Garden|sophocles
+Grassy Seed; Northernmost point
+Rare Bone; Hidden, by the tree in the west
+TM73; Western tip of the northwest part; =usum
+Decidium Z; From Professor Kukui, after beating Guzma, if you chose Rowlet; acerola
+Incinium Z; From Professor Kukui, after beating Guzma, if you chose Litten; acerola
+Primarium Z; From Professor Kukui, after beating Guzma, if you chose Popplio; acerola
+Air Balloon; From the Lass, for a right answer, by day; $PONI
+@Route 10|sophocles
+Never-Melt Ice; From the woman near Malie City, for finding all eight Stufful; =sm
+Muscle Band; From the woman near Malie City, for finding all eight Stufful; =usum
+@Mount Hokulani|sophocles
+Rare Candy; Hidden, end of a railing where the road bends west
+TM72; Cliffs south of the Pokémon Center
+TM95; From Veteran Akira, after beating everyone else here
+Steelium Z; From Molayne; acerola
+Electrium Z; For completing Sophocles's trial; acerola
+@Route 11|acerola
+TM74; In the bamboo in the middle of the route
+TM66; From Black Belt Alvaro, after beating him; =usum
+@Route 12|acerola
+Mudsdale Gallop; From Hapu when you arrive
+PP Up; Hidden, south of the Route 13 exit
+TM77; From Collector Andrew, after beating everyone on the route; =sm
+TM82; From Collector Andrew, after beating everyone on the route; =usum
+@Blush Mountain|acerola
+Sun Stone; Southwest corner
+Zinc; Hidden, eastern grass
+TM63; From the scientist with a Magnemite, by day
+@Route 13|acerola
+Moon Stone; East side of the pond
+Rare Candy; Hidden, next to the motel; =usum
+TM12; From the Punk Guy in the trailer
+@Tapu Village|acerola
+Choice Specs; From Veteran Angus, after beating him; =usum
+Razor Claw; From the scientist near Route 15, with 50 TMs; =usum
+@Route 14|acerola
+TM30; Ruins in the sea in the southwest; +lapras
+Destiny Knot; Lighthouse ruins, from the Swimmer, after the Frillish battle; +lapras; =usum
+Ghostium Z; For completing Acerola's trial; nanu
+Grassy Seed; From the reporter outside the Megamart; $PONI; =usum
+@Route 15|acerola
+TM93; Long southern island; +lapras; =sm
+TM62; In front of the Surf Association; +lapras; =usum
+Sharpedo Jet; From Grimsley on the beach, after beating Plumeria; nanu
+PP Max; From Trial Guide Katrina, after beating her; =sm; nanu
+Normal Gem; Hidden, corner of the northwest beach; +sharpedo
+Grip Claw; Aether House, from Guzma, after Sophocles's petal; mina; =usum
+@Haina Desert|nanu
+Psychium Z; Area 6, on the pedestal
+TM85; Area 4, on the way back from the pedestal
+Safety Goggles; Area 4, from the Hiker, at night; $PONI
+Sun Stone; Area 3, from the mysterious man, for showing Solrock; postgame; =s
+Moon Stone; Area 3, from the mysterious man, for showing Lunatone; postgame; =m
+@Route 16|nanu
+TM81; Behind the trailer, through the gap
+PP Up; East end of the route
+@Ula'ula Meadow|nanu
+Flame Orb; From Golfer Dean, after beating him
+@$LAKE|nanu
+TM03; By the lake
+@Route 17|nanu
+TM84; Westernmost path down the mountain; =sm
+TM80; Westernmost path down the mountain; =usum
+@Po Town|nanu
+Rare Candy; In front of the second house north of the Pokémon Center; =sm
+Smoke Ball; North of the third house, through the hedge
+@Shady House|nanu
+Ice Stone; Outside, by the pool
+Rare Candy; Hidden, outside, by the pool; =usum
+TM36; 2F
+Iron; 2F
+Buginium Z; After beating Guzma
+@Seafolk Village|$PONI
+Magmarizer, Electirizer; Huntail ship, from the man in the cabin
+Lucky Punch; Steelix ship, from the Rising Star
+TM91; Steelix ship, side deck
+Aloraichium Z; Steelix ship, from the Veteran, for showing an Alolan Raichu
+Smoke Ball; Huntail ship, from the woman, for showing Salazzle; =usum
+Psychic Seed; Huntail ship, from the woman, for showing an Alolan Exeggutor; =usum
+TM04, TM14, TM15, TM22, TM25, TM34, TM38, TM52, TM68, TM71; Poké Mart; mart
+Fairium Z; For completing Mina's trial; hapu; =usum
+@Poni Wilds|$PONI
+Focus Sash; From Dancer Julia, after beating her
+Dusk Stone; Sea floor by the northern fishing spot; +lapras; =sm
+Dusk Stone; Ledge near the Seafolk Village entrance; =usum
+Rare Candy; By the Berry tree in the northwest
+@Ancient Poni Path|$PONI
+Machamp Shove; From Hapu's grandmother
+Shiny Stone; Alcove west of the Vast Poni Canyon entrance
+PP Up; Hidden, past the Poni Grove entrance
+TM79; Southeast of the signpost, reached from Poni Breaker Coast; =sm
+TM55; Southeast of the signpost, reached from Poni Breaker Coast; =usum
+Poisonium Z; From Plumeria, after the Team Skull Grunts; kommo-o
+Key Stone, Alakazite; From Dexio, after the Champion; postgame; =sm
+@Poni Breaker Coast|$PONI
+Calcium; Hidden, north side of the pool in the southeast
+TM94, TM98; From the two Swimmers, after beating them as the Champion; postgame
+@Exeggutor Island|$PONI
+Prism Scale; End of the easternmost path; =sm
+PP Up; Hidden, plants near the landing place; +tauros; =usum
+Groundium Z; From Hapu, after her grand trial; league; =usum
+@Vast Poni Canyon|kommo-o
+Groundium Z; From Hapu, after her grand trial; =sm
+Fairium Z; From Mina on the bridge; =sm
+TM93; Behind the fallen tree by the first cave; =usum
+Protein; First cave, behind Perdy; +tauros; =usum
+TM99; Clearing south of the second cave; +mudsdale
+Rare Candy; Third cave, bottom level; +lapras
+TM35; Third cave, bottom level; +lapras
+PP Max; Hidden, cliffs after the third cave
+TM02; Trial site, east side
+Dragonium Z; For completing the trial; league; =sm
+Dragonium Z; For completing the trial; mina; =usum
+@Mount Lanakila|league
+PP Max; From Gladion, after beating him; =usum
+TM84; Upper Reaches, on the ledge near Veteran Alonsa; =usum
+TM13; Icy Cave, left branch
+Icium Z; Icy Cave, on the pedestal
+PP Max; Upper Reaches, past the grass near Hiker Anuhea; =usum
+Rare Candy; Hidden, Icy Cave, up the slope east of the boulders; =usum
+PP Max; Hidden, peak, top of the ramp outside the Pokémon Center
+Life Orb; Peak, from Veteran Aristo, after beating him; =usum
+N-Solarizer, N-Lunarizer, Ultranecrozium Z; Crater, after catching Necrozma; postgame; =usum
+@Poni Plains|postgame
+Carbos; Southeasternmost point
+TM60; From Ace Trainer Cole, after beating him
+PP Max; Hidden, palm tree northeast of the Poni Grove entrance
+TM24; Down the western ledge in the northwest; +tauros; =sm
+Power Anklet; Down the western ledge in the northwest; +tauros; =usum
+Key Stone, Alakazite; From Dexio, after beating him; =usum
+Red Card; From Looker, after the Ultra Beast mission; =usum
+@Poni Coast|postgame
+TM97; Ledge northwest of the Poni Plains entrance
+Power Bracer; Northwest point; =usum
+@Poni Meadow|postgame
+Power Herb; Near the Resolution Cave entrance
+Power Lens; Across the root bridge over the first pond; =usum
+TM50; South branch after the two root bridges
+TM75; From Actor Meredith, after beating her here; =usum
+@Resolution Cave|postgame|mudsdale
+HP Up; Hidden, end of the west path
+Power Weight; End of the west path; =usum
+TM26; Outside, behind Backpacker Maria; +tauros
+Terrain Extender; Outside, end of the narrow path
+Light Ball; Inside, end of the southwest path
+Life Orb; Inside, end of the southeast path; =sm
+Toxic Orb; Inside, end of the southeast path; =usum
+@Poni Gauntlet|postgame
+Misty Seed; Land east of the westernmost bridge
+Bottle Cap; From Mina, after beating everyone here; =sm
+Power Band; Across the bridge near Scientist Kyle; =usum
+PP Up; Hidden, cliff near Black Belt Tracy; =usum
+Metal Coat; Island in the middle stream; =usum
+@Battle Tree|postgame
+Choice Band, Choice Scarf, Choice Specs, Life Orb, Focus Sash, Rocky Helmet, Assault Vest, Safety Goggles, Terrain Extender, Protective Pads; Prize counter, 48 BP; mart
+King's Rock, Deep Sea Tooth, Deep Sea Scale, Dragon Scale, Up-Grade, Protector, Electirizer, Magmarizer, Dubious Disc, Reaper Cloth, Whipped Dream, Sachet, Air Balloon, Red Card, Eject Button, Weakness Policy; Prize counter, 32 BP; mart
+White Herb, Mental Herb, Power Herb; Prize counter, 24 BP; mart
+Toxic Orb, Flame Orb, Iron Ball, Ring Target; Prize counter, 16 BP; mart
+Gengarite, Scizorite, Pinsirite, Aerodactylite, Lucarionite, Kangaskhanite, Gyaradosite, Absolite, Alakazite, Garchompite, Tyranitarite, Metagrossite, Salamencite; Prize counter, 64 BP; mart
+@Team Rocket's Castle|postgame
+Iron Ball, Rare Candy, Zinc, HP Up, PP Up, Calcium, Cell Battery; On the ground
