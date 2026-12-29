@@ -102,7 +102,9 @@ for who, img in {'Li': 'gs-elderli', 'Zuki': 'gs-kimono', 'Naoko': 'gs-kimono', 
 # the original app's own entries, by name
 pictures['emrunbun'] = {'Chelle': 'run-and-bun-90', 'Winstrate Vito': 'run-and-bun-3'}
 pictures['blazingem'] = {'Serena': 'xy-serena', 'Bede': 'swsh-bede'}
-put('blazingem', 'Bede', 'swsh-bede')
+blake = Image.open(f'{ROM}/blazing-emerald/blake.png').convert('RGBA').crop((4, 12, 76, 64))  # head and shoulders, from the hack's wiki
+for e, o in (('png', {'optimize': True}), ('webp', {'lossless': True})): blake.save(f'{OUT}/blazing-emerald-blake.{e}', **o)
+put('blazingem', 'Blake', 'blazing-emerald-blake')
 
 # ---------- Glazed: read out of the official 9.1 patch; three of the leaders from the wiki
 glazed = {}

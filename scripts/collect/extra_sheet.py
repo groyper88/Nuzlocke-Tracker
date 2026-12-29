@@ -1,5 +1,5 @@
 """Puts the icons the app lacks on two sheets of its own, with their styles.
-Usage: python extra_sheet.py <out.json of extra_icons.mjs> <Showdown pokemonicons-sheet.png> <Showdown itemicons-sheet.png> <folder of own_sprites.py> <PokeAPI front pictures, <number>.png>"""
+Usage: python extra_sheet.py <out.json of extra_icons.mjs> <Showdown pokemonicons-sheet.png> <Showdown itemicons-sheet.png> <folder of own_sprites.py> <PokeAPI front pictures, <number>.png> <folder of ready icons>"""
 import json, os, sys
 from PIL import Image
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
@@ -31,5 +31,6 @@ for path in sorted({p for g in own.values() for p in g.values()}):
     im = Image.open(f'{sys.argv[4]}/{path}-icon.png').convert('RGBA'); icons[path.replace('/', '-')] = cut(im, 0, 0, *im.size)
 for who, n in {'walking-wake': 1009, 'munkidori': 1015, 'fezandipiti': 1016}.items():  # Showdown's sheet has a question mark for these
     im = Image.open(f'{sys.argv[5]}/{n}.png').convert('RGBA'); im = im.crop(im.getchannel('A').getbbox()); im.thumbnail((30, 30)); icons[who] = im
+for f in os.listdir(sys.argv[6]): icons[f[:-4]] = Image.open(f'{sys.argv[6]}/{f}').convert('RGBA')  # Blazing Emerald's own, from its wiki
 make('pokemon-extra', 'pkm', icons, 'Made by scripts/collect/extra_sheet.py: newer Pokemon and forms, and those only one hack has', 40)
 make('items-extra', 'pkitem', {k: cut(things, -x, -y, 24, 24) for k, (x, y, _) in want['items'].items()}, 'Made by scripts/collect/extra_sheet.py')
