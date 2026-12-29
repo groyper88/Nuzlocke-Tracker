@@ -12,7 +12,7 @@ const L=(b,k)=>b.match(new RegExp('\\.'+k+'\\s*=\\s*\\{([^}]*)\\}'))?.[1].split(
 const cap=s=>s[0].toUpperCase()+s.slice(1).toLowerCase()
 const TY=t=>({MYSTERY:'???'})[t]??cap(t)
 const FORM=[[/_ALOLAN$/,'alola'],[/_GALARIAN$/,'galar'],[/_HISUIAN$/,'hisui'],[/_MEGA_X$/,'megax'],[/_MEGA_Y$/,'megay'],[/_MEGA$/,'mega'],[/_PRIMAL$/,'primal']]
-const SPX={NIDORAN_F:'nidoranf',NIDORAN_M:'nidoranm',UNOWN_A:'unown',DARMANITAN_GALARIAN_ZEN_MODE:'darmanitangalarzen',DARMANITAN_ZEN_MODE:'darmanitanzen',ZYGARDE_10:'zygarde10',CASTFORM_SUNNY:'castformsunny',KYUREM_WHITE:'kyuremwhite',NECROZMA_DUSK_MANE:'necrozmaduskmane',NECROZMA_DAWN_WINGS:'necrozmadawnwings',ROTOM_WASH:'rotomwash'}
+const SPX={SHELLOS_EAST_SEA:'shellos',GASTRODON_EAST_SEA:'gastrodon',DARMANITAN_ZEN_MODE_GALARIAN:'darmanitangalarzen',EISCUE_NOICE_FACE:'eiscuenoice',INDEEDEE_FEMALE:'indeedeef',MEOWSTIC_FEMALE:'meowsticf',BASCULEGION_FEMALE:'basculegionf',ZACIAN_CROWNED_SWORD:'zaciancrowned',ZAMAZENTA_CROWNED_SHIELD:'zamazentacrowned',NIDORAN_F:'nidoranf',NIDORAN_M:'nidoranm',UNOWN_A:'unown',DARMANITAN_GALARIAN_ZEN_MODE:'darmanitangalarzen',DARMANITAN_ZEN_MODE:'darmanitanzen',ZYGARDE_10:'zygarde10',CASTFORM_SUNNY:'castformsunny',KYUREM_WHITE:'kyuremwhite',NECROZMA_DUSK_MANE:'necrozmaduskmane',NECROZMA_DAWN_WINGS:'necrozmadawnwings',ROTOM_WASH:'rotomwash'}
 export const custom={} // CONST -> {id,name}
 export const spC=c=>{c=c.replace(/^SPECIES_/,'');if(custom[c])return custom[c].id;let n=SPX[c];if(!n){n=c;for(const[r,x]of FORM)if(r.test(n)){n=n.replace(r,'')+x;break}n=norm(n)}
   let s=Dex.species.get(n);if(!s.exists)s=Dex.species.get(n.replace(/(style|cloak|forme?|plumage|mode|drive|flower|trim|size)$/,''));if(!s.exists||s.num<=0){problems.push('sp '+c);return kebab(c)}return kebab(s.name)}
@@ -57,7 +57,7 @@ const EV={EVO_FRIENDSHIP:'Friendship',EVO_FRIENDSHIP_DAY:'Friendship in the day'
 const how=([m,p])=>{const n=/^\d+$/.test(p)?p:null;if(EV[m])return EV[m]+(n&&+n&&m==='EVO_BEAUTY'?' '+n:'');if(/^ITEM_/.test(p)){const i=Dex.items.get(norm(p.slice(5)));return(i.exists?i.name:title(p.slice(5)))+(/NIGHT|DAY|MALE|HOLD/.test(m)?' ('+title(m.replace(/^EVO_(ITEM_?)?/,'')).toLowerCase()+')':'')}
   if(/^MOVE_/.test(p))return'Knows '+title(p.slice(5));if(n){const r=title(m.replace(/^EVO_LEVEL_?/,'').replace(/^EVO_/,'')||'').toLowerCase();return'Level '+n+(r?' ('+r+')':'')}return title(m.replace('EVO_',''))+' '+title(p.replace(/^(SPECIES|TYPE|MAPSEC)_/,''))}
 /** Everything that differs from the base generation, in the tracker's format. */
-export function changesOf(S,gen,{used,allAbilities=false}={}){
+export function changesOf(S,gen,{used,allAbilities=false,teach=null}={}){
   const D=Dex.forGen(gen),R=S.R,out={species:{},moves:{},abilities:{}},B={hp:'hp',at:'atk',df:'def',sa:'spa',sd:'spd',sp:'spe'}
   const tmMoves=[...(strip(rd(R+'src/data/party_menu.h')).match(/sTMHMMoves\[\]\s*=\s*\{([\s\S]*?)\}/)?.[1]??'').matchAll(/MOVE_\w+/g)].map(m=>m[0])
   const tl={},idx=c=>{const m=c.match(/^(TM|HM)(\d+)/);return m[1]==='TM'?m[2]-1:null},nTm=[...rd(R+'include/constants/items.h').matchAll(/#define ITEM_TM(\d+)_/g)].reduce((a,m)=>Math.max(a,+m[1]),0)
@@ -74,8 +74,8 @@ export function changesOf(S,gen,{used,allAbilities=false}={}){
     const full=c||!b.exists;if(full||s.types.join()!==b.types.join())o.types=s.types
     const bs={};for(const x in B)if(full||s.bs[x]!==b.baseStats[B[x]])bs[B[x]]=s.bs[x];if(Object.keys(bs).length)o.baseStats=bs
     const A=[...new Set(s.abilities.filter(x=>x!=='ABILITY_NONE').map(abC))],I=s.innates.map(abC);[...A,...I].forEach(x=>abs.add(x));const slots=[A,...I.map(x=>[x])];if(full||I.length||A.join()!==Object.entries(b.abilities).filter(([q])=>q!=='S').map(x=>x[1]).join())if(A.length)o.abilitySlots=slots
-    const L=S.learn[k];if(L?.length)o.learnset=L.map(([level,m])=>({move:mvC(m),level}))
-    const t=tl[k];if(t?.length)o.tms=[...new Set(t.map(mvC))]
+    const L=S.learn[k];if(L?.length)o.learnset=L.filter(x=>x[1]!=='MOVE_NONE').map(([level,m])=>({move:mvC(m),level}))
+    const t=teach?.[k]??tl[k];if(t?.length)o.tms=[...new Set(t.map(mvC))]
     const e=(S.evo[k]??[]).filter(x=>!/MEGA|PRIMAL/.test(x[0]));if(e.length)o.evolutions=e.map(x=>({to:spC(x[2]),how:how(x)}))
     if(Object.keys(o).length)out.species[id]=o}
   for(const k in ad){const cu=customAb[k],n=cu??quiet(()=>abC(k));if(!n||!ad[k]||!(cu||allAbilities)||!abs.has(n)&&cu)continue;out.abilities[n]={desc:ad[k]}}
