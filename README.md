@@ -32,6 +32,8 @@ Needs Node 20 or newer.
 - `data/generated/<id>.json`: games that are drawn anew every run (Emerald Rogue); the player adds each place and leader in the "This run" tab
 - `data/original/`: the original app's lists for every other game. `typing.json` says which hacks have Fairy.
 - `scripts/build-app.mjs`: turns both into the files the app loads. Runs before `dev` and `build`; its output is not committed.
+- `scripts/audit.mjs`: lists what each game still lacks (sprites, items, TMs, encounters, boss teams). Run it after `npm run data`.
+- Extra sprites: `scripts/collect/own_sprites.py`, then `extra_icons.mjs` and `extra_sheet.py` (Pokémon and items the original sheets lack), `boss_pictures.py` (trainers).
 - `src/calc`, `src/link`, `static/lua`: damage calculator and emulator link
 
 Games still on the original lists get corrected typings and abilities, but their rod and Surf encounters are not split by gym and they have no TM or item lists yet.
