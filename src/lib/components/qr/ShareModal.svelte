@@ -1,4 +1,5 @@
 <script>
+  import { base } from '$app/paths'
 	import { gzip } from 'pako';
 
 	import QRCode from './QRCode.svelte';
@@ -56,13 +57,13 @@
 		Click "Copy Link" to copy the link to your clipboard, or scan the QR code with your phone.
 	</p>
 	
-	<Button rounded on:click={handlecopy(`${$page.url.origin}/drop#${encodedData}`)}>
+	<Button rounded on:click={handlecopy(`${$page.url.origin}${base}/drop#${encodedData}`)}>
 		Copy Link
 	</Button>
 
 	<span style="min-height: 320px;">
 		<div transition:fade class="mt-4 bg-white p-2">
-			<QRCode value="{$page.url.origin}/drop#{encodedData}" />
+			<QRCode value="{$page.url.origin}{base}/drop#{encodedData}" />
 		</div>
 	</span>
 

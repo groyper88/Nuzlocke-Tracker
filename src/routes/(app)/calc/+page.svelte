@@ -1,10 +1,12 @@
 <script>
+  import { base } from '$app/paths'
   import { onMount, getContext } from 'svelte'
   import { Loader, PIcon, Tooltip } from '$c/core'
+  import AutoComplete from '$c/core/AutoCompleteV2.svelte'
   import CalcSide from '$lib/components/Live/CalcSide.svelte'
   import DamageList from '$lib/components/Live/DamageList.svelte'
   import { getGameStore, read, readdata, readBox, readStarter } from '$lib/store'
-  import { fromBoss, fromSave, levelMoves, loadCalc } from '$utils/damage'
+  import { dexId, fromBoss, fromSave, levelMoves, loadCalc } from '$utils/damage'
   import { openVariants, variantIndex } from '../../../calc/variants.js'
   import { locid } from '$utils/pokemon'
   import { capitalise, regionise } from '$utils/string'
@@ -20,11 +22,11 @@
 
   onMount(async () => {
     const [data, key, id] = readdata()
-    if (!id) return (window.location = '/')
+    if (!id) return (window.location = `${base}/`)
     calc = await loadCalc(key)
     if (!calc) return (loading = false)
     starter = readStarter(data)
-    sprites = Object.fromEntries((await getAllPkmn()).map((p) => [p.alias.replace(/[^a-z0-9]/g, ''), p.sprite]))
+    sprites = Object.fromEntries((all = await getAllPkmn()).map((p) => [p.alias.replace(/[^a-z0-9]/g, ''), p.sprite]))
 
     // Start at the next fight that ends a split
     const beaten = (data.__teams || []).map((t) => t.id)
@@ -35,7 +37,19 @@
     loading = false
   })
 
-  const teamOf = (id, v) => calc.game.bosses.find((b) => b.id === id).variants[v].team
+  // Games that draw teams per run have none here: the player picks what they are up against
+  const teamOf = (id, v) => calc.game.bosses.find((b) => b.id === id).variants[v]?.team || []
+  const capOf = (id, v) => {
+    const levels = teamOf(id, v).map((m) => m.level)
+    return levels.length ? Math.max(...levels) : calc.game.splits.find((s) => s.boss === id)?.levelCap || 50
+  }
+  let foePick, all = []
+  const pickAny = (p) => {
+    if (!p) return
+    const species = dexId(p.alias), level = capOf(bossId, variant)
+    foe = { species, level, ivs: {}, evs: {}, key: bossId + species, sprite: p.sprite, abilities: [calc.game.dex.species[species]?.slots?.[0]?.[0]].filter(Boolean) }
+    foeMoves = levelMoves(calc.game, p.alias, level)
+  }
   const pickBoss = () => {
     variant = variantIndex(calc.game, calc.game.bosses.find((b) => b.id === bossId), starter)
     pickFoe(0)
@@ -43,18 +57,17 @@
   $: team = calc && bossId ? teamOf(bossId, variant) : []
   $: fight = calc?.game.bosses.find((b) => b.id === bossId)
   $: teams = fight ? openVariants(calc.game, fight) : []
-  $: cap = Math.max(1, ...team.map((m) => m.level))
-
   const pickFoe = (i) => {
     foeIndex = i
     const m = teamOf(bossId, variant)[i]
+    if (!m) return pickAny(foePick)
     const f = fromBoss(m)
     foe = { ...f, ivs: { ...f.ivs }, evs: { ...f.evs }, key: bossId + variant + i, sprite: sprites[f.species] }
     foeMoves = [...m.moves]
   }
   const pickMine = (p) => {
     myKey = locid(p)
-    const m = fromSave(p, Math.max(1, ...teamOf(bossId, variant).map((m) => m.level)))
+    const m = fromSave(p, capOf(bossId, variant))
     mine = { ...m, ivs: { ...m.ivs }, evs: { ...m.evs }, key: myKey, sprite: p.pokemon }
     myMoves = p.moves?.length ? [...p.moves] : levelMoves(calc.game, p.pokemon, m.level)
   }
@@ -64,6 +77,7 @@
     const some = (o) => (Object.values(o || {}).some((v) => v !== null && v !== undefined && v !== '') ? Object.fromEntries(Object.entries(o).filter(([, v]) => v !== null && v !== undefined && v !== '')) : null)
     return { ...m, level: Math.min(100, Math.max(1, +m.level || 1)), ivs: some(m.ivs), evs: some(m.evs) }
   }
+  $: foePick && !team.length && pickAny(foePick)
   $: options = { crit, field: { weather, doubles: fight?.double } }
 </script>
 
@@ -117,7 +131,14 @@
       </section>
 
       <section>
-        <h4>{fight.name}'s team</h4>
+        {#if team.length}
+          <h4>{fight.name}'s team</h4>
+        {:else}
+          <h4>Opponent</h4>
+          <div class="mb-4">
+            <AutoComplete id="foe" name="Opponent" placeholder="Pokémon you are facing" itemF={() => all.filter((p) => calc.game.dex.species[dexId(p.alias)])} bind:selected={foePick} />
+          </div>
+        {/if}
         <div class="picker">
           {#each team as m, i (bossId + i)}
             <button class:active={foeIndex === i} on:click={() => pickFoe(i)}>

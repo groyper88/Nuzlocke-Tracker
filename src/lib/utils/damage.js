@@ -1,3 +1,4 @@
+import { base } from '$app/paths'
 import { variantIndex } from '../../calc/variants.js'
 import { Expanded as Games } from '$lib/data/games.js'
 import { locid } from '$utils/pokemon'
@@ -9,7 +10,7 @@ export const loadCalc = async (key) => {
   if (!cache[key])
     cache[key] = Promise.all([
       import('../../calc/damage.ts'),
-      fetch(`/games/${Games[key].pid}.json`).then((r) => r.json())
+      fetch(`${base}/games/${Games[key].pid}.json`).then((r) => r.json())
     ]).then(([m, game]) => ({ ...m, game }))
   return cache[key]
 }

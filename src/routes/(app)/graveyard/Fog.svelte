@@ -1,4 +1,5 @@
 <script>
+  import { base } from '$app/paths'
   import { fade } from 'svelte/transition'
   import { IMG } from '$utils/rewrites'
 
@@ -9,22 +10,22 @@
     <span in:fade={{ duration: 1800, delay: 550 }}>
       <div class='absolute top-0 bottom-0 animate flex overflow-hidden'>
         <picture class='h-full translate-y-1/3 w-1/2'>
-          <source srcset="/img/fog@2.webp" media="(min-width: 620px)" type="image/webp" />
-          <source srcset="/img/fog@1.webp" type="image/webp" />
+          <source srcset="{base}/img/fog@2.webp" media="(min-width: 620px)" type="image/webp" />
+          <source srcset="{base}/img/fog@1.webp" type="image/webp" />
           <img
             alt="Background fog to give aesthetic of graveyard"
-            src="/img/fog@1.png"
-            srcset="/img/fog@1.png 1x, /img/fog@2.png 2x"
+            src="{base}/img/fog@1.png"
+            srcset="{base}/img/fog@1.png 1x, {base}/img/fog@2.png 2x"
             decoding=async loading=lazy
             />
         </picture>
         <picture class='h-full translate-y-1/3 w-1/2'>
-          <source srcset="/img/fog@2.webp" media="(min-width: 620px)" type="image/webp" />
-          <source srcset="/img/fog@1.webp" type="image/webp" />
+          <source srcset="{base}/img/fog@2.webp" media="(min-width: 620px)" type="image/webp" />
+          <source srcset="{base}/img/fog@1.webp" type="image/webp" />
           <img
             alt="Background fog to give aesthetic of graveyard"
-            src="/img/fog@1.png"
-            srcset="/img/fog@1.png 1x, /img/fog@2.png 2x"
+            src="{base}/img/fog@1.png"
+            srcset="{base}/img/fog@1.png 1x, {base}/img/fog@2.png 2x"
             decoding=async loading=lazy
             />
         </picture>
@@ -34,22 +35,22 @@
     <span in:fade={{ duration: 2250, delay: 200 }}>
       <div class='absolute top-0 bottom-0 animate-slow flex overflow-hidden'>
         <picture class='h-full rotate-180 -translate-y-1/3 w-1/2'>
-          <source srcset="/img/fog@2.webp" media="(min-width: 620px)" type="image/webp" />
-          <source srcset="/img/fog@1.webp" type="image/webp" />
+          <source srcset="{base}/img/fog@2.webp" media="(min-width: 620px)" type="image/webp" />
+          <source srcset="{base}/img/fog@1.webp" type="image/webp" />
           <img
             alt="Background fog to give aesthetic of graveyard"
-            src="/img/fog@1.png"
-            srcset="/img/fog@1.png 1x, /img/fog@2.png 2x"
+            src="{base}/img/fog@1.png"
+            srcset="{base}/img/fog@1.png 1x, {base}/img/fog@2.png 2x"
             decoding=async loading=lazy
             />
         </picture>
         <picture class='h-full rotate-180 -translate-y-1/3 w-1/2'>
-          <source srcset="/img/fog@2.webp" media="(min-width: 620px)" type="image/webp" />
-          <source srcset="/img/fog@1.webp" type="image/webp" />
+          <source srcset="{base}/img/fog@2.webp" media="(min-width: 620px)" type="image/webp" />
+          <source srcset="{base}/img/fog@1.webp" type="image/webp" />
           <img
             alt="Background fog to give aesthetic of graveyard"
-            src="/img/fog@1.png"
-            srcset="/img/fog@1.png 1x, /img/fog@2.png 2x"
+            src="{base}/img/fog@1.png"
+            srcset="{base}/img/fog@1.png 1x, {base}/img/fog@2.png 2x"
             decoding=async loading=lazy
             />
         </picture>

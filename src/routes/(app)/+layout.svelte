@@ -1,4 +1,5 @@
 <script>
+  import { base } from '$app/paths'
   import { browser, dev } from '$app/environment'
   import { setContext, afterUpdate } from 'svelte'
 
@@ -16,7 +17,7 @@
   import Modal from 'svelte-simple-modal'
   import deferStyles from '$lib/utils/defer-styles'
 
-  let path = $page.url.pathname
+  let path = $page.url.pathname.slice(base.length)
 
   const [, gameKey] = browser ? readdata() : []
   if (gameKey) setChart(chartFor(gameKey))
@@ -25,8 +26,8 @@
   afterUpdate(() => {
     const [, id, , game] = readdata()
 
-    if (id === 'blazingem') deferStyles('/assets/css/pokemon-blazingem.css')
-    if (id?.includes('radred')) deferStyles('/assets/css/pokemon-radicalred.css')
+    if (id === 'blazingem') deferStyles(`${base}/assets/css/pokemon-blazingem.css`)
+    if (id?.includes('radred')) deferStyles(`${base}/assets/css/pokemon-radicalred.css`)
     if (browser) setTimeout(() => document.body.classList.add('lazy-pkm'), 0)
   })
 

@@ -1,4 +1,5 @@
 <script>
+  import { base } from '$app/paths'
   import {
     activeGame,
     savedGames,
@@ -58,11 +59,11 @@
   import { Expanded as Games } from '$lib/data/games.js'
 
   $: pages = [
-    { name: 'Game', link: '/game', icon: Game },
-    { name: 'Box', link: '/box', icon: Box },
-    { name: 'Grave', link: '/graveyard', icon: Grave },
+    { name: 'Game', link: `${base}/game`, icon: Game },
+    { name: 'Box', link: `${base}/box`, icon: Box },
+    { name: 'Grave', link: `${base}/graveyard`, icon: Grave },
     // Needs the full data file, which the older games do not have yet
-    ...(Games[game?.game]?.splitData ? [{ name: 'Calc', link: '/calc', icon: Calculator }] : [])
+    ...(Games[game?.game]?.splitData ? [{ name: 'Calc', link: `${base}/calc`, icon: Calculator }] : [])
   ]
 </script>
 
@@ -70,10 +71,10 @@
   <title>Nuzlocke | {game?.name || ''}</title>
 </svelte:head>
 
-<nav class={$page.url.pathname.replace('/', '')}>
+<nav class={$page.url.pathname.slice(base.length + 1)}>
   <div class="p-container">
     <div class="inline-flex items-center">
-      <a href="/" rel="external" class="{$$restProps.class || ''} home group">
+      <a href="{base}/" rel="external" class="{$$restProps.class || ''} home group">
         {#if game?.game}
           <Logo
             logo="{game?.game}"
@@ -161,7 +162,7 @@
       {/if}
     </div>
 
-    {#if $page.url.pathname !== '/graveyard'}<MiniTeamController />{/if}
+    {#if $page.url.pathname !== `${base}/graveyard`}<MiniTeamController />{/if}
 
     <span class="relative inline-flex">
       <ThemeToggle />

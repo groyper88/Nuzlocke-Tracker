@@ -1,4 +1,5 @@
 <script>
+  import { base } from '$app/paths'
   export let logo, alt = '', aspect = '4x4', pixelated = false, role = '', pictureClass = ''
   import { fade } from 'svelte/transition'
   import { Expanded as Games } from '$lib/data/games.js'
@@ -10,12 +11,12 @@
 
 <picture in:fade class={pictureClass || ''}>
   <source media="(min-width: 640)"
-          srcset='/assets/img/logos/{file}-small.webp 2x'
+          srcset='{base}/assets/img/logos/{file}-small.webp 2x'
           type='image/webp' />
   <source media="(min-width: 640)"
-          srcset='/assets/img/logos/{file}-small.png 2x'
+          srcset='{base}/assets/img/logos/{file}-small.png 2x'
           type='image/png' />
-  <source srcset='/assets/img/logos/{file}-small.webp'
+  <source srcset='{base}/assets/img/logos/{file}-small.webp'
           type='image/webp' />
 
 
@@ -23,7 +24,7 @@
        decoding=aysnc
 
        class:pixelated={pixelated}
-       src='/assets/img/logos/{file}-small.png'
+       src='{base}/assets/img/logos/{file}-small.png'
        loading="lazy"
        {width}
        {height}

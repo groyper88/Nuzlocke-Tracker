@@ -1,15 +1,19 @@
+import { base } from '$app/paths'
 import { error } from '@sveltejs/kit'
 import { toSlug, normalise } from '$lib/utils/string'
 
 import { Expanded as Games } from '$lib/data/games.js'
 import Themes from '$lib/data/theme.json'
 
+// Games that are different every run have their guide inside the run itself
+const Guides = Object.values(Games).filter((g) => !g.generated)
+
 export const csr = true
 export const prerender = true
 
 export async function load({ params, url, fetch }) {
   const { game } = params
-  const gameCfg = Object.values(Games).find((g) => toSlug(g.title) === game)
+  const gameCfg = Guides.find((g) => toSlug(g.title) === game)
 
   if (!gameCfg) {
     throw error(404, {
@@ -22,14 +26,14 @@ export async function load({ params, url, fetch }) {
   try {
     const post = await import(`../../../../docs/${gameCfg.pid}.md`)
     attributes = post.attributes
-    html = post.html.replace(/<img/g, '<img loading="lazy"')
+    html = post.html.replace(/<img/g, '<img loading="lazy"').replace(/(href|src)="\/(?!\/)/g, `$1="${base}/`)
   } catch (e) {
     html = ''
   }
 
-  const links = Object.values(Games)
+  const links = Guides
     .filter((cfg) => toSlug(cfg.title) !== game)
-    .map((g) => ({ ...g, href: `/guides/${toSlug(g.title)}` }))
+    .map((g) => ({ ...g, href: `${base}/guides/${toSlug(g.title)}` }))
     .reduce(
       (acc, g) => ({
         ...acc,
@@ -52,11 +56,11 @@ export async function load({ params, url, fetch }) {
       else return res.json()
     })
   const [pokemon, route, fire, water, grass] = await Promise.all([
-    fetchJson(`/api/pokemon/${gameCfg.pid}.json`),
-    fetchJson(`/api/route/${gameCfg.pid}.json`),
-    fetchJson(`/api/league/${gameCfg.pid}.fire.json`),
-    fetchJson(`/api/league/${gameCfg.pid}.water.json`),
-    fetchJson(`/api/league/${gameCfg.pid}.grass.json`)
+    fetchJson(`${base}/api/pokemon/${gameCfg.pid}.json`),
+    fetchJson(`${base}/api/route/${gameCfg.pid}.json`),
+    fetchJson(`${base}/api/league/${gameCfg.pid}.fire.json`),
+    fetchJson(`${base}/api/league/${gameCfg.pid}.water.json`),
+    fetchJson(`${base}/api/league/${gameCfg.pid}.grass.json`)
   ])
 
   const findPokemon = (id) =>

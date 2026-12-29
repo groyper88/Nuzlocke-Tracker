@@ -34,8 +34,10 @@ export async function resolve(g){
   }
   // Hacks use moves, abilities and Pokemon newer than their base game: take those from the current games unless the hack says otherwise
   const need=[...g.bosses.flatMap(b=>b.variants.flatMap(v=>v.team))],removed=new Set((g.changes.removedMoves??[]).map(norm))
-  for(const id of [...need.map(m=>m.species),...g.areas.flatMap(a=>a.pools.flatMap(p=>p.mons.map(m=>m.species)))].map(norm))if(!species[id]){const s=fromDex(id);if(s)species[id]=s}
-  for(const id of [...need.flatMap(m=>m.moves),...g.items.map(i=>i.move).filter(Boolean),...Object.values(species).flatMap(s=>[...s.learnset.map(l=>l[1]),...(s.tms??[])])].map(norm))if(!moves[id]&&!removed.has(id)){const m=fromAny(id);if(m.name)moves[id]=m}
+  // Games without a fixed map keep their Pokemon and TMs in `pools`
+  const inPools=re=>Object.entries(g.pools??{}).filter(([k])=>re.test(k)).flatMap(([,v])=>v),pooled=inPools(/^(wild:|legendary$)/)
+  for(const id of [...need.map(m=>m.species),...g.areas.flatMap(a=>a.pools.flatMap(p=>p.mons.map(m=>m.species))),...pooled].map(norm))if(!species[id]){const s=fromDex(id);if(s)species[id]=s}
+  for(const id of [...need.flatMap(m=>m.moves),...g.items.map(i=>i.move).filter(Boolean),...inPools(/^tm$/).map(t=>t.split(':')[1]),...Object.values(species).flatMap(s=>[...s.learnset.map(l=>l[1]),...(s.tms??[])])].map(norm))if(!moves[id]&&!removed.has(id)){const m=fromAny(id);if(m.name)moves[id]=m}
   for(const id of [...need.flatMap(m=>m.abilities),...Object.values(species).flatMap(s=>s.slots.flat())].map(norm))if(!abilities[id]){const a=Dex.abilities.get(id);if(a.exists)abilities[a.id]={name:a.name,desc:a.shortDesc||a.desc}}
   const{changes,...rest}=g
   return{...rest,dex:{species,moves,abilities,chart,types}}

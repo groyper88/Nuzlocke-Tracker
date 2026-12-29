@@ -18,7 +18,8 @@
   $: boss = { pokemon, name, speciality, id, img, type }
 
   // Extra leader data
-  let doubleBattle = false,
+  let fixedCap,
+    doubleBattle = false,
     effect,
     info
 
@@ -76,6 +77,7 @@
       doubleBattle = data.doubleBattle
       effect = data.effect
       info = data.info
+      fixedCap = data.levelCap
       loading = false
     } catch (e) {
       console.error(e)
@@ -84,7 +86,8 @@
 
   $: (async () => await fetchData(starter))()
 
-  $: levelCap = pokemon.every(
+  // A boss whose team is drawn per run has a level cap but no team
+  $: levelCap = !pokemon.length ? fixedCap : pokemon.every(
     (it) => it.level.startsWith('+') || it.level.startsWith('-')
   )
     ? null
@@ -231,7 +234,7 @@
             </SettingWrapper>
           {/if}
 
-          {#if forceVs}
+          {#if forceVs && pokemon.length}
             <IconButton
               on:click={openBuilder}
               title="Load team builder against the {boss.name} boss fight"

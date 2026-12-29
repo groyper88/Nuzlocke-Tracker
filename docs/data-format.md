@@ -47,6 +47,17 @@ slot. Elite Redux uses 4: `abilitySlots: [["A","B","C"],["Innate1"],["Innate2"],
 `run: "generated"`: splits are the run's stages, `areas` may be empty, and `pools` holds candidate species and items.
 The player (or the Lua link) adds areas during the run; they are stored in the save, not in the game file.
 
+`data/generated/emerald-rogue.json` holds Emerald Rogue EX. Its `pools`, all worked out from the game's source code:
+- `route:<id>`: the three types a route map draws from, then `drops-N`, its item rarity bonus.
+- `wild:<split>:<type>`: species that can appear in grass for that type. For a route, join the lists of its three types.
+  The run picks a few of them. The lists assume the level cap is reached; earlier in a stage a species can be one evolution lower.
+- `tm`: `tm16:ice-beam`. Any TM can turn up in a TM shop from the start (10% chance each, plus 5% per badge).
+- `tm-ground:<split>` and `held-ground:<split>`: what can lie on the ground. Held items never do before the fourth badge.
+- `held-shop`: held items the shops can stock.
+- `legendary`: legendary rooms the path can contain.
+- `gym-leaders`, `elite-four`, `champions`, `rivals`: `Brock|rock|kanto`. Teams are built per run, so bosses have no `variants`.
+Wild Pokemon are 7 levels under the current cap (level 4 at the very start). Bosses match the cap: 15, 25 ... 85, 88, 91, 94, 97, 100.
+
 ## Tracked Pokemon (what the Lua link writes)
     { uid, areaId, species, nickname, status, nature, abilities: string[], level,
       ivs: Stats|null, evs: Stats|null, moves: string[], item: string|null,

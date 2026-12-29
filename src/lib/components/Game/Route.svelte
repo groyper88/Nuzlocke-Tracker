@@ -56,7 +56,8 @@
     hideRoute = (_) => false
   store.subscribe(
     read((d) => {
-      if (!custom.length && d.__custom?.length) custom = d.__custom
+      const ids = (l) => (l || []).map((c) => c.id).join()
+      if (ids(custom) !== ids(d.__custom)) custom = d.__custom || []
       if (!hidden.length && d.__hidden?.length) hidden = d.__hidden
 
       bossTeamIds = (d.__teams || []).map((i) => i.id)
@@ -111,7 +112,7 @@
   const locid = (p, i) => {
     return p.type === 'custom'
       ? slugify(`${p.type}-${p.name}-${p.id}`)
-      : slugify(`${p.type}-${p.name}-${p.origPos}`)
+      : slugify(`${p.type}-${p.name}-${p.value ?? ''}-${p.origPos}`) // bosses can share a name, and a card keeps the boss it opened with
   }
 
   afterUpdate(() => {
@@ -121,7 +122,10 @@
   })
 
   $: split = currentSplit(route, game.data)
-  $: routeList = insertList(route, custom)
+  // Locations added from the run guide sit in their own stage, before its boss
+  const withStages = (route, staged) =>
+    staged.length ? route.flatMap((r) => (r.ends ? [...staged.filter((c) => c.stage === r.value), r] : [r])) : route
+  $: routeList = insertList(withStages(route, custom.filter((c) => c.stage)), custom.filter((c) => !c.stage))
 </script>
 
 <ul bind:this={ulRef} class="flex flex-col gap-y-0 lg:gap-y-2 {className}">
@@ -179,7 +183,7 @@
     {:else if isCustom(p)}
       <li
         class="location flex items-center gap-x-2"
-        id="custom-{p.index}"
+        id="custom-{p.stage ? p.id : p.index}"
         in:fade
         out:fade={{ duration: 100 }}
         class:hidden={hidden || !showCustom(p, filters, hideRoute)}
@@ -188,6 +192,7 @@
           type="custom"
           locationName={p.name}
           location={p.id}
+          encounters={p.encounters || []}
           {id}
           {store}
           on:new={onnewlocation}

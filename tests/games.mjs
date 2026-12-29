@@ -1,4 +1,4 @@
-// Opens every split-aware game in the built site: run page, guide, bosses, calculator. Usage: npm run build; node tests/games.mjs [screenshot dir]
+// Opens every split-aware game in the built site: run page, guide, bosses, calculator. Usage: npm run build; node tests/games.mjs [screenshot dir] [game ids, comma separated]
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { chromium } from 'playwright-core'
@@ -7,7 +7,50 @@ import { preview } from 'vite'
 const s = await preview({ preview: { port: 4180 } })
 const proxy = process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypass: 'localhost' } : undefined
 const b = await chromium.launch({ channel: 'chrome', args: ['--no-sandbox'], proxy })
-const dir = process.argv[2], site = 'http://localhost:4180'
+const dir = process.argv[2], site = 'http://localhost:4180' + (process.env.BASE_PATH || '')
+
+// A game that draws its map per run: add a route, catch something there, meet and beat a leader
+const run = async (p, g, shot) => {
+  const save = () => p.evaluate(() => JSON.parse(localStorage['nuzlocke.' + localStorage.nuzlocke]))
+  await p.click('text=This run')
+  const stage = p.locator('#guide-gym-1')
+  await stage.locator('select[name=place]').selectOption('forest0')
+  await stage.locator('li strong', { hasText: 'Forest' }).waitFor()
+  await stage.locator('select[name=place]').selectOption('cave0')
+  await stage.locator('select[name=boss]').selectOption('Misty')
+  await stage.locator('text=Weak to').waitFor()
+  await shot('guide')
+  const added = (await save()).__custom, legal = ['bug', 'ghost', 'poison'].flatMap((t) => g.pools[`wild:gym-1:${t}`])
+  assert.equal(added.length, 2)
+  assert.equal(added[0].encounters.length, new Set(legal).size, 'a route offers its three types only')
+
+  await p.locator('label').filter({ hasText: /^\s*Nuzlocke\s*$/ }).first().click()
+  const row = p.locator('.results li'), field = p.locator(`input[name="${added[0].id} Encounter"], input[id="${added[0].id} Encounter"]`).first()
+  await field.click()
+  await p.waitForTimeout(400)
+  const names = await row.allInnerTexts()
+  assert(names.some((n) => /Gastly/.test(n)) && !names.some((n) => /Garchomp|Gardevoir/.test(n)), 'suggestions fit the route: ' + names)
+  await row.filter({ hasText: 'Gastly' }).first().click()
+  await p.waitForTimeout(400)
+  assert.equal((await save())[added[0].id].pokemon, 'gastly')
+  const order = await p.locator('main ul > li').evaluateAll((l) => l.filter((x) => x.offsetParent).map((x) => x.id))
+  assert(order.findIndex((x) => x.startsWith('custom')) < order.findIndex((x) => x.startsWith('boss')), 'the route sits before its boss')
+  assert.equal((await p.locator('li.boss h1, li.boss h2, li.boss h3, li.boss h4').filter({ visible: true }).first().innerText()).trim(), 'Gym 1')
+  await p.click('button[title="Capture Gastly"]')
+  await shot('game')
+
+  await p.click('text=This run')
+  await stage.locator('text=Mark as beaten').click()
+  await p.locator('#guide-gym-2 select[name=place]').waitFor()
+  assert.equal((await save()).__teams[0].type, 'water')
+  await p.goto(site + '/calc')
+  await p.fill('input[name=Opponent]', 'garchomp')
+  await p.waitForTimeout(400)
+  await row.first().click()
+  await p.locator('text=attacking').first().waitFor()
+  assert(!/NaN|undefined/.test(await p.locator('main').innerText()), 'no broken numbers')
+  await shot('calc')
+}
 
 const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
@@ -25,6 +68,11 @@ const check = async (id) => {
     await p.locator('input[name$=" Encounter"], input[id$=" Encounter"]').first().waitFor()
     if (['platinum-kaizo', 'renegade-platinum', 'emerald', 'emerald-kaizo'].includes(id)) await p.locator('button[title^="Connect your emulator"]').waitFor()
     if (dir) { await p.waitForTimeout(500); await p.screenshot({ path: `${dir}/${id}-game.png` }) }
+    if (g.run === 'generated') {
+      await run(p, g, async (n) => { if (dir) { await p.waitForTimeout(500); await p.screenshot({ path: `${dir}/${id}-${n}.png` }) } })
+      assert.deepEqual([...new Set(errs)], [])
+      return `ok    ${id}`
+    }
     await p.click('text=Bosses')
     await p.waitForTimeout(500)
     if (dir) await p.screenshot({ path: `${dir}/${id}-bosses.png` })
@@ -63,11 +111,12 @@ const check = async (id) => {
     assert.deepEqual([...new Set(errs)], [])
     return `ok    ${id}`
   } catch (e) {
+    if (dir) await p.screenshot({ path: `${dir}/${id}-failed.png` }).catch(() => {})
     return `FAIL  ${id}: ${e.message.split('\n').slice(0, 3).join(' ')} ${[...new Set(errs)].slice(0, 5).join(' | ')}`
   } finally { await c.close() }
 }
 
-const todo = fs.readdirSync('static/games').map((f) => f.replace('.json', '')), out = []
+const only = process.argv[3]?.split(','), todo = only || fs.readdirSync('static/games').map((f) => f.replace('.json', '')), out = []
 await Promise.all([1, 2, 3, 4, 5].map(async () => { while (todo.length) out.push(await check(todo.shift())) }))
 console.log(out.join('\n'))
 await b.close()

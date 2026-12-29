@@ -1,4 +1,5 @@
 <script>
+  import { base } from '$app/paths'
   export let badge, name, team
 
   import { onMount, createEventDispatcher } from 'svelte'
@@ -8,7 +9,7 @@
 
   const dispatch = createEventDispatcher()
   onMount(async () => {
-    deferStyles('/assets/css/badges.css')
+    deferStyles(`${base}/assets/css/badges.css`)
   })
 
   function format(poke) {

@@ -1,4 +1,5 @@
 <script>
+  import { base } from '$app/paths'
   import '../app.postcss'
 
   import { page } from '$app/stores'
@@ -9,8 +10,8 @@
   import deferStyles from '$lib/utils/defer-styles'
 
   afterUpdate(async () => {
-    deferStyles('/assets/css/pokemon.css')
-    deferStyles('/assets/css/badges.css')
+    deferStyles(`${base}/assets/css/pokemon.css`)
+    deferStyles(`${base}/assets/css/badges.css`)
     window.onunhandledrejection = createErrorModal
   })
 

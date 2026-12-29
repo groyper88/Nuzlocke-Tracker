@@ -21,10 +21,12 @@ Needs Node 20 or newer.
     npm test
     npm run build && node tests/browser.mjs   # clicks through the built app, needs Chrome
     node tests/games.mjs                      # opens every split-aware game in the built app
+    BASE_PATH=/Nuzlocke-Tracker npm run build  # as GitHub Pages serves it; .github/workflows/pages.yml publishes main
 
 ## Where things are
 
 - `data/games/<id>.json`: games with split-aware data (`docs/data-format.md`)
+- `data/generated/<id>.json`: games that are drawn anew every run (Emerald Rogue); the player adds each place and leader in the "This run" tab
 - `data/original/`: the original app's lists for every other game. `typing.json` says which hacks have Fairy.
 - `scripts/build-app.mjs`: turns both into the files the app loads. Runs before `dev` and `build`; its output is not committed.
 - `src/calc`, `src/link`, `static/lua`: damage calculator and emulator link

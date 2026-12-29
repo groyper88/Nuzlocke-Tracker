@@ -1,3 +1,4 @@
+import { base } from '$app/paths'
 /* eslint no-undef: 0 */
 import { browser } from '$app/environment'
 import { writable } from 'svelte/store'
@@ -185,7 +186,7 @@ export const readBox = (data) => {
 
 export const getBox = (cb = () => {}) =>
   activeGame.subscribe((gameId) => {
-    if (browser && !gameId) return (window.location = '/')
+    if (browser && !gameId) return (window.location = `${base}/`)
 
     getGameStore(gameId).subscribe(read((data) => cb(readBox(data))))
   })

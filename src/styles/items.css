@@ -9,7 +9,7 @@
 }
 
 .pkitem {
-  background-image: url(../img/items.png);
+  background-image: url(/assets/img/items.png);
 
   display: inline-block;
   vertical-align: middle;

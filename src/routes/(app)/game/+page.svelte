@@ -1,11 +1,12 @@
 <script>
+  import { base } from '$app/paths'
   import { onMount, afterUpdate } from 'svelte'
   import { browser } from '$app/environment'
   import { fade, slide } from 'svelte/transition'
 
   import { Loader, Tabs } from '$lib/components/core'
 
-  import { GameRoute, GymGuide, Search } from '$lib/components/Game'
+  import { GameRoute, GymGuide, RunGuide, Search } from '$lib/components/Game'
   import { LinkButton, LinkPanel } from '$lib/components/Live'
   import { Settings } from '$lib/components/Settings'
 
@@ -32,12 +33,13 @@
   let search = ''
 
   let filter = 'nuzlocke'
-  const filters = [
+  $: generated = Games[gameKey]?.generated
+  $: filters = [
     { label: 'Nuzlocke', val: 'nuzlocke' },
     { label: 'Routes', val: 'route' },
     { label: 'Bosses', val: 'bosses' },
     { label: 'Upcoming', val: 'upcoming' },
-    { label: 'Before each gym', val: 'guide' }
+    { label: generated ? 'This run' : 'Before each gym', val: 'guide' }
   ]
 
   let routeFilter = 'all'
@@ -60,7 +62,7 @@
   let route
   const fetchRoute = async (gen) => {
     if (route) return route
-    const res = await fetch(`/api/route/${gen}.json`)
+    const res = await fetch(`${base}/api/route/${gen}.json`)
     route = await res.json()
     return route
   }
@@ -80,14 +82,14 @@
   })
 
   afterUpdate(() => {
-    deferStyles('/assets/css/items.css')
+    deferStyles(`${base}/assets/css/items.css`)
   })
 
   const setup = () =>
     new Promise((resolve) => {
       console.time('setup')
       const [, key, id] = readdata()
-      if (browser && !id) return (window.location = '/')
+      if (browser && !id) return (window.location = `${base}/`)
 
       gameStore = getGameStore(id)
       gameKey = key
@@ -211,7 +213,9 @@
 
         <LinkPanel game={gameKey} />
 
-        {#if filter === 'guide'}
+        {#if filter === 'guide' && generated}
+          <RunGuide {search} game={gameKey} data={gameData} store={gameStore} />
+        {:else if filter === 'guide'}
           <GymGuide {route} {search} game={gameKey} data={gameData} />
         {/if}
 
