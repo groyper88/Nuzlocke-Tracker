@@ -13,7 +13,7 @@ const [exe, dir] = process.argv.slice(2)
 const root = path.join(import.meta.dirname, '..'), data = fs.mkdtempSync(path.join(os.tmpdir(), 'nuz-app-'))
 const packaged = !/electron(\.exe)?$/i.test(exe)
 const env = { ...process.env }; delete env.NODE_OPTIONS
-const launch = () => _electron.launch({ executablePath: exe, args: [...(packaged ? [] : [root]), '--offline', '--no-sandbox', '--user-data-dir=' + data], env })
+const launch = (more = ['--offline']) => _electron.launch({ executablePath: exe, args: [...(packaged ? [] : [root]), ...more, '--no-sandbox', '--user-data-dir=' + data], env })
 const site = 'https://groyper88.github.io/Nuzlocke-Tracker'
 const link = path.join(E.linkHome(data, process.env.ProgramData || data), 'desmume', 'nuzlocke-link.json')
 let feeding
@@ -94,6 +94,17 @@ try {
 
   // Other sites never open inside the app, and pages cannot reach Node
   assert.equal(await p.evaluate(() => typeof require), 'undefined')
+  await app.close()
+
+  // With internet the window shows the published site itself (skipped where the network blocks it)
+  if (process.env.CI) {
+    app = await launch([]); await ready()
+    await p.goto(site + '/new')
+    await p.locator('button[title="Pokemon Platinum Kaizo"]').waitFor()
+    const from = await p.evaluate(async (u) => { const r = await fetch(u, { cache: 'no-store' }); return [r.status, r.headers.get('server')] }, site + '/new')
+    assert.deepEqual(from, [200, 'GitHub.com'])
+    assert.equal(await p.evaluate(() => typeof window.nuzlockeDesktop.read), 'function')
+  }
   console.log('desktop app test passed')
 } catch (e) {
   if (dir && p) await p.screenshot({ path: path.join(dir, 'failed.png') }).catch(() => {})
