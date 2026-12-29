@@ -105,7 +105,7 @@ const outside = (url) => { if (/^https?:\/\//.test(url)) shell.openExternal(url)
 const web = { contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false }
 function openMain() {
   win = new BrowserWindow({
-    width: 1360, height: 900, minWidth: 420, title: 'Nuzlocke Tracker', backgroundColor: '#ffffff',
+    width: 1360, height: 900, minWidth: 420, title: 'Nuzlocke Tracker', icon: path.join(__dirname, 'icon.ico'), backgroundColor: '#ffffff',
     webPreferences: { ...web, preload: path.join(__dirname, 'preload.cjs'), backgroundThrottling: false }
   })
   win.webContents.setWindowOpenHandler(({ url }) => { if (ours(url)) win.loadURL(url); else outside(url); return { action: 'deny' } })
@@ -120,7 +120,7 @@ function openMain() {
 function openSetup() {
   if (setup) return setup.focus()
   setup = new BrowserWindow({
-    parent: win, width: 640, height: 520, title: 'Connect your emulator', autoHideMenuBar: true, backgroundColor: '#1f2937',
+    parent: win, width: 640, height: 520, title: 'Connect your emulator', icon: path.join(__dirname, 'icon.ico'), autoHideMenuBar: true, backgroundColor: '#1f2937',
     webPreferences: { ...web, preload: path.join(__dirname, 'setup-preload.cjs') }
   })
   setup.setMenu(null)
