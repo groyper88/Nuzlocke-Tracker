@@ -8,13 +8,13 @@ import os from 'node:os'
 import path from 'node:path'
 import { createRequire } from 'node:module'
 const E = createRequire(import.meta.url)('../emulators.cjs')
-const [emus, dir] = process.argv.slice(2), root = path.join(import.meta.dirname, '..')
+const [emus, dir] = process.argv.slice(2).map((d) => path.resolve(d)), root = path.join(import.meta.dirname, '..')
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'nuz-emu-')), home = path.join(work, 'link'), roms = path.join(work, 'my games')
 fs.mkdirSync(roms)
 
 const LOOP = 0xeafffffe
 const gba = Buffer.alloc(0x1000)
-gba.writeUInt32LE(0xea00002e, 0); gba.write('NUZLINKTESTBNZE00', 0xa0, 'latin1'); gba.write('NUZLINKTEST\0BNZE00', 0xa0, 'latin1'); gba[0xb2] = 0x96
+gba.writeUInt32LE(0xea00002e, 0); gba.write('NUZLINKTEST\0BNZE00', 0xa0, 'latin1'); gba[0xb2] = 0x96
 gba[0xbd] = -(gba.subarray(0xa0, 0xbd).reduce((a, b) => a + b, 0) + 0x19) & 255; gba.writeUInt32LE(LOOP, 0xc0)
 fs.writeFileSync(path.join(roms, 'Test Game v1.0.gba'), gba)
 const nds = Buffer.alloc(0x8000)
@@ -34,6 +34,7 @@ async function play(name, exe, args, kind, code) {
   for (let i = 0; !got && i < 60; i++) { await wait(500); try { got = JSON.parse(fs.readFileSync(file, 'utf8')) } catch {} }
   shot(name)
   p.kill(); await wait(1500)
+  if (!got && kind === 'mgba') console.log(fs.readFileSync(E.mgbaIni(exe, process.env.APPDATA), 'latin1').slice(0, 3000), 'exit code', p.exitCode)
   console.log(name, got ? `loaded the link by itself: ${JSON.stringify(got)}` : 'did NOT load the link')
   assert.equal(got?.code, code, name)
 }
