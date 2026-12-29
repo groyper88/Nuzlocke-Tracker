@@ -160,7 +160,10 @@ shop('Mushroom Hill','champion','Shop',['TM01','TM04','TM05','TM06','TM33','TM34
 shop('Shiny Galaxy','postgame','Shop',['Leftovers','Rocky Helmet','Clear Amulet','Covert Cloak','Terrain Extender','Toxic Orb','Flame Orb','Red Card','Throat Spray','Eject Button','Eject Pack','Ability Shield','Mirror Herb',"King's Rock",'White Herb','Punching Glove','Wise Glasses','Heavy-Duty Boots','Lucky Egg','Quick Claw'])
 shop('Glitz Pit','postgame','Shop',['Choice Scarf','Choice Specs','Choice Band','Bright Powder','Focus Band','Focus Sash','Scope Lens','Leftovers','Shell Bell','Wide Lens','Muscle Band','Wise Glasses','Expert Belt','Light Clay','Life Orb','Power Herb','Zoom Lens','Metronome','Black Sludge','Eviolite','Rocky Helmet','Ability Capsule','Ability Patch'])
 // ---- bosses
-const team=(n,k='team')=>M.trainers[n][k].map(m=>({species:m.species,level:m.level,abilities:m.ability?[abil(m.ability)]:[],...(m.item?{item:kebab(full(m.item)).replace(/[^a-z0-9-]/g,'')}:{}),...(m.nature?{nature:m.nature}:{}),moves:m.moves}))
+// Many teams name an ability the creature does not have; the game then gives it the first one
+const SLOTS=Object.fromEntries(M.species.map(s=>[s.slug,s.abilities]))
+const own=m=>m.ability?[abil(!SLOTS[m.species]||SLOTS[m.species].includes(m.ability)?m.ability:SLOTS[m.species][0])]:[]
+const team=(n,k='team')=>M.trainers[n][k].map(m=>({species:m.species,level:m.level,abilities:own(m),...(m.item?{item:kebab(full(m.item)).replace(/[^a-z0-9-]/g,'')}:{}),...(m.nature?{nature:m.nature}:{}),moves:m.moves}))
 const bosses=[]
 const boss=(id,name,ttl,a,split,t,o={})=>bosses.push({id,name,title:ttl,area:area(a),split,endsSplit:!!o.ends,...(o.opt?{optional:true}:{}),...(o.double?{double:true}:{}),...(o.type?{specialty:o.type}:{}),group:o.group,...(o.note?{note:o.note}:{}),variants:Array.isArray(t)?t:[{team:team(t)}],confidence:o.confidence??'verified'})
 const PICK={'Piranha Plant':'grass','Bob-omb':'fire',Blooper:'water'}
