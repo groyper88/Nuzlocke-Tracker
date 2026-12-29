@@ -16,10 +16,9 @@
     special: Special
   }
 
-  if (!type) debugger
-
-  const content = type.toUpperCase()
-  const icon = IconMap[type.toLowerCase()]
+  // A badge can get another type later, e.g. when a linked Pokémon learns a move
+  $: content = type.toUpperCase()
+  $: icon = IconMap[type.toLowerCase()]
 </script>
 
 <SettingWrapper id="theme" let:setting={themeId}>
