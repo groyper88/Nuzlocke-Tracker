@@ -176,7 +176,8 @@ function imageOf(g, b) {
     if (/^(rising|omega|alpha)/.test(g.id) && leaders.has(`${p}-${n}-oras`)) return `/leaders/${p}-${n}-oras`
     if (leaders.has(`${p}-${n}`)) return `/leaders/${p}-${n}`
   }
-  return pictured(pictures['*'][b.name])
+  const mon = formOf(b.name) // the Titans of Paldea are Pokemon
+  return pictured(pictures['*'][b.name]) ?? (mon ? `/sprite/${formImages[mon.id] ?? mon.num}` : undefined)
 }
 const groupOf = (b, g) => {
   if (b.group) return b.group

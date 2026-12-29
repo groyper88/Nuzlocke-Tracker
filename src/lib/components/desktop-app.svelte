@@ -38,7 +38,7 @@
     @apply flex flex-col items-start gap-y-2 text-sm leading-5;
   }
   .card {
-    @apply mx-auto mt-6 max-w-md  items-center rounded-lg border border-gray-300 px-6 py-4 text-center text-gray-800;
+    @apply mx-4 mt-6 max-w-md sm:mx-auto  items-center rounded-lg border border-gray-300 px-6 py-4 text-center text-gray-800;
   }
   :global(.dark) .card {
     @apply border-gray-700 text-gray-200;

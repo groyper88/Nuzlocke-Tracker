@@ -65,7 +65,7 @@
   <link rel="preload" as="image" href="{base}/logo.png" />
 </svelte:head>
 
-<main>
+<main class="home">
   <h1 aria-level="1" class="mx-auto text-center font-mono text-4xl">
     Pokémon
     <Picture
@@ -187,8 +187,9 @@
   }
 
   /* The page can be taller than the window: the footer comes after it */
-  main ~ :global(footer) {
-    @apply relative bottom-0;
+  :global(body:has(main.home) footer) {
+    position: relative !important;
+    bottom: 0 !important;
   }
 
   @media (min-width: 640px) {
