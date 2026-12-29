@@ -67,6 +67,8 @@ const trainerMeta = (k, g) => {
 
 // ---------- games that came with nuzlocke.app
 const own = fs.readdirSync('data/games').filter((f) => f.endsWith('.json')).sort().map((f) => read(`data/games/${f}`))
+// Runs saved under an original key must keep the data they were started with
+for (const g of own) if (originalGames[g.id]) throw new Error(`data/games/${g.id}.json needs another id: the original app already uses it`)
 const replaced = Object.fromEntries(own.flatMap((g) => [g.replaces ?? []].flat().map((k) => [k, g.id])))
 for (const [key, g] of Object.entries(originalGames)) {
   const variants = (g.difficulty ?? [':']).map((d) => key + (d.split(':')[1] ?? ''))
