@@ -1055,8 +1055,7 @@
   "metal-claw": {"desc":"+Atk Chance increased to 15%"},
   "transform": {"desc":"It has now increased Priority"},
   "vine-whip": {"desc":"It can now poison the target (25%)"},
-  "water-gun": {"desc":"It can now confuse the target (25%)"},
-  "metal-burst": {"desc":"If hit by an attack, returns 1.5× damage."}
+  "water-gun": {"desc":"It can now confuse the target (25%)"}
  },
  "removedMoves": ["block","covet","fissure","follow-me","grass-whistle","guillotine","horn-drill","pay-day","sand-tomb","sheer-cold","swallow","thief","water-sport"],
  "abilities": {}
