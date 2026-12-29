@@ -179,10 +179,13 @@ try {
   await p.waitForFunction((n) => +document.querySelector('aside li b').innerText.split(' to ')[1] < n, open)
   await shot('link-gba')
 
-  // An older game still works
+  // A run saved before its game had split data still works
   await p.setViewportSize({ width: 1400, height: 950 })
   await p.goto(site + '/new')
   await create('Pokemon Blazing Emerald')
+  await field('Route 102', 'Encounter').waitFor()
+  await p.evaluate(() => { for (const k of Object.keys(localStorage)) if (localStorage[k].includes('blazing-emerald')) localStorage[k] = localStorage[k].replaceAll('blazing-emerald', 'blazingem') })
+  await p.reload()
   await field('Route 102', 'Encounter').waitFor()
   await p.click('text=Before each split')
   await p.locator('text=Before Roxanne').waitFor()
