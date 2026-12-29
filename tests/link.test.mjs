@@ -174,6 +174,11 @@ test('mGBA: SuperMarioMon keeps its creatures behind a gap, renames places and p
   assert.deepEqual([d.party[0].species, d.party[0].metLocation], ['piranha-plant', 'World 1-1']); assert.deepEqual(d.gameSpecies['piranha-plant'].types, ['Grass'])
   assert.equal(d.gameSpecies['fever-virus'].types[0], 'Ice'); assert.equal(JSON.parse(file).battle.enemy.d.slice(0, 8), '4e000000', 'the other team, 1800 bytes on')
 })
+test('GBA names: Psyduck and Golduck written over each other are put right, HP moves are Hidden Power', () => {
+  const r = cartridge(new Ram(), 'BPEE'), text = (at, s) => r.put(at, Uint8Array.from([...[...s].map((c) => code(T.gen3.chars, c)), 255]))
+  r.num(0x020244e9, 1, 1); r.put(0x020244ec, mon3({ ...ZIG, species: 54, moves: [6, 33, 0, 0] })); text(0x08200000 + 54 * 11, 'Golduck'); text(0x08200000 + 55 * 11, 'Psyduck'); text(0x08210000 + 6 * 13, 'Hp Ice')
+  const d = good(script('mgba', r).frames(240)); assert.equal(d.party[0].species, 'psyduck'); assert.equal(d.party[0].moves[0], 'hidden-power-ice'); assert.equal(d.gameSpecies.golduck.baseStats.hp, 80)
+})
 test('unsupported or moved games say so and never show wrong Pokemon', () => {
   const r = new Ram(); r.text(0x080000ac, 'BPEE'); assert.equal(decode(script('mgba', r).frames(30), T).problem, 'unsupported-game')
   const bad = mon4(BID); bad[20] ^= 1; assert.equal(decode(script('desmume', platinum([bad])).frames(30), T).problem, 'unreadable')
