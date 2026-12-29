@@ -3,14 +3,14 @@ import fs from 'node:fs'
 import {HOME,SRC,kebab,write,problems} from './lib.mjs'
 import {source,spC,mvC,abC,itC} from './cparse.mjs'
 import {mkSplits,objects,wild,mkAreas,ensureAreas} from './maps.mjs'
-import {hoennExtra} from './hoenn2.mjs'
+import {VANILLA,hoennExtra} from './hoenn2.mjs'
 const R=SRC+'pret_pokeruby/',S=source(R),raw=fs.readFileSync(HOME+'/work/hoenn/ruby.json','utf8').replace(/TRICK_HOUSE_ROOMS_COMPLETED=/g,'TRICK_HOUSE_LEVEL=').replace(/, "\+FLAG_WINGULL_DELIVERED_MAIL"/g,'')
 const tmMoves={};for(const m of fs.readFileSync(R+'include/constants/items.h','utf8').matchAll(/ITEM_(TM|HM)(\d\d)_(\w+)/g))tmMoves[m[1]+m[2]]=m[3]
 const J=JSON.parse(fs.readFileSync(R+'src/data/wild_encounters.json','utf8')).wild_encounter_groups.find(g=>g.for_maps)
 const last4=(sp,l)=>{const r=[];for(const[lv,m]of S.learn[sp]??[]){if(lv>l)continue;const x=mvC(m);if(!r.includes(x)){r.push(x);if(r.length>4)r.shift()}}return r}
 const team=k=>{const t=S.trainers[k];if(!t){problems.push('trainer '+k);return[]}return t.party.map(p=>({species:spC(p.sp),level:p.lvl,abilities:[abC(S.species[p.sp].abilities[0])],...(p.item&&p.item!=='ITEM_NONE'?{item:itC(p.item)}:{}),moves:p.moves?p.moves.map(mvC):last4(p.sp,p.lvl)}))}
 for(const V of['Ruby','Sapphire']){
-  const ruby=V==='Ruby',feat=hoennExtra(JSON.parse(raw.replace(/GROUDON_OR_KYOGRE/g,ruby?'GROUDON':'KYOGRE').replace(/LATIAS_OR_LATIOS/g,ruby?'LATIAS':'LATIOS'))),o=objects(feat,{tmMoves,dropItem:b=>/RED_OR_BLUE/.test(b)}),G={...J,encounters:J.encounters.filter(e=>e.base_label.endsWith('_'+V))},w=wild(G,feat)
+  const ruby=V==='Ruby',feat=hoennExtra(JSON.parse(raw.replace(/GROUDON_OR_KYOGRE/g,ruby?'GROUDON':'KYOGRE').replace(/LATIAS_OR_LATIOS/g,ruby?'LATIAS':'LATIOS')),VANILLA),o=objects(feat,{tmMoves,dropItem:b=>/RED_OR_BLUE/.test(b)}),G={...J,encounters:J.encounters.filter(e=>e.base_label.endsWith('_'+V))},w=wild(G,feat)
   console.log(V,'tables',G.encounters.length,'not placed',w.miss.join(' ').slice(0,500))
   const bosses=[],B=(id,name,title,area,split,keys,x={})=>bosses.push({id,name,title,area,split,endsSplit:!!x.end,...(x.dbl?{double:true}:{}),...(x.sp?{specialty:x.sp}:{}),variants:[keys].flat().map(k=>typeof k==='string'?{team:team(k)}:{when:k.when,team:team(k.k)}),confidence:'verified'})
   // the rival's file name says which starter the player picked: 1-3 Treecko is the rival's own, chosen when the player has Mudkip

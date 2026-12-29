@@ -22,7 +22,7 @@ export const part=(name,sec)=>{const n=norm(secName(sec)),q=name.split('_');let 
 /** story gates that map reading cannot see: [map, item or '', first split, note] */
 export let GATES=[[/DevonCorp_2F/,/givemon/,'norman'],[/DevonCorp_3F/,/./,'wattson'],[/PetalburgCity_Gym/,/./,'winona'],[/(Brendans|Mays)House_1F/,/./,'winona'],[/^RustboroCity$/,/BALL/,'brawly'],[/^Route116$/,/REPEAT_BALL|AGGRONITE/,'brawly'],[/^MauvilleCity$/,/BASEMENT_KEY|THUNDERBOLT/,'winona'],[/SlateportCity_Harbor/,/./,'juan'],[/DesertUnderpass/,/FOSSIL/,'postgame'],[/ProfessorBirchsLab/,/./,'postgame'],[/^SootopolisCity$/,/WATERFALL/,'league'],[/WandasHouse/,/./,'flannery'],[/^Route119$/,/HM.*FLY/,'winona'],[/WallysHouse/,/./,'winona'],[/StevensHouse/,/DIVE/,'juan'],[/StevensHouse/,/BELDUM/,'postgame'],[/LavaridgeTown$/,/GOGGLES/,'norman'],[/RusturfTunnel/,/STRENGTH/,'flannery'],[/SkyPillar_Top/,/./,'postgame'],[/SSTidal/,/./,'postgame'],[/^Route110$/,/ITEMFINDER/,'wattson'],[/ScottsHouse|BattleFrontier/,/./,'postgame'],[/SpaceCenter_1F/,/SUN_STONE/,'juan'],[/^LilycoveCity$/,/ALTARIANITE/,'winona']]
 let TRICK=[null,'brawly','flannery','norman','winona','tateliza','juan','league','postgame']
-const DROP=/^(EON_TICKET|MYSTIC_TICKET|AURORA_TICKET|OLD_SEA_MAP|DEVON_GOODS|LETTER|METEORITE|POKE_VIAL|.*_MAIL|SODA_POP|FRESH_WATER|LEMONADE|LAVA_COOKIE|MOOMOO_MILK|SHOAL_S\w+|ROOM_\d_KEY|MAGMA_EMBLEM|DEVON_SCOPE|HARBOR_MAIL|(RED|BLUE|GREEN|YELLOW|PINK)_(SHARD|SCARF)|POTION|(SUPER|HYPER|MAX)_POTION|FULL_(HEAL|RESTORE)|ANTIDOTE|PARALYZE_HEAL|BURN_HEAL|ICE_HEAL|AWAKENING|REVIVE|MAX_REVIVE|(SUPER_|MAX_)?REPEL|ESCAPE_ROPE|(MAX_)?(ETHER|ELIXIR)|(?!IRON|SMOKE|LIGHT|AIR)\w+_BALL|X_\w+|GUARD_SPEC|DIRE_HIT|HEART_SCALE|STARDUST|STAR_PIECE|PEARL|BIG_PEARL|NUGGET|TINY_MUSHROOM|BIG_MUSHROOM|ENERGY_\w+|HEAL_POWDER|REVIVAL_HERB|HONEY|(?!POKE|AZURE|EON)\w+_FLUTE|ENIGMA_BERRY|SOOT_SACK|CONTEST_PASS)$/
+const DROP=/^(EON_TICKET|MYSTIC_TICKET|AURORA_TICKET|OLD_SEA_MAP|DEVON_GOODS|LETTER|METEORITE|POKE_VIAL|.*_MAIL|SODA_POP|FRESH_WATER|LEMONADE|SHOAL_S\w+|ROOM_\d_KEY|MAGMA_EMBLEM|DEVON_SCOPE|HARBOR_MAIL|(RED|BLUE|GREEN|YELLOW|PINK)_SCARF|(?!POKE|AZURE|EON)\w+_FLUTE|ENIGMA_BERRY|SOOT_SACK|CONTEST_PASS|OAKS_PARCEL|TOWN_MAP|(SS|S_S)_TICKET|BIKE_VOUCHER|(TRI|RAINBOW)_PASS|FAME_CHECKER|TEACHY_TV|RUBY|SAPPHIRE|GOLD_TEETH)$/
 const MARTKEEP=/^(TM|HM)|STONE$|ORB$|BAND$|LENS$|SPECS|SCARF|HERB$|VEST|SASH|ITE(_[XY])?$|BELT|GEM$|PLATE$|MINT|CAPSULE|PATCH|CAP$|INCENSE|CANDY|SCALE$|COAT$|EVIOLITE|HELMET|BOOTS|ROCK$|CLAY$|SEED$|FEATHER|DISK|DISC|UP_GRADE|TOOTH|PROTECTOR|ELECTIRIZER|MAGMARIZER|CLOTH|KINGS_ROCK|CLAW$|FANG$/
 export const kindOf=c=>/^TM/.test(c)?'tm':/^HM/.test(c)?'hm':/BERRY$/.test(c)?'berry':/(ROD|BIKE|KEY|TICKET|CASE|PAIL|GOGGLES|ITEMFINDER|SCANNER|SCOPE|JAR|CHARM|EMBLEM|GOODS)$/.test(c)?'key':'item'
 export function gate(r,item,conds){ // -> {from,sure}
@@ -36,13 +36,14 @@ export function gate(r,item,conds){ // -> {from,sure}
     else if(m=c.match(/TRICK_HOUSE_LEVEL=(\d)/)){from=late(from,TRICK[+m[1]]??from);note='Trick House, puzzle '+m[1];hit=true}
     else if(/^\+FLAG_(?!RECEIVED|VISITED|ADVENTURE|DAILY|HIDE|SYS|MET|ITEM|TEMP)/.test(c)&&!hit)sure=false
     else if(/^\?/.test(c)&&!hit)sure=false}
-  if(r.k==='lost'&&!hit&&!/_Gym/.test(r.name))sure=false
+  if(r.k==='lost'&&!hit&&!/_Gym/.test(r.name)&&!/_Join_\d+$|DevonResearcherPostBattle/.test(r.script??''))sure=false
   if(none&&!hit&&!/_Gym/.test(r.name))from='postgame'
   return{from,sure,note}}
 /** items and gift/static pools from the checker output */
 export function objects(feat,{tmMoves={},tmNew={},hidden=true,mart=true,dropItem=()=>false}={}){
   const items=[],pools=[],seen=new Set()
   for(const r of feat){
+    if(/MegaStoneTest/.test(r.script??''))continue // a test script nobody runs
     if(/SecretBase|BattleFrontier_|UnionRoom|Prototype|TrainerHill|TrickHouseEnd|BirthIsland|FarawayIsland|NavelRock/.test(r.name)&&!/OutsideWest|OutsideEast|ScottsHouse|BattleFrontier_Mart/.test(r.name))continue
     const sec=r.sec??feat.find(x=>x.map===r.map&&x.sec)?.sec??(/^SSTidal/.test(r.name)?'MAPSEC_SS_TIDAL':'MAPSEC_'+r.name.split('_')[0].replace(/([a-z])([A-Z0-9])/g,'$1_$2').toUpperCase())
     const area=slug(secName(sec)),pt=part(r.name,sec),L=r.k==='hid'?[[r.item,1,[]]]:r.items??[]
@@ -56,9 +57,14 @@ export function objects(feat,{tmMoves={},tmNew={},hidden=true,mart=true,dropItem
       if(r.k==='hid'&&!hidden)continue
       const tm=b.match(/^(TM|HM)(\d*)_?(.*)$/),kind=isMart?'mart':kindOf(b);let id=itC(i),move
       if(tm){const e=tm[2]?{id:(tm[1]+tm[2]).toLowerCase(),move:tm[3]||tmMoves[tm[1]+tm[2]]}:Object.entries(tmMoves).filter(([k,v])=>k.startsWith(tm[1])&&v===tm[3]).map(([k,v])=>({id:k.toLowerCase(),move:tmNew[k]??v}))[0];if(!e){problems.push('tm '+b);continue}id=e.id;move=mvC(e.move)}
-      const key=[id,area,isMart].join();if(seen.has(key)){const o=items.find(x=>x.item===id&&x.area===area&&(x.kind==='mart')===isMart);if(o){if(IDS.indexOf(g.from)<IDS.indexOf(o.from)){o.from=g.from;o.requires=reqs(r.need??[])}if(!isMart&&r.k!=='obj')o.qty=(o.qty??1)+n;continue}}seen.add(key)
-      const how=[isMart?'Shop':r.k==='hid'?'Hidden':r.t==='ball'?'On the ground':/_Gym/.test(r.name)?'Gym leader':/GameCorner/.test(r.name)?'Game Corner prize':'Given by a person',pt,g.note,...need(r.need??[]).map(x=>'needs the '+x)].filter(Boolean).join(', ')
-      items.push({item:id,kind,...(tm?{move}:{}),area,from:g.from,requires:reqs(r.need??[]),...(n>1?{qty:n}:{}),how,confidence:g.sure?'verified':'unverified',_sec:sec})}}
+      const rq=reqs(r.need??[]),lying=!isMart&&(r.k==='hid'||r.t==='ball'),place=isMart?'Shop':r.k==='hid'?'Hidden':r.t==='ball'?'On the ground':/_Gym/.test(r.name)?'Gym leader':/GameCorner/.test(r.name)?'Game Corner prize':'Given by a person'
+      // Two of the same thing lying in one area stay apart when they open at different times; shops and people count once, from the earliest
+      const key=lying?[id,area,place,g.from,rq].join():[id,area,isMart].join(),old=seen.has(key)&&items.find(x=>x._k===key)
+      if(old){if(lying){old.qty=(old.qty??1)+1;if(pt&&!old.how.split(', ').includes(pt))old.how+=', '+pt}else if(IDS.indexOf(g.from)<IDS.indexOf(old.from)){old.from=g.from;old.requires=rq}continue}seen.add(key)
+      const aide=r.k==='obj'&&(r.script??'').includes('Aide')&&NAMES.MT_MOON&&{HM05:10,EVERSTONE:20,ITEMFINDER:30,AMULET_COIN:40,EXP_SHARE:50}[b]
+      const how=[aide?`From Oak's aide, for ${aide} kinds caught`:place,pt,g.note,...need(r.need??[]).map(x=>'needs the '+x)].filter(Boolean).join(', ')
+      items.push({item:id,kind,...(tm?{move}:{}),area,from:g.from,requires:reqs(r.need??[]),...(n>1?{qty:n}:{}),how,confidence:g.sure?'verified':'unverified',_sec:sec,_k:key})}}
+  for(const i of items)delete i._k
   return{items,pools}}
 const FIELD=[['land_mons','land','walk'],['water_mons','water','surf'],['rock_smash_mons','smash','rock-smash']]
 /** wild pools from a wild_encounters.json, placed with the checker output */

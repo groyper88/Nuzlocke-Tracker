@@ -21,6 +21,14 @@ const rosters=(team,rival,o={})=>{const out=[],B=(id,name,title,area,split,keys,
  B('champion','Blue','Champion','indigo-plateau','league',rival(8),{end:1});for(const n of['Lorelei','Bruno','Agatha','Lance'])B(kebab(n)+'-2',n,'Elite Four, round 2','indigo-plateau','postgame',[o.e4(n,2)]);B('champion-2','Blue','Champion, round 2','indigo-plateau','postgame',rival(9));return out}
 const capsOf=b=>[...b.filter(x=>x.endsSplit).map(x=>Math.max(...x.variants.flatMap(v=>v.team.map(m=>m.level)))),null]
 const basement=[['PokemonMansion_1F','PokemonMansion_B1F'],['FourIsland_IcefallCave_1F','FourIsland_IcefallCave_B1F']].map(([a,b])=>({...feat.find(r=>r.name===a&&r.k==='land'),name:b,map:'MAP_'+b.replace(/([a-z])([A-Z])/g,'$1_$2').toUpperCase()}))
+// Places the map walk cannot reach: the switch doors of the Mansion, the lift of the Rocket Hideout, the ice floors of Icefall Cave; and prizes the scripts pick by number
+const at=(name,sec,split,need,balls,hid=[])=>[...balls.map(i=>({k:'obj',t:'ball',name,map:name,sec:'MAPSEC_'+sec,split,need,items:[['ITEM_'+i,1,[]]]})),...hid.map(item=>({k:'hid',name,map:name,sec:'MAPSEC_'+sec,split,need,item:'ITEM_'+item}))]
+const given=(name,sec,split,list)=>list.map(i=>({k:'obj',t:'npc',name,map:name,sec:'MAPSEC_'+sec,split,need:[],script:'',items:[['ITEM_'+i,1,[]]]}))
+const behind=[...at('PokemonMansion_1F','POKEMON_MANSION','blaine',['surf'],['CARBOS','PROTEIN']),...at('PokemonMansion_2F','POKEMON_MANSION','blaine',['surf'],['HP_UP']),...at('PokemonMansion_3F','POKEMON_MANSION','blaine',['surf'],[],['RARE_CANDY']),
+ ...at('PokemonMansion_B1F','POKEMON_MANSION','blaine',['surf'],['TM22','TM14','FULL_RESTORE','SECRET_KEY'],['ELIXIR']),...at('RocketHideout_B4F','ROCKET_HIDEOUT','erika',[],['CALCIUM'],['NEST_BALL','NET_BALL']),
+ ...at('FourIsland_IcefallCave_1F','ICEFALL_CAVE','postgame',['surf'],['HM07']),...at('FourIsland_IcefallCave_B1F','ICEFALL_CAVE','postgame',['surf'],['FULL_RESTORE','NEVER_MELT_ICE']),...at('ThreeIsland_DunsparceTunnel','THREE_ISLE_PATH','postgame',[],[],['NUGGET']),
+ ...given('CeladonCity_GameCorner_PrizeRoom','CELADON_CITY','erika',['TM13','TM23','TM24','TM30','TM35']),...given('CeladonCity_DepartmentStore_Roof','CELADON_CITY','erika',['TM16','TM20','TM33'])]
+const DRINK={tm16:'Fresh Water',tm20:'Soda Pop',tm33:'Lemonade'},COINS={tm13:4000,tm23:3500,tm24:4000,tm30:4500,tm35:4000}
 const starters=(a,l=5)=>({area:'MAPSEC_PALLET_TOWN',pool:{method:'starter',from:'brock',requires:[],separateCatch:true,mons:a.map(s=>({species:s,rate:null,min:l,max:l})),confidence:'verified'}})
 const P=(sec,method,from,mons,note,requires=[],sure=true)=>({area:'MAPSEC_'+sec,pool:{method,from,requires,separateCatch:true,mons:mons.map(([s,l])=>({species:s,rate:null,min:l??null,max:l??null})),confidence:sure?'verified':'unverified',...(note?{note}:{})}})
 const CUT=['hm-cut','badge-2']
@@ -29,7 +37,8 @@ const vanilla=v=>{const fr=v==='firered',t=(sec,from,s,give,req=[],n='')=>P(sec,
  P('CELADON_CITY','game-corner','erika',fr?[['abra',9],['clefairy',8],['dratini',18],['scyther',25],['porygon',26]]:[['abra',7],['clefairy',12],['pinsir',18],['dratini',24],['porygon',18]],'Game Corner prizes, pay with coins'),
  P('SAFFRON_CITY','gift','erika',[['hitmonlee',25],['hitmonchan',25]],'Fighting Dojo, choose one after beating the master')]}
 function build(id,title,ver,w,{rod,extraFeat=[],mutate=x=>x,bosses,changes={species:{},moves:{},abilities:{}},sources,starter,extra=[],splitsDuring,keepObjects=true}){
-  const f=[...feat,...extraFeat,...basement],o=objects(f.filter(r=>!(r.k==='lost'&&/MAROWAK/.test(JSON.stringify(r.items)))),{tmMoves})
+  const f=[...feat,...extraFeat,...basement,...behind],o=objects(f.filter(r=>!(r.k==='lost'&&/MAROWAK/.test(JSON.stringify(r.items)))),{tmMoves})
+  for(const i of o.items)if(i.area==='celadon-city'&&i.kind==='tm'){if(DRINK[i.item])i.how=`Department Store roof, give the girl a ${DRINK[i.item]}`;if(COINS[i.item])i.how=`Game Corner prize, ${COINS[i.item]} coins`}
   const W=wild(w,f,{rod});console.log(id,'not placed',W.miss.filter(x=>!/NavelRock|NAVEL/.test(x)).join(' ').slice(0,700))
   const g=mutate({pools:[...W.pools,...(keepObjects?o.pools:[]).filter(p=>p.pool.method!=='starter'),starter,...extra],items:o.items})
   const sp2=mkSplits(capsOf(bosses));if(splitsDuring)sp2.forEach((s,i)=>s.grantsDuring=splitsDuring[i])
@@ -38,7 +47,7 @@ function build(id,title,ver,w,{rod,extraFeat=[],mutate=x=>x,bosses,changes={spec
 const RIV={1:'OAKS_LAB',2:'ROUTE22_EARLY',3:'CERULEAN',4:'SS_ANNE',5:'POKEMON_TOWER',6:'SILPH',7:'ROUTE22_LATE'}
 const srival=i=>[['Charmander','SQUIRTLE'],['Bulbasaur','CHARMANDER'],['Squirtle','BULBASAUR']].map(([you,his])=>['Blue took '+his[0]+his.slice(1).toLowerCase(),i<8?`RIVAL_${RIV[i]}_${his}`:`CHAMPION_${i===8?'FIRST':'REMATCH'}_${his}`])
 const vb=()=>rosters(srcTeam,srival,{leader:n=>'LEADER_'+n.toUpperCase().replace('. ','_'),gio:i=>i<3?'BOSS_GIOVANNI'+(i>1?'_2':''):'LEADER_GIOVANNI',e4:(n,r)=>'ELITE_FOUR_'+n.toUpperCase()+(r?'_2':'')})
-const pret={label:'pret/pokefirered, the decompiled game',url:'https://github.com/pret/pokefirered',note:'Encounters, items and teams. Splits come from walking the maps with the moves each badge allows, in the usual leader order.'}
+const pret={label:'pret/pokefirered, the decompiled game',url:'https://github.com/pret/pokefirered',note:'Encounters, items and teams. Splits come from walking the maps with the moves each badge allows, in the usual leader order. TM10 lies nowhere in the game; only a Pokémon with Pickup can find it.'}
 for(const[id,t,x]of[['firered','FireRed','LeafGreen'],['leafgreen','LeafGreen','FireRed']])build(id,t,'English release',{...G,encounters:G.encounters.filter(e=>!e.base_label.includes(x))},{rod:{old:'surge',good:'koga',super:'koga'},bosses:vb(),extra:vanilla(id),starter:starters(['bulbasaur','charmander','squirtle']),sources:[pret],mutate:g=>g})
 // ---- Fire Red Omega
 {const d=JSON.parse(fs.readFileSync(HOME+'/work/fro_wild.json')),rom=readBackup(SRC+'hzla_Dynamic-Calc-Decomps/backups/fro.js')
@@ -61,7 +70,7 @@ for(const[id,t,x]of[['firered','FireRed','LeafGreen'],['leafgreen','LeafGreen','
   ...['regirock','regice','registeel','latias','latios','kyogre','groudon','rayquaza','jirachi'].map((s,i)=>z('CHRONUM_TOWER','postgame',s,'Floor '+(i+1)))]
  build('fire-red-omega','Fire Red Omega','1.0.1',{fields:d.fields,encounters:enc},{rod:{old:'brock',good:'surge',super:'koga'},extraFeat:land,bosses,extra,starter:starters(['smoochum','elekid','magby']),splitsDuring:during.map((x,i)=>i===0?['old-rod']:i===2?['hm-cut','good-rod','bicycle']:i===4?['hm-surf','hm-strength','super-rod']:x),
   changes:{species:diffSpecies(rom.poks,3),moves:(m=>{if(m.curse?.type)delete m.curse.type;if(m.curse&&!Object.keys(m.curse).length)delete m.curse;return m})(diffMoves(rom.moves,3)),abilities:{}},
-  keepObjects:false,mutate:g=>{g.items=g.items.filter(i=>!/-rod$/.test(i.item)&&!(i.item==='tm05'&&i.area==='route-4')&&i.item!=='x')
+  keepObjects:false,mutate:g=>{g.items=g.items.filter(i=>!/-rod$/.test(i.item)&&!(i.item==='tm05'&&i.area==='route-4')&&!(i.item==='revive'&&i.area==='safari-zone'))
    // compared with the patch byte by byte: item balls, hidden items, gifts and marts that it changes, plus the new ones it adds
    const mvOf=n=>g.items.find(i=>i.item===n&&i.move)?.move;for(const i of g.items){i.confidence='verified';if(i.item==='tm15'&&i.area==='celadon-city'){i.item='tm48';i.move=mvOf('tm48')}}
    const N=(item,area,from,how='On the ground',requires=[],kind='item')=>g.items.push({item,kind,area,from,requires,how,confidence:'verified'}),CT=['hm-cut','badge-2']
@@ -71,4 +80,4 @@ for(const[id,t,x]of[['firered','FireRed','LeafGreen'],['leafgreen','LeafGreen','
    const LV={treecko:10,torchic:10,mudkip:10,cyndaquil:15,totodile:15,chikorita:15,squirtle:20,bulbasaur:20,charmander:20,porygon:30,lapras:40}
    for(const q of g.pools){const p=q.pool;if(p.confidence==='verified'||/When it opens|sanctuary/i.test(p.note??''))continue;if(['gift','trade','static'].includes(p.method)&&(p.from!=='postgame'||q.area==='MAPSEC_CERULEAN_CAVE'))p.confidence='verified';if(p.note)p.note=p.note.replace(/\.? ?Timing follows the maps, the author gives only the place/,'');if(!p.note)delete p.note;if(p.method==='gift')for(const m of p.mons)if(LV[m.species]&&m.min==null)m.min=m.max=LV[m.species]}
    return g},
-  sources:[{label:'Drayano: Fire Red Omega v1.0.1, patch and documents',url:'https://drive.google.com/drive/folders/0B-zmEVN0Mas6Q3lLbDJDaWNyaVU',note:'Wild tables read from the patch itself, so levels and rates are exact.'},{label:'hzla Dynamic Calc, data dumped from the ROM',url:'https://github.com/hzla/Dynamic-Calc-Decomps',note:'Teams, stats, abilities, learnsets and moves.'},{...pret,note:'Maps and original item places. Every item ball, hidden item, gift and shop was compared with the patch, and the ones it changes or adds are included.'}]})}
+  sources:[{label:'Drayano: Fire Red Omega v1.0.1, patch and documents',url:'https://drive.google.com/drive/folders/0B-zmEVN0Mas6Q3lLbDJDaWNyaVU',note:'Wild tables read from the patch itself, so levels and rates are exact.'},{label:'hzla Dynamic Calc, data dumped from the ROM',url:'https://github.com/hzla/Dynamic-Calc-Decomps',note:'Teams, stats, abilities, learnsets and moves.'},{...pret,note:'Maps and original item places. Every item ball, hidden item, gift and shop was compared with the patch, and the ones it changes or adds are included. TM10 and TM15 cannot be bought or found; TM10 only comes from the Pickup ability.'}]})}
