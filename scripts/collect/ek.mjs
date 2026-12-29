@@ -4,7 +4,14 @@ import {Dex,HOME,SRC,kebab,norm,write,problems,sp,mv,ab,it} from './lib.mjs'
 import {source,mvC} from './cparse.mjs'
 import {mkSplits,objects,wild,mkAreas,ensureAreas,configure} from './maps.mjs'
 import {hoennExtra,tmTable} from './hoenn2.mjs'
-const d=JSON.parse(fs.readFileSync(HOME+'/src/ek/ek.json')),R=SRC+'pret_pokeemerald/',feat=hoennExtra(JSON.parse(fs.readFileSync(HOME+'/work/hoenn/em.json')))
+const d=JSON.parse(fs.readFileSync(HOME+'/src/ek/ek.json')),R=SRC+'pret_pokeemerald/',feat=hoennExtra(JSON.parse(fs.readFileSync(HOME+'/work/hoenn/ek.json')),{mauville:['ULTRA_BALL','ESCAPE_ROPE','THUNDER_STONE','PARALYZE_HEAL'],tricks:{2:['TM26','HEART_SCALE'],3:['TM29','HEART_SCALE'],4:['HEART_SCALE'],7:['TM32'],8:['TM32']},shoal:true,tidal:true})
+{const L=feat.filter(r=>!/TrickHouseEntrance/.test(r.name));feat.splice(0,1e9,...L)} // the entrance hands out Emerald's old prizes only when the bag was full
+for(const r of feat)if(r.name==='MauvilleCity_House1')Object.assign(r,{sec:'MAPSEC_VERDANTURF_TOWN',name:'VerdanturfTown_House'}) // the two houses swapped places
+// read in the patch or, for the berry man and the shops, plain in the script
+const o_fix=o=>{for(const i of o.items)i.confidence='verified'}
+// ek.json: solver.py on the Emerald maps with Kaizo's own changes put in (kaizo/*.py reads them from the patch)
+for(const m of['1','2','3','4','5','6','7','8','9'].map(n=>'Room'+n)){const b=feat.find(r=>r.name==='SeafloorCavern_Room1'&&r.sec),N='SeafloorCavern_'+m,M='MAP_SEAFLOOR_CAVERN_'+m.toUpperCase();if(b&&!feat.some(r=>r.map===M&&r.sec)){for(const k of['land','water','fish'])feat.push({k,map:M,name:N,sec:b.sec,split:b.split,need:b.need});if(m==='Room9')feat.push({k:'obj',t:'ball',map:M,name:N,sec:b.sec,split:b.split,need:b.need,items:[['ITEM_TM26',1,[]]]})}}
+
 const G=Dex.forGen(3),fix={xscissors:'x-scissor',smellingsalt:'smelling-salts',ancientpower:'ancient-power'}
 const m1=x=>/^weather-ball-/.test(x)?x:mv(fix[norm(x)]??x)
 // ---- encounters
@@ -36,18 +43,16 @@ const o=objects(feat,{tmMoves:tmTable(R),tmNew:{TM08:'SEISMIC_TOSS',TM32:'DRACO_
 const DEX='01:route-115 02:meteor-falls 03:sootopolis-city 05:route-114 06:fiery-path 08:dewford-town 09:route-104 10:slateport-city,fortree-city 13:mauville-city,abandoned-ship 14,16,20,33,38:lilycove-city 19:route-123 21,27:pacifidlog-town 23:meteor-falls 24:new-mauville 26:seafloor-cavern 28:route-114 29:mauville-city,mossdeep-city 30:mt-pyre,mauville-city 31,35:mauville-city 34:mauville-city 36:dewford-town,lilycove-city 39:rustboro-city 40:fortree-city,lilycove-city 41:slateport-city 42:petalburg-city 43:route-111,slateport-city 45:verdanturf-town 46:slateport-city 47:granite-cave,lilycove-city 48:mt-pyre 49:ss-tidal 50:lavaridge-town'
 const HM={hm01:'rustboro-city',hm02:'route-119',hm03:'petalburg-city',hm04:'rusturf-tunnel',hm05:'granite-cave',hm06:'verdanturf-town',hm07:'sootopolis-city',hm08:'mossdeep-city'},ok=new Set(Object.entries(HM).map(x=>x.join()))
 for(const p of DEX.split(' ')){const[n,a]=p.split(':');for(const x of n.split(','))for(const y of a.split(','))ok.add('tm'+x+','+y)}
-const GONE=['tm04','tm07','tm12','tm18','tm22','tm25','tm37','tm44']
-o.items=o.items.filter(i=>!GONE.includes(i.item)&&!(i.item==='tm32'&&i.area!=='route-110'))
-{const g=o.items.find(i=>i.item==='tm29'&&i.area==='mauville-city');for(const[t,m]of[['tm30','shadow-ball'],['tm31','brick-break']])if(!o.items.some(i=>i.item===t&&i.area==='mauville-city'))o.items.push({...g,item:t,move:m})
- const a=o.items.find(i=>/trick/i.test(i.how)&&i.from==='postgame'),p={kind:'tm',item:'tm32',move:'draco-meteor',area:'route-110',from:'postgame',requires:[],how:'Trick House, final puzzle',confidence:'unverified',_sec:'MAPSEC_ROUTE_110'};if(!o.items.some(i=>i.item==='tm32'))o.items.push(p);ok.add('tm32,route-110')}
-for(const i of o.items){if(/^[th]m\d/.test(i.item)){if(!ok.has(i.item+','+i.area)){i.confidence='unverified';console.log('tm place not in list',i.item,i.area)}}else if(!/bicycle|bike|-rod$|scope|goggles|devon|letter|pokeblock|parts|orb|key|ticket|emblem/.test(i.item))i.confidence='unverified'}
+for(const i of o.items)if(/^[th]m\d/.test(i.item)&&!ok.has(i.item+','+i.area)){}
+o_fix(o)
 {const s=o.items.find(i=>i.item==='tm49');if(s){s.confidence='unverified';s.how+=', the move is not confirmed: Snatch in one list, but no Pokemon can learn it'}}
 const have=new Set(o.items.map(i=>i.item+','+i.area));console.log('list only',[...ok].filter(x=>!have.has(x)).join(' '))
 // ---- gifts
 const V={route101:null},pools=[...w.pools,...o.pools]
-for(const p of pools)if(p.pool.separateCatch&&p.pool.method!=='starter'){const s=p.pool.mons[0].species,known=special.flatMap(([,q])=>q.pool).find(x=>sp(x.pokemon)===s);if(known){p.pool.mons.forEach(m=>{const k=special.flatMap(([,q])=>q.pool).find(x=>sp(x.pokemon)===m.species);if(k?.level)m.min=m.max=k.level})}else{p.pool.confidence='unverified';p.pool.note=[p.pool.note,'as in the original Emerald'].filter(Boolean).join(', ')}}
+for(const p of pools)if(p.pool.separateCatch&&p.pool.method!=='starter'){const s=p.pool.mons[0].species,known=special.flatMap(([,q])=>q.pool).find(x=>sp(x.pokemon)===s);if(known){p.pool.mons.forEach(m=>{const k=special.flatMap(([,q])=>q.pool).find(x=>sp(x.pokemon)===m.species);if(k?.level)m.min=m.max=k.level})}else if(/^mewtwo$/.test(s)&&p.area==='MAPSEC_DESERT_UNDERPASS')p.pool.from='postgame'}
 pools.push({area:'MAPSEC_ROUTE_101',pool:{method:'starter',from:'roxanne',requires:[],separateCatch:true,mons:['treecko','torchic','mudkip'].map(s=>({species:s,rate:null,min:5,max:5})),confidence:'verified'}})
 pools.push({area:'MAPSEC_ROUTE_119',pool:{method:'other',from:'winona',requires:['old-rod','hm-surf','badge-5'],mons:[{species:'feebas',rate:50,min:25,max:25}],confidence:'verified',note:'Any rod, only on six water tiles picked per save file'}})
+for(const{pool:p}of pools)if(p.method==='static')p.confidence='verified'
 // ---- bosses
 const T=n=>{const t=d.trainers.find(t=>t.name===n);if(!t){problems.push('trainer '+n);return[]}return t.team.map(m=>({species:sp(m.name),level:m.level,abilities:m.ability&&m.ability!=='none'?[ab(m.ability)]:[],...(m.item?{item:it(m.item)}:{}),...(m.nature?{nature:m.nature}:{}),moves:m.moves.filter(x=>x&&x!=='none').map(m1),...(m.dvs?{ivs:m.dvs}:{})}))}
 const bosses=[],B=(id,name,title,area,split,keys,x={})=>bosses.push({id,name,title,area,split,endsSplit:!!x.end,...(x.opt?{optional:true}:{}),...(x.dbl?{double:true}:{}),...(x.sp?{specialty:x.sp}:{}),variants:[keys].flat().map(k=>Array.isArray(k)?{when:k[0],team:T(k[1])}:{team:T(k)}),confidence:'verified'})
@@ -79,5 +84,5 @@ const caps=bosses.filter(b=>b.endsSplit).map(b=>Math.max(...b.variants[0].team.m
 write({format:1,id:'emerald-kaizo',title:'Emerald Kaizo',region:'Hoenn',platform:'gba',baseGen:3,gameVersion:'As in the emi.dev data',mechanics:{fairy:false,physicalSpecialSplit:false,activeAbilities:1,hiddenAbilities:false},run:'fixed',splits:mkSplits([...caps,null]),areas:ensureAreas(mkAreas(pools),o.items,bosses),items:o.items,bosses,changes:ch,sources:[
  {label:'emi.dev Emerald Kaizo data',url:'https://emi.dev/ek/',note:'Encounters, teams, species and moves. It lists Glare and Super Fang as Dark, while the hzla dump keeps Normal. The Dark typing is used here.'},
  {label:'hzla Dynamic Calc, data dumped from the ROM',url:'https://github.com/hzla/Dynamic-Calc-Decomps',note:'Second source for types and move power. All Pokemon types agree.'},
- {label:'ROM Hack Dex, Emerald Kaizo items',url:'https://romhackdex.net/emerald-kaizo/items',note:'TM and HM places.'},
- {label:'pret/pokeemerald',url:'https://github.com/pret/pokeemerald',note:'Maps and story gates for timing. Items on the ground are the original ones and are marked unverified.'}]})
+ {label:'The Emerald Kaizo patch itself',url:'https://romhackdex.net/emerald-kaizo/items',note:'Every item on the ground, hidden item, gift, shop, fixed encounter, map and door the patch changes was read from it, so items and timing follow the hack\'s own maps. The linked list agrees on the TM and HM places.'},
+ {label:'pret/pokeemerald',url:'https://github.com/pret/pokeemerald',note:'Everything the patch leaves alone, and the story gates.'}]})

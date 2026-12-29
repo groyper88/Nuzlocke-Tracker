@@ -3,10 +3,10 @@ import fs from 'node:fs'
 import {HOME,SRC,kebab,write,problems,Dex} from './lib.mjs'
 import {source,spC,mvC,abC,itC,register,changesOf} from './cparse.mjs'
 import {IDS,mkSplits,objects,wild,mkAreas,ensureAreas} from './maps.mjs'
-import {hoennExtra} from './hoenn2.mjs'
+import {INCLEMENT,REDUX,hoennExtra} from './hoenn2.mjs'
 const ER=process.argv[2]==='elite',repo=ER?'Elite-Redux_eliteredux':'BuffelSaft_pokeemerald',R=SRC+repo+'/',S=source(R,{defs:ER?[]:['REBALANCED_VERSION']}),used=register(S)
 const cap=ER?[18,25,40,50,55,70,85,92,95]:[16,25,38,50,54,70,85,92,95]
-const feat=hoennExtra(JSON.parse(fs.readFileSync(HOME+'/work/hoenn/'+repo+'.json')))
+const feat=hoennExtra(JSON.parse(fs.readFileSync(HOME+'/work/hoenn/'+repo+'.json')),ER?REDUX:INCLEMENT)
 const items=fs.readFileSync(R+'include/constants/items.h','utf8'),tmMoves={};{const M=[...fs.readFileSync(R+'src/data/party_menu.h','utf8').match(/sTMHMMoves\[\]\s*=\s*\{([\s\S]*?)\}/)[1].matchAll(/MOVE_(\w+)/g)].map(m=>m[1]),T=[...new Set([...items.matchAll(/#define ITEM_((?:TM|HM)\d+)_/g)].map(m=>m[1]))];T.forEach((t,i)=>tmMoves[t]=M[i])}
 const w=wild(R,feat,{scaled:true,honeyFrom:ER?'roxanne':'brawly'});console.log('miss',w.miss.join(' ').slice(0,700))
 const o=objects(feat,{tmMoves})

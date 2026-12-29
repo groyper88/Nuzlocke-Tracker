@@ -199,7 +199,7 @@ def script(label,cond=(),depth=0,seen=None):
     seen.add(label);o=[];c=list(cond);pend=None
     for l in SCR[label]:
         l=l.split('@')[0].strip();last=False
-        m=re.search(r'\b(?:giveitem\w*|finditem|additem|givedecoration|obtaineditem)\s*\(?\s*(ITEM_\w+)(?:\s*,\s*(\d+))?',l)
+        m=re.search(r'\b(?:giveitem\w*|finditem|additem|givedecoration|obtaineditem)\s*\(?\s*(?:\w+_Text_\w+\s*,\s*)?(ITEM_\w+)(?:\s*,\s*(\d+))?',l)
         if m:o.append((m[1],int(m[2] or 1),c[:]))
         m=re.search(r'\b(givemon\w*|givecustommon|giveegg|setwildbattle\w*)\s*\(?\s*(SPECIES_\w+)(?:\s*,\s*(\d+))?',l)
         if m:o.append((re.sub('setwild.*','setwildbattle',re.sub('give(cust.*|mon.*)','givemon',m[1]))+':'+m[2],int(m[3] or 0),c[:]))
