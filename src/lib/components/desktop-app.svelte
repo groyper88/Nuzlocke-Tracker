@@ -22,14 +22,11 @@
       <strong>Track your Pokémon automatically.</strong>
       The free Windows app connects to DeSmuME and mGBA by itself and fills in your Pokémon's moves, stats, IVs and EVs while you play.
     </p>
-    {#if windows}
-      <a {href} download rel="external">Download for Windows</a>
-      <small>
-        64-bit, about 200 MB. Unpack the zip and open "Nuzlocke Tracker.exe". The app is not signed, so Windows may show a warning first: choose More info, then Run anyway.
-      </small>
-    {:else}
-      <small>It needs a Windows PC. Open this site there to download it.</small>
-    {/if}
+    <a {href} download rel="external">Download for Windows</a>
+    <small>
+      {#if !windows}It runs only on a Windows PC, so open this site there to download it.{/if}
+      64-bit, about 200 MB. Unpack the zip and open "Nuzlocke Tracker.exe". The app is not signed, so Windows may show a warning first: choose More info, then Run anyway.
+    </small>
   </aside>
 {/if}
 
