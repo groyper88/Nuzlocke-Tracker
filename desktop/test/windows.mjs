@@ -39,6 +39,7 @@ async function play(name, exe, args, kind, code) {
   for (let i = 0; !got && i < 60; i++) { await wait(500); try { got = JSON.parse(fs.readFileSync(file, 'utf8')) } catch {} }
   shot(name)
   p.kill(); await wait(1500)
+  if (kind === 'mgba') console.log('own script:', fs.existsSync(ownOut) && fs.readFileSync(ownOut, 'utf8'))
   if (!got && kind === 'mgba') console.log(fs.readFileSync(E.mgbaIni(exe, process.env.APPDATA), 'latin1').slice(0, 3000), 'exit code', p.exitCode)
   console.log(name, got ? `loaded the link by itself: ${JSON.stringify(got)}` : 'did NOT load the link')
   assert.equal(got?.code, code, name)
@@ -49,7 +50,14 @@ const failures = [], check = (f) => f().catch((e) => { console.error(e); failure
 
 // Test machines have no sound card or graphics card, and both emulators stop on a message about it
 fs.writeFileSync(path.join(path.dirname(desmume), 'desmume.ini'), '[Sound]\r\nSoundCore2=0\r\n')
-for (const exe of mgbas) fs.writeFileSync(E.mgbaIni(exe, process.env.APPDATA), '[General]\ndisplayDriver=0\n')
+for (const exe of mgbas) fs.writeFileSync(E.mgbaIni(exe, process.env.APPDATA), `[General]\ndisplayDriver=0\n\n[autorunSettings]\n0=${E.autorunEntry(path.join(work, 'own.lua'))}\n`)
+// A script of the player's own must keep running next to ours. It also tells apart "no script ran" and "the game stands still".
+const own = path.join(work, 'own.lua'), ownOut = path.join(work, 'own.txt')
+fs.writeFileSync(own, `local n = 0
+local function out(s) local f = io.open([[${ownOut}]], "a"); f:write(s .. "\\n"); f:close() end
+out("loaded " .. type(emu) .. " " .. type(callbacks) .. " " .. type(console))
+callbacks:add("start", function() out("start " .. type(emu)) end)
+callbacks:add("frame", function() n = n + 1; if n == 1 or n == 60 then out("frame " .. n .. " " .. type(emu)) end end)`)
 
 await check(async () => {
   const rom = path.join(roms, 'Test Game v1.0.nds')
