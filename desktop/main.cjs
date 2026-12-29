@@ -7,6 +7,8 @@ const path = require('node:path')
 const { pathToFileURL } = require('node:url')
 const E = require('./emulators.cjs')
 const { readTetherwalk } = require('./tetherwalk.cjs')
+const { readSaves } = require('./tether-saves.cjs')
+const { createShare } = require('./share.cjs')
 
 const SITE = 'https://groyper88.github.io/Nuzlocke-Tracker'
 const LOCAL = path.join(__dirname, 'site')
@@ -137,6 +139,13 @@ const fromSetup = (e) => setup && e.sender === setup.webContents
 const known = (exe) => { if (!list().some((x) => x.exe === exe)) throw new Error('Unknown emulator'); return exe }
 ipcMain.handle('link:read', (e) => (fromSite(e) ? E.current(home()) : null))
 ipcMain.handle('tetherwalk:read', (e, port) => (fromSite(e) ? readTetherwalk(port) : null))
+ipcMain.handle('tetherwalk:saves', (e, have) => (fromSite(e) ? readSaves(have) : []))
+let sharing
+const share = () => (sharing ??= createShare({
+  file: path.join(app.getPath('userData'), 'soul-share.json'),
+  ...(!app.isPackaged && process.env.TEST_ADDRESS ? { ok: (ip) => ip === process.env.TEST_ADDRESS } : {}) // tests on machines without a home network
+}))
+for (const call of ['create', 'join', 'open', 'send', 'state', 'stop']) ipcMain.handle('share:' + call, (e, run, arg) => (fromSite(e) ? share()[call](run, arg) : null))
 ipcMain.on('link:setup', (e) => { if (fromSite(e)) openSetup() })
 ipcMain.handle('setup:list', (e) => (fromSetup(e) ? list() : []))
 ipcMain.handle('setup:connect', (e, exe) => fromSetup(e) && connect(known(exe)))
