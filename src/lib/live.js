@@ -13,10 +13,10 @@ export const LINKABLE = Object.fromEntries([
   ...linkable('DeSmuME', true, 'bl2n bl2c wh2n wh2c black-2-version black-2-version-challenge white-2-version white-2-version-challenge blaze-black-2-volt-white-2-redux blaze-black-2-volt-white-2-redux-challenge blazevolt2_n blazevolt2_c'),
   ...linkable('DeSmuME', false, 'renegade-platinum renplat platinum pt diamond d pearl p hg heartgold ss soulsilver bl wh black-version white-version'),
   ...linkable('DeSmuME', false, 'blaze-black-volt-white blaze volt'),
-  ...linkable('mGBA', true, 'emerald em emerald-kaizo emkaizo firered fr run-and-bun emrunbun inclement-emerald incem emerald-seaglass gaia emerald-rogue elite-redux super-mariomon'),
+  ...linkable('mGBA', true, 'emerald em emerald-kaizo emkaizo firered fr run-and-bun emrunbun inclement-emerald incem emerald-seaglass gaia emerald-rogue elite-redux super-mariomon new-generations'),
   ...linkable('mGBA', true, 'unbound-difficult unbound-expert unbound-insane unbound-vanilla unbound unbound_exp'),
   ...linkable('mGBA', true, 'radical-red radical-red-hardcore radred radred_hard'),
-  ...linkable('mGBA', false, 'leafgreen lg fire-red-omega new-generations pokemon-glazed blazing-emerald ruby-version ruby sapphire-version saph'),
+  ...linkable('mGBA', false, 'leafgreen lg fire-red-omega pokemon-glazed blazing-emerald ruby-version ruby sapphire-version saph'),
   ...linkable('Azahar', false, 'x y or as omega-ruby alpha-sapphire x-version y-version sun moon usun umoon sun-version moon-version ultra-sun-version ultra-moon-version rising-ruby-sinking-sapphire rrss ssaph')
 ])
 /** Set by the optional desktop app (desktop/), which connects without the player picking a file. */

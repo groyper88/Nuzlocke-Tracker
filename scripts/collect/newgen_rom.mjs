@@ -67,7 +67,7 @@ const isNew=['dark-pulse','head-smash','roost','power-up-punch'],M=diffMoves(Obj
 const PH=new Set(['Normal','Fighting','Flying','Poison','Ground','Rock','Bug','Ghost','Steel'])
 for(const[k,m]of Object.entries(M)){const b=D.moves.get(k);if((m.type||m.power)&&(m.power??b.basePower)>0){const cat=PH.has(m.type??b.type)?'Physical':'Special';if(cat!==b.category)m.category=cat}}
 for(const n of[...Object.keys(own),...isNew]){const m=own[n]??Object.entries(plain).find(([k])=>mvi(k)===n)[1],old=C.moves[n]??{};M[n]={name:NEWMV[n]??Dex.moves.get(n).name,type:m.type,category:m.basePower?PH.has(m.type)?'Physical':'Special':'Status',power:m.basePower,accuracy:m.acc||null,pp:m.pp,desc:old.desc??Dex.moves.get(n).shortDesc??''}}
-for(const[k,x]of Object.entries(desc))if((D.moves.get(k).exists||M[k])&&!M[k]?.desc)(M[k]??={}).desc=x
+for(const[k,x]of Object.entries(desc))if((D.moves.get(k).exists&&D.moves.get(k).gen<=3||M[k])&&!M[k]?.desc)(M[k]??={}).desc=x
 for(const[k,m]of Object.entries(C.moves)){const a=JSON.stringify(m),b=JSON.stringify(M[k]);if(a!==b&&process.argv[2])console.log('move',k,a.slice(0,140),'->',(b??'-').slice(0,140))}
 C.moves=M
 const have=new Set(Object.keys(N.moves).map(n=>mvi(n)));C.removedMoves=[...new Set([...C.removedMoves,...[...D.moves.all()].filter(m=>m.exists&&m.gen<=3&&!/^Hidden Power .|^Struggle$/.test(m.name)&&!m.isNonstandard).map(m=>kebab(m.name)).filter(k=>!have.has(k))])]

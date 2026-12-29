@@ -230,6 +230,7 @@ SPL=[s['id'] for s in PLAN]
 def feats(seen,ab):
     f={}
     tiles={(m,x,y) for m,x,y,e in seen}
+    for m in {t[0] for t in tiles}:f[('map',m)]=1
     for m,x,y in tiles:
         M=MAPS[m];b=M['beh'][y*M['w']+x]
         if M['land'][y*M['w']+x]:f[('land',m)]=1
@@ -271,6 +272,7 @@ for i,s in enumerate(PLAN):
         if k not in done:done[k]=(s['id'],[a for a in sorted(ab) if k not in RES[(i,a)]])
 out=[]
 for k,(s,n) in done.items():
+    if k[0]=='map':continue
     M=MAPS[k[1]]['j'];r=dict(k=k[0],map=k[1],name=M['name'],sec=M['region_map_section'],split=s,need=n)
     if k[0]=='obj':
         o=objs(k[1])[k[2]];it=script(o.get('script','') or '');t='ball' if 'ITEM_BALL' in str(o['graphics_id']) else 'npc'
@@ -287,9 +289,9 @@ for m in MAPS:
     for lab in re.findall(r'^(\w+)::?',rd(p),re.M):
         for l in SCR.get(lab,[]):
             for i,n,c in ([] if not re.search('give|find|setwild|additem',l) else script_line(l)):
-                if i not in used:lost.append(dict(k='lost',map=m,name=d,script=lab,items=[(i,n,c)],split=next((r['split'] for r in out if r['map']==m),None),need=[]));used.add(i)
+                if i not in used:lost.append(dict(k='lost',map=m,name=d,script=lab,items=[(i,n,c)],split=done.get(('map',m),(None,))[0],need=[]));used.add(i)
 json.dump(out+lost,open(OUT,'w'))
 never=[]
 for m in MAPS:
     if not any(k[1]==m for k in done):never.append(MAPS[m]['j']['name'])
-print('short',SHORT);print('enc',len(ENC),'surf',len(SURF),'tilesets',len(TA),'missing',[k for k,v in TA.items() if not v][:9]);print('never:',[n for n in never if not re.search('House|Center|Mart|Gym|Contest|Frontier|Secret|Trainer|Battle|Union|Record|Prototype|Unused|Inside|Hall',n)][:60]);print(len(out),'features;',len(never),'maps never reached')
+print('short',SHORT);print('enc',len(ENC),'surf',len(SURF),'tilesets',len(TA),'missing',[k for k,v in TA.items() if not v][:9]);print('never:',[n for n in never if not re.search('House|Center|Mart|Gym|Contest|Frontier|Secret|Trainer|Battle|Union|Record|Prototype|Unused|Inside|Hall',n)][:200]);print(len(out),'features;',len(never),'maps never reached')
