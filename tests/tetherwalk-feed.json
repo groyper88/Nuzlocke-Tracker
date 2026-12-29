@@ -1,0 +1,153 @@
+{
+ "art": [],
+ "challenge": {
+  "permadeath": true,
+  "soul_link": true
+ },
+ "deaths": {
+  "me": 0,
+  "partner": 1,
+  "total": 1
+ },
+ "graveyard": [
+  {
+   "area": "Route 102",
+   "gender": "male",
+   "held_item": 0,
+   "level": 4,
+   "name": "Zigzagoon",
+   "nick": "Ziggy",
+   "pid": 88,
+   "side": "partner",
+   "species": 288
+  }
+ ],
+ "guide": {},
+ "icons": [],
+ "labels": {},
+ "lang": "en",
+ "links": [
+  {
+   "area": "Route 101",
+   "me": {
+    "fallen": false,
+    "level": 5,
+    "name": "Treecko",
+    "species": 277
+   },
+   "partner": {
+    "fallen": false,
+    "level": 5,
+    "name": "Torchic",
+    "species": 280
+   }
+  },
+  {
+   "area": "Route 102",
+   "me": {
+    "fallen": false,
+    "level": 4,
+    "name": "Ralts",
+    "species": 392
+   },
+   "partner": {
+    "fallen": true,
+    "level": 4,
+    "name": "Zigzagoon",
+    "species": 288
+   }
+  },
+  {
+   "area": "Route 104",
+   "me": {
+    "fallen": false,
+    "level": 4,
+    "name": "Poochyena",
+    "species": 286
+   },
+   "partner": {}
+  }
+ ],
+ "live": true,
+ "me": {
+  "area": "Route 101",
+  "badge_mask": 15,
+  "badges": 4,
+  "deaths": 0,
+  "label": "You",
+  "minutes": 314,
+  "party": [
+   {
+    "egg": false,
+    "gender": "male",
+    "held_item": 0,
+    "hp": 50,
+    "item_name": "",
+    "level": 20,
+    "max": 55,
+    "name": "Treecko",
+    "nature": "Adamant",
+    "nature_id": 3,
+    "nick": "Leafy",
+    "pid": 123456,
+    "shiny": false,
+    "species": 277,
+    "status": [],
+    "type_ids": [],
+    "types": []
+   },
+   {
+    "egg": false,
+    "gender": "female",
+    "held_item": 0,
+    "hp": 30,
+    "item_name": "",
+    "level": 15,
+    "max": 30,
+    "name": "Ralts",
+    "nature": "Adamant",
+    "nature_id": 3,
+    "nick": "RALTS",
+    "pid": 4000000000,
+    "shiny": false,
+    "species": 392,
+    "status": [],
+    "type_ids": [],
+    "types": []
+   }
+  ]
+ },
+ "partner": {
+  "area": "Route 102",
+  "badge_mask": 15,
+  "badges": 4,
+  "deaths": 1,
+  "label": "Partner",
+  "minutes": 310,
+  "party": [
+   {
+    "egg": false,
+    "gender": "male",
+    "held_item": 0,
+    "hp": 10,
+    "item_name": "",
+    "level": 21,
+    "max": 60,
+    "name": "Torchic",
+    "nature": "",
+    "nature_id": 1,
+    "nick": "Blaze",
+    "pid": 77,
+    "shiny": false,
+    "species": 280,
+    "status": [],
+    "type_ids": [],
+    "types": []
+   }
+  ]
+ },
+ "pixel": {},
+ "room": "",
+ "tints": {},
+ "v": 1
+}

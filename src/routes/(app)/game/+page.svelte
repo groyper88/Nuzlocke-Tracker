@@ -7,8 +7,9 @@
   import { Loader, Tabs } from '$lib/components/core'
 
   import { GameRoute, GymGuide, RunGuide, Search } from '$lib/components/Game'
-  import { LinkButton, LinkPanel } from '$lib/components/Live'
+  import { LinkButton, LinkPanel, SoulLink, SoulPanel } from '$lib/components/Live'
   import { Settings } from '$lib/components/Settings'
+  import { canSoul, soul } from '$lib/soul'
 
   import Icon from '@iconify/svelte/dist/OfflineIcon.svelte'
   import { Arrow, Hide } from '$icons'
@@ -39,7 +40,9 @@
     { label: 'Routes', val: 'route' },
     { label: 'Bosses', val: 'bosses' },
     { label: 'Upcoming', val: 'upcoming' },
-    { label: generated ? 'This run' : 'Before each split', val: 'guide' }
+    { label: generated ? 'This run' : 'Before each split', val: 'guide' },
+    // Only for runs played in Tetherwalk
+    ...(canSoul(gameKey) || gameData?.__soul ? [{ label: 'Soul link', val: 'soul' }] : [])
   ]
 
   let routeFilter = 'all'
@@ -211,12 +214,16 @@
           </div>
         </div>
 
-        <LinkPanel game={gameKey} />
+        {#if canSoul(gameKey)}<SoulPanel game={gameKey} data={gameData} />{/if}
+        <!-- A game that runs in Tetherwalk is not in mGBA, so there is nothing to wait for -->
+        {#if $soul.state !== 'live'}<LinkPanel game={gameKey} />{/if}
 
         {#if filter === 'guide' && generated}
           <RunGuide {search} game={gameKey} data={gameData} store={gameStore} />
         {:else if filter === 'guide'}
           <GymGuide {route} {search} game={gameKey} data={gameData} />
+        {:else if filter === 'soul'}
+          <SoulLink {search} game={gameKey} data={gameData} />
         {/if}
 
         <GameRoute
@@ -224,7 +231,7 @@
           {search}
           filters={{ main: filter, boss: bossFilter, route: routeFilter }}
           bind:this={routeEl}
-          className="-mt-8 sm:mt-0 {filter === 'guide' ? '!hidden' : ''}"
+          className="-mt-8 sm:mt-0 {['guide', 'soul'].includes(filter) ? '!hidden' : ''}"
           game={{ data: gameData, store: gameStore, key: gameKey }}
           progress={latestnav(route, gameData).id}
         />
