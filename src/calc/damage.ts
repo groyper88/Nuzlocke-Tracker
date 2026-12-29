@@ -98,9 +98,11 @@ export const categoryByType = (t: string) => (['Fire', 'Water', 'Grass', 'Electr
 function toPokemon(g: CalcGame, gen: any, m: CalcMon, ability: string | undefined, who: string, notes: Set<string>): Pokemon {
   const id = norm(m.species), sp = g.dex.species[id]
   if (!sp) throw new Error(`${m.species} is not in ${g.id}`)
-  if (!m.ivs) notes.add(`${who}: IVs unknown, assumed 31`)
-  if (!m.evs) notes.add(`${who}: EVs unknown, assumed 0`)
-  if (!m.nature) notes.add(`${who}: nature unknown, assumed neutral`)
+  const read = !m.ivs && m.stats // the game shows its stats but not what they are made of
+  if (read) notes.add(`${who}: IVs, EVs and nature unknown, uses the stats read from the game`)
+  if (!m.ivs && !read) notes.add(`${who}: IVs unknown, assumed 31`)
+  if (!m.evs && !read) notes.add(`${who}: EVs unknown, assumed 0`)
+  if (!m.nature && !read) notes.add(`${who}: nature unknown, assumed neutral`)
   // Its own species record, so types and base stats are exactly this game's and never blended with the original's.
   const record = { ...gen.species.get(id), types: m.types?.length ? m.types : sp.types, baseStats: sp.stats }
   const own = { ...gen, species: { get: () => record } }
@@ -109,12 +111,19 @@ function toPokemon(g: CalcGame, gen: any, m: CalcMon, ability: string | undefine
     abilityOn: m.abilityOn, item: itemName(gen, m.item) as any, ivs: { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31, ...m.ivs },
     evs: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0, ...m.evs }, boosts: pick(m.boosts), status: (m.status || '') as any
   })
+  if (read) keepStats(p, m.stats!)
   if (m.hp !== undefined) p.originalCurHP = Math.min(m.hp, p.rawStats.hp)
   if (m.stats) {
     const off = (Object.keys(m.stats) as (keyof Stats)[]).filter((k) => m.stats![k] !== p.rawStats[k])
     if (off.length) notes.add(`${who}: ${off.join(', ')} in the game does not match this game's stat data`)
   }
   return p
+}
+/** The calculator copies a Pokemon before using it, which would work its stats out again */
+function keepStats(p: Pokemon, stats: Stats) {
+  Object.assign(p.rawStats, stats)
+  const clone = p.clone.bind(p)
+  p.clone = () => { const c = clone(); keepStats(c, stats); return c }
 }
 const pick = (b?: CalcMon['boosts']) => ({ atk: b?.atk ?? 0, def: b?.def ?? 0, spa: b?.spa ?? 0, spd: b?.spd ?? 0, spe: b?.spe ?? 0 })
 const itemName = (gen: any, id?: string | null) => (id ? gen.items.get(norm(id))?.name ?? Generations.get(9).items.get(norm(id) as any)?.name ?? id : undefined)
