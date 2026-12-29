@@ -52,3 +52,5 @@ const fmt=g=>'{\n'+Object.entries(g).map(([k,v])=>one(k)+': '+(Array.isArray(v)&
 export const write=(g,extra=[])=>{fs.mkdirSync('/home/user/nuzlocke-tracker/data/games',{recursive:true});fs.writeFileSync(`/home/user/nuzlocke-tracker/data/games/${g.id}.json`,fmt(g)+'\n')
   console.log(g.id,'areas',g.areas.length,'pools',g.areas.reduce((a,x)=>a+x.pools.length,0),'unverified',g.areas.flatMap(a=>a.pools).filter(p=>p.confidence!=='verified').length,'items',g.items.length,'unv',g.items.filter(i=>i.confidence!=='verified').length,'bosses',g.bosses.length,'sp',Object.keys(g.changes.species).length,'mv',Object.keys(g.changes.moves).length)
   console.log('problems',[...new Set(problems)].slice(0,40))}
+/** Item slug, using the modern spelling when the item is known (DeepSeaTooth -> deep-sea-tooth). */
+export const it=name=>{const i=Dex.items.get(norm(name));return i.exists?kebab(i.name):kebab(name)}
