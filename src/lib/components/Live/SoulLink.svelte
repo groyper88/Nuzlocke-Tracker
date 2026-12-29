@@ -4,8 +4,10 @@
   export let search = ''
 
   import { PIcon } from '$c/core'
-  import { canSoul, needsUpdate, readPort, savePort, soul } from '$lib/soul'
-  import { pairState } from '$utils/soul'
+  import { canShare, canSoul, needsUpdate, readPort, savePort, soul } from '$lib/soul'
+  import { activeGame, getGameStore, patch } from '$lib/store'
+  import { pairState, undoDeath } from '$utils/soul'
+  import SoulShare from './SoulShare.svelte'
   import { capitalise, regionise } from '$utils/string'
   export let game
 
@@ -18,6 +20,7 @@
   $: pairs = (info?.pairs || []).filter((p) => !term || [p.area, p.me?.name, p.partner?.name, data[p.key]?.nickname].some((s) => s?.toLowerCase().includes(term)))
   const LABEL = { alive: 'Alive', lost: 'Lost', down: 'Fainted', waiting: 'Not paired yet' }
   const pretty = (alias, name) => name || (alias ? regionise(capitalise(alias)) : '')
+  const undo = (key) => getGameStore($activeGame).update(patch(undoDeath(data, key)))
   const hp = (m) => (m.max ? Math.round((100 * m.hp) / m.max) : 0)
 </script>
 
@@ -64,12 +67,14 @@
       {/each}
     </div>
 
+    {#if canShare()}<SoulShare />{/if}
+
     <h2>Linked by area</h2>
     <ul class="pairs">
       {#each pairs as p (p.area)}
         {@const state = pairState(p, data, info.rules)}
         <li class="pair {state}" data-area={p.area}>
-          <span class="where">{p.area}<small>{LABEL[state]}</small></span>
+          <span class="where">{p.area}<small>{LABEL[state]}{#if p.key && data.__soul.buried?.[p.key] && data[p.key]?.status === 5}, <button class="underline" on:click={() => undo(p.key)}>undo</button>{/if}</small></span>
           {#each [[p.me, data[p.key]], [p.partner, null]] as [m, mine]}
             <span class="half">
               {#if m}

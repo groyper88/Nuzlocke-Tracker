@@ -24,9 +24,10 @@ const side = (s, find) => ({ label: s.label, area: s.area, badges: s.badges, par
 /**
  * feed: a live answer of /api/state. save: the run. rows: the game's locations. find: a feed Pokémon > its dex entry.
  * Returns what to patch into the run: __soul, and the player's own encounters in areas that are still empty.
- * What the player wrote is kept, and nobody is marked dead here.
+ * What the player wrote is kept, except that a fallen half takes the player's own Pokémon of that pair with it (see undoDeath).
+ * own: the player's Pokémon from the save file (gen3-save.js), for what the feed leaves out.
  */
-export const applyFeed = ({ feed, save, rows, find }) => {
+export const applyFeed = ({ feed, save, rows, find, own = [] }) => {
   const old = save.__soul || {}
   const byPlace = new Map(rows.map((r) => [norm(r.name), r.name]))
   const starters = new Set((rows.find((r) => r.name === 'Starter')?.encounters || []).map((e) => find({ name: e })?.evoline).filter((l) => l !== undefined))
@@ -50,16 +51,38 @@ export const applyFeed = ({ feed, save, rows, find }) => {
     // The pairs carry no nickname, so the party member is only taken when it can be no other
     const twins = party.filter((m) => find(m)?.alias === mine.alias)
     const linked = feed.links.filter((l) => find(l.me)?.alias === mine.alias)
-    const m = twins.length === 1 && linked.length === 1 && (entry?.personality === undefined || entry.personality === twins[0].pid) ? twins[0] : null
+    // The save file does say where each one was met
+    const family = own.filter((o) => find({ name: o.species })?.evoline === mine.evoline)
+    const met = family.find((o) => o.pid === entry?.personality) || family.find((o) => norm(o.metLocation || '') === norm(link.area) && o.metLevel === link.me.level)
+    const m = (met && party.find((x) => x.pid === met.pid)) || (!met && twins.length === 1 && linked.length === 1 && (entry?.personality === undefined || entry.personality === twins[0].pid) ? twins[0] : null)
+    const known = met || (m && family.find((o) => o.pid === m.pid))
+    const nick = m?.nick || known?.nickname, nature = m?.nature || known?.nature, level = m?.level || known?.level || entry?.level
+    const slots = mine.abilities?.[0] || []
     const next = {
       ...entry, id: entry?.id ?? rows.find((r) => r.name === key).id, pokemon: mine.alias, location: entry?.location || key,
       status: entry?.pokemon && entry.status ? entry.status : CAPTURED,
-      ...(m ? { level: m.level, personality: m.pid, ...(m.nick && norm(m.nick) !== norm(m.name) ? { nickname: m.nick } : {}), ...(m.nature ? { nature: m.nature.toLowerCase() } : {}) } : {})
+      ...(m || known ? { personality: (m || known).pid } : {}), ...(level ? { level } : {}), ...(nature ? { nature: nature.toLowerCase() } : {}),
+      ...(nick && ![norm(mine.name), norm(mine.alias), norm(known?.species)].includes(norm(nick)) ? { nickname: nick } : {}),
+      ...(known ? { ivs: known.ivs, evs: known.evs, moves: known.moves, item: known.item, ...(slots.length ? { ability: slots[known.abilitySlot] || slots[0] } : {}) } : {})
     }
     if (JSON.stringify(next) !== JSON.stringify(entry)) changes[key] = next
   }
 
+  // One falls, the other goes with it. What the player took back stays back until that pair is well again.
+  const buried = { ...old.buried }, kept = []
+  for (const p of pairs.values()) {
+    const entry = changes[p.key] || save[p.key], fell = p.me?.fallen ? 'me' : p.partner?.fallen ? 'partner' : null
+    if (!fell || !p.me || !entry?.pokemon) continue
+    if (old.kept?.includes(p.area)) { kept.push(p.area); continue }
+    if (entry.status === DEAD || find({ name: entry.pokemon })?.evoline !== find({ name: p.me.pokemon || p.me.name })?.evoline) continue
+    const team = changes.__team || save.__team || []
+    buried[p.key] = { area: p.area, status: entry.status, fell, team: team.includes(p.key), seen: false }
+    changes[p.key] = { ...entry, status: DEAD }
+    if (team.includes(p.key)) changes.__team = team.filter((k) => k !== p.key)
+  }
+
   const soul = {
+    ...old, buried, kept,
     ids: [...new Set([...(old.ids || []), ...ownIds(feed)])],
     rules: !!(feed.challenge?.soul_link || feed.challenge?.permadeath),
     me: side(feed.me, find),
@@ -81,6 +104,62 @@ export const pairState = (pair, save, rules) => {
   return pair.me && pair.partner ? 'alive' : 'waiting'
 }
 
-/** Pairs where someone fell but the player's own Pokémon is not marked dead yet */
-export const toBury = (save) =>
-  (save.__soul?.pairs || []).filter((p) => p.key && p.me && (p.me.fallen || p.partner?.fallen) && save[p.key]?.pokemon && save[p.key].status !== DEAD)
+/** Takes back a death the tracker marked by itself. Returns what to patch into the run. */
+export const undoDeath = (save, key) => {
+  const { [key]: b, ...buried } = save.__soul?.buried || {}
+  if (!b) return {}
+  return {
+    [key]: { ...save[key], status: b.status || CAPTURED },
+    ...(b.team && (save.__team || []).length < 6 ? { __team: [...(save.__team || []), key] } : {}),
+    __soul: { ...save.__soul, buried, kept: [...(save.__soul.kept || []), b.area] }
+  }
+}
+/** The player has read the notes about deaths; undoing stays possible in the tab. */
+export const noteDeaths = (save) =>
+  ({ __soul: { ...save.__soul, buried: Object.fromEntries(Object.entries(save.__soul?.buried || {}).map(([k, b]) => [k, { ...b, seen: true }])) } })
+/** Deaths the tracker marked, as long as they still stand */
+export const deaths = (save) =>
+  Object.entries(save.__soul?.buried || {}).filter(([k]) => save[k]?.pokemon && save[k].status === DEAD)
+    .map(([key, b]) => ({ key, ...b, pair: (save.__soul.pairs || []).find((p) => p.key === key) }))
+
+// What the two trackers tell each other ------------------------------------
+const STATS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe']
+const text = (v, max = 40) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f]/g, '').slice(0, max) : '')
+const int = (v, max) => (Number.isInteger(v) && v >= 0 && v <= max ? v : null)
+const spread = (o, max) => {
+  const e = STATS.map((s) => [s, int(o?.[s], max)]).filter(([, v]) => v !== null)
+  return e.length ? Object.fromEntries(e) : null
+}
+const card = (p, area, team) => ({
+  area: text(area), pokemon: text(p.pokemon), nickname: text(p.nickname), nature: text(p.nature, 12), ability: text(p.ability), item: text(p.item),
+  level: int(p.level, 100), ivs: spread(p.ivs, 31), evs: spread(p.evs, 255), moves: (Array.isArray(p.moves) ? p.moves : []).slice(0, 4).map((m) => text(m)).filter(Boolean),
+  shiny: p.status === 6 || p.shiny === true, dead: p.status === DEAD || p.dead === true, team: !!team
+})
+/** The player's own Pokémon, as the partner gets them. Nothing else of the run is sent. */
+export const toShare = (save) => {
+  const names = Object.fromEntries((save.__custom || []).map((c) => [c.id, c.name]))
+  return JSON.stringify(Object.entries(save).filter(([k, p]) => !k.startsWith('__') && p?.pokemon && ![0, 4, 7, undefined].includes(p.status))
+    .slice(0, 300).map(([k, p]) => card(p, names[k] || p.location || k, save.__team?.includes(k))))
+}
+/** Comes from another computer: only known fields of the right kind and size get through, and only Pokémon this game knows. */
+export const fromShare = (json, find) => {
+  let list
+  try { list = JSON.parse(json) } catch { return null }
+  if (!Array.isArray(list)) return null
+  return list.slice(0, 300).map((p) => p && typeof p === 'object' && card(p, p.area, p.team === true)).filter((p) => p && p.pokemon)
+    .map((p) => ({ ...p, pokemon: find({ name: p.pokemon })?.alias })).filter((p) => p.pokemon)
+}
+/** The partner's Pokémon for the Box: what their tracker sent, or else what Tetherwalk's feed says. */
+export const partnerBox = (soul) => {
+  if (soul?.box?.length) return soul.box
+  const pairs = (soul?.pairs || []).filter((p) => p.partner?.pokemon), party = soul?.partner?.party || []
+  const only = (list, alias) => (list.filter((x) => x.pokemon === alias).length === 1 ? list.find((x) => x.pokemon === alias) : null)
+  const seen = new Set()
+  const met = pairs.map(({ area, partner }) => {
+    const m = pairs.filter((p) => p.partner.pokemon === partner.pokemon).length === 1 ? only(party, partner.pokemon) : null
+    if (m) seen.add(m)
+    return { area, pokemon: partner.pokemon, nickname: m?.nickname || '', nature: m?.nature || '', level: m?.level || null, item: m?.item || '', shiny: !!m?.shiny, dead: !!partner.fallen, team: !!m, moves: [] }
+  })
+  const rest = party.filter((m) => m.pokemon && !seen.has(m) && !met.some((x) => x.pokemon === m.pokemon))
+  return met.concat(rest.map((m) => ({ area: '', pokemon: m.pokemon, nickname: m.nickname, nature: m.nature, level: m.level, item: m.item, shiny: m.shiny, dead: false, team: true, moves: [] })))
+}
