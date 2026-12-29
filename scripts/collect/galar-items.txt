@@ -1,0 +1,225 @@
+@Wedgehurst|milo
+Rare Candy; On the ground
+TM40; From Hop at the station, after the battle on Route 2
+@Route 2|milo
+TM57; By Professor Magnolia's lab
+Fishing Rod; From the fisher by the lake
+Choice Band, PP Max, Psychic Seed, Water Stone, Prism Scale, Rare Candy; Far side of the lake; +water
+TM69; Far side of the lake; +water
+@Rolling Fields|milo
+TM84
+@Watchtower Ruins|milo
+White Herb; Hidden
+@Giant's Seat|milo
+TM81
+Leftovers; Hidden
+@North Lake Miloch|milo
+Thunder Stone
+@Axew's Eye|piers
+TM95; On the island in the lake; +water
+@Motostoke|milo
+TM02; Lower tier
+TM17, TM18, TM19, TM25, TM41, TM76, TM94; Pokémon Center; mart
+Black Glasses; Lower tier
+Silk Scarf; Upper tier
+Miracle Seed; From Leon, if you chose Grookey
+Charcoal; From Leon, if you chose Scorbunny
+Mystic Water; From Leon, if you chose Sobble
+Throat Spray; For finding the lost Minccino
+TM38; From Kabu, after beating him; $G4
+@Route 3|milo
+TM37
+TM54; Reached through Galar Mine
+@Galar Mine|milo
+TM26
+Heavy-Duty Boots, Hard Stone
+@Route 4|milo
+TM07
+Cleanse Tag, Silver Powder, Sharp Beak, Rare Candy
+@Turffield|milo
+TM97; Path around the stadium
+Leaf Stone; Hidden, near the hilltop
+Everstone; Hidden, south-east of the stadium
+Expert Belt; Read the Grass, Water and Fire standing stones in that order, after talking to the girl on the hilltop
+TM10; From Milo, after beating him; nessa
+TM11; Cut-off piece of land in the north-east; +water
+@Route 5|nessa
+TM31
+Shed Shell, Absorb Bulb
+Rotom Bike; For beating the Team Yell members on the bridge
+@Hulbury|nessa
+TM82; By the lighthouse
+Shell Bell, Magnet
+Sea Incense, Lax Incense, Full Incense, Luck Incense, Odd Incense, Pure Incense, Rock Incense, Rose Incense, Wave Incense; Incense merchant, one kind each day; mart
+TM36; From Nessa, after beating Nessa; kabu
+TM79; From a person in town, after beating Nessa; kabu
+Lucky Egg; After becoming Champion; postgame
+@Galar Mine No. 2|kabu
+TM49
+TM53; Across the water; +water
+Grip Claw, Soft Sand
+@Motostoke Outskirts|kabu
+Amulet Coin, PP Up
+@Motostoke Riverbank|$G4
+TM39
+Fire Stone
+@Bridge Field|$G4
+TM14, TM80; Reward of the Rotom Rally; +bike
+TM75; Needs the Rotom Bike; +bike
+Water Stone
+@Dusty Bowl|$G4
+TM73; Across the water; +water
+Moon Stone, Sun Stone, Razor Claw
+@Giant's Cap|$G4
+Dawn Stone
+@Lake of Outrage|$G4
+TM65; Across the water; +water
+Focus Sash, Assault Vest; Across the water; +water
+Fire Stone, Water Stone, Thunder Stone, Leaf Stone, Ice Stone, Sun Stone, Moon Stone, Shiny Stone, Dusk Stone, Dawn Stone; By the stone circle across the water, new ones each day; +water
+@Hammerlocke|$G4
+TM29; In the vault
+TM00, TM01, TM46, TM66, TM67, TM68, TM88, TM89, TM90, TM91; Eastern Pokémon Center; mart
+TM13, TM23, TM32, TM33, TM34, TM35, TM50, TM55; Western Pokémon Center; mart
+Wise Glasses, Muscle Band, Strawberry Sweet, Rare Candy
+Soothe Bell; From a woman in town, for a friendly Pokémon
+Focus Sash; From Black Belt Brian
+Heat Rock, Damp Rock, Icy Rock, Smooth Rock, Utility Umbrella; From a person in town, one a day
+Reaper Cloth; From a person in town
+Tart Apple; From a person in town; =sw
+Sweet Apple; From a person in town; =sh
+Rare Candy, PP Up, Protein, Iron, Calcium, Zinc, Carbos, HP Up, Power Weight, Power Bracer, Power Belt, Power Lens, Power Band, Power Anklet; BP shop in the Pokémon Center; mart
+TM99; From Raihan, after beating him; league
+@Route 6|$G4
+TM15; At the camp
+TM30
+Light Clay, Rare Bone, Rare Candy
+Fossilized Dino; From the digging duo's area; =sw
+Fossilized Fish; From the digging duo's area; =sh
+@Stow-on-Side|$G4
+TM06; From a person in town
+TM74
+Rocky Helmet, Dusk Stone, Metal Coat, Rare Bone
+Cracked Pot; For the Sinistea that lives in town
+Fossilized Bird; From a person in town; =sw
+Fossilized Drake; From a person in town; =sh
+TM42; From Bea, after beating Bea; opal; =sw
+TM77; From Allister, after beating Allister; opal; =sh
+@Glimwood Tangle|opal
+TM24, TM56
+Bright Powder, Big Root, Luminous Moss
+@Ballonlea|opal
+TM21
+TM77; From a person in town; =sw
+TM42; From a person in town; =sh
+TM78; From the artist, while you wear the Fire uniform jacket
+TM87; From Opal, after beating Opal; $G6
+Choice Scarf; For delivering the Old Letter from Hammerlocke
+Eviolite; From a person in town
+@Route 7|$G6
+TM58
+Safety Goggles, PP Up
+@Route 8|$G6
+TM43, TM96
+Shiny Stone, King's Rock, Terrain Extender, Pixie Plate
+@Circhester|$G6
+TM16, TM47; Hotel Ionia, from guests in the east building
+TM51; By the Hero's Bath
+TM27; From the man in the southernmost house; =sw
+TM48; From the man in the southernmost house; =sh
+Snowball; Hidden, by the Hero's Bath
+Wide Lens; Hotel Ionia, for solving the case of the stolen Berries
+Catching Charm; Hotel Ionia, from the game director
+TM48; From Gordie, after beating him; piers; =sw
+TM27; From Melony, after beating Melony; piers; =sh
+Oval Charm; Hotel Ionia, for beating Morimoto after the Champion; postgame
+Shiny Charm; Hotel Ionia, from the game director for a full Pokédex; postgame
+@Route 9|piers
+TM22; Circhester Bay, at the camp; +water
+TM45; Circhester Bay, for beating the swimmers; +water
+TM64; +water
+Zoom Lens, Protector, Never-Melt Ice, Black Belt, Ice Stone, PP Up, Rare Candy, Normal Gem; Circhester Bay; +water
+Scope Lens; Outer Spikemuth; +water
+@Spikemuth|piers
+TM85; From Piers, after beating him; raihan
+Choice Specs; ?
+@Route 10|league
+TM98
+Power Herb, PP Up
+@Wyndon|league
+TM93; Outside Rose Tower
+TM03, TM04, TM05, TM08, TM09, TM12, TM60, TM61, TM62, TM63; Pokémon Center by the stadium; mart
+Protein, Iron, Calcium, Zinc, Carbos, HP Up; Pokémon Center by the stadium; mart
+PP Up, Rare Candy, Electric Seed, Cell Battery; Outside Rose Tower
+Air Balloon, Grassy Seed, Black Sludge, Rare Candy
+Rotom Catalog; From a person in town
+@Slumbering Weald|postgame
+TM86
+Life Orb, Mental Herb, Misty Seed, Smoke Ball
+@Battle Tower|postgame
+TM20, TM28, TM44, TM52, TM59, TM70, TM71, TM72, TM83, TM92; Battle Tower, for BP; mart
+Ability Capsule; Battle Tower, for BP; mart
+@Fields of Honor|postgame
+Sun Stone, Expert Belt, HP Up, TR64; Isle of Armor, needs the Expansion Pass
+@Soothing Wetlands|postgame
+Protein, TR77, Damp Rock, TR26, Black Sludge, TR45; Isle of Armor, needs the Expansion Pass
+@Forest of Focus|postgame
+Miracle Seed, Shed Shell, TR78, Leaf Stone; Isle of Armor, needs the Expansion Pass
+@Challenge Beach|postgame
+Zinc, Cell Battery, Mystic Water, TR98, TR80; Isle of Armor, needs the Expansion Pass
+@Brawlers' Cave|postgame
+Moon Stone, Iron, TR31, Rare Bone; Isle of Armor, needs the Expansion Pass
+@Challenge Road|postgame
+Metal Coat, Muscle Band, TR95, Black Glasses; Isle of Armor, needs the Expansion Pass
+@Courageous Cavern|postgame
+TR37, Icy Rock; Isle of Armor, needs the Expansion Pass
+@Loop Lagoon|postgame
+Rare Candy, Heat Rock, TR25, Sea Incense; Isle of Armor, needs the Expansion Pass
+@Training Lowlands|postgame
+Rare Candy, Carbos, Up-Grade, TR49; Isle of Armor, needs the Expansion Pass
+@Warm-Up Tunnel|postgame
+Thick Club, TR76; Isle of Armor, needs the Expansion Pass
+@Potbottom Desert|postgame
+Wishing Piece, TR87, Rocky Helmet, Flame Orb, Smooth Rock, TR21, Protector, Fire Stone; Isle of Armor, needs the Expansion Pass
+@Workout Sea|postgame
+Calcium, Dubious Disc, Rare Candy, TR43, Destiny Knot; Isle of Armor, needs the Expansion Pass
+@Stepping-Stone Sea|postgame
+Wishing Piece, Toxic Orb, TR89; Isle of Armor, needs the Expansion Pass
+@Insular Sea|postgame
+TR62; Isle of Armor, needs the Expansion Pass
+@Honeycalm Sea|postgame
+Dragon Scale, TR19; Isle of Armor, needs the Expansion Pass
+@Honeycalm Island|postgame
+TR96; Isle of Armor, needs the Expansion Pass
+@Slippery Slope|postgame
+Snowball, Exp. Candy M, Odd Incense, TR44; Crown Tundra, needs the Expansion Pass
+@Freezington|postgame
+Wishing Piece, Utility Umbrella, TR17, TR73, Charcoal, Bottle Cap, Blunder Policy; Crown Tundra, needs the Expansion Pass
+@Frostpoint Field|postgame
+Exp. Candy M, Wise Glasses, Focus Sash; Crown Tundra, needs the Expansion Pass
+@Giant's Bed|postgame
+HP Up, Rare Candy, TR70, TR75, Cracked Pot, Room Service, Razor Claw, Electirizer, TR30, Life Orb, Assault Vest; Crown Tundra, needs the Expansion Pass
+@Old Cemetery|postgame
+Rare Candy, TR33, Soothe Bell; Crown Tundra, needs the Expansion Pass
+@Snowslide Slope|postgame
+Exp. Candy L, Rare Candy, Exp. Candy S, Exp. Candy M, PP Up, Wishing Piece, TR53, Eject Pack, Throat Spray, TR05, Dusk Stone, TR83; Crown Tundra, needs the Expansion Pass
+@Tunnel to the Top|postgame
+Normal Gem, Dragon Fang, Moon Stone, TR15, Magmarizer, Rare Candy, PP Up, Safety Goggles, Heavy-Duty Boots; Crown Tundra, needs the Expansion Pass
+@Path to the Peak|postgame
+Ice Stone; Crown Tundra, needs the Expansion Pass
+@Crown Shrine|postgame
+Bottle Cap, TR11, King's Rock; Crown Tundra, needs the Expansion Pass
+@Giant's Foot|postgame
+Rare Bone, Binding Band, Iron Ball, TR58, Poison Barb; Crown Tundra, needs the Expansion Pass
+@Roaring-Sea Caves|postgame
+Everstone, TR10, TR92, Rare Candy, TR18; Crown Tundra, needs the Expansion Pass
+@Frigid Sea|postgame
+Wishing Piece, TR03, Shell Bell; Crown Tundra, needs the Expansion Pass
+@Three-Point Pass|postgame
+TR24, TR09; Crown Tundra, needs the Expansion Pass
+@Ballimere Lake|postgame
+Wishing Piece, Prism Scale, Dawn Stone, TR20, Metronome, Chipped Pot, TR65, PP Up, Rare Candy, Bottle Cap; Crown Tundra, needs the Expansion Pass
+@Dyna Tree Hill|postgame
+TR66; Crown Tundra, needs the Expansion Pass
+@Lakeside Cave|postgame
+Rare Bone, Everstone, Shiny Stone; Crown Tundra, needs the Expansion Pass
+//TR TR03=Hydro Pump|TR05=Ice Beam|TR09=Thunder|TR10=Earthquake|TR11=Psychic|TR15=Fire Blast|TR17=Amnesia|TR18=Leech Life|TR19=Tri Attack|TR20=Substitute|TR21=Reversal|TR24=Outrage|TR25=Psyshock|TR26=Endure|TR30=Encore|TR31=Iron Tail|TR33=Shadow Ball|TR37=Taunt|TR43=Overheat|TR44=Cosmic Power|TR45=Muddy Water|TR49=Calm Mind|TR53=Close Combat|TR58=Dark Pulse|TR62=Dragon Pulse|TR64=Focus Blast|TR65=Energy Ball|TR66=Brave Bird|TR70=Flash Cannon|TR73=Gunk Shot|TR75=Stone Edge|TR76=Stealth Rock|TR77=Grass Knot|TR78=Sludge Wave|TR80=Electro Ball|TR83=Ally Switch|TR87=Drill Run|TR89=Hurricane|TR92=Dazzling Gleam|TR95=Throat Chop|TR96=Pollen Puff|TR98=Liquidation
