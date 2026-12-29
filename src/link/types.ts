@@ -47,6 +47,8 @@ export interface Battle {
   foe: ActiveMon[]
   foeParty: LinkedMon[]
   sides: { player: SideState; foe: SideState }
+  /** True when the link cannot read weather and side effects in this game. Let the player set them. */
+  manualField?: boolean
 }
 export interface LinkData {
   seq: number
@@ -57,7 +59,7 @@ export interface LinkData {
   battle: Battle | null
   /** Move data from the game itself. In DS games it is only in memory during a battle. */
   gameMoves: Record<string, GameMove> | null
-  /** Emerald only: DS games do not keep this table in memory. */
+  /** Game Boy Advance games only: DS games do not keep this table in memory. */
   gameSpecies: Record<string, GameSpecies> | null
 }
 export type LinkProblem = 'no-game' | 'unsupported-game' | 'unreadable'
