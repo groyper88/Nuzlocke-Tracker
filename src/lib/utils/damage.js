@@ -1,3 +1,4 @@
+import { variantIndex } from '../../calc/variants.js'
 import { Expanded as Games } from '$lib/data/games.js'
 import { locid } from '$utils/pokemon'
 
@@ -50,8 +51,7 @@ export const preciseCalc = async (key, bossId, starter, box, boss, estimate) => 
   const fight = calc?.game.bosses.find((b) => b.id === bossId)
   if (!fight) return estimate
 
-  const types = { fire: 'Fire', water: 'Water', grass: 'Grass' }
-  const variant = fight.variants.find((v) => !v.when || calc.game.dex.species[norm(v.when)].types[0] === types[starter]) || fight.variants[0]
+  const variant = fight.variants[variantIndex(calc.game, fight, starter)]
   const cap = Math.max(...boss.map((m) => +m.original.level))
   const out = { ...estimate }
 

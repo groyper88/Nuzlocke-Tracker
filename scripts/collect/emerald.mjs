@@ -2,7 +2,8 @@ import fs from 'node:fs'
 import {Dex,HOME,SRC,kebab,norm,write,problems} from './lib.mjs'
 import {source,spC,mvC,abC,itC} from './cparse.mjs'
 import {mkSplits,objects,wild,mkAreas,ensureAreas} from './maps.mjs'
-const R=SRC+'pret_pokeemerald/',S=source(R),feat=JSON.parse(fs.readFileSync(HOME+'/work/hoenn/em.json'))
+import {hoennExtra} from './hoenn2.mjs'
+const R=SRC+'pret_pokeemerald/',S=source(R),feat=hoennExtra(JSON.parse(fs.readFileSync(HOME+'/work/hoenn/em.json')))
 const tmMoves={};{const h=fs.readFileSync(R+'include/constants/tms_hms.h','utf8');const g=n=>[...(h.match(new RegExp('#define '+n+'\\(F\\)([\\s\\S]*?)\\n\\s*\\n'))?.[1]??'').matchAll(/F\((\w+)\)/g)].map(m=>m[1]);g('FOREACH_TM').forEach((m,i)=>tmMoves['TM'+String(i+1).padStart(2,'0')]=m);g('FOREACH_HM').forEach((m,i)=>tmMoves['HM'+String(i+1).padStart(2,'0')]=m)}
 const o=objects(feat,{tmMoves}),w=wild(R,feat);console.log('not placed',w.miss.length,w.miss.filter(x=>!/FRONTIER|PIKE|PYRAMID/.test(x)).join(' ').slice(0,900))
 const D3=Dex.forGen(3)

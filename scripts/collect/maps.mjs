@@ -22,12 +22,12 @@ export const part=(name,sec)=>{const n=norm(secName(sec)),q=name.split('_');let 
 /** story gates that map reading cannot see: [map, item or '', first split, note] */
 export let GATES=[[/DevonCorp_2F/,/givemon/,'norman'],[/DevonCorp_3F/,/./,'wattson'],[/PetalburgCity_Gym/,/./,'winona'],[/(Brendans|Mays)House_1F/,/./,'winona'],[/^RustboroCity$/,/BALL/,'brawly'],[/^Route116$/,/REPEAT_BALL|AGGRONITE/,'brawly'],[/^MauvilleCity$/,/BASEMENT_KEY|THUNDERBOLT/,'winona'],[/SlateportCity_Harbor/,/./,'juan'],[/DesertUnderpass/,/FOSSIL/,'postgame'],[/ProfessorBirchsLab/,/./,'postgame'],[/^SootopolisCity$/,/WATERFALL/,'league'],[/WandasHouse/,/./,'flannery'],[/^Route119$/,/HM.*FLY/,'winona'],[/WallysHouse/,/./,'winona'],[/StevensHouse/,/DIVE/,'juan'],[/StevensHouse/,/BELDUM/,'postgame'],[/LavaridgeTown$/,/GOGGLES/,'norman'],[/RusturfTunnel/,/STRENGTH/,'flannery'],[/SkyPillar_Top/,/./,'postgame'],[/SSTidal/,/./,'postgame'],[/^Route110$/,/ITEMFINDER/,'wattson'],[/ScottsHouse|BattleFrontier/,/./,'postgame'],[/SpaceCenter_1F/,/SUN_STONE/,'juan'],[/^LilycoveCity$/,/ALTARIANITE/,'winona']]
 let TRICK=[null,'brawly','flannery','norman','winona','tateliza','juan','league','postgame']
-const DROP=/^(EON_TICKET|MYSTIC_TICKET|AURORA_TICKET|OLD_SEA_MAP|DEVON_GOODS|LETTER|METEORITE|POKE_VIAL|.*_MAIL|SODA_POP|FRESH_WATER|LEMONADE|LAVA_COOKIE|MOOMOO_MILK|SHOAL_S\w+|ROOM_\d_KEY|MAGMA_EMBLEM|DEVON_SCOPE|HARBOR_MAIL|(RED|BLUE|GREEN|YELLOW|PINK)_(SHARD|SCARF)|POTION|(SUPER|HYPER|MAX)_POTION|FULL_(HEAL|RESTORE)|ANTIDOTE|PARALYZE_HEAL|BURN_HEAL|ICE_HEAL|AWAKENING|REVIVE|MAX_REVIVE|(SUPER_|MAX_)?REPEL|ESCAPE_ROPE|(MAX_)?(ETHER|ELIXIR)|\w+_BALL|X_\w+|GUARD_SPEC|DIRE_HIT|HEART_SCALE|STARDUST|STAR_PIECE|PEARL|BIG_PEARL|NUGGET|TINY_MUSHROOM|BIG_MUSHROOM|ENERGY_\w+|HEAL_POWDER|REVIVAL_HERB|HONEY|\w+_FLUTE|ENIGMA_BERRY|SOOT_SACK|CONTEST_PASS)$/
+const DROP=/^(EON_TICKET|MYSTIC_TICKET|AURORA_TICKET|OLD_SEA_MAP|DEVON_GOODS|LETTER|METEORITE|POKE_VIAL|.*_MAIL|SODA_POP|FRESH_WATER|LEMONADE|LAVA_COOKIE|MOOMOO_MILK|SHOAL_S\w+|ROOM_\d_KEY|MAGMA_EMBLEM|DEVON_SCOPE|HARBOR_MAIL|(RED|BLUE|GREEN|YELLOW|PINK)_(SHARD|SCARF)|POTION|(SUPER|HYPER|MAX)_POTION|FULL_(HEAL|RESTORE)|ANTIDOTE|PARALYZE_HEAL|BURN_HEAL|ICE_HEAL|AWAKENING|REVIVE|MAX_REVIVE|(SUPER_|MAX_)?REPEL|ESCAPE_ROPE|(MAX_)?(ETHER|ELIXIR)|(?!IRON|SMOKE|LIGHT|AIR)\w+_BALL|X_\w+|GUARD_SPEC|DIRE_HIT|HEART_SCALE|STARDUST|STAR_PIECE|PEARL|BIG_PEARL|NUGGET|TINY_MUSHROOM|BIG_MUSHROOM|ENERGY_\w+|HEAL_POWDER|REVIVAL_HERB|HONEY|(?!POKE|AZURE|EON)\w+_FLUTE|ENIGMA_BERRY|SOOT_SACK|CONTEST_PASS)$/
 const MARTKEEP=/^(TM|HM)|STONE$|ORB$|BAND$|LENS$|SPECS|SCARF|HERB$|VEST|SASH|ITE(_[XY])?$|BELT|GEM$|PLATE$|MINT|CAPSULE|PATCH|CAP$|INCENSE|CANDY|SCALE$|COAT$|EVIOLITE|HELMET|BOOTS|ROCK$|CLAY$|SEED$|FEATHER|DISK|DISC|UP_GRADE|TOOTH|PROTECTOR|ELECTIRIZER|MAGMARIZER|CLOTH|KINGS_ROCK|CLAW$|FANG$/
 export const kindOf=c=>/^TM/.test(c)?'tm':/^HM/.test(c)?'hm':/BERRY$/.test(c)?'berry':/(ROD|BIKE|KEY|TICKET|CASE|PAIL|GOGGLES|ITEMFINDER|SCANNER|SCOPE|JAR|CHARM|EMBLEM|GOODS)$/.test(c)?'key':'item'
 export function gate(r,item,conds){ // -> {from,sure}
   let from=r.split,sure=true,note,none=!from;if(none)from='roxanne'
-  if(/_Gym/.test(r.name)&&/^ITEM_/.test(item))from=nxt(IDS[GYMS.findIndex(x=>r.name.startsWith(x))]??from)
+  if(/_Gym/.test(r.name)&&/^(ITEM_|givemon)/.test(item))from=nxt(IDS[GYMS.findIndex(x=>r.name.startsWith(x))]??from)
   let hit=false;for(const[m,i,s]of GATES)if(m.test(r.name)&&i.test(item)){from=late(from,s);hit=true}
   for(const c of conds??[]){let m
     if(m=c.match(/^\+FLAG_BADGE0(\d)_GET/))from=late(from,IDS[+m[1]])
@@ -40,7 +40,7 @@ export function gate(r,item,conds){ // -> {from,sure}
   if(none&&!hit&&!/_Gym/.test(r.name))from='postgame'
   return{from,sure,note}}
 /** items and gift/static pools from the checker output */
-export function objects(feat,{tmMoves={},hidden=true,mart=true,dropItem=()=>false}={}){
+export function objects(feat,{tmMoves={},tmNew={},hidden=true,mart=true,dropItem=()=>false}={}){
   const items=[],pools=[],seen=new Set()
   for(const r of feat){
     if(/SecretBase|BattleFrontier_|UnionRoom|Prototype|TrainerHill|TrickHouseEnd|BirthIsland|FarawayIsland|NavelRock/.test(r.name)&&!/OutsideWest|OutsideEast|ScottsHouse|BattleFrontier_Mart/.test(r.name))continue
@@ -52,26 +52,30 @@ export function objects(feat,{tmMoves={},hidden=true,mart=true,dropItem=()=>fals
       if(/^(givemon|giveegg|setwildbattle):/.test(i)){const[k,s]=i.split(':');if(/SPECIES_(NONE|EGG)$/.test(s))continue;const key=k+s+area;if(seen.has(key))continue;seen.add(key)
         const m=/DevonCorp|CinnabarIsland_PokemonLab/.test(r.name)?'fossil':/ProfessorOaksLab/.test(r.name)?'starter':/GameCorner/.test(r.name)?'game-corner':k==='giveegg'?'egg':k==='givemon'?'gift':'static'
         pools.push({area:sec,pool:{method:m,from:g.from,requires:reqs(r.need??[]),separateCatch:true,mons:[{species:spC(s),rate:null,min:n||null,max:n||null}],confidence:g.sure?'verified':'unverified',...(pt||g.note?{note:[g.note,pt].filter(Boolean).join(', ')}:{})}});continue}
-      const b=i.replace('ITEM_','');if(b==='NONE'||DROP.test(b)||dropItem(b)||isMart&&!MARTKEEP.test(b))continue
+      const b=i.replace('ITEM_','');if(b==='NONE'||DROP.test(b)&&!/^[TH]M/.test(b)||dropItem(b)||isMart&&!MARTKEEP.test(b))continue
       if(r.k==='hid'&&!hidden)continue
       const tm=b.match(/^(TM|HM)(\d*)_?(.*)$/),kind=isMart?'mart':kindOf(b);let id=itC(i),move
-      if(tm){const e=tm[2]?{id:(tm[1]+tm[2]).toLowerCase(),move:tm[3]||tmMoves[tm[1]+tm[2]]}:Object.entries(tmMoves).filter(([k,v])=>k.startsWith(tm[1])&&v===tm[3]).map(([k,v])=>({id:k.toLowerCase(),move:v}))[0];if(!e){problems.push('tm '+b);continue}id=e.id;move=mvC(e.move)}
+      if(tm){const e=tm[2]?{id:(tm[1]+tm[2]).toLowerCase(),move:tm[3]||tmMoves[tm[1]+tm[2]]}:Object.entries(tmMoves).filter(([k,v])=>k.startsWith(tm[1])&&v===tm[3]).map(([k,v])=>({id:k.toLowerCase(),move:tmNew[k]??v}))[0];if(!e){problems.push('tm '+b);continue}id=e.id;move=mvC(e.move)}
       const key=[id,area,isMart].join();if(seen.has(key)){const o=items.find(x=>x.item===id&&x.area===area&&(x.kind==='mart')===isMart);if(o){if(IDS.indexOf(g.from)<IDS.indexOf(o.from)){o.from=g.from;o.requires=reqs(r.need??[])}if(!isMart&&r.k!=='obj')o.qty=(o.qty??1)+n;continue}}seen.add(key)
       const how=[isMart?'Shop':r.k==='hid'?'Hidden':r.t==='ball'?'On the ground':/_Gym/.test(r.name)?'Gym leader':/GameCorner/.test(r.name)?'Game Corner prize':'Given by a person',pt,g.note,...need(r.need??[]).map(x=>'needs the '+x)].filter(Boolean).join(', ')
       items.push({item:id,kind,...(tm?{move}:{}),area,from:g.from,requires:reqs(r.need??[]),...(n>1?{qty:n}:{}),how,confidence:g.sure?'verified':'unverified',_sec:sec})}}
   return{items,pools}}
 const FIELD=[['land_mons','land','walk'],['water_mons','water','surf'],['rock_smash_mons','smash','rock-smash']]
 /** wild pools from a wild_encounters.json, placed with the checker output */
-export function wild(R,feat,{rod={old:'brawly',good:'winona',super:'tateliza'},capAt}={}){
+export function wild(R,feat,{scaled=false,honeyFrom='brawly',rod={old:'brawly',good:'winona',super:'tateliza'},capAt}={}){
   const j=typeof R==='string'?JSON.parse(fs.readFileSync(R+'src/data/wild_encounters.json','utf8')):null,G=j?j.wild_encounter_groups.find(g=>g.for_maps):R,rate=Object.fromEntries(G.fields.map(f=>[f.type,f])),out=[],miss=[],seenMap=new Set()
   const at=(m,k)=>feat.find(r=>r.map===m&&r.k===k),info=m=>feat.find(r=>r.map===m&&r.sec)
-  const agg=(mons,rates)=>{const o={};mons.forEach((x,i)=>{if(!rates[i]||x.species==='SPECIES_NONE')return;const s=spC(x.species),e=o[s]??={species:s,rate:0,min:x.min_level,max:x.max_level};e.rate+=rates[i];e.min=Math.min(e.min,x.min_level);e.max=Math.max(e.max,x.max_level)});return Object.values(o)}
+  const agg=(mons,rates)=>{if(mons[0]?.chance!==undefined){const o={};for(const x of mons){const s=G.name(x.species.slice(8)),e=o[s]??={species:s,rate:0,min:x.min_level,max:x.max_level};e.rate+=x.chance;e.min=Math.min(e.min,x.min_level);e.max=Math.max(e.max,x.max_level)}return Object.values(o)}const o={};mons.forEach((x,i)=>{if(!rates[i]||x.species==='SPECIES_NONE')return;const s=spC(x.species),e=o[s]??={species:s,rate:0,min:x.min_level,max:x.max_level};e.rate+=rates[i];e.min=Math.min(e.min,x.min_level);e.max=Math.max(e.max,x.max_level)});return Object.values(o)}
   for(const e of G.encounters){if(seenMap.has(e.map))continue;seenMap.add(e.map);const inf=info(e.map)
     const add=(method,from,need,mons,note)=>mons.length&&out.push({area:inf.sec,pool:{method,from,requires:need,mons,confidence:'verified',...([part(inf.name,inf.sec),note].filter(Boolean).length?{note:[part(inf.name,inf.sec),note].filter(Boolean).join(', ')}:{})}})
     if(!inf){miss.push(e.map);continue}
-    for(const[f,k,method]of FIELD){if(!e[f]||!e[f].encounter_rate&&f!=='land_mons')continue;const a=at(e.map,k);if(!a){miss.push(e.map+':'+k);continue}add(method,a.split,reqs(a.need),agg(e[f].mons,rate[f].encounter_rates),need(a.need).map(x=>'needs the '+x).join(', '))}
+    for(const[f,k,method]of FIELD){if(!e[f]||!e[f].encounter_rate&&f!=='land_mons')continue;const a=at(e.map,k);if(!a){miss.push(e.map+':'+k);continue}add(method,a.split,reqs(a.need),agg(e[f].mons,rate[f]?.encounter_rates),need(a.need).map(x=>'needs the '+x).join(', '))}
+    if(e.honey_mons){const a=at(e.map,'land');if(a)add('honey',late(a.split,honeyFrom),['honey',...reqs(a.need)],agg(e.honey_mons.mons,rate.honey_mons.encounter_rates),'use Honey in the grass')}
+    if(e.hidden_mons){const a=at(e.map,'land')??at(e.map,'water');if(a)add('other',a.split,reqs(a.need),agg(e.hidden_mons.mons,rate.hidden_mons.encounter_rates),'hidden, found with the DexNav')}
+    if(e.rods){const a=at(e.map,'fish');if(!a)miss.push(e.map+':fish');else for(const g in e.rods)add(g+'-rod',late(a.split,rod[g]),[g+'-rod',...reqs(a.need)],agg(e.rods[g]))}
     if(e.fishing_mons){const a=at(e.map,'fish'),r=rate.fishing_mons;if(!a){miss.push(e.map+':fish');continue}
       for(const g of['old','good','super']){const ix=(r.groups?.[g+'_rod'])??{old:[0,1],good:[2,3,4],super:[5,6,7,8,9]}[g],from=late(a.split,rod[g]);add(g+'-rod',from,[g+'-rod',...reqs(a.need)],agg(ix.map(i=>e.fishing_mons.mons[i]),ix.map(i=>r.encounter_rates[i])))}}}
+  if(scaled)for(const x of out)for(const m of x.pool.mons)m.min=m.max=null
   return{pools:out,miss}}
 /** areas from pools, merging identical pools of several floors */
 export function mkAreas(P){const A=new Map();for(const{area:s,pool:p}of P){const n=secName(s),id=slug(n);if(!A.has(id))A.set(id,{id,name:n,pools:[]});const L=A.get(id).pools,k=x=>JSON.stringify([x.method,x.from,x.requires,x.mons]);const o=L.find(x=>k(x)===k(p));if(o){if(p.note&&o.note&&!o.note.split(', ').includes(p.note))o.note+=', '+p.note;continue}L.push(p)}

@@ -3,6 +3,7 @@ import { test } from 'node:test'
 import { calculate, Generations, Pokemon, Move } from '@smogon/calc'
 import { resolve } from '../scripts/build-data.mjs'
 import { damage, compareWithGame } from '../src/calc/damage.ts'
+import { openVariants, variantIndex } from '../src/calc/variants.js'
 import fx from './fixture.mjs'
 const game = async (over) => { const g = structuredClone(fx); Object.assign(g, { baseGen: 4, id: 'test' }, over?.top); g.mechanics = { ...g.mechanics, fairy: false, physicalSpecialSplit: true, typeChart: undefined, ...over?.mechanics }; g.changes = { species: {}, moves: {}, abilities: {}, ...over?.changes }; return resolve(g) }
 const mon = (species, o = {}) => ({ species, level: 50, nature: 'Hardy', abilities: ['pressure'], ivs: {}, evs: {}, ...o })
@@ -61,4 +62,11 @@ test('Platinum Kaizo rules: plates 1.5x, fixed Eruption, Wring Out doubles, thre
 })
 test('several abilities at once: the strongest one counts and it says so', async () => {
   const r = damage(await game(), mon('scizor', { abilities: ['pressure', 'technician'] }), mon('mew'), 'bullet-punch'); assert.equal(r.max, damage(await game(), mon('scizor', { abilities: ['technician'] }), mon('mew'), 'bullet-punch').max); assert.match(r.notes.join(), /Several abilities/)
+})
+
+test('the boss team follows the starter, and random teams are offered', () => {
+  const game = { dex: { species: { chimchar: { types: ['Fire'] } } } }
+  const byStarter = { variants: [{ when: 'x', starter: 'water' }, { when: 'chimchar' }] }, random = { variants: [{ when: 'Random team 1 of 2' }, { when: 'Random team 2 of 2' }] }
+  assert.deepEqual([variantIndex(game, byStarter, 'fire'), variantIndex(game, byStarter, 'water'), variantIndex(game, random, 'fire')], [1, 0, 0])
+  assert.deepEqual([openVariants(game, byStarter).length, openVariants(game, random).length], [0, 2])
 })

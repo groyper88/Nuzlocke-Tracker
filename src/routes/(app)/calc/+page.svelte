@@ -5,54 +5,56 @@
   import DamageList from '$lib/components/Live/DamageList.svelte'
   import { getGameStore, read, readdata, readBox, readStarter } from '$lib/store'
   import { fromBoss, fromSave, levelMoves, loadCalc } from '$utils/damage'
+  import { openVariants, variantIndex } from '../../../calc/variants.js'
   import { locid } from '$utils/pokemon'
   import { capitalise, regionise } from '$utils/string'
 
-  const { getAllPkmn, getLeague } = getContext('game')
+  const { getAllPkmn } = getContext('game')
 
-  let calc, box = [], league = {}, sprites = {}, loading = true
+  let calc, box = [], sprites = {}, loading = true
   let bossId, weather = '', crit = false
   let mine, foe
   let myMoves = [], foeMoves = []
   let myKey, foeIndex = 0
+  let starter, variant = 0
 
   onMount(async () => {
     const [data, key, id] = readdata()
     if (!id) return (window.location = '/')
     calc = await loadCalc(key)
     if (!calc) return (loading = false)
-    league = await getLeague(key, readStarter(data))
+    starter = readStarter(data)
     sprites = Object.fromEntries((await getAllPkmn()).map((p) => [p.alias.replace(/[^a-z0-9]/g, ''), p.sprite]))
 
     // Start at the next fight that ends a split
     const beaten = (data.__teams || []).map((t) => t.id)
     bossId = (calc.game.bosses.find((b) => b.endsSplit && !beaten.includes(b.id)) || calc.game.bosses[0]).id
     getGameStore(id).subscribe(read((d) => (box = readBox(d))))
-    pickFoe(0)
+    pickBoss()
     if (box.length) pickMine(box[0])
     loading = false
   })
 
-  const teamOf = (id) => {
-    // The league file already holds the team for this player's starter
-    const fight = calc.game.bosses.find((b) => b.id === id)
-    const names = (league[id]?.pokemon || []).map((p) => p.name.replace(/[^a-z0-9]/g, '')).join()
-    return (fight.variants.find((v) => v.team.map((m) => m.species.replace(/[^a-z0-9]/g, '')).join() === names) || fight.variants[0]).team
+  const teamOf = (id, v) => calc.game.bosses.find((b) => b.id === id).variants[v].team
+  const pickBoss = () => {
+    variant = variantIndex(calc.game, calc.game.bosses.find((b) => b.id === bossId), starter)
+    pickFoe(0)
   }
-  $: team = calc && bossId ? teamOf(bossId) : []
+  $: team = calc && bossId ? teamOf(bossId, variant) : []
   $: fight = calc?.game.bosses.find((b) => b.id === bossId)
+  $: teams = fight ? openVariants(calc.game, fight) : []
   $: cap = Math.max(1, ...team.map((m) => m.level))
 
   const pickFoe = (i) => {
     foeIndex = i
-    const m = teamOf(bossId)[i]
+    const m = teamOf(bossId, variant)[i]
     const f = fromBoss(m)
-    foe = { ...f, ivs: { ...f.ivs }, evs: { ...f.evs }, key: bossId + i, sprite: sprites[f.species] }
+    foe = { ...f, ivs: { ...f.ivs }, evs: { ...f.evs }, key: bossId + variant + i, sprite: sprites[f.species] }
     foeMoves = [...m.moves]
   }
   const pickMine = (p) => {
     myKey = locid(p)
-    const m = fromSave(p, Math.max(1, ...teamOf(bossId).map((m) => m.level)))
+    const m = fromSave(p, Math.max(1, ...teamOf(bossId, variant).map((m) => m.level)))
     mine = { ...m, ivs: { ...m.ivs }, evs: { ...m.evs }, key: myKey, sprite: p.pokemon }
     myMoves = p.moves?.length ? [...p.moves] : levelMoves(calc.game, p.pokemon, m.level)
   }
@@ -76,10 +78,18 @@
     <div class="flex flex-wrap items-center gap-4 text-sm">
       <label>
         Fight
-        <select bind:value={bossId} on:change={() => pickFoe(0)}>
+        <select bind:value={bossId} on:change={pickBoss}>
           {#each calc.game.bosses as b}<option value={b.id}>{b.name}, {b.title}</option>{/each}
         </select>
       </label>
+      {#if teams.length > 1}
+        <label>
+          Team
+          <select name="team" bind:value={variant} on:change={() => pickFoe(0)}>
+            {#each teams as t}<option value={t.i}>{t.name}</option>{/each}
+          </select>
+        </label>
+      {/if}
       <label>
         Weather
         <select bind:value={weather}>

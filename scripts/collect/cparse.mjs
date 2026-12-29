@@ -39,5 +39,44 @@ export function source(R,{defs=[],textNames=true}={}){
   const mon=b=>{const g=k=>F(b,k),mv=b.match(/\.moves\s*=\s*\{?([^}]*)/)?.[1].split(',').map(x=>x.trim()).filter(x=>/^MOVE_/.test(x)&&x!=='MOVE_NONE');const sp=g('spread')&&spreads[g('spread').replace('SPREAD_','')]
     const nums=(s)=>s?.split(',').map(x=>parseInt(x.trim())).filter(x=>!isNaN(x));const block=(s,k)=>s?.match(new RegExp('\\.'+k+'\\s*=\\s*\\{([^}]*)\\}','i'))?.[1]
     return{sp:g('species')?.replace('SPECIES_',''),lvl:parseInt(g('lvl')),item:g('heldItem'),abi:g('ability'),moves:mv,evs:nums(sp?block(sp,'EVs'):block(b,'evs')),evOrder:sp?'spread':'party',nature:(g('nature')??F(sp??'','nature'))?.replace('NATURE_',''),ivs:nums(block(b,'ivs')??(sp&&block(sp,'IVs')))}}
-  const trainers={};for(const[k,b]of Object.entries(blocks(P('src/data/trainers.h'),'TRAINER_'))){const p=b.match(/sParty_\w+/)?.[0];trainers[k]={name:rd(R+'src/data/trainers.h').match(new RegExp('\\[TRAINER_'+k+'\\][\\s\\S]*?_\\("([^"]*)"'))?.[1],double:/doubleBattle\s*=\s*TRUE/.test(b),party:(parties[p]??[]).map(mon)}}
+  const trainers={};for(const[k,b]of Object.entries(blocks(P('src/data/trainers.h'),'TRAINER_'))){const p=(b.match(/\.party\s*=[^\n]*?(sParty_\w+)/)??[])[1]??b.match(/sParty_\w+/)?.[0];const pi=b.match(/partyInsane\b[^\n]*?(sParty_\w+)/)?.[1];trainers[k]={insane:pi?(parties[pi]??[]).map(mon):null,name:rd(R+'src/data/trainers.h').match(new RegExp('\\[TRAINER_'+k+'\\][\\s\\S]*?_\\("([^"]*)"'))?.[1],double:/doubleBattle\s*=\s*TRUE/.test(b),party:(parties[p]??[]).map(mon)}}
   return{species,moves,learn:lp,evo,trainers,names:{species:quote('src/data/text/species_names.h','SPECIES_'),moves:quote('src/data/text/move_names.h','MOVE_'),abilities:quote('src/data/text/abilities.h','ABILITY_')},R}}
+
+const quiet=f=>{const n=problems.length,r=f(),bad=problems.length>n;problems.length=n;return bad?null:r}
+const title=c=>c.split('_').map(x=>x[0]+x.slice(1).toLowerCase()).join(' ')
+/** Registers species, moves and abilities that only the hack has, under the names used in its own text files. */
+export function register(S){
+  const used={};for(const k in S.species){const id=quiet(()=>spC(k));if(id&&!used[id])used[id]=k;else if(!id){const n=S.names.species[k],t=title(k),same=!n||Object.entries(S.names.species).some(([q,v])=>q!==k&&v===n);custom[k]={id:kebab(same?t:n),name:same?t:n}}}
+  for(const k in S.moves)if(!quiet(()=>mvC(k))){const n=S.names.moves[k]??title(k);customMv[k]={id:kebab(n),name:n}}
+  const all=new Set(Object.values(S.species).flatMap(s=>[...s.abilities,...s.innates]));for(const a of all){const k=a.replace('ABILITY_','');if(k!=='NONE'&&!quiet(()=>abC(k)))customAb[k]=S.names.abilities[k]&&S.names.abilities[k]!=='-------'?S.names.abilities[k]:title(k)}
+  return used}
+const unq=s=>s.replace(/\\[nlp]/g,' ').replace(/\{[^}]*\}/g,'').replace(/\s+/g,' ').replace(/\$$/,'').trim()
+/** description texts: {CONST:text} */
+export function descs(R,f,arr,p){if(!fs.existsSync(R+f))return{};const s=rd(R+f),t={};for(const m of s.matchAll(/(\w+)\[\]\s*=\s*_\(((?:\s*"(?:[^"\\]|\\.)*"\s*)+)\)/g))t[m[1]]=unq([...m[2].matchAll(/"((?:[^"\\]|\\.)*)"/g)].map(x=>x[1]).join(''));const i=s.indexOf(arr),o={};for(const m of s.slice(i).matchAll(new RegExp('\\['+p+'(\\w+?)\\s*(?:-\\s*1\\s*)?\\]\\s*=\\s*(\\w+)','g')))o[m[1]]??=t[m[2]];return o}
+const EV={EVO_FRIENDSHIP:'Friendship',EVO_FRIENDSHIP_DAY:'Friendship in the day',EVO_FRIENDSHIP_NIGHT:'Friendship at night',EVO_TRADE:'Trade',EVO_BEAUTY:'Beauty'}
+const how=([m,p])=>{const n=/^\d+$/.test(p)?p:null;if(EV[m])return EV[m]+(n&&+n&&m==='EVO_BEAUTY'?' '+n:'');if(/^ITEM_/.test(p)){const i=Dex.items.get(norm(p.slice(5)));return(i.exists?i.name:title(p.slice(5)))+(/NIGHT|DAY|MALE|HOLD/.test(m)?' ('+title(m.replace(/^EVO_(ITEM_?)?/,'')).toLowerCase()+')':'')}
+  if(/^MOVE_/.test(p))return'Knows '+title(p.slice(5));if(n){const r=title(m.replace(/^EVO_LEVEL_?/,'').replace(/^EVO_/,'')||'').toLowerCase();return'Level '+n+(r?' ('+r+')':'')}return title(m.replace('EVO_',''))+' '+title(p.replace(/^(SPECIES|TYPE|MAPSEC)_/,''))}
+/** Everything that differs from the base generation, in the tracker's format. */
+export function changesOf(S,gen,{used,allAbilities=false}={}){
+  const D=Dex.forGen(gen),R=S.R,out={species:{},moves:{},abilities:{}},B={hp:'hp',at:'atk',df:'def',sa:'spa',sd:'spd',sp:'spe'}
+  const tmMoves=[...(strip(rd(R+'src/data/party_menu.h')).match(/sTMHMMoves\[\]\s*=\s*\{([\s\S]*?)\}/)?.[1]??'').matchAll(/MOVE_\w+/g)].map(m=>m[0])
+  const tl={},idx=c=>{const m=c.match(/^(TM|HM)(\d+)/);return m[1]==='TM'?m[2]-1:null},nTm=[...rd(R+'include/constants/items.h').matchAll(/#define ITEM_TM(\d+)_/g)].reduce((a,m)=>Math.max(a,+m[1]),0)
+  {const s=rd(R+'src/data/pokemon/tmhm_learnsets.h');for(const part of s.split(/\[SPECIES_/).slice(1)){const k=part.match(/^\w+/)[0];tl[k]=[...part.matchAll(/TMHM\d?\((TM|HM)(\d+)_\w+\)/g)].map(m=>tmMoves[(m[1]==='HM'?nTm:0)+ +m[2]-1]).filter(Boolean)}}
+  const md=descs(R,'src/data/text/move_descriptions.h','gMoveDescriptionPointers','MOVE_'),ad=descs(R,'src/data/text/abilities.h','gAbilityDescriptionPointers','ABILITY_')
+  for(const[k,m]of Object.entries(S.moves)){const id=mvC(k),b=D.moves.get(norm(id)),c=customMv[k],o={};if(!c&&!b.exists&&!Dex.moves.get(norm(id)).exists)continue;const q=c?null:b.exists?b:Dex.moves.get(norm(id))
+    if(/^Z_|MAX_|G_MAX/.test(k)&&c)continue
+    if(c){Object.assign(o,{name:c.name,type:m.type,category:m.category,power:m.basePower>1?m.basePower:0,accuracy:m.accuracy||null,pp:m.pp,priority:m.priority||0,desc:md[k]??''})}
+    else{if(m.type!==q.type)o.type=m.type;if(m.category&&m.category!==q.category)o.category=m.category;if(m.basePower>1&&m.basePower!==q.basePower&&!/^Hidden Power/.test(q.name))o.power=m.basePower;const ba=q.accuracy===true?0:q.accuracy;if(m.accuracy!==ba)o.accuracy=m.accuracy||null;if(m.pp&&m.pp!==q.pp)o.pp=m.pp;if((m.priority||0)!==q.priority)o.priority=m.priority||0}
+    if(Object.keys(o).length)out.moves[id]=o}
+  const abs=new Set()
+  for(const[k,s]of Object.entries(S.species)){if(k==='NONE'||k==='EGG')continue;const c=custom[k],id=spC(k);if(!c&&used[id]!==k)continue;const b=D.species.get(norm(id)),o={}
+    if(c||!b.exists){o.name=c?.name??Dex.species.get(norm(id)).name;o.num=c?0:Dex.species.get(norm(id)).num}
+    const full=c||!b.exists;if(full||s.types.join()!==b.types.join())o.types=s.types
+    const bs={};for(const x in B)if(full||s.bs[x]!==b.baseStats[B[x]])bs[B[x]]=s.bs[x];if(Object.keys(bs).length)o.baseStats=bs
+    const A=[...new Set(s.abilities.filter(x=>x!=='ABILITY_NONE').map(abC))],I=s.innates.map(abC);[...A,...I].forEach(x=>abs.add(x));const slots=[A,...I.map(x=>[x])];if(full||I.length||A.join()!==Object.entries(b.abilities).filter(([q])=>q!=='S').map(x=>x[1]).join())if(A.length)o.abilitySlots=slots
+    const L=S.learn[k];if(L?.length)o.learnset=L.map(([level,m])=>({move:mvC(m),level}))
+    const t=tl[k];if(t?.length)o.tms=[...new Set(t.map(mvC))]
+    const e=(S.evo[k]??[]).filter(x=>!/MEGA|PRIMAL/.test(x[0]));if(e.length)o.evolutions=e.map(x=>({to:spC(x[2]),how:how(x)}))
+    if(Object.keys(o).length)out.species[id]=o}
+  for(const k in ad){const cu=customAb[k],n=cu??quiet(()=>abC(k));if(!n||!ad[k]||!(cu||allAbilities)||!abs.has(n)&&cu)continue;out.abilities[n]={desc:ad[k]}}
+  return out}
