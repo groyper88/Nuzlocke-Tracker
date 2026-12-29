@@ -18,7 +18,7 @@ The first time a run meets a game, the player confirms that they belong together
 - The window shows https://groyper88.github.io/Nuzlocke-Tracker, so changes to the website appear in the app without a new download. Without internet it serves the build inside the app at the same address, so runs are the same either way.
 - `emulators.cjs` finds the emulators and changes their settings. Disconnect takes everything back out. Scripts the player made are never overwritten.
 - Each emulator gets its own copy of `nuzlocke-link.lua` in the app's data folder, updated from the site at every start. The app passes on the newest `nuzlocke-link.json` that is less than 15 seconds old. The 3DS helper (`static/3ds/nuzlocke-link-3ds.mjs`) runs inside the app and writes to `link/azahar/`; it is taken from the app's own copy, never from the site.
-- `preload.cjs` gives the page `window.nuzlockeDesktop` with three calls: `read()`, `setup()` and `tetherwalk(port)` (`docs/soul-link.md`). The page side is `desktopHandle` in `src/link/connect.ts` and `guarded` in `src/lib/live.js`.
+- `preload.cjs` gives the page `window.nuzlockeDesktop` with `read()` and `setup()`, and for soul links `tetherwalk(port)`, `tetherwalkSaves(have)` and `share` (`docs/soul-link.md` says what these open and read). The page side is `desktopHandle` in `src/link/connect.ts` and `guarded` in `src/lib/live.js`.
 - Runs live in the app's own storage, separate from the browser's. Move one with Download save and Import saved game on the saves page.
 
 ## Build and test

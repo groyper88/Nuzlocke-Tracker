@@ -38,6 +38,27 @@ const find = (s) => byNorm.get(norm(ALIAS[norm(s)] ?? s))
 const dexId = (p) => ({ shayminland: 'shaymin', deoxysnormal: 'deoxys' })[norm(p.alias)] ?? norm(p.alias)
 const slotsOf = (s, hidden) => { const a = [s.abilities[0], s.abilities[1], hidden ? s.abilities.H : null].filter((x) => x && x !== 'No Ability'); return a.length ? [a] : [] }
 
+// ---------- Pokemon and forms the original list lacks (base forms such as Thundurus or Lycanroc, gen 9, megas): only where a game uses them
+const formImages = read('data/pokemon-images.json')
+const iconSet = new Set([...fs.readFileSync('src/styles/_pokemon.css', 'utf8').matchAll(/\.pkm-([a-z0-9-]+)/g)].map((m) => m[1]))
+const formOf = (id) => { const s = Dex.species.get(id); return s.exists ? s : null }
+/** Adds what `ids` names and the list lacks; answers with the alias under which the list has a Pokemon */
+const complete = (list, ids, stats, evoAlias) => {
+  const have = new Map(list.map((p) => [norm(p.alias), p.alias]))
+  for (const id of new Set(ids)) {
+    if (have.has(norm(id)) || find(id)) continue
+    const x = formOf(id), s = stats(norm(id)) ?? (x && { types: x.types, stats: x.baseStats, slots: slotsOf(x, true), evos: x.evos })
+    if (!x || !s) continue
+    let root = x
+    while (root.prevo) root = Dex.species.get(root.prevo)
+    const alias = kebab(x.name), sprite = [alias, kebab(x.baseSpecies)].find((i) => iconSet.has(i)) ?? 'unknown-pokemon2'
+    list.push({ evos: s.evos.map(evoAlias), evoline: find(root.name)?.evoline ?? kebab(root.baseSpecies), types: s.types.map(lc), name: x.name, sprite, label: x.name.replace(/-/g, ' '), alias, imgId: formImages[x.id] ?? x.num,
+      baseStats: s.stats, total: sum(s.stats), num: x.num, abilities: s.slots, canEncounter: !x.isMega })
+    have.set(norm(id), alias).set(norm(alias), alias)
+  }
+  return (id) => find(id)?.alias ?? have.get(norm(id))
+}
+
 // ---------- type charts: gens 1, 2-5 and 6+
 const chartOf = (gen, fairy) => {
   const g = gens.get(fairy ? Math.max(gen, 6) : Math.min(gen, 5)), out = {}
@@ -71,6 +92,8 @@ const leaders = new Set(fs.readdirSync('static/assets/img/leaders').map((f) => f
 const pictured = (x) => x && (x.src ? { ...x, src: `/leaders/${x.src}` } : `/leaders/${x}`)
 const PREFIX = { sinnoh: ['dp'], hoenn: ['rs', 'em'], kanto: ['frlg', 'rb', 'yel'], johto: ['gs'], unova: ['blwh', 'blazevolt'], kalos: ['xy'], alola: ['sm'], galar: ['swsh'], paldea: ['sv'] }
 const IMAGE = { n: 'n-2', 'liza-tate': 'tate-liza', cilan: 'ccc', chili: 'ccc', cress: 'ccc' }
+
+const TYPO = { kanghaskan: 'kangaskhan', nidoran: 'nidoran-m' }
 
 // ---------- games that came with nuzlocke.app
 /** The original data misses some pictures and names some files that do not exist */
@@ -106,13 +129,19 @@ for (const [key, g] of Object.entries(originalGames)) {
       abilities: s ? slotsOf(s, t.gen >= 5) : slotsOf(Dex.species.get(dexId(p)), true) }
   }).concat(Object.values(patch.fakemon ?? {}))
   for (const v of variants) {
-    write(`static/api/pokemon/${v}.json`, list)
-    if (routes[v]) write(`static/api/route/${v}.json`, placeFossils(g, routes[v]))
+    // Its places name some Pokemon differently from its own list, or not on it at all: those never showed up
+    const named = STARTERS.map((st) => `${O}/league/${v}.${st}.json`).filter((f) => fs.existsSync(f)).flatMap((f) => Object.values(read(f)).flatMap((b) => b.pokemon ?? []).filter(Boolean).map((m) => m.name))
+    const met = (routes[v] ?? []).flatMap((r) => r.encounters ?? []), all = [...list], listed = new Set(list.flatMap((p) => [p.alias, p.sprite]))
+    const alias = complete(all, [...met, ...named].map((id) => TYPO[id] ?? id).filter((id) => !listed.has(id)), (id) => { const s = dex.species.get(id); return s && { types: s.types, stats: s.baseStats, slots: slotsOf(s, t.gen >= 5), evos: [] } }, (id) => id)
+    const right = (id) => (list.some((p) => p.alias === id) ? id : alias(TYPO[id] ?? id) ?? id)
+    write(`static/api/pokemon/${v}.json`, all)
+    if (routes[v]) write(`static/api/route/${v}.json`, placeFossils(g, routes[v].map((r) => (r.encounters ? { ...r, encounters: [...new Set(r.encounters.map(right))] } : r))))
     for (const st of STARTERS) {
       const f = `${O}/league/${v}.${st}.json`
       if (!fs.existsSync(f)) continue
       const league = read(f)
       for (const [id, b] of Object.entries(league)) if (b?.name) repairImage(v, g, id, b)
+      for (const b of Object.values(league)) for (const m of b.pokemon ?? []) if (m && !listed.has(m.name)) m.name = right(m.name)
       for (const b of Object.values(league)) for (const m of b.pokemon ?? []) {
         if (!m) continue
         const s = dex.species.get(norm(m.name))
@@ -199,23 +228,21 @@ for (const g of own) {
   // A form that only looks different counts as the Pokemon the app already lists
   const looks = (id) => { const s = Dex.species.get(id), b = s.exists && find(s.baseSpecies), d = b && Dex.species.get(s.baseSpecies)
     return b && s.id !== d.id && s.types.join() === d.types.join() && sum(s.baseStats) === sum(d.baseStats) && JSON.stringify(s.baseStats) === JSON.stringify(d.baseStats) && s.abilities[0] === d.abilities[0] ? b.alias : null }
-  const aliasOf = (id) => find(id)?.alias ?? looks(id) ?? kebab(id)
+  const changed = new Map(Object.entries(g.changes.species).filter(([id, s]) => s.name && !find(id) && (dex.species[id] ?? dex.species[norm(id)])).map(([id]) => [norm(id), id])) // the hack's own Pokemon
+  const aliasOf = (id) => find(id)?.alias ?? changed.get(norm(id)) ?? looks(id) ?? kebab(formOf(id)?.name ?? id)
   for (const p of base) {
     const s = dex.species[dexId(p)] ?? dex.species[norm(p.alias)]
     if (!s) continue
     known.add(dexId(p))
     list.push({ ...p, types: s.types.map(lc), baseStats: s.stats, total: sum(s.stats), abilities: s.slots, evos: s.evos.map((e) => aliasOf(e.to)) })
   }
-  for (const [id, s] of Object.entries(dex.species)) if (!known.has(id) && g.changes.species[id]?.name && !find(id)) list.push({ evos: s.evos.map((e) => aliasOf(e.to)), evoline: id, types: s.types.map(lc), name: s.name, sprite: id, label: s.name, alias: id, imgId: s.num, baseStats: s.stats, total: sum(s.stats), num: s.num, abilities: s.slots, canEncounter: true })
-  // Pokemon newer than the original app's list, which only games with a pool of candidates use
-  for (const id of new Set(Object.entries(g.pools ?? {}).filter(([k]) => /^(wild:|legendary$)/.test(k)).flatMap(([, v]) => v))) {
-    const s = dex.species[norm(id)], alias = aliasOf(id)
-    if (find(id) || looks(id) || !s || list.some((p) => p.alias === alias)) continue
-    let root = Dex.species.get(s.name)
-    while (root.prevo) root = Dex.species.get(root.prevo)
-    const icon = [alias, kebab(root.baseSpecies)].find((x) => icons.includes(`.pkm-${x}`)) ?? 'unknown-pokemon2'
-    list.push({ evos: s.evos.map((e) => aliasOf(e.to)), evoline: find(root.name)?.evoline ?? kebab(root.baseSpecies), types: s.types.map(lc), name: s.name, sprite: icon, label: s.name.replace(/-/g, ' '), alias, imgId: s.num, baseStats: s.stats, total: sum(s.stats), num: s.num, abilities: s.slots, canEncounter: true })
-  }
+  for (const [key, id] of changed) { const s = dex.species[id] ?? dex.species[key]; if (!known.has(key)) list.push({ evos: s.evos.map((e) => aliasOf(e.to)), evoline: id, types: s.types.map(lc), name: s.name, sprite: id, label: s.name, alias: id, imgId: s.num, baseStats: s.stats, total: sum(s.stats), num: s.num, abilities: s.slots, canEncounter: true }) }
+  // Whatever the areas, teams and pools name must be on the list, or the app cannot show it
+  const used = [...g.areas.flatMap((a) => a.pools.flatMap((p) => p.mons.map((m) => m.species))), ...g.bosses.flatMap((b) => b.variants.flatMap((v) => v.team.map((m) => m.species))),
+    ...Object.entries(g.pools ?? {}).filter(([k]) => /^(wild:|legendary$)/.test(k)).flatMap(([, v]) => v)]
+  const needed = [...new Set(used)].filter((id) => !changed.has(norm(id)) && !looks(id))
+  complete(list, needed.concat(needed.flatMap((id) => dex.species[norm(id)]?.evos.map((e) => e.to) ?? [])).filter((id) => !changed.has(norm(id)) && !looks(id)),
+    (id) => dex.species[id] && { ...dex.species[id], evos: dex.species[id].evos.map((e) => e.to) }, aliasOf)
   write(`static/api/pokemon/${g.id}.json`, list)
 
   // Route rows: one encounter per area, whatever the method. Pokemon that a later split adds stay in the same row, marked with when they open.
@@ -267,9 +294,9 @@ for (const g of own) {
         pokemon: v.team.map((m) => {
           const p = find(m.species), s = dex.species[norm(m.species)]
           const ab = m.abilities.map((a) => ({ name: a, effect: dex.abilities[norm(a)]?.desc ?? '' }))
-          return { name: p?.alias ?? norm(m.species), level: String(m.level), moves: m.moves.map(mv), ability: ab[0], ...(ab.length > 1 ? { abilities: ab } : {}),
+          return { name: p?.alias ?? aliasOf(m.species), level: String(m.level), moves: m.moves.map(mv), ability: ab[0], ...(ab.length > 1 ? { abilities: ab } : {}),
             ...(m.item ? { held: { sprite: kebab(m.item), name: m.item, effect: itemDesc(m.item) } } : {}), ...(m.nature ? { nature: lc(m.nature) } : {}),
-            sprite: String(p?.imgId ?? s.num), types: s.types.map(lc), stats: s.stats }
+            sprite: String(p?.imgId ?? formImages[norm(m.species)] ?? s.num), types: s.types.map(lc), stats: s.stats }
         })
       }]
     })))

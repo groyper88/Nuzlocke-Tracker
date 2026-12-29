@@ -1,0 +1,73 @@
+/**
+ * Reads the Pokémon out of a Ruby, Sapphire, Emerald, FireRed or LeafGreen save file (128 KB). Layout: pret/pokeemerald and pret/pokefirered.
+ * Hacks that rearrange their save, such as Radical Red, fail the checks and give null.
+ */
+const SECTOR = 4096, SECTORS = 14, SIGNATURE = 0x08012025
+// How much of each sector the checksum covers: party in 1, boxes in 5 to 13
+const SIZE = { 1: 3968, 5: 3968, 6: 3968, 7: 3968, 8: 3968, 9: 3968, 10: 3968, 11: 3968, 12: 3968, 13: 2000 }
+const ORDER = ['GAEM', 'GAME', 'GEAM', 'GEMA', 'GMAE', 'GMEA', 'AGEM', 'AGME', 'AEGM', 'AEMG', 'AMGE', 'AMEG', 'EGAM', 'EGMA', 'EAGM', 'EAMG', 'EMGA', 'EMAG', 'MGAE', 'MGEA', 'MAGE', 'MAEG', 'MEGA', 'MEAG']
+const NATURES = ['Hardy', 'Lonely', 'Brave', 'Adamant', 'Naughty', 'Bold', 'Docile', 'Relaxed', 'Impish', 'Lax', 'Timid', 'Hasty', 'Serious', 'Jolly', 'Naive', 'Modest', 'Mild', 'Quiet', 'Bashful', 'Rash', 'Calm', 'Gentle', 'Sassy', 'Careful', 'Quirky']
+
+const sum = (d, at, len) => {
+  let s = 0
+  for (let i = 0; i < len; i += 4) s = (s + d.getUint32(at + i, true)) >>> 0
+  return ((s >>> 16) + s) & 0xffff
+}
+/** One half of the file: sector number > where its data starts. Null when a sector we need is missing or damaged. */
+const half = (d, from) => {
+  const at = {}
+  let count = 0
+  for (let i = 0; i < SECTORS; i++) {
+    const o = from + i * SECTOR, id = d.getUint16(o + 0xff4, true)
+    if (d.getUint32(o + 0xff8, true) !== SIGNATURE || id >= SECTORS) return null
+    if (SIZE[id] && sum(d, o, SIZE[id]) !== d.getUint16(o + 0xff6, true)) return null
+    at[id] = o
+    count = d.getUint32(o + 0xffc, true)
+  }
+  return Object.keys(at).length === SECTORS ? { at, count } : null
+}
+
+/** t: the gen 3 name tables of src/link/tables.json. Returns null for an empty slot or a damaged Pokémon. */
+const mon = (d, o, t, party) => {
+  const pid = d.getUint32(o, true), key = (pid ^ d.getUint32(o + 4, true)) >>> 0
+  if (!pid && !key) return null
+  const b = new DataView(new ArrayBuffer(48))
+  let check = 0
+  for (let i = 0; i < 48; i += 4) b.setUint32(i, (d.getUint32(o + 32 + i, true) ^ key) >>> 0, true)
+  for (let i = 0; i < 48; i += 2) check = (check + b.getUint16(i, true)) & 0xffff
+  if (check !== d.getUint16(o + 28, true)) return null
+  const at = (k) => ORDER[pid % 24].indexOf(k) * 12, G = at('G'), A = at('A'), E = at('E'), M = at('M')
+  const species = t.species[b.getUint16(G, true)]
+  if (!species) return null
+  const word = b.getUint32(M + 4, true), iv = (n) => (word >>> (n * 5)) & 31, ev = (n) => b.getUint8(E + n)
+  let nickname = ''
+  for (let i = 0; i < 10; i++) { const c = d.getUint8(o + 8 + i); if (c === 0xff) break; nickname += t.chars[c] ?? '?' }
+  return {
+    pid, species, nickname, nature: NATURES[pid % 25], abilitySlot: word >>> 31, egg: !!((word >>> 30) & 1), exp: b.getUint32(G + 4, true),
+    ivs: { hp: iv(0), atk: iv(1), def: iv(2), spe: iv(3), spa: iv(4), spd: iv(5) },
+    evs: { hp: ev(0), atk: ev(1), def: ev(2), spe: ev(3), spa: ev(4), spd: ev(5) },
+    moves: [0, 2, 4, 6].map((n) => t.moves[b.getUint16(A + n, true)]).filter(Boolean),
+    item: t.items[b.getUint16(G + 2, true)] || null, metLocation: t.locations[b.getUint8(M + 1)] || null, metLevel: b.getUint16(M + 2, true) & 127,
+    level: party ? d.getUint8(o + 84) : null, party
+  }
+}
+
+/** Every Pokémon of the newer of the two saved games, party first, or null when this is no save we can read. */
+export const readSave = (bytes, t) => {
+  if (bytes.byteLength < 2 * SECTORS * SECTOR) return null
+  const d = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+  const [a, b] = [half(d, 0), half(d, SECTORS * SECTOR)]
+  const s = a && b ? (((a.count - b.count) | 0) > 0 ? a : b) : a || b
+  if (!s) return null
+  // FireRed and LeafGreen keep 1 here; Emerald keeps a random key and Ruby and Sapphire 0
+  const start = s.at[1] + (d.getUint32(s.at[0] + 0xac, true) === 1 ? 0x34 : 0x234)
+  const party = [], count = d.getUint32(start, true)
+  if (count > 6) return null
+  for (let i = 0; i < count; i++) party.push(mon(d, start + 4 + i * 100, t, true))
+  // The boxes run on from sector to sector
+  const pc = new Uint8Array(9 * 3968)
+  for (let i = 5; i <= 13; i++) pc.set(new Uint8Array(d.buffer, d.byteOffset + s.at[i], SIZE[i]), (i - 5) * 3968)
+  const box = new DataView(pc.buffer), boxed = []
+  for (let i = 0; i < 420; i++) boxed.push(mon(box, 4 + i * 80, t, false))
+  return party.concat(boxed).filter((m) => m && !m.egg)
+}
