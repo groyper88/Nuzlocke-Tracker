@@ -66,7 +66,7 @@ const check = async (id) => {
     await p.click('text=Create game', { timeout: 3000 }).catch(async () => { await p.click(`button[title="Pokemon ${g.title}"]`); await p.click('text=Create game') }) // clicked before the page was ready
     await p.waitForURL('**/game')
     await p.locator('input[name$=" Encounter"], input[id$=" Encounter"]').first().waitFor()
-    if (id !== 'rising-ruby-sinking-sapphire') await p.locator('button[title^="Connect your emulator"]').waitFor()
+    await p.locator('button[title^="Connect your emulator"]').waitFor()
     if (dir) { await p.waitForTimeout(500); await p.screenshot({ path: `${dir}/${id}-game.png` }) }
     if (g.run === 'generated') {
       await run(p, g, async (n) => { if (dir) { await p.waitForTimeout(500); await p.screenshot({ path: `${dir}/${id}-${n}.png` }) } })

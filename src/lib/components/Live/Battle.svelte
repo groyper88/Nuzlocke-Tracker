@@ -13,6 +13,8 @@
   let weather = '', sides = { player: {}, foe: {} }
   const SCREENS = [['reflect', 'Reflect'], ['lightScreen', 'Light Screen']]
   $: manual = battle.manualField
+  // Without the full Pokemon the link sends placeholders for these three
+  const known = (m) => (m.personality === 0 ? { ...m, ivs: null, evs: null, nature: '' } : m)
   $: field = (side) => ({
     doubles: battle.foe.length > 1,
     weather: manual ? weather : battle.weather,
@@ -45,8 +47,8 @@
   <div class="mt-4 grid gap-6 md:grid-cols-2">
     {#each battle.player as me}
       {#each battle.foe as foe}
-        <DamageList {calc} attacker={me} defender={foe} moves={me.moves} options={{ field: field('foe'), gameMoves }} />
-        <DamageList {calc} attacker={foe} defender={me} moves={foe.moves} options={{ field: field('player'), gameMoves }} />
+        <DamageList {calc} attacker={me} defender={known(foe)} moves={me.moves} options={{ field: field('foe'), gameMoves }} />
+        <DamageList {calc} attacker={known(foe)} defender={me} moves={foe.moves} options={{ field: field('player'), gameMoves }} />
       {/each}
     {/each}
   </div>
