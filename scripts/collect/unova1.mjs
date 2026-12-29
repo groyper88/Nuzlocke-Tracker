@@ -20,12 +20,13 @@ export const SURF=['hm-surf']
 export const SURFONLY=['Route 17','Route 18','P2 Laboratory','Mistralton Cave','Rumination Field','Undella Bay']
 export const gates={Surf:{from:'icirrus',req:['hm-surf']},Cut:{from:'nacrene',req:['hm-cut']},Strength:{from:'nimbasa',req:['hm-strength']},Waterfall:{from:'icirrus',req:['hm-surf','hm-waterfall']},Dive:{from:'postgame',req:['hm-surf','hm-dive']},Flash:{from:'castelia',req:[]}}
 /** Item placement from the location text. */
-export const place=(p,where,note,name)=>{let from=BYID[p];if(!from)return null;const req=[];let un=false,sure=false
+export const place=(p,where,note,name,part='')=>{where+=' '+part;let from=BYID[p];if(!from)return null;const req=[];let un=false,sure=false
   if(SURFONLY.some(a=>kebab(a)===p))req.push('hm-surf')
   if(p==='dreamyard'){if(/southern area/.test(where))from='postgame';if(/TwistedSpoon|Dream Eater/.test(name)){from='postgame'}if(from==='nacrene')req.push('hm-cut')}
   if(p==='wellspring-cave'&&/B1F/.test(where))req.push('hm-surf'),from='icirrus'
   if(p==='pinwheel-forest'&&/outer|outside/i.test(where))from='nacrene'
   if(p==='relic-castle'&&/B[2-6]F|lowest/.test(where)){from=/lowest|Volcarona/.test(where)?'postgame':'opelucid'}
+  if(p==='relic-castle'&&/northwest(ern)? tower/.test(where))from='postgame' // entered from the maze below
   if(p==='dragonspiral-tower'&&/outside|entrance|exterior/i.test(where)){from='icirrus';un=true}
   if(/Only after defeating (him|her)\b/.test(note)||/obtained from (Cilan|Lenora|Burgh|Elesa|Clay|Skyla|Brycen|Drayden)/i.test(where)){const g={'striaton-city':'nacrene','nacrene-city':'castelia','castelia-city':'nimbasa','nimbasa-city':'driftveil','driftveil-city':'mistralton','mistralton-city':'icirrus','icirrus-city':'opelucid','opelucid-city':'league'}[p];if(g&&/^(TM|HM)|Mythic|Stone/.test(name)&&/Cilan|Lenora|Burgh|Elesa|Clay|Skyla|Brycen|Drayden/.test(where)){from=g;req.push('badge-'+order.indexOf(g));sure=true}}
   if(/Relic Castle/.test(note)&&p==='nacrene-city'){from='opelucid';sure=true}
@@ -35,6 +36,7 @@ export const place=(p,where,note,name)=>{let from=BYID[p];if(!from)return null;c
   if(/after defeating (Cheren|the Team Plasma Grunt|him)\.|after defeating Team Plasma in Wellspring/.test(note))sure=true
   const seen=note.match(/registering (\d+) Pok/);if(seen){from=+seen[1]<=25?'nacrene':+seen[1]<=60?'nimbasa':'mistralton';un=true}
   if(/first time|Pokédex from Professor Juniper|obtaining the Bicycle/.test(note))sure=true
+  if(/obtaining the Bicycle/.test(note))from=later(from,'nimbasa')
   if(p==='cold-storage'&&/defeating them/.test(note))sure=true
   return{from,req,un,sure}}
 export const after={Lenora:'castelia',Burgh:'nimbasa',Elesa:'driftveil',Clay:'mistralton',Skyla:'icirrus',Brycen:'opelucid',Drayden:'league',Ghetsis:'postgame'}
