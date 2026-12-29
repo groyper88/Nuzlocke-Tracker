@@ -239,7 +239,7 @@ local function findBoxList(f)
   for _, h in ipairs(f.hits[BOX_LIST]) do
     local s, list = peek(h, 40 * 4), {}
     if #s == 160 and le32(s, 5) - le32(s, 1) == 30 * SMALL and le32(s, 9) - le32(s, 5) == 30 * SMALL then
-      for i = 1, 40 do
+      for i = 1, 25 do   -- the box names follow after 25
         local p = le32(s, i * 4 - 3)
         if not (p >= 0x02000000 and p < 0x02040000) then break end
         list[i] = p

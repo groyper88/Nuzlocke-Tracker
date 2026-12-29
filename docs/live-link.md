@@ -33,7 +33,7 @@ Load `src/calc/damage.ts` with a dynamic import: `@smogon/calc` is large.
 | Unbound 2.1 | mGBA | Six party Pokemon match their summary screens; boxes and a wild battle checked. |
 | Run & Bun 1.07, Inclement Emerald 1.13, Emerald Seaglass 3.0, Emerald Rogue 2.2.1-EX | mGBA | First battle checked. The script cannot read weather and screens here (`battle.field` is null); the player sets them. |
 | Elite Redux 2.5 and 2.65 beta 2 | mGBA | First battle checked, all four abilities included. It has its own packed format (`monBare`). Weather and screens are set by the player. IVs are always 31, with a switch for 0 Speed. |
-| Radical Red | mGBA | Same engine as Unbound, expected to work. Untested. |
+| Radical Red 4.1 | mGBA | First battle checked. |
 | 3DS hacks | Azahar | Not built. Azahar can share memory over a local network port (its RPC server setting), which a web page cannot open, so this needs a small helper program. |
 
 Emerald Rogue changes how much experience a level takes, so its boxed Pokemon have no level.
