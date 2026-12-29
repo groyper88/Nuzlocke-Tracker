@@ -40,6 +40,8 @@ function namesOf(hex: string, chars: Record<string, string>): string[] {
   for (const v of d) { if (v === 0xff) { out.push(s); s = '' } else s += chars[v] ?? '?' }
   return out
 }
+/** Ability names that hacks cut or merge to fit. */
+const SHORT: Record<string, string> = { electrosurge: 'electric-surge', 'neutralize-gas': 'neutralizing-gas', 'gorilla-tactx': 'gorilla-tactics', gorillatactx: 'gorilla-tactics', 'valiant-shield': 'dauntless-shield', 'odd-medicine': 'curious-medicine' }
 /** Game text to the app's names. The games shorten long names, e.g. "Crabominbl". */
 function matcher(known: string[]) {
   const exact = new Map(known.map((k) => [plain(k), k]))
@@ -90,7 +92,7 @@ export function learn(rom: RomTables, chars: Record<string, string>, dex: DexTab
   const key = [rom.names.species, rom.names.moves, rom.names.abilities ?? '', rom.names.items ?? '', rom.stats.d, rom.movedata?.d ?? '']
   if (last && last.key.every((k, i) => k === key[i])) return last.game
   const list = (k: 'species' | 'moves' | 'abilities' | 'items', known: string[]) => { const m = matcher(known); return rom.names[k] ? namesOf(rom.names[k]!, chars).map((s, i) => (i ? m(s) : null)) : [] }
-  const moves = list('moves', dex.moves.map((m) => m[0])), abilities = list('abilities', dex.abilities), items = list('items', dex.items)
+  const moves = list('moves', dex.moves.map((m) => m[0])), abilities = list('abilities', dex.abilities).map((a) => (a && SHORT[a]) ?? a), items = list('items', dex.items)
   const plainSpecies = list('species', [...new Set(dex.species.map((s) => s[1]))])
 
   const S = bytes(rom.stats.d), size = rom.stats.size, count = Math.floor(S.length / size)
