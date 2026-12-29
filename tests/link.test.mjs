@@ -160,6 +160,20 @@ test('mGBA: Elite Redux packs its Pokemon differently', () => {
   assert.deepEqual([b.player[0].boosts.atk, b.player[0].hp, b.player[0].abilities, b.foe[0].species], [-1, 17, ['pickup', 'static', 'blaze'], 'charmander'])
   assert.deepEqual(d.boxes.map((x) => [x.nickname, x.slot, x.level]), [['LAST', 779, 9]])
 })
+test('mGBA: SuperMarioMon keeps its creatures behind a gap, renames places and puts the other team further on', () => {
+  const r = cartridge(new Ram(), 'BPEE', { moves: 0x08300010 }); r.size = 0x1000000; pointers(r)
+  const text = (at, s) => r.put(at, Uint8Array.from([...[...s].map((c) => code(T.gen3.chars, c)), 255]))
+  const own = (n, s, type) => { text(0x08200000 + n * 11, s); r.put(0x08240000 + n * 28, Uint8Array.from([60, 75, 55, 40, 35, 35, type, type])) }
+  own(906, 'PIRANHA P.', 12); for (let n = 907; n < 1016; n++) own(n, 'X', 0); for (let n = 1016; n < 1019; n++) own(n, 'VIRUS', 15)
+  for (let i = 0; i < 213; i++) { r.put(0x08600000 + i * 8, Uint8Array.from(i === 212 ? [8, 4, 1, 1] : [0, 0, 1, 1])); r.num(0x08600004 + i * 8, 4, 0x08610000 + i * 24); text(0x08610000 + i * 24, i === 16 ? 'WORLD 1-1' : 'ROUTE 1') }
+  const party = 0x02031234, foe = party + 1800, mine = mon3({ ...ZIG, species: 906 }), his = mon3({ ...ZIG, pid: 78, species: 1017, nick: 'FOE' })
+  his[90] = 21
+  const fight = (at, m, species) => { const b = new Uint8Array(0x60); w(b, 0, 2, species); b.set(m.slice(90, 100), 2); b.fill(6, 0x18, 0x20); b.set(m.slice(0, 4), 0x4c); r.put(at, b) }
+  r.put(party, mine); r.put(foe, his); fight(0x0201c000, mine, 906); fight(0x0201c060, his, 1017)
+  const file = script('mgba', r).frames(600), d = good(file)
+  assert.deepEqual([d.party[0].species, d.party[0].metLocation], ['piranha-plant', 'World 1-1']); assert.deepEqual(d.gameSpecies['piranha-plant'].types, ['Grass'])
+  assert.equal(d.gameSpecies['fever-virus'].types[0], 'Ice'); assert.equal(JSON.parse(file).battle.enemy.d.slice(0, 8), '4e000000', 'the other team, 1800 bytes on')
+})
 test('unsupported or moved games say so and never show wrong Pokemon', () => {
   const r = new Ram(); r.text(0x080000ac, 'BPEE'); assert.equal(decode(script('mgba', r).frames(30), T).problem, 'unsupported-game')
   const bad = mon4(BID); bad[20] ^= 1; assert.equal(decode(script('desmume', platinum([bad])).frames(30), T).problem, 'unreadable')

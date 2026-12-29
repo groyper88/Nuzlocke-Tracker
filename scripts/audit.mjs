@@ -19,7 +19,7 @@ for (const [id, g] of games) {
     const p = by[alias]
     if (!p) return add('Pokémon unknown to the game', `${alias} (${where})`)
     if (!icons.has(p.sprite)) add('no small icon', p.sprite)
-    if (p.imgUrl) add('picture on another host', p.alias)
+    if (p.imgUrl && !p.imgUrl.startsWith('/assets/')) add('picture on another host', p.alias)
     else if (!p.imgId) add('no picture', p.alias)
     else remote.set(String(p.imgId), [...(remote.get(String(p.imgId)) ?? []), `${id}:${alias}`])
     if (!p.types?.length) add('no type', alias)

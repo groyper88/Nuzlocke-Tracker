@@ -27,6 +27,7 @@ def save(name, *files):
         out = Image.new('RGBA', (72, 52))
         for i, f in enumerate(files):
             s = sprite(f)
+            if s.width > 60 and len(files) == 1: s = s.crop(((s.width - 60) // 2, 0, (s.width + 60) // 2, s.height))  # wider ones cover the arrow and the name
             x = 36 - s.width // 2 + ([0] if len(files) == 1 else [-16, 16])[i]
             layer = Image.new('RGBA', (72, 52)); layer.paste(s, (x, max(0, 52 - s.height)))
             out = Image.alpha_composite(out, layer)
@@ -43,6 +44,8 @@ def put(game, who, name): pictures.setdefault(game, {})[who] = name
 EMERALD_LIKE = {slug(f[:-4].replace('_front_pic', '')): sprite(f'{EMERALD}/{f}').getchannel('A').tobytes() for f in os.listdir(EMERALD) if f.endswith('.png')}
 RIVALS = {'radical-red': {'rival-1': 106, 'champion': 125, '*': 124}, 'unbound': {'*': 8}}
 BY_HAND = {'unbound': {'marlon-1': 73, 'marlon-2': 73, 'marlon-3': 55, 'james': 0, 'ivory-1': 74, 'gruff': 31}, 'gaia': {'akuto': 106}}
+MARIOMON = {'toadsworth': 108, 'bowser': 101, 'peach': 96, 'luigi': 94, 'koopa-troop-admin': 100, 'daisy': 142, 'penny': 117, 'jimmy-t': 116, 'ashley': 113, 'red': 89, 'wario': 137, 'kamek': 97, 'goomp': 134, 'paraplonk': 135, 'waluigi': 118,
+            'donkey-kong': 123, 'sgt-guy': 124, 'pauline': 139, 'rosalina': 141, 'elite-peach': 96, 'e-gadd': 138, 'champion': 140, 'captain-toad': 95, 'bowser-jr': 131, 'mr-l': 140}
 GAMES = {'gaia': ['gaia'], 'unbound': ['unbound-vanilla', 'unbound-difficult', 'unbound-expert', 'unbound-insane'], 'radical-red': ['radical-red', 'radical-red-hardcore'],
          'emerald-seaglass': ['emerald-seaglass'], 'emerald-kaizo': ['emerald-kaizo'], 'run-and-bun': ['run-and-bun'], 'inclement-emerald': ['inclement-emerald'], 'elite-redux': ['elite-redux']}
 OWN = {'gaia', 'unbound', 'radical-red', 'emerald-seaglass'}  # every picture is the hack's own; the others keep most of Emerald's
@@ -69,6 +72,9 @@ for rom, games in GAMES.items():
             fs = [f'{ROM}/{rom}/{n}.png' for n in pics]
             if rom not in OWN and all(sprite(f).getchannel('A').tobytes() in EMERALD_LIKE.values() for f in fs) and b['name'] not in ('Red', 'Chelle', 'Winstrate Vito', 'Aqua Grunt', 'Greta', 'Lucy', 'Spenser'): continue
             put(game, b['id'], save(f'{rom}-{"-".join(map(str, pics))}', *fs))
+
+for b in json.load(open(f'{ROOT}/data/games/super-mariomon.json'))['bosses']:
+    n = MARIOMON[re.sub(r'-\d$', '', b['id'])]; put('super-mariomon', b['id'], save(f'super-mariomon-{n}', f'{ROM}/super-mariomon/{n}.png'))
 
 # ---------- Emerald Rogue: everyone who can turn up in a run
 files = {}

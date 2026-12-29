@@ -82,3 +82,12 @@ test('an opponent with unknown IVs, EVs and nature uses the stats read from the 
     assert(damage(g, me, seen, 'earthquake').notes.some((n) => /stats read from the game/.test(n)))
   }
 })
+
+test('SuperMarioMon: its own creatures and moves that hit several times', async () => {
+  const g = await game({ top: { baseGen: 9 } }), hit = { name: 'x', type: 'Normal', category: 'Physical', power: 25, priority: 0 }
+  Object.assign(g.dex.species, { chainchomp: { name: 'Chain Chomp', types: ['Steel'], stats: { hp: 90, atk: 130, def: 110, spa: 45, spd: 70, spe: 35 } } })
+  Object.assign(g.dex.moves, { hammerthrow: { ...hit, name: 'Hammer Throw' }, boomerang: { ...hit, name: 'Boomerang' }, fireball: { ...hit, name: 'Fire Ball' } })
+  const of = (m, o) => damage(g, mon('chain-chomp'), mon('mew'), m, o), one = of('hammer-throw', { hits: 1 }).max
+  assert(one > 0); assert.equal(of('boomerang').max, one * 2); assert.equal(of('fire-ball').max, one * 3); assert.equal(of('hammer-throw', { hits: 5 }).max, one * 5)
+  assert.match(of('boomerang').notes.join(), /twice/)
+})

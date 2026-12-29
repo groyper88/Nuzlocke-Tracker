@@ -64,7 +64,7 @@ const slotOf=n=>Object.keys(LINES).find(k=>LINES[k].split(' ').includes(n.toLowe
 // Fire Red Omega puts Smoochum, Magby and Elekid where Squirtle, Bulbasaur and Charmander were
 const FRO={Smoochum:'water',Magby:'grass',Elekid:'fire',Gible:'fire',Beldum:'water',Larvitar:'grass'},BEATEN={fire:'grass',water:'fire',grass:'water'},BEATS={fire:'water',water:'grass',grass:'fire'}
 /** Which starter slot the player picked for each version of a team, worked out from `when` and the rival's own starter. */
-export const tagStarters=g=>{for(const b of g.bosses)for(const v of b.variants){if(!v.when)continue
+export const tagStarters=g=>{for(const b of g.bosses)for(const v of b.variants){if(!v.when||v.starter)continue
   let m=v.when.match(/(?:you chose|you picked) (\w+)/i),s
   if(m)s=slotOf(m[1])??FRO[m[1]]
   else{m=v.when.match(/(?:They have|Blue took|Rival line of) (\w+)/);const his=m?slotOf(m[1])??FRO[m[1]]:/by your starter/.test(v.when)?v.team.map(x=>slotOf(x.species)).find(Boolean):null
