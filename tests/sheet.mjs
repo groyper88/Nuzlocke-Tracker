@@ -17,6 +17,8 @@ const run = async ([title, mon, move, says, not, extra = {}]) => {
   await p.evaluate(([m, extra]) => { const k = 'nuzlocke.' + localStorage.nuzlocke, d = JSON.parse(localStorage[k]); d['Test Place'] = { id: 1, pokemon: m, status: 1, location: 'Test Place', ...extra }; localStorage[k] = JSON.stringify(d) }, [mon, extra])
   await p.setViewportSize({ width: 390, height: 800 })
   await p.goto(site + '/box')
+  await p.waitForSelector('text=Moves, IVs')
+  await p.waitForTimeout(600)
   if (dir) await p.screenshot({ path: `${dir}/card-${title}.png` })
   await p.locator('button', { hasText: 'Moves, IVs, EVs and learnset' }).click().catch(async (e) => { if (dir) await p.screenshot({ path: `${dir}/sheet-failed-${title}.png` }); throw new Error(`${title}: ${e.message} ${errs} ${await p.evaluate(() => localStorage['nuzlocke.' + localStorage.nuzlocke])}`) })
   await p.locator('.learnset li', { hasText: move }).first().waitFor()
