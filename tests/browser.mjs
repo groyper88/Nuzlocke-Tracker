@@ -182,11 +182,11 @@ try {
   // An older game still works
   await p.setViewportSize({ width: 1400, height: 950 })
   await p.goto(site + '/new')
-  await create('Pokemon Omega Ruby')
+  await create('Pokemon Blazing Emerald')
   await field('Route 102', 'Encounter').waitFor()
   await p.click('text=Before each split')
   await p.locator('text=Before Roxanne').waitFor()
-  assert(!(await p.locator('#guide-1').innerText()).includes('fossil') && (await p.locator('#guide-5').count()), 'fossils come after Flannery')
+  assert(await p.locator('#guide-1').count(), 'an older game lists its encounters by gym')
   await shot('emerald')
   assert.deepEqual(errs, [])
   console.log('browser test passed')

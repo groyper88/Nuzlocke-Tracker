@@ -140,11 +140,11 @@ function imageOf(g, b) {
   if (set) return set
   if (b.image) return `/leaders/${b.image}`
   // 'Brendan or May' takes the first picture found; a name from another region uses that region's picture
-  const names = b.name.replace(/\(.*\)/, '').split(/ or |, /).map((n) => kebab(n.replace(/^(Commander|Crasher|Leader|Champion|Admin|Rival|Subway Bosses|Lt\.) /, '').replace(/ (and|&) /, ' ')))
+  const names = b.name.replace(/\(.*\)/, '').split(/ or |, /).map((n) => kebab(n.replace(/ and a Grunt$/, '').replace(/^(Professor|Commander|Crasher|Leader|Champion|Admin|Rival|Subway Bosses|Lt\.) /, '').replace(/ (and|&) /, ' ')))
     .flatMap((n) => [IMAGE[n] ?? n, `${n}-1`, `${n}2`])
   const own = PREFIX[lc(g.region)] ?? [], all = [...own, 'rs', 'frlg', 'gs', 'dp', 'blwh', 'blazevolt']
   for (const p of all) for (const n of names) {
-    if (g.id.startsWith('rising') && leaders.has(`${p}-${n}-oras`)) return `/leaders/${p}-${n}-oras`
+    if (/^(rising|omega|alpha)/.test(g.id) && leaders.has(`${p}-${n}-oras`)) return `/leaders/${p}-${n}-oras`
     if (leaders.has(`${p}-${n}`)) return `/leaders/${p}-${n}`
   }
   return pictured(pictures['*'][b.name])
