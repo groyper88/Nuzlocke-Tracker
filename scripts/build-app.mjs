@@ -135,6 +135,7 @@ for (const [key, g] of Object.entries(originalGames)) {
     const met = (routes[v] ?? []).flatMap((r) => r.encounters ?? []), all = [...list], listed = new Set(list.flatMap((p) => [p.alias, p.sprite]))
     const alias = complete(all, [...met, ...named].map((id) => TYPO[id] ?? id).filter((id) => !listed.has(id)), (id) => { const s = dex.species.get(id); return s && { types: s.types, stats: s.baseStats, slots: slotsOf(s, t.gen >= 5), evos: [] } }, (id) => id)
     const right = (id) => (list.some((p) => p.alias === id) ? id : alias(TYPO[id] ?? id) ?? id)
+    for (const [i, p] of all.entries()) if (ownSprites[v]?.[p.alias]) all[i] = { ...p, imgUrl: `/assets/img/pokemon/${ownSprites[v][p.alias]}` }
     write(`static/api/pokemon/${v}.json`, all)
     if (routes[v]) write(`static/api/route/${v}.json`, placeFossils(g, routes[v].map((r) => (r.encounters ? { ...r, encounters: [...new Set(r.encounters.map(right))] } : r))))
     for (const st of STARTERS) {

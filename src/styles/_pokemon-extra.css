@@ -1,418 +1,421 @@
 /* Made by scripts/collect/extra_sheet.py: newer Pokemon and forms, and those only one hack has */
 .pkm.pkm-archaludon { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 30px; background-position: -0px -0px; }
-.pkm.pkm-bruxish-mega { background-image: url(/assets/img/pokemon-extra.png); width: 21px; height: 20px; background-position: -40px -0px; }
-.pkm.pkm-dipplin { background-image: url(/assets/img/pokemon-extra.png); width: 19px; height: 22px; background-position: -80px -0px; }
-.pkm.pkm-eiscue-ice { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 27px; background-position: -120px -0px; }
-.pkm.pkm-elite-redux-bewarden, .pkm.pkm-bewarden { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 29px; background-position: -160px -0px; }
-.pkm.pkm-elite-redux-blizzard-maw, .pkm.pkm-blizzard-maw { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 26px; background-position: -200px -0px; }
-.pkm.pkm-elite-redux-breloom-mega, .pkm.pkm-breloom-mega { background-image: url(/assets/img/pokemon-extra.png); width: 16px; height: 25px; background-position: -240px -0px; }
-.pkm.pkm-elite-redux-brontonana, .pkm.pkm-brontonana { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 26px; background-position: -280px -0px; }
-.pkm.pkm-elite-redux-bubbleo, .pkm.pkm-bubbleo { background-image: url(/assets/img/pokemon-extra.png); width: 22px; height: 20px; background-position: -320px -0px; }
-.pkm.pkm-elite-redux-butterfree-mega, .pkm.pkm-butterfree-mega { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 29px; background-position: -360px -0px; }
-.pkm.pkm-elite-redux-carbonix, .pkm.pkm-carbonix { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 30px; background-position: -400px -0px; }
-.pkm.pkm-elite-redux-cascoon-primal, .pkm.pkm-cascoon-primal { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 29px; background-position: -440px -0px; }
-.pkm.pkm-elite-redux-clawitzer-redux, .pkm.pkm-clawitzer-redux { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 31px; background-position: -480px -0px; }
-.pkm.pkm-elite-redux-clawtificer, .pkm.pkm-clawtificer { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 31px; background-position: -520px -0px; }
-.pkm.pkm-elite-redux-corm, .pkm.pkm-corm { background-image: url(/assets/img/pokemon-extra.png); width: 19px; height: 13px; background-position: -560px -0px; }
-.pkm.pkm-elite-redux-cormoth, .pkm.pkm-cormoth { background-image: url(/assets/img/pokemon-extra.png); width: 26px; height: 24px; background-position: -600px -0px; }
-.pkm.pkm-elite-redux-corn-tyrant, .pkm.pkm-corn-tyrant { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 26px; background-position: -640px -0px; }
-.pkm.pkm-elite-redux-crawdauntless, .pkm.pkm-crawdauntless { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 25px; background-position: -680px -0px; }
-.pkm.pkm-elite-redux-crobat-mega, .pkm.pkm-crobat-mega { background-image: url(/assets/img/pokemon-extra.png); width: 27px; height: 23px; background-position: -720px -0px; }
-.pkm.pkm-elite-redux-darmanitan-zen-mode-galarian, .pkm.pkm-darmanitan-zen-mode-galarian { background-image: url(/assets/img/pokemon-extra.png); width: 23px; height: 26px; background-position: -760px -0px; }
-.pkm.pkm-elite-redux-dewgong-mega, .pkm.pkm-dewgong-mega { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 32px; background-position: -800px -0px; }
-.pkm.pkm-elite-redux-dewleon, .pkm.pkm-dewleon { background-image: url(/assets/img/pokemon-extra.png); width: 26px; height: 27px; background-position: -840px -0px; }
-.pkm.pkm-elite-redux-dreadnaut, .pkm.pkm-dreadnaut { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 30px; background-position: -880px -0px; }
-.pkm.pkm-elite-redux-dredwood, .pkm.pkm-dredwood { background-image: url(/assets/img/pokemon-extra.png); width: 25px; height: 28px; background-position: -920px -0px; }
-.pkm.pkm-elite-redux-duelumber, .pkm.pkm-duelumber { background-image: url(/assets/img/pokemon-extra.png); width: 22px; height: 20px; background-position: -960px -0px; }
-.pkm.pkm-elite-redux-eiscue-noice-face, .pkm.pkm-eiscue-noice-face { background-image: url(/assets/img/pokemon-extra.png); width: 14px; height: 23px; background-position: -1000px -0px; }
-.pkm.pkm-elite-redux-empoleon-mega, .pkm.pkm-empoleon-mega { background-image: url(/assets/img/pokemon-extra.png); width: 28px; height: 29px; background-position: -1040px -0px; }
-.pkm.pkm-elite-redux-escarginite, .pkm.pkm-escarginite { background-image: url(/assets/img/pokemon-extra.png); width: 25px; height: 28px; background-position: -1080px -0px; }
-.pkm.pkm-elite-redux-feraligatr-mega-x, .pkm.pkm-feraligatr-mega-x { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 30px; background-position: -1120px -0px; }
-.pkm.pkm-elite-redux-feraligatr-mega-y, .pkm.pkm-feraligatr-mega-y { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 26px; background-position: -1160px -0px; }
-.pkm.pkm-elite-redux-flygon-mega, .pkm.pkm-flygon-mega { background-image: url(/assets/img/pokemon-extra.png); width: 27px; height: 23px; background-position: -1200px -0px; }
-.pkm.pkm-elite-redux-fogging, .pkm.pkm-fogging { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 21px; background-position: -1240px -0px; }
-.pkm.pkm-elite-redux-frostula, .pkm.pkm-frostula { background-image: url(/assets/img/pokemon-extra.png); width: 26px; height: 26px; background-position: -0px -40px; }
-.pkm.pkm-elite-redux-fujiflap, .pkm.pkm-fujiflap { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 26px; background-position: -40px -40px; }
-.pkm.pkm-elite-redux-gooschase, .pkm.pkm-gooschase { background-image: url(/assets/img/pokemon-extra.png); width: 27px; height: 27px; background-position: -80px -40px; }
-.pkm.pkm-elite-redux-granbull-mega, .pkm.pkm-granbull-mega { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 24px; background-position: -120px -40px; }
-.pkm.pkm-elite-redux-grotom, .pkm.pkm-grotom { background-image: url(/assets/img/pokemon-extra.png); width: 27px; height: 29px; background-position: -160px -40px; }
-.pkm.pkm-elite-redux-gyaradeath, .pkm.pkm-gyaradeath { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 27px; background-position: -200px -40px; }
-.pkm.pkm-elite-redux-gyarados-mega-y, .pkm.pkm-gyarados-mega-y { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 26px; background-position: -240px -40px; }
-.pkm.pkm-elite-redux-haxorus-mega, .pkm.pkm-haxorus-mega { background-image: url(/assets/img/pokemon-extra.png); width: 29px; height: 25px; background-position: -280px -40px; }
-.pkm.pkm-elite-redux-heracreus, .pkm.pkm-heracreus { background-image: url(/assets/img/pokemon-extra.png); width: 25px; height: 24px; background-position: -320px -40px; }
-.pkm.pkm-elite-redux-hippopotato, .pkm.pkm-hippopotato { background-image: url(/assets/img/pokemon-extra.png); width: 29px; height: 24px; background-position: -360px -40px; }
-.pkm.pkm-elite-redux-hitmonchan-mega, .pkm.pkm-hitmonchan-mega { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 19px; background-position: -400px -40px; }
-.pkm.pkm-elite-redux-hitmonlee-mega, .pkm.pkm-hitmonlee-mega { background-image: url(/assets/img/pokemon-extra.png); width: 25px; height: 19px; background-position: -440px -40px; }
-.pkm.pkm-elite-redux-hitmontop-mega, .pkm.pkm-hitmontop-mega { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 24px; background-position: -480px -40px; }
-.pkm.pkm-elite-redux-hydroar, .pkm.pkm-hydroar { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 25px; background-position: -520px -40px; }
-.pkm.pkm-elite-redux-indeedee-female { background-image: url(/assets/img/pokemon-extra.png); width: 22px; height: 23px; background-position: -560px -40px; }
-.pkm.pkm-elite-redux-infernape-mega, .pkm.pkm-infernape-mega { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 28px; background-position: -600px -40px; }
-.pkm.pkm-elite-redux-iron-carapace, .pkm.pkm-iron-carapace { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 30px; background-position: -640px -40px; }
-.pkm.pkm-elite-redux-iron-exo, .pkm.pkm-iron-exo { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 29px; background-position: -680px -40px; }
-.pkm.pkm-elite-redux-iron-palette, .pkm.pkm-iron-palette { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 23px; background-position: -720px -40px; }
-.pkm.pkm-elite-redux-iron-scythe, .pkm.pkm-iron-scythe { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 19px; background-position: -760px -40px; }
-.pkm.pkm-elite-redux-iron-spirals, .pkm.pkm-iron-spirals { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 30px; background-position: -800px -40px; }
-.pkm.pkm-elite-redux-kaiosea, .pkm.pkm-kaiosea { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 23px; background-position: -840px -40px; }
-.pkm.pkm-elite-redux-kilozuna, .pkm.pkm-kilozuna { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 32px; background-position: -880px -40px; }
-.pkm.pkm-elite-redux-kingdra-mega, .pkm.pkm-kingdra-mega { background-image: url(/assets/img/pokemon-extra.png); width: 26px; height: 24px; background-position: -920px -40px; }
-.pkm.pkm-elite-redux-kingler-mega, .pkm.pkm-kingler-mega { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 28px; background-position: -960px -40px; }
-.pkm.pkm-elite-redux-kipmodo, .pkm.pkm-kipmodo { background-image: url(/assets/img/pokemon-extra.png); width: 20px; height: 18px; background-position: -1000px -40px; }
-.pkm.pkm-elite-redux-krookodile-mega, .pkm.pkm-krookodile-mega { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 26px; background-position: -1040px -40px; }
-.pkm.pkm-elite-redux-lanturn-mega, .pkm.pkm-lanturn-mega { background-image: url(/assets/img/pokemon-extra.png); width: 26px; height: 19px; background-position: -1080px -40px; }
-.pkm.pkm-elite-redux-lapras-mega, .pkm.pkm-lapras-mega { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 30px; background-position: -1120px -40px; }
-.pkm.pkm-elite-redux-lapras-mega-x, .pkm.pkm-lapras-mega-x { background-image: url(/assets/img/pokemon-extra.png); width: 27px; height: 27px; background-position: -1160px -40px; }
-.pkm.pkm-elite-redux-lumber-sloth, .pkm.pkm-lumber-sloth { background-image: url(/assets/img/pokemon-extra.png); width: 25px; height: 25px; background-position: -1200px -40px; }
-.pkm.pkm-elite-redux-luxray-mega, .pkm.pkm-luxray-mega { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 25px; background-position: -1240px -40px; }
-.pkm.pkm-elite-redux-luxray-redux, .pkm.pkm-luxray-redux { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 30px; background-position: -0px -80px; }
-.pkm.pkm-elite-redux-machamp-mega, .pkm.pkm-machamp-mega { background-image: url(/assets/img/pokemon-extra.png); width: 29px; height: 30px; background-position: -40px -80px; }
-.pkm.pkm-elite-redux-magearna-original-color, .pkm.pkm-magearna-original-color { background-image: url(/assets/img/pokemon-extra.png); width: 20px; height: 28px; background-position: -80px -80px; }
-.pkm.pkm-elite-redux-magnemous, .pkm.pkm-magnemous { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 32px; background-position: -120px -80px; }
-.pkm.pkm-elite-redux-magnezone-mega, .pkm.pkm-magnezone-mega { background-image: url(/assets/img/pokemon-extra.png); width: 29px; height: 23px; background-position: -160px -80px; }
-.pkm.pkm-elite-redux-marbeep, .pkm.pkm-marbeep { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 20px; background-position: -200px -80px; }
-.pkm.pkm-elite-redux-merrykarp, .pkm.pkm-merrykarp { background-image: url(/assets/img/pokemon-extra.png); width: 22px; height: 24px; background-position: -240px -80px; }
-.pkm.pkm-elite-redux-milotic-mega { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 23px; background-position: -280px -80px; }
-.pkm.pkm-elite-redux-minior-core-blue, .pkm.pkm-minior-core-blue { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -320px -80px; }
-.pkm.pkm-elite-redux-minior-core-green, .pkm.pkm-minior-core-green { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -360px -80px; }
-.pkm.pkm-elite-redux-minior-core-indigo, .pkm.pkm-minior-core-indigo { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -400px -80px; }
-.pkm.pkm-elite-redux-minior-core-orange, .pkm.pkm-minior-core-orange { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -440px -80px; }
-.pkm.pkm-elite-redux-minior-core-red, .pkm.pkm-minior-core-red { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -480px -80px; }
-.pkm.pkm-elite-redux-minior-core-violet, .pkm.pkm-minior-core-violet { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -520px -80px; }
-.pkm.pkm-elite-redux-minior-core-yellow, .pkm.pkm-minior-core-yellow { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -560px -80px; }
-.pkm.pkm-elite-redux-minior-meteor-blue, .pkm.pkm-minior-meteor-blue { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -600px -80px; }
-.pkm.pkm-elite-redux-minior-meteor-green, .pkm.pkm-minior-meteor-green { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -640px -80px; }
-.pkm.pkm-elite-redux-minior-meteor-indigo, .pkm.pkm-minior-meteor-indigo { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -680px -80px; }
-.pkm.pkm-elite-redux-minior-meteor-orange, .pkm.pkm-minior-meteor-orange { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -720px -80px; }
-.pkm.pkm-elite-redux-minior-meteor-violet, .pkm.pkm-minior-meteor-violet { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -760px -80px; }
-.pkm.pkm-elite-redux-minior-meteor-yellow, .pkm.pkm-minior-meteor-yellow { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -800px -80px; }
-.pkm.pkm-elite-redux-nidoking-mega, .pkm.pkm-nidoking-mega { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 27px; background-position: -840px -80px; }
-.pkm.pkm-elite-redux-nidoqueen-mega, .pkm.pkm-nidoqueen-mega { background-image: url(/assets/img/pokemon-extra.png); width: 23px; height: 23px; background-position: -880px -80px; }
-.pkm.pkm-elite-redux-noibat-redux, .pkm.pkm-noibat-redux { background-image: url(/assets/img/pokemon-extra.png); width: 21px; height: 18px; background-position: -920px -80px; }
-.pkm.pkm-elite-redux-noivern-redux, .pkm.pkm-noivern-redux { background-image: url(/assets/img/pokemon-extra.png); width: 25px; height: 21px; background-position: -960px -80px; }
-.pkm.pkm-elite-redux-phanfernal, .pkm.pkm-phanfernal { background-image: url(/assets/img/pokemon-extra.png); width: 29px; height: 28px; background-position: -1000px -80px; }
-.pkm.pkm-elite-redux-phantowl, .pkm.pkm-phantowl { background-image: url(/assets/img/pokemon-extra.png); width: 26px; height: 29px; background-position: -1040px -80px; }
-.pkm.pkm-elite-redux-pikachu-alola-cap { background-image: url(/assets/img/pokemon-extra.png); width: 23px; height: 21px; background-position: -1080px -80px; }
-.pkm.pkm-elite-redux-pikachu-hoenn-cap { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 21px; background-position: -1120px -80px; }
-.pkm.pkm-elite-redux-pikachu-kalos-cap { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 21px; background-position: -1160px -80px; }
-.pkm.pkm-elite-redux-pikachu-original-cap { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 21px; background-position: -1200px -80px; }
-.pkm.pkm-elite-redux-pikachu-partner-cap { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 21px; background-position: -1240px -80px; }
-.pkm.pkm-elite-redux-pikachu-sinnoh-cap { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 21px; background-position: -0px -120px; }
-.pkm.pkm-elite-redux-pikachu-unova-cap { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 21px; background-position: -40px -120px; }
-.pkm.pkm-elite-redux-pikachu-world-cap { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 21px; background-position: -80px -120px; }
-.pkm.pkm-elite-redux-polartic, .pkm.pkm-polartic { background-image: url(/assets/img/pokemon-extra.png); width: 28px; height: 29px; background-position: -120px -120px; }
-.pkm.pkm-elite-redux-quagsire-mega, .pkm.pkm-quagsire-mega { background-image: url(/assets/img/pokemon-extra.png); width: 29px; height: 26px; background-position: -160px -120px; }
-.pkm.pkm-elite-redux-relicanth-mega, .pkm.pkm-relicanth-mega { background-image: url(/assets/img/pokemon-extra.png); width: 28px; height: 29px; background-position: -200px -120px; }
-.pkm.pkm-elite-redux-rexcadrill, .pkm.pkm-rexcadrill { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 28px; background-position: -240px -120px; }
-.pkm.pkm-elite-redux-rockruff-own-tempo, .pkm.pkm-rockruff-own-tempo { background-image: url(/assets/img/pokemon-extra.png); width: 19px; height: 22px; background-position: -280px -120px; }
-.pkm.pkm-elite-redux-sagaracas, .pkm.pkm-sagaracas { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 29px; background-position: -320px -120px; }
-.pkm.pkm-elite-redux-sandslash-mega, .pkm.pkm-sandslash-mega { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 31px; background-position: -360px -120px; }
-.pkm.pkm-elite-redux-scrafster, .pkm.pkm-scrafster { background-image: url(/assets/img/pokemon-extra.png); width: 20px; height: 28px; background-position: -400px -120px; }
-.pkm.pkm-elite-redux-shedinja-mega, .pkm.pkm-shedinja-mega { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 30px; background-position: -440px -120px; }
-.pkm.pkm-elite-redux-shellos-east-sea, .pkm.pkm-shellos-east-sea { background-image: url(/assets/img/pokemon-extra.png); width: 19px; height: 20px; background-position: -480px -120px; }
-.pkm.pkm-elite-redux-shuckle-mega, .pkm.pkm-shuckle-mega { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 22px; background-position: -520px -120px; }
-.pkm.pkm-elite-redux-shyduck, .pkm.pkm-shyduck { background-image: url(/assets/img/pokemon-extra.png); width: 20px; height: 23px; background-position: -560px -120px; }
-.pkm.pkm-elite-redux-slaking-mega, .pkm.pkm-slaking-mega { background-image: url(/assets/img/pokemon-extra.png); width: 27px; height: 32px; background-position: -600px -120px; }
-.pkm.pkm-elite-redux-slowking-mega, .pkm.pkm-slowking-mega { background-image: url(/assets/img/pokemon-extra.png); width: 26px; height: 26px; background-position: -640px -120px; }
-.pkm.pkm-elite-redux-sopranice, .pkm.pkm-sopranice { background-image: url(/assets/img/pokemon-extra.png); width: 25px; height: 23px; background-position: -680px -120px; }
-.pkm.pkm-elite-redux-storming, .pkm.pkm-storming { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 31px; background-position: -720px -120px; }
-.pkm.pkm-elite-redux-swalot-mega, .pkm.pkm-swalot-mega { background-image: url(/assets/img/pokemon-extra.png); width: 27px; height: 25px; background-position: -760px -120px; }
-.pkm.pkm-elite-redux-tentagrewl, .pkm.pkm-tentagrewl { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 32px; background-position: -800px -120px; }
-.pkm.pkm-elite-redux-torrentula, .pkm.pkm-torrentula { background-image: url(/assets/img/pokemon-extra.png); width: 26px; height: 27px; background-position: -840px -120px; }
-.pkm.pkm-elite-redux-tortemple, .pkm.pkm-tortemple { background-image: url(/assets/img/pokemon-extra.png); width: 28px; height: 25px; background-position: -880px -120px; }
-.pkm.pkm-elite-redux-torterra-mega, .pkm.pkm-torterra-mega { background-image: url(/assets/img/pokemon-extra.png); width: 28px; height: 26px; background-position: -920px -120px; }
-.pkm.pkm-elite-redux-toucannon-mega, .pkm.pkm-toucannon-mega { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 27px; background-position: -960px -120px; }
-.pkm.pkm-elite-redux-typhlosion-mega, .pkm.pkm-typhlosion-mega { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 29px; background-position: -1000px -120px; }
-.pkm.pkm-elite-redux-tyranjoula, .pkm.pkm-tyranjoula { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 22px; background-position: -1040px -120px; }
-.pkm.pkm-elite-redux-unown-emark, .pkm.pkm-unown-emark { background-image: url(/assets/img/pokemon-extra.png); width: 10px; height: 19px; background-position: -1080px -120px; }
-.pkm.pkm-elite-redux-unown-qmark, .pkm.pkm-unown-qmark { background-image: url(/assets/img/pokemon-extra.png); width: 11px; height: 21px; background-position: -1120px -120px; }
-.pkm.pkm-elite-redux-velozel, .pkm.pkm-velozel { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 31px; background-position: -1160px -120px; }
-.pkm.pkm-elite-redux-wispywaspy, .pkm.pkm-wispywaspy { background-image: url(/assets/img/pokemon-extra.png); width: 26px; height: 21px; background-position: -1200px -120px; }
-.pkm.pkm-elite-redux-zacian-crowned-sword, .pkm.pkm-zacian-crowned-sword { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 30px; background-position: -1240px -120px; }
-.pkm.pkm-elite-redux-zamazenta-crowned-shield, .pkm.pkm-zamazenta-crowned-shield { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 28px; background-position: -0px -160px; }
-.pkm.pkm-elite-redux-zygarde-10-power-construct, .pkm.pkm-zygarde-10-power-construct { background-image: url(/assets/img/pokemon-extra.png); width: 28px; height: 29px; background-position: -40px -160px; }
-.pkm.pkm-elite-redux-zygarde-50-power-construct, .pkm.pkm-zygarde-50-power-construct { background-image: url(/assets/img/pokemon-extra.png); width: 28px; height: 30px; background-position: -80px -160px; }
-.pkm.pkm-enamorus { background-image: url(/assets/img/pokemon-extra.png); width: 25px; height: 30px; background-position: -120px -160px; }
-.pkm.pkm-enamorus-therian { background-image: url(/assets/img/pokemon-extra.png); width: 34px; height: 25px; background-position: -160px -160px; }
-.pkm.pkm-f00 { background-image: url(/assets/img/pokemon-extra.png); width: 29px; height: 21px; background-position: -200px -160px; }
-.pkm.pkm-fezandipiti { background-image: url(/assets/img/pokemon-extra.png); width: 25px; height: 30px; background-position: -240px -160px; }
-.pkm.pkm-goomy-hoenn { background-image: url(/assets/img/pokemon-extra.png); width: 12px; height: 14px; background-position: -280px -160px; }
-.pkm.pkm-gouging-fire { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 28px; background-position: -320px -160px; }
-.pkm.pkm-hydrapple { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 30px; background-position: -360px -160px; }
-.pkm.pkm-inclement-emerald-butterfree-mega { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 29px; background-position: -400px -160px; }
-.pkm.pkm-inclement-emerald-flygon-mega { background-image: url(/assets/img/pokemon-extra.png); width: 27px; height: 23px; background-position: -440px -160px; }
-.pkm.pkm-inclement-emerald-kingdra-mega { background-image: url(/assets/img/pokemon-extra.png); width: 21px; height: 23px; background-position: -480px -160px; }
-.pkm.pkm-inclement-emerald-kingler-mega { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 28px; background-position: -520px -160px; }
-.pkm.pkm-inclement-emerald-lapras-mega { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 30px; background-position: -560px -160px; }
-.pkm.pkm-inclement-emerald-machamp-mega { background-image: url(/assets/img/pokemon-extra.png); width: 29px; height: 30px; background-position: -600px -160px; }
-.pkm.pkm-inclement-emerald-magearna-original-color { background-image: url(/assets/img/pokemon-extra.png); width: 20px; height: 28px; background-position: -640px -160px; }
-.pkm.pkm-inclement-emerald-milotic-mega { background-image: url(/assets/img/pokemon-extra.png); width: 27px; height: 22px; background-position: -680px -160px; }
-.pkm.pkm-inclement-emerald-minior-core-blue { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -720px -160px; }
-.pkm.pkm-inclement-emerald-minior-core-green { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -760px -160px; }
-.pkm.pkm-inclement-emerald-minior-core-indigo { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -800px -160px; }
-.pkm.pkm-inclement-emerald-minior-core-orange { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -840px -160px; }
-.pkm.pkm-inclement-emerald-minior-core-red { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -880px -160px; }
-.pkm.pkm-inclement-emerald-minior-core-violet { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -920px -160px; }
-.pkm.pkm-inclement-emerald-minior-core-yellow { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -960px -160px; }
-.pkm.pkm-inclement-emerald-minior-meteor-blue { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -1000px -160px; }
-.pkm.pkm-inclement-emerald-minior-meteor-green { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -1040px -160px; }
-.pkm.pkm-inclement-emerald-minior-meteor-indigo { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -1080px -160px; }
-.pkm.pkm-inclement-emerald-minior-meteor-orange { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -1120px -160px; }
-.pkm.pkm-inclement-emerald-minior-meteor-violet { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -1160px -160px; }
-.pkm.pkm-inclement-emerald-minior-meteor-yellow { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -1200px -160px; }
-.pkm.pkm-inclement-emerald-pikachu-alola-cap { background-image: url(/assets/img/pokemon-extra.png); width: 23px; height: 21px; background-position: -1240px -160px; }
-.pkm.pkm-inclement-emerald-pikachu-hoenn-cap { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 21px; background-position: -0px -200px; }
-.pkm.pkm-inclement-emerald-pikachu-kalos-cap { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 21px; background-position: -40px -200px; }
-.pkm.pkm-inclement-emerald-pikachu-original-cap { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 21px; background-position: -80px -200px; }
-.pkm.pkm-inclement-emerald-pikachu-partner-cap { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 21px; background-position: -120px -200px; }
-.pkm.pkm-inclement-emerald-pikachu-sinnoh-cap { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 21px; background-position: -160px -200px; }
-.pkm.pkm-inclement-emerald-pikachu-unova-cap { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 21px; background-position: -200px -200px; }
-.pkm.pkm-inclement-emerald-pikachu-world-cap { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 21px; background-position: -240px -200px; }
-.pkm.pkm-inclement-emerald-rockruff-own-tempo { background-image: url(/assets/img/pokemon-extra.png); width: 19px; height: 22px; background-position: -280px -200px; }
-.pkm.pkm-inclement-emerald-unown-emark { background-image: url(/assets/img/pokemon-extra.png); width: 10px; height: 19px; background-position: -320px -200px; }
-.pkm.pkm-inclement-emerald-unown-qmark { background-image: url(/assets/img/pokemon-extra.png); width: 11px; height: 21px; background-position: -360px -200px; }
-.pkm.pkm-inclement-emerald-zygarde-10-power-construct { background-image: url(/assets/img/pokemon-extra.png); width: 28px; height: 29px; background-position: -400px -200px; }
-.pkm.pkm-inclement-emerald-zygarde-50-power-construct { background-image: url(/assets/img/pokemon-extra.png); width: 28px; height: 30px; background-position: -440px -200px; }
-.pkm.pkm-indeedee-female { background-image: url(/assets/img/pokemon-extra.png); width: 22px; height: 23px; background-position: -480px -200px; }
-.pkm.pkm-iron-boulder { background-image: url(/assets/img/pokemon-extra.png); width: 29px; height: 25px; background-position: -520px -200px; }
-.pkm.pkm-iron-crown { background-image: url(/assets/img/pokemon-extra.png); width: 20px; height: 28px; background-position: -560px -200px; }
-.pkm.pkm-iron-leaves { background-image: url(/assets/img/pokemon-extra.png); width: 21px; height: 26px; background-position: -600px -200px; }
-.pkm.pkm-jellicent-mega { background-image: url(/assets/img/pokemon-extra.png); width: 28px; height: 22px; background-position: -640px -200px; }
-.pkm.pkm-kingdra-mega-y { background-image: url(/assets/img/pokemon-extra.png); width: 20px; height: 24px; background-position: -680px -200px; }
-.pkm.pkm-landorus-incarnate { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 26px; background-position: -720px -200px; }
-.pkm.pkm-lycanroc-midday { background-image: url(/assets/img/pokemon-extra.png); width: 25px; height: 23px; background-position: -760px -200px; }
-.pkm.pkm-medicham-mmega { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 25px; background-position: -800px -200px; }
-.pkm.pkm-milotic-mega { background-image: url(/assets/img/pokemon-extra.png); width: 27px; height: 22px; background-position: -840px -200px; }
-.pkm.pkm-mt { background-image: url(/assets/img/pokemon-extra.png); width: 29px; height: 21px; background-position: -880px -200px; }
-.pkm.pkm-mt2 { background-image: url(/assets/img/pokemon-extra.png); width: 29px; height: 21px; background-position: -920px -200px; }
-.pkm.pkm-munkidori { background-image: url(/assets/img/pokemon-extra.png); width: 15px; height: 30px; background-position: -960px -200px; }
-.pkm.pkm-necrozma-dawn { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 30px; background-position: -1000px -200px; }
-.pkm.pkm-necrozma-dusk { background-image: url(/assets/img/pokemon-extra.png); width: 34px; height: 30px; background-position: -1040px -200px; }
-.pkm.pkm-ogerpon { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 24px; background-position: -1080px -200px; }
-.pkm.pkm-ogerpon-cornerstone { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 24px; background-position: -1120px -200px; }
-.pkm.pkm-ogerpon-hearthflame { background-image: url(/assets/img/pokemon-extra.png); width: 25px; height: 24px; background-position: -1160px -200px; }
-.pkm.pkm-ogerpon-wellspring { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 24px; background-position: -1200px -200px; }
-.pkm.pkm-okidogi { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 25px; background-position: -1240px -200px; }
-.pkm.pkm-oricorio-baile { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 19px; background-position: -0px -240px; }
-.pkm.pkm-pecharunt { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 24px; background-position: -40px -240px; }
-.pkm.pkm-poltchageist { background-image: url(/assets/img/pokemon-extra.png); width: 26px; height: 22px; background-position: -80px -240px; }
-.pkm.pkm-poltchageist-artisan { background-image: url(/assets/img/pokemon-extra.png); width: 26px; height: 22px; background-position: -120px -240px; }
-.pkm.pkm-qwilfish-hoenn { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 19px; background-position: -160px -240px; }
-.pkm.pkm-radical-red-alcremie-mega, .pkm.pkm-alcremie-mega { background-image: url(/assets/img/pokemon-extra.png); width: 26px; height: 30px; background-position: -200px -240px; }
-.pkm.pkm-radical-red-appletun-mega, .pkm.pkm-appletun-mega { background-image: url(/assets/img/pokemon-extra.png); width: 19px; height: 30px; background-position: -240px -240px; }
-.pkm.pkm-radical-red-blitzle-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 22px; background-position: -280px -240px; }
-.pkm.pkm-radical-red-butterfree-mega { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 29px; background-position: -320px -240px; }
-.pkm.pkm-radical-red-carnivine-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 27px; height: 23px; background-position: -360px -240px; }
-.pkm.pkm-radical-red-centiskorch-mega, .pkm.pkm-centiskorch-mega { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 28px; background-position: -400px -240px; }
-.pkm.pkm-radical-red-centiskorch-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 29px; background-position: -440px -240px; }
-.pkm.pkm-radical-red-centiskorch-sevii-mega { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 28px; background-position: -480px -240px; }
-.pkm.pkm-radical-red-chillet, .pkm.pkm-chillet { background-image: url(/assets/img/pokemon-extra.png); width: 23px; height: 21px; background-position: -520px -240px; }
-.pkm.pkm-radical-red-clauncher-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 17px; background-position: -560px -240px; }
-.pkm.pkm-radical-red-clawitzer-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 29px; height: 23px; background-position: -600px -240px; }
-.pkm.pkm-radical-red-coalossal-mega, .pkm.pkm-coalossal-mega { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 30px; background-position: -640px -240px; }
-.pkm.pkm-radical-red-copperajah-mega, .pkm.pkm-copperajah-mega { background-image: url(/assets/img/pokemon-extra.png); width: 27px; height: 30px; background-position: -680px -240px; }
-.pkm.pkm-radical-red-dhelmise-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 25px; height: 25px; background-position: -720px -240px; }
-.pkm.pkm-radical-red-dialga-primal, .pkm.pkm-dialga-primal { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 27px; background-position: -760px -240px; }
-.pkm.pkm-radical-red-dodrio-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 26px; background-position: -800px -240px; }
-.pkm.pkm-radical-red-doduo-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 23px; height: 22px; background-position: -840px -240px; }
-.pkm.pkm-radical-red-drednaw-mega, .pkm.pkm-drednaw-mega { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 30px; background-position: -880px -240px; }
-.pkm.pkm-radical-red-feebas-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 16px; height: 20px; background-position: -920px -240px; }
-.pkm.pkm-radical-red-flapple-mega, .pkm.pkm-flapple-mega { background-image: url(/assets/img/pokemon-extra.png); width: 19px; height: 30px; background-position: -960px -240px; }
-.pkm.pkm-radical-red-garbodor-mega, .pkm.pkm-garbodor-mega { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 30px; background-position: -1000px -240px; }
-.pkm.pkm-radical-red-kingler-mega { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 28px; background-position: -1040px -240px; }
-.pkm.pkm-radical-red-lapras-mega { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 28px; background-position: -1080px -240px; }
-.pkm.pkm-radical-red-lokix-sevii, .pkm.pkm-lokix-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 19px; height: 31px; background-position: -1120px -240px; }
-.pkm.pkm-radical-red-machamp-mega { background-image: url(/assets/img/pokemon-extra.png); width: 29px; height: 30px; background-position: -1160px -240px; }
-.pkm.pkm-radical-red-mantine-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 23px; background-position: -1200px -240px; }
-.pkm.pkm-radical-red-mantyke-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 21px; height: 17px; background-position: -1240px -240px; }
-.pkm.pkm-radical-red-milotic-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 27px; height: 23px; background-position: -0px -280px; }
-.pkm.pkm-radical-red-noibat-sevii, .pkm.pkm-noibat-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 21px; height: 18px; background-position: -40px -280px; }
-.pkm.pkm-radical-red-noivern-sevii, .pkm.pkm-noivern-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 25px; height: 21px; background-position: -80px -280px; }
-.pkm.pkm-radical-red-nymble-sevii, .pkm.pkm-nymble-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 18px; height: 20px; background-position: -120px -280px; }
-.pkm.pkm-radical-red-orbeetle-mega, .pkm.pkm-orbeetle-mega { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 25px; background-position: -160px -280px; }
-.pkm.pkm-radical-red-pikachu-flying, .pkm.pkm-pikachu-flying { background-image: url(/assets/img/pokemon-extra.png); width: 21px; height: 28px; background-position: -200px -280px; }
-.pkm.pkm-radical-red-pikachu-surfing, .pkm.pkm-pikachu-surfing { background-image: url(/assets/img/pokemon-extra.png); width: 21px; height: 22px; background-position: -240px -280px; }
-.pkm.pkm-radical-red-sandaconda-mega, .pkm.pkm-sandaconda-mega { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 30px; background-position: -280px -280px; }
-.pkm.pkm-radical-red-sizzlipede-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 13px; background-position: -320px -280px; }
-.pkm.pkm-radical-red-snorlax-mega, .pkm.pkm-snorlax-mega { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 31px; background-position: -360px -280px; }
-.pkm.pkm-radical-red-teddiursa-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 25px; height: 20px; background-position: -400px -280px; }
-.pkm.pkm-radical-red-toxtricity-mega { background-image: url(/assets/img/pokemon-extra.png); width: 27px; height: 30px; background-position: -440px -280px; }
-.pkm.pkm-radical-red-ursaring-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 21px; height: 23px; background-position: -480px -280px; }
-.pkm.pkm-radical-red-wishiwashi-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 18px; background-position: -520px -280px; }
-.pkm.pkm-radical-red-wishiwashi-sevii-school { background-image: url(/assets/img/pokemon-extra.png); width: 29px; height: 16px; background-position: -560px -280px; }
-.pkm.pkm-radical-red-zebstrika-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 27px; height: 23px; background-position: -600px -280px; }
-.pkm.pkm-raging-bolt { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 30px; background-position: -640px -280px; }
-.pkm.pkm-sinistcha { background-image: url(/assets/img/pokemon-extra.png); width: 20px; height: 24px; background-position: -680px -280px; }
-.pkm.pkm-sinistcha-masterpiece { background-image: url(/assets/img/pokemon-extra.png); width: 20px; height: 24px; background-position: -720px -280px; }
-.pkm.pkm-super-mariomon-amazy-dayzee, .pkm.pkm-amazy-dayzee { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -760px -280px; }
-.pkm.pkm-super-mariomon-angry-sun, .pkm.pkm-angry-sun { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -800px -280px; }
-.pkm.pkm-super-mariomon-ant-trooper, .pkm.pkm-ant-trooper { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -840px -280px; }
-.pkm.pkm-super-mariomon-antasma, .pkm.pkm-antasma { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -880px -280px; }
-.pkm.pkm-super-mariomon-baby-bowser, .pkm.pkm-baby-bowser { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -920px -280px; }
-.pkm.pkm-super-mariomon-baby-penguin, .pkm.pkm-baby-penguin { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -960px -280px; }
-.pkm.pkm-super-mariomon-baby-yoshi, .pkm.pkm-baby-yoshi { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1000px -280px; }
-.pkm.pkm-super-mariomon-bald-cleft, .pkm.pkm-bald-cleft { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1040px -280px; }
-.pkm.pkm-super-mariomon-balloon-boo, .pkm.pkm-balloon-boo { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1080px -280px; }
-.pkm.pkm-super-mariomon-bandit, .pkm.pkm-bandit { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1120px -280px; }
-.pkm.pkm-super-mariomon-banzai-bill, .pkm.pkm-banzai-bill { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1160px -280px; }
-.pkm.pkm-super-mariomon-beanie, .pkm.pkm-beanie { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1200px -280px; }
-.pkm.pkm-super-mariomon-biddybud, .pkm.pkm-biddybud { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1240px -280px; }
-.pkm.pkm-super-mariomon-birdo, .pkm.pkm-birdo { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -0px -320px; }
-.pkm.pkm-super-mariomon-blargg, .pkm.pkm-blargg { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -40px -320px; }
-.pkm.pkm-super-mariomon-blooper, .pkm.pkm-blooper { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -80px -320px; }
-.pkm.pkm-super-mariomon-blue-yoshi, .pkm.pkm-blue-yoshi { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -120px -320px; }
-.pkm.pkm-super-mariomon-bob-omb, .pkm.pkm-bob-omb { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -160px -320px; }
-.pkm.pkm-super-mariomon-bonetail, .pkm.pkm-bonetail { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -200px -320px; }
-.pkm.pkm-super-mariomon-boo, .pkm.pkm-boo { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -240px -320px; }
-.pkm.pkm-super-mariomon-boomerang-bro, .pkm.pkm-boomerang-bro { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -280px -320px; }
-.pkm.pkm-super-mariomon-boss-brolder, .pkm.pkm-boss-brolder { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -320px -320px; }
-.pkm.pkm-super-mariomon-bowser, .pkm.pkm-bowser { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -360px -320px; }
-.pkm.pkm-super-mariomon-bowser-form-2, .pkm.pkm-bowser-form-2 { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -400px -320px; }
-.pkm.pkm-super-mariomon-bowser-form-3, .pkm.pkm-bowser-form-3 { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -440px -320px; }
-.pkm.pkm-super-mariomon-bristle, .pkm.pkm-bristle { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -480px -320px; }
-.pkm.pkm-super-mariomon-brolder, .pkm.pkm-brolder { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -520px -320px; }
-.pkm.pkm-super-mariomon-broozer, .pkm.pkm-broozer { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -560px -320px; }
-.pkm.pkm-super-mariomon-bubble-blooper, .pkm.pkm-bubble-blooper { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -600px -320px; }
-.pkm.pkm-super-mariomon-bullet-bill, .pkm.pkm-bullet-bill { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -640px -320px; }
-.pkm.pkm-super-mariomon-bully, .pkm.pkm-bully { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -680px -320px; }
-.pkm.pkm-super-mariomon-buzzy-beetle, .pkm.pkm-buzzy-beetle { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -720px -320px; }
-.pkm.pkm-super-mariomon-cataquack, .pkm.pkm-cataquack { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -760px -320px; }
-.pkm.pkm-super-mariomon-chain-chomp, .pkm.pkm-chain-chomp { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -800px -320px; }
-.pkm.pkm-super-mariomon-chargin-chuck, .pkm.pkm-chargin-chuck { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -840px -320px; }
-.pkm.pkm-super-mariomon-cheep-cheep, .pkm.pkm-cheep-cheep { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -880px -320px; }
-.pkm.pkm-super-mariomon-cheep-chomp, .pkm.pkm-cheep-chomp { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -920px -320px; }
-.pkm.pkm-super-mariomon-chill-bully, .pkm.pkm-chill-bully { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -960px -320px; }
-.pkm.pkm-super-mariomon-chill-virus, .pkm.pkm-chill-virus { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1000px -320px; }
-.pkm.pkm-super-mariomon-chincho, .pkm.pkm-chincho { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1040px -320px; }
-.pkm.pkm-super-mariomon-chuckya, .pkm.pkm-chuckya { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1080px -320px; }
-.pkm.pkm-super-mariomon-clubba, .pkm.pkm-clubba { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1120px -320px; }
-.pkm.pkm-super-mariomon-crazee-dayzee, .pkm.pkm-crazee-dayzee { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1160px -320px; }
-.pkm.pkm-super-mariomon-crystal-king, .pkm.pkm-crystal-king { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1200px -320px; }
-.pkm.pkm-super-mariomon-dino-rhino, .pkm.pkm-dino-rhino { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1240px -320px; }
-.pkm.pkm-super-mariomon-dino-torch, .pkm.pkm-dino-torch { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -0px -360px; }
-.pkm.pkm-super-mariomon-dry-bones, .pkm.pkm-dry-bones { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -40px -360px; }
-.pkm.pkm-super-mariomon-duplighost, .pkm.pkm-duplighost { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -80px -360px; }
-.pkm.pkm-super-mariomon-eerie, .pkm.pkm-eerie { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -120px -360px; }
-.pkm.pkm-super-mariomon-elite-x-naut, .pkm.pkm-elite-x-naut { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -160px -360px; }
-.pkm.pkm-super-mariomon-exor, .pkm.pkm-exor { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -200px -360px; }
-.pkm.pkm-super-mariomon-fang, .pkm.pkm-fang { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -240px -360px; }
-.pkm.pkm-super-mariomon-fever-virus, .pkm.pkm-fever-virus { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -280px -360px; }
-.pkm.pkm-super-mariomon-fighter-fly, .pkm.pkm-fighter-fly { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -320px -360px; }
-.pkm.pkm-super-mariomon-fire-bro, .pkm.pkm-fire-bro { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -360px -360px; }
-.pkm.pkm-super-mariomon-fish-bone, .pkm.pkm-fish-bone { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -400px -360px; }
-.pkm.pkm-super-mariomon-foo, .pkm.pkm-foo { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -440px -360px; }
-.pkm.pkm-super-mariomon-freezie, .pkm.pkm-freezie { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -480px -360px; }
-.pkm.pkm-super-mariomon-fuzzy, .pkm.pkm-fuzzy { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -520px -360px; }
-.pkm.pkm-super-mariomon-fuzzy-swarm, .pkm.pkm-fuzzy-swarm { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -560px -360px; }
-.pkm.pkm-super-mariomon-ghost-mouse, .pkm.pkm-ghost-mouse { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -600px -360px; }
-.pkm.pkm-super-mariomon-giga-bowser, .pkm.pkm-giga-bowser { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -640px -360px; }
-.pkm.pkm-super-mariomon-gloomtail, .pkm.pkm-gloomtail { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -680px -360px; }
-.pkm.pkm-super-mariomon-goomba, .pkm.pkm-goomba { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -720px -360px; }
-.pkm.pkm-super-mariomon-goomba-stack, .pkm.pkm-goomba-stack { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -760px -360px; }
-.pkm.pkm-super-mariomon-gooper-blooper, .pkm.pkm-gooper-blooper { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -800px -360px; }
-.pkm.pkm-super-mariomon-gushen, .pkm.pkm-gushen { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -840px -360px; }
-.pkm.pkm-super-mariomon-hammer-bro, .pkm.pkm-hammer-bro { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -880px -360px; }
-.pkm.pkm-super-mariomon-handfake, .pkm.pkm-handfake { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -920px -360px; }
-.pkm.pkm-super-mariomon-happy-moon, .pkm.pkm-happy-moon { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -960px -360px; }
-.pkm.pkm-super-mariomon-heave-ho, .pkm.pkm-heave-ho { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1000px -360px; }
-.pkm.pkm-super-mariomon-hisstocrat, .pkm.pkm-hisstocrat { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1040px -360px; }
-.pkm.pkm-super-mariomon-hooktail, .pkm.pkm-hooktail { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1080px -360px; }
-.pkm.pkm-super-mariomon-horned-ant-trooper, .pkm.pkm-horned-ant-trooper { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1120px -360px; }
-.pkm.pkm-super-mariomon-huff-n-puff, .pkm.pkm-huff-n-puff { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1160px -360px; }
-.pkm.pkm-super-mariomon-ice-bro, .pkm.pkm-ice-bro { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1200px -360px; }
-.pkm.pkm-super-mariomon-iron-cleft, .pkm.pkm-iron-cleft { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1240px -360px; }
-.pkm.pkm-super-mariomon-jabbi, .pkm.pkm-jabbi { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -0px -400px; }
-.pkm.pkm-super-mariomon-jabble, .pkm.pkm-jabble { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -40px -400px; }
-.pkm.pkm-super-mariomon-king-bob-omb, .pkm.pkm-king-bob-omb { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -80px -400px; }
-.pkm.pkm-super-mariomon-king-boo, .pkm.pkm-king-boo { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -120px -400px; }
-.pkm.pkm-super-mariomon-klepto, .pkm.pkm-klepto { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -160px -400px; }
-.pkm.pkm-super-mariomon-koopa-troopa, .pkm.pkm-koopa-troopa { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -200px -400px; }
-.pkm.pkm-super-mariomon-lakitu, .pkm.pkm-lakitu { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -240px -400px; }
-.pkm.pkm-super-mariomon-lava-drop, .pkm.pkm-lava-drop { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -280px -400px; }
-.pkm.pkm-super-mariomon-lil-sparky, .pkm.pkm-lil-sparky { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -320px -400px; }
-.pkm.pkm-super-mariomon-lubba, .pkm.pkm-lubba { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -360px -400px; }
-.pkm.pkm-super-mariomon-luma, .pkm.pkm-luma { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -400px -400px; }
-.pkm.pkm-super-mariomon-mad-piano, .pkm.pkm-mad-piano { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -440px -400px; }
-.pkm.pkm-super-mariomon-magikoopa, .pkm.pkm-magikoopa { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -480px -400px; }
-.pkm.pkm-super-mariomon-major-burrows, .pkm.pkm-major-burrows { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -520px -400px; }
-.pkm.pkm-super-mariomon-maw-maw, .pkm.pkm-maw-maw { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -560px -400px; }
-.pkm.pkm-super-mariomon-maw-ray, .pkm.pkm-maw-ray { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -600px -400px; }
-.pkm.pkm-super-mariomon-mechachomp, .pkm.pkm-mechachomp { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -640px -400px; }
-.pkm.pkm-super-mariomon-mechakoopa, .pkm.pkm-mechakoopa { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -680px -400px; }
-.pkm.pkm-super-mariomon-mega-mole, .pkm.pkm-mega-mole { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -720px -400px; }
-.pkm.pkm-super-mariomon-mini-yux, .pkm.pkm-mini-yux { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -760px -400px; }
-.pkm.pkm-super-mariomon-minion, .pkm.pkm-minion { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -800px -400px; }
-.pkm.pkm-super-mariomon-mollusque-lanceur, .pkm.pkm-mollusque-lanceur { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -840px -400px; }
-.pkm.pkm-super-mariomon-monty-mole, .pkm.pkm-monty-mole { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -880px -400px; }
-.pkm.pkm-super-mariomon-mr-blizzard, .pkm.pkm-mr-blizzard { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -920px -400px; }
-.pkm.pkm-super-mariomon-mr-i, .pkm.pkm-mr-i { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -960px -400px; }
-.pkm.pkm-super-mariomon-muncher, .pkm.pkm-muncher { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1000px -400px; }
-.pkm.pkm-super-mariomon-nipper, .pkm.pkm-nipper { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1040px -400px; }
-.pkm.pkm-super-mariomon-para-biddybud, .pkm.pkm-para-biddybud { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1080px -400px; }
-.pkm.pkm-super-mariomon-parabeanie, .pkm.pkm-parabeanie { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1120px -400px; }
-.pkm.pkm-super-mariomon-paratroopa, .pkm.pkm-paratroopa { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1160px -400px; }
-.pkm.pkm-super-mariomon-peewee-piranha, .pkm.pkm-peewee-piranha { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1200px -400px; }
-.pkm.pkm-super-mariomon-penguin, .pkm.pkm-penguin { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1240px -400px; }
-.pkm.pkm-super-mariomon-petey-piranha, .pkm.pkm-petey-piranha { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -0px -440px; }
-.pkm.pkm-super-mariomon-phanto, .pkm.pkm-phanto { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -40px -440px; }
-.pkm.pkm-super-mariomon-pidgit, .pkm.pkm-pidgit { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -80px -440px; }
-.pkm.pkm-super-mariomon-piranha-plant, .pkm.pkm-piranha-plant { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -120px -440px; }
-.pkm.pkm-super-mariomon-plungelo, .pkm.pkm-plungelo { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -160px -440px; }
-.pkm.pkm-super-mariomon-podoboo, .pkm.pkm-podoboo { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -200px -440px; }
-.pkm.pkm-super-mariomon-poison-pokey, .pkm.pkm-poison-pokey { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -240px -440px; }
-.pkm.pkm-super-mariomon-pokey, .pkm.pkm-pokey { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -280px -440px; }
-.pkm.pkm-super-mariomon-porcupuffer, .pkm.pkm-porcupuffer { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -320px -440px; }
-.pkm.pkm-super-mariomon-pyoro, .pkm.pkm-pyoro { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -360px -440px; }
-.pkm.pkm-super-mariomon-red-yoshi, .pkm.pkm-red-yoshi { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -400px -440px; }
-.pkm.pkm-super-mariomon-rex, .pkm.pkm-rex { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -440px -440px; }
-.pkm.pkm-super-mariomon-rex-alt, .pkm.pkm-rex-alt { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -480px -440px; }
-.pkm.pkm-super-mariomon-scuttlebug, .pkm.pkm-scuttlebug { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -520px -440px; }
-.pkm.pkm-super-mariomon-shroob, .pkm.pkm-shroob { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -560px -440px; }
-.pkm.pkm-super-mariomon-shrooblet, .pkm.pkm-shrooblet { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -600px -440px; }
-.pkm.pkm-super-mariomon-shrooboid, .pkm.pkm-shrooboid { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -640px -440px; }
-.pkm.pkm-super-mariomon-shy-guy, .pkm.pkm-shy-guy { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -680px -440px; }
-.pkm.pkm-super-mariomon-skeeter, .pkm.pkm-skeeter { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -720px -440px; }
-.pkm.pkm-super-mariomon-snifit, .pkm.pkm-snifit { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -760px -440px; }
-.pkm.pkm-super-mariomon-snoozorb, .pkm.pkm-snoozorb { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -800px -440px; }
-.pkm.pkm-super-mariomon-sonic, .pkm.pkm-sonic { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -840px -440px; }
-.pkm.pkm-super-mariomon-spangler, .pkm.pkm-spangler { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -880px -440px; }
-.pkm.pkm-super-mariomon-spark, .pkm.pkm-spark { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -920px -440px; }
-.pkm.pkm-super-mariomon-spike, .pkm.pkm-spike { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -960px -440px; }
-.pkm.pkm-super-mariomon-spike-top, .pkm.pkm-spike-top { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1000px -440px; }
-.pkm.pkm-super-mariomon-spindrift, .pkm.pkm-spindrift { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1040px -440px; }
-.pkm.pkm-super-mariomon-spiny, .pkm.pkm-spiny { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1080px -440px; }
-.pkm.pkm-super-mariomon-starbag, .pkm.pkm-starbag { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1120px -440px; }
-.pkm.pkm-super-mariomon-strollin-stu, .pkm.pkm-strollin-stu { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1160px -440px; }
-.pkm.pkm-super-mariomon-sumo-bro, .pkm.pkm-sumo-bro { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1200px -440px; }
-.pkm.pkm-super-mariomon-super-fly, .pkm.pkm-super-fly { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1240px -440px; }
-.pkm.pkm-super-mariomon-supersonic, .pkm.pkm-supersonic { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -0px -480px; }
-.pkm.pkm-super-mariomon-swoop, .pkm.pkm-swoop { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -40px -480px; }
-.pkm.pkm-super-mariomon-t-rex, .pkm.pkm-t-rex { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -80px -480px; }
-.pkm.pkm-super-mariomon-tarantox, .pkm.pkm-tarantox { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -120px -480px; }
-.pkm.pkm-super-mariomon-thwimp, .pkm.pkm-thwimp { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -160px -480px; }
-.pkm.pkm-super-mariomon-thwomp, .pkm.pkm-thwomp { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -200px -480px; }
-.pkm.pkm-super-mariomon-tiptron, .pkm.pkm-tiptron { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -240px -480px; }
-.pkm.pkm-super-mariomon-toady, .pkm.pkm-toady { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -280px -480px; }
-.pkm.pkm-super-mariomon-trunkle, .pkm.pkm-trunkle { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -320px -480px; }
-.pkm.pkm-super-mariomon-tuff-puff, .pkm.pkm-tuff-puff { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -360px -480px; }
-.pkm.pkm-super-mariomon-tweester, .pkm.pkm-tweester { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -400px -480px; }
-.pkm.pkm-super-mariomon-twirler, .pkm.pkm-twirler { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -440px -480px; }
-.pkm.pkm-super-mariomon-twirlip, .pkm.pkm-twirlip { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -480px -480px; }
-.pkm.pkm-super-mariomon-ty-foo, .pkm.pkm-ty-foo { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -520px -480px; }
-.pkm.pkm-super-mariomon-ukiki, .pkm.pkm-ukiki { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -560px -480px; }
-.pkm.pkm-super-mariomon-uproot, .pkm.pkm-uproot { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -600px -480px; }
-.pkm.pkm-super-mariomon-uproot-alt, .pkm.pkm-uproot-alt { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -640px -480px; }
-.pkm.pkm-super-mariomon-weird-virus, .pkm.pkm-weird-virus { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -680px -480px; }
-.pkm.pkm-super-mariomon-whomp, .pkm.pkm-whomp { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -720px -480px; }
-.pkm.pkm-super-mariomon-wiggler, .pkm.pkm-wiggler { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -760px -480px; }
-.pkm.pkm-super-mariomon-wiggler-angry, .pkm.pkm-wiggler-angry { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -800px -480px; }
-.pkm.pkm-super-mariomon-x-naut, .pkm.pkm-x-naut { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -840px -480px; }
-.pkm.pkm-super-mariomon-yellow-yoshi, .pkm.pkm-yellow-yoshi { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -880px -480px; }
-.pkm.pkm-super-mariomon-yoob, .pkm.pkm-yoob { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -920px -480px; }
-.pkm.pkm-super-mariomon-yoshi, .pkm.pkm-yoshi { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -960px -480px; }
-.pkm.pkm-super-mariomon-yux, .pkm.pkm-yux { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1000px -480px; }
-.pkm.pkm-terapagos { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 20px; background-position: -1040px -480px; }
-.pkm.pkm-terapagos-terastal { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 22px; background-position: -1080px -480px; }
-.pkm.pkm-toxtricity-amped { background-image: url(/assets/img/pokemon-extra.png); width: 16px; height: 25px; background-position: -1120px -480px; }
-.pkm.pkm-toxtricity-mega { background-image: url(/assets/img/pokemon-extra.png); width: 16px; height: 25px; background-position: -1160px -480px; }
-.pkm.pkm-ufo { background-image: url(/assets/img/pokemon-extra.png); width: 29px; height: 21px; background-position: -1200px -480px; }
-.pkm.pkm-walking-wake { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 29px; background-position: -1240px -480px; }
-.pkm.pkm-zygarde-50 { background-image: url(/assets/img/pokemon-extra.png); width: 28px; height: 30px; background-position: -0px -520px; }
+.pkm.pkm-blazingem-bawlfrog, .pkm.pkm-bawlfrog { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -40px -0px; }
+.pkm.pkm-blazingem-goomy-hoenn, .pkm.pkm-goomy-hoenn { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -80px -0px; }
+.pkm.pkm-blazingem-metunn, .pkm.pkm-metunn { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -120px -0px; }
+.pkm.pkm-blazingem-qwilfish-hoenn, .pkm.pkm-qwilfish-hoenn { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -160px -0px; }
+.pkm.pkm-blazingem-vitellion, .pkm.pkm-vitellion { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -200px -0px; }
+.pkm.pkm-bruxish-mega { background-image: url(/assets/img/pokemon-extra.png); width: 21px; height: 20px; background-position: -240px -0px; }
+.pkm.pkm-dipplin { background-image: url(/assets/img/pokemon-extra.png); width: 19px; height: 22px; background-position: -280px -0px; }
+.pkm.pkm-eiscue-ice { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 27px; background-position: -320px -0px; }
+.pkm.pkm-elite-redux-bewarden, .pkm.pkm-bewarden { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 29px; background-position: -360px -0px; }
+.pkm.pkm-elite-redux-blizzard-maw, .pkm.pkm-blizzard-maw { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 26px; background-position: -400px -0px; }
+.pkm.pkm-elite-redux-breloom-mega, .pkm.pkm-breloom-mega { background-image: url(/assets/img/pokemon-extra.png); width: 16px; height: 25px; background-position: -440px -0px; }
+.pkm.pkm-elite-redux-brontonana, .pkm.pkm-brontonana { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 26px; background-position: -480px -0px; }
+.pkm.pkm-elite-redux-bubbleo, .pkm.pkm-bubbleo { background-image: url(/assets/img/pokemon-extra.png); width: 22px; height: 20px; background-position: -520px -0px; }
+.pkm.pkm-elite-redux-butterfree-mega, .pkm.pkm-butterfree-mega { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 29px; background-position: -560px -0px; }
+.pkm.pkm-elite-redux-carbonix, .pkm.pkm-carbonix { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 30px; background-position: -600px -0px; }
+.pkm.pkm-elite-redux-cascoon-primal, .pkm.pkm-cascoon-primal { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 29px; background-position: -640px -0px; }
+.pkm.pkm-elite-redux-clawitzer-redux, .pkm.pkm-clawitzer-redux { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 31px; background-position: -680px -0px; }
+.pkm.pkm-elite-redux-clawtificer, .pkm.pkm-clawtificer { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 31px; background-position: -720px -0px; }
+.pkm.pkm-elite-redux-corm, .pkm.pkm-corm { background-image: url(/assets/img/pokemon-extra.png); width: 19px; height: 13px; background-position: -760px -0px; }
+.pkm.pkm-elite-redux-cormoth, .pkm.pkm-cormoth { background-image: url(/assets/img/pokemon-extra.png); width: 26px; height: 24px; background-position: -800px -0px; }
+.pkm.pkm-elite-redux-corn-tyrant, .pkm.pkm-corn-tyrant { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 26px; background-position: -840px -0px; }
+.pkm.pkm-elite-redux-crawdauntless, .pkm.pkm-crawdauntless { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 25px; background-position: -880px -0px; }
+.pkm.pkm-elite-redux-crobat-mega, .pkm.pkm-crobat-mega { background-image: url(/assets/img/pokemon-extra.png); width: 27px; height: 23px; background-position: -920px -0px; }
+.pkm.pkm-elite-redux-darmanitan-zen-mode-galarian, .pkm.pkm-darmanitan-zen-mode-galarian { background-image: url(/assets/img/pokemon-extra.png); width: 23px; height: 26px; background-position: -960px -0px; }
+.pkm.pkm-elite-redux-dewgong-mega, .pkm.pkm-dewgong-mega { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 32px; background-position: -1000px -0px; }
+.pkm.pkm-elite-redux-dewleon, .pkm.pkm-dewleon { background-image: url(/assets/img/pokemon-extra.png); width: 26px; height: 27px; background-position: -1040px -0px; }
+.pkm.pkm-elite-redux-dreadnaut, .pkm.pkm-dreadnaut { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 30px; background-position: -1080px -0px; }
+.pkm.pkm-elite-redux-dredwood, .pkm.pkm-dredwood { background-image: url(/assets/img/pokemon-extra.png); width: 25px; height: 28px; background-position: -1120px -0px; }
+.pkm.pkm-elite-redux-duelumber, .pkm.pkm-duelumber { background-image: url(/assets/img/pokemon-extra.png); width: 22px; height: 20px; background-position: -1160px -0px; }
+.pkm.pkm-elite-redux-eiscue-noice-face, .pkm.pkm-eiscue-noice-face { background-image: url(/assets/img/pokemon-extra.png); width: 14px; height: 23px; background-position: -1200px -0px; }
+.pkm.pkm-elite-redux-empoleon-mega, .pkm.pkm-empoleon-mega { background-image: url(/assets/img/pokemon-extra.png); width: 28px; height: 29px; background-position: -1240px -0px; }
+.pkm.pkm-elite-redux-escarginite, .pkm.pkm-escarginite { background-image: url(/assets/img/pokemon-extra.png); width: 25px; height: 28px; background-position: -0px -40px; }
+.pkm.pkm-elite-redux-feraligatr-mega-x, .pkm.pkm-feraligatr-mega-x { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 30px; background-position: -40px -40px; }
+.pkm.pkm-elite-redux-feraligatr-mega-y, .pkm.pkm-feraligatr-mega-y { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 26px; background-position: -80px -40px; }
+.pkm.pkm-elite-redux-flygon-mega, .pkm.pkm-flygon-mega { background-image: url(/assets/img/pokemon-extra.png); width: 27px; height: 23px; background-position: -120px -40px; }
+.pkm.pkm-elite-redux-fogging, .pkm.pkm-fogging { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 21px; background-position: -160px -40px; }
+.pkm.pkm-elite-redux-frostula, .pkm.pkm-frostula { background-image: url(/assets/img/pokemon-extra.png); width: 26px; height: 26px; background-position: -200px -40px; }
+.pkm.pkm-elite-redux-fujiflap, .pkm.pkm-fujiflap { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 26px; background-position: -240px -40px; }
+.pkm.pkm-elite-redux-gooschase, .pkm.pkm-gooschase { background-image: url(/assets/img/pokemon-extra.png); width: 27px; height: 27px; background-position: -280px -40px; }
+.pkm.pkm-elite-redux-granbull-mega, .pkm.pkm-granbull-mega { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 24px; background-position: -320px -40px; }
+.pkm.pkm-elite-redux-grotom, .pkm.pkm-grotom { background-image: url(/assets/img/pokemon-extra.png); width: 27px; height: 29px; background-position: -360px -40px; }
+.pkm.pkm-elite-redux-gyaradeath, .pkm.pkm-gyaradeath { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 27px; background-position: -400px -40px; }
+.pkm.pkm-elite-redux-gyarados-mega-y, .pkm.pkm-gyarados-mega-y { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 26px; background-position: -440px -40px; }
+.pkm.pkm-elite-redux-haxorus-mega, .pkm.pkm-haxorus-mega { background-image: url(/assets/img/pokemon-extra.png); width: 29px; height: 25px; background-position: -480px -40px; }
+.pkm.pkm-elite-redux-heracreus, .pkm.pkm-heracreus { background-image: url(/assets/img/pokemon-extra.png); width: 25px; height: 24px; background-position: -520px -40px; }
+.pkm.pkm-elite-redux-hippopotato, .pkm.pkm-hippopotato { background-image: url(/assets/img/pokemon-extra.png); width: 29px; height: 24px; background-position: -560px -40px; }
+.pkm.pkm-elite-redux-hitmonchan-mega, .pkm.pkm-hitmonchan-mega { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 19px; background-position: -600px -40px; }
+.pkm.pkm-elite-redux-hitmonlee-mega, .pkm.pkm-hitmonlee-mega { background-image: url(/assets/img/pokemon-extra.png); width: 25px; height: 19px; background-position: -640px -40px; }
+.pkm.pkm-elite-redux-hitmontop-mega, .pkm.pkm-hitmontop-mega { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 24px; background-position: -680px -40px; }
+.pkm.pkm-elite-redux-hydroar, .pkm.pkm-hydroar { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 25px; background-position: -720px -40px; }
+.pkm.pkm-elite-redux-indeedee-female { background-image: url(/assets/img/pokemon-extra.png); width: 22px; height: 23px; background-position: -760px -40px; }
+.pkm.pkm-elite-redux-infernape-mega, .pkm.pkm-infernape-mega { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 28px; background-position: -800px -40px; }
+.pkm.pkm-elite-redux-iron-carapace, .pkm.pkm-iron-carapace { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 30px; background-position: -840px -40px; }
+.pkm.pkm-elite-redux-iron-exo, .pkm.pkm-iron-exo { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 29px; background-position: -880px -40px; }
+.pkm.pkm-elite-redux-iron-palette, .pkm.pkm-iron-palette { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 23px; background-position: -920px -40px; }
+.pkm.pkm-elite-redux-iron-scythe, .pkm.pkm-iron-scythe { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 19px; background-position: -960px -40px; }
+.pkm.pkm-elite-redux-iron-spirals, .pkm.pkm-iron-spirals { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 30px; background-position: -1000px -40px; }
+.pkm.pkm-elite-redux-kaiosea, .pkm.pkm-kaiosea { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 23px; background-position: -1040px -40px; }
+.pkm.pkm-elite-redux-kilozuna, .pkm.pkm-kilozuna { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 32px; background-position: -1080px -40px; }
+.pkm.pkm-elite-redux-kingdra-mega, .pkm.pkm-kingdra-mega { background-image: url(/assets/img/pokemon-extra.png); width: 26px; height: 24px; background-position: -1120px -40px; }
+.pkm.pkm-elite-redux-kingler-mega, .pkm.pkm-kingler-mega { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 28px; background-position: -1160px -40px; }
+.pkm.pkm-elite-redux-kipmodo, .pkm.pkm-kipmodo { background-image: url(/assets/img/pokemon-extra.png); width: 20px; height: 18px; background-position: -1200px -40px; }
+.pkm.pkm-elite-redux-krookodile-mega, .pkm.pkm-krookodile-mega { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 26px; background-position: -1240px -40px; }
+.pkm.pkm-elite-redux-lanturn-mega, .pkm.pkm-lanturn-mega { background-image: url(/assets/img/pokemon-extra.png); width: 26px; height: 19px; background-position: -0px -80px; }
+.pkm.pkm-elite-redux-lapras-mega, .pkm.pkm-lapras-mega { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 30px; background-position: -40px -80px; }
+.pkm.pkm-elite-redux-lapras-mega-x, .pkm.pkm-lapras-mega-x { background-image: url(/assets/img/pokemon-extra.png); width: 27px; height: 27px; background-position: -80px -80px; }
+.pkm.pkm-elite-redux-lumber-sloth, .pkm.pkm-lumber-sloth { background-image: url(/assets/img/pokemon-extra.png); width: 25px; height: 25px; background-position: -120px -80px; }
+.pkm.pkm-elite-redux-luxray-mega, .pkm.pkm-luxray-mega { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 25px; background-position: -160px -80px; }
+.pkm.pkm-elite-redux-luxray-redux, .pkm.pkm-luxray-redux { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 30px; background-position: -200px -80px; }
+.pkm.pkm-elite-redux-machamp-mega, .pkm.pkm-machamp-mega { background-image: url(/assets/img/pokemon-extra.png); width: 29px; height: 30px; background-position: -240px -80px; }
+.pkm.pkm-elite-redux-magearna-original-color, .pkm.pkm-magearna-original-color { background-image: url(/assets/img/pokemon-extra.png); width: 20px; height: 28px; background-position: -280px -80px; }
+.pkm.pkm-elite-redux-magnemous, .pkm.pkm-magnemous { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 32px; background-position: -320px -80px; }
+.pkm.pkm-elite-redux-magnezone-mega, .pkm.pkm-magnezone-mega { background-image: url(/assets/img/pokemon-extra.png); width: 29px; height: 23px; background-position: -360px -80px; }
+.pkm.pkm-elite-redux-marbeep, .pkm.pkm-marbeep { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 20px; background-position: -400px -80px; }
+.pkm.pkm-elite-redux-merrykarp, .pkm.pkm-merrykarp { background-image: url(/assets/img/pokemon-extra.png); width: 22px; height: 24px; background-position: -440px -80px; }
+.pkm.pkm-elite-redux-milotic-mega { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 23px; background-position: -480px -80px; }
+.pkm.pkm-elite-redux-minior-core-blue, .pkm.pkm-minior-core-blue { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -520px -80px; }
+.pkm.pkm-elite-redux-minior-core-green, .pkm.pkm-minior-core-green { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -560px -80px; }
+.pkm.pkm-elite-redux-minior-core-indigo, .pkm.pkm-minior-core-indigo { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -600px -80px; }
+.pkm.pkm-elite-redux-minior-core-orange, .pkm.pkm-minior-core-orange { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -640px -80px; }
+.pkm.pkm-elite-redux-minior-core-red, .pkm.pkm-minior-core-red { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -680px -80px; }
+.pkm.pkm-elite-redux-minior-core-violet, .pkm.pkm-minior-core-violet { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -720px -80px; }
+.pkm.pkm-elite-redux-minior-core-yellow, .pkm.pkm-minior-core-yellow { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -760px -80px; }
+.pkm.pkm-elite-redux-minior-meteor-blue, .pkm.pkm-minior-meteor-blue { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -800px -80px; }
+.pkm.pkm-elite-redux-minior-meteor-green, .pkm.pkm-minior-meteor-green { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -840px -80px; }
+.pkm.pkm-elite-redux-minior-meteor-indigo, .pkm.pkm-minior-meteor-indigo { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -880px -80px; }
+.pkm.pkm-elite-redux-minior-meteor-orange, .pkm.pkm-minior-meteor-orange { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -920px -80px; }
+.pkm.pkm-elite-redux-minior-meteor-violet, .pkm.pkm-minior-meteor-violet { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -960px -80px; }
+.pkm.pkm-elite-redux-minior-meteor-yellow, .pkm.pkm-minior-meteor-yellow { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -1000px -80px; }
+.pkm.pkm-elite-redux-nidoking-mega, .pkm.pkm-nidoking-mega { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 27px; background-position: -1040px -80px; }
+.pkm.pkm-elite-redux-nidoqueen-mega, .pkm.pkm-nidoqueen-mega { background-image: url(/assets/img/pokemon-extra.png); width: 23px; height: 23px; background-position: -1080px -80px; }
+.pkm.pkm-elite-redux-noibat-redux, .pkm.pkm-noibat-redux { background-image: url(/assets/img/pokemon-extra.png); width: 21px; height: 18px; background-position: -1120px -80px; }
+.pkm.pkm-elite-redux-noivern-redux, .pkm.pkm-noivern-redux { background-image: url(/assets/img/pokemon-extra.png); width: 25px; height: 21px; background-position: -1160px -80px; }
+.pkm.pkm-elite-redux-phanfernal, .pkm.pkm-phanfernal { background-image: url(/assets/img/pokemon-extra.png); width: 29px; height: 28px; background-position: -1200px -80px; }
+.pkm.pkm-elite-redux-phantowl, .pkm.pkm-phantowl { background-image: url(/assets/img/pokemon-extra.png); width: 26px; height: 29px; background-position: -1240px -80px; }
+.pkm.pkm-elite-redux-pikachu-alola-cap { background-image: url(/assets/img/pokemon-extra.png); width: 23px; height: 21px; background-position: -0px -120px; }
+.pkm.pkm-elite-redux-pikachu-hoenn-cap { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 21px; background-position: -40px -120px; }
+.pkm.pkm-elite-redux-pikachu-kalos-cap { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 21px; background-position: -80px -120px; }
+.pkm.pkm-elite-redux-pikachu-original-cap { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 21px; background-position: -120px -120px; }
+.pkm.pkm-elite-redux-pikachu-partner-cap { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 21px; background-position: -160px -120px; }
+.pkm.pkm-elite-redux-pikachu-sinnoh-cap { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 21px; background-position: -200px -120px; }
+.pkm.pkm-elite-redux-pikachu-unova-cap { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 21px; background-position: -240px -120px; }
+.pkm.pkm-elite-redux-pikachu-world-cap { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 21px; background-position: -280px -120px; }
+.pkm.pkm-elite-redux-polartic, .pkm.pkm-polartic { background-image: url(/assets/img/pokemon-extra.png); width: 28px; height: 29px; background-position: -320px -120px; }
+.pkm.pkm-elite-redux-quagsire-mega, .pkm.pkm-quagsire-mega { background-image: url(/assets/img/pokemon-extra.png); width: 29px; height: 26px; background-position: -360px -120px; }
+.pkm.pkm-elite-redux-relicanth-mega, .pkm.pkm-relicanth-mega { background-image: url(/assets/img/pokemon-extra.png); width: 28px; height: 29px; background-position: -400px -120px; }
+.pkm.pkm-elite-redux-rexcadrill, .pkm.pkm-rexcadrill { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 28px; background-position: -440px -120px; }
+.pkm.pkm-elite-redux-rockruff-own-tempo, .pkm.pkm-rockruff-own-tempo { background-image: url(/assets/img/pokemon-extra.png); width: 19px; height: 22px; background-position: -480px -120px; }
+.pkm.pkm-elite-redux-sagaracas, .pkm.pkm-sagaracas { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 29px; background-position: -520px -120px; }
+.pkm.pkm-elite-redux-sandslash-mega, .pkm.pkm-sandslash-mega { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 31px; background-position: -560px -120px; }
+.pkm.pkm-elite-redux-scrafster, .pkm.pkm-scrafster { background-image: url(/assets/img/pokemon-extra.png); width: 20px; height: 28px; background-position: -600px -120px; }
+.pkm.pkm-elite-redux-shedinja-mega, .pkm.pkm-shedinja-mega { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 30px; background-position: -640px -120px; }
+.pkm.pkm-elite-redux-shellos-east-sea, .pkm.pkm-shellos-east-sea { background-image: url(/assets/img/pokemon-extra.png); width: 19px; height: 20px; background-position: -680px -120px; }
+.pkm.pkm-elite-redux-shuckle-mega, .pkm.pkm-shuckle-mega { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 22px; background-position: -720px -120px; }
+.pkm.pkm-elite-redux-shyduck, .pkm.pkm-shyduck { background-image: url(/assets/img/pokemon-extra.png); width: 20px; height: 23px; background-position: -760px -120px; }
+.pkm.pkm-elite-redux-slaking-mega, .pkm.pkm-slaking-mega { background-image: url(/assets/img/pokemon-extra.png); width: 27px; height: 32px; background-position: -800px -120px; }
+.pkm.pkm-elite-redux-slowking-mega, .pkm.pkm-slowking-mega { background-image: url(/assets/img/pokemon-extra.png); width: 26px; height: 26px; background-position: -840px -120px; }
+.pkm.pkm-elite-redux-sopranice, .pkm.pkm-sopranice { background-image: url(/assets/img/pokemon-extra.png); width: 25px; height: 23px; background-position: -880px -120px; }
+.pkm.pkm-elite-redux-storming, .pkm.pkm-storming { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 31px; background-position: -920px -120px; }
+.pkm.pkm-elite-redux-swalot-mega, .pkm.pkm-swalot-mega { background-image: url(/assets/img/pokemon-extra.png); width: 27px; height: 25px; background-position: -960px -120px; }
+.pkm.pkm-elite-redux-tentagrewl, .pkm.pkm-tentagrewl { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 32px; background-position: -1000px -120px; }
+.pkm.pkm-elite-redux-torrentula, .pkm.pkm-torrentula { background-image: url(/assets/img/pokemon-extra.png); width: 26px; height: 27px; background-position: -1040px -120px; }
+.pkm.pkm-elite-redux-tortemple, .pkm.pkm-tortemple { background-image: url(/assets/img/pokemon-extra.png); width: 28px; height: 25px; background-position: -1080px -120px; }
+.pkm.pkm-elite-redux-torterra-mega, .pkm.pkm-torterra-mega { background-image: url(/assets/img/pokemon-extra.png); width: 28px; height: 26px; background-position: -1120px -120px; }
+.pkm.pkm-elite-redux-toucannon-mega, .pkm.pkm-toucannon-mega { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 27px; background-position: -1160px -120px; }
+.pkm.pkm-elite-redux-typhlosion-mega, .pkm.pkm-typhlosion-mega { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 29px; background-position: -1200px -120px; }
+.pkm.pkm-elite-redux-tyranjoula, .pkm.pkm-tyranjoula { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 22px; background-position: -1240px -120px; }
+.pkm.pkm-elite-redux-unown-emark, .pkm.pkm-unown-emark { background-image: url(/assets/img/pokemon-extra.png); width: 10px; height: 19px; background-position: -0px -160px; }
+.pkm.pkm-elite-redux-unown-qmark, .pkm.pkm-unown-qmark { background-image: url(/assets/img/pokemon-extra.png); width: 11px; height: 21px; background-position: -40px -160px; }
+.pkm.pkm-elite-redux-velozel, .pkm.pkm-velozel { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 31px; background-position: -80px -160px; }
+.pkm.pkm-elite-redux-wispywaspy, .pkm.pkm-wispywaspy { background-image: url(/assets/img/pokemon-extra.png); width: 26px; height: 21px; background-position: -120px -160px; }
+.pkm.pkm-elite-redux-zacian-crowned-sword, .pkm.pkm-zacian-crowned-sword { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 30px; background-position: -160px -160px; }
+.pkm.pkm-elite-redux-zamazenta-crowned-shield, .pkm.pkm-zamazenta-crowned-shield { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 28px; background-position: -200px -160px; }
+.pkm.pkm-elite-redux-zygarde-10-power-construct, .pkm.pkm-zygarde-10-power-construct { background-image: url(/assets/img/pokemon-extra.png); width: 28px; height: 29px; background-position: -240px -160px; }
+.pkm.pkm-elite-redux-zygarde-50-power-construct, .pkm.pkm-zygarde-50-power-construct { background-image: url(/assets/img/pokemon-extra.png); width: 28px; height: 30px; background-position: -280px -160px; }
+.pkm.pkm-enamorus { background-image: url(/assets/img/pokemon-extra.png); width: 25px; height: 30px; background-position: -320px -160px; }
+.pkm.pkm-enamorus-therian { background-image: url(/assets/img/pokemon-extra.png); width: 34px; height: 25px; background-position: -360px -160px; }
+.pkm.pkm-f00 { background-image: url(/assets/img/pokemon-extra.png); width: 29px; height: 21px; background-position: -400px -160px; }
+.pkm.pkm-fezandipiti { background-image: url(/assets/img/pokemon-extra.png); width: 25px; height: 30px; background-position: -440px -160px; }
+.pkm.pkm-gouging-fire { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 28px; background-position: -480px -160px; }
+.pkm.pkm-hydrapple { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 30px; background-position: -520px -160px; }
+.pkm.pkm-inclement-emerald-butterfree-mega { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 29px; background-position: -560px -160px; }
+.pkm.pkm-inclement-emerald-flygon-mega { background-image: url(/assets/img/pokemon-extra.png); width: 27px; height: 23px; background-position: -600px -160px; }
+.pkm.pkm-inclement-emerald-kingdra-mega { background-image: url(/assets/img/pokemon-extra.png); width: 21px; height: 23px; background-position: -640px -160px; }
+.pkm.pkm-inclement-emerald-kingler-mega { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 28px; background-position: -680px -160px; }
+.pkm.pkm-inclement-emerald-lapras-mega { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 30px; background-position: -720px -160px; }
+.pkm.pkm-inclement-emerald-machamp-mega { background-image: url(/assets/img/pokemon-extra.png); width: 29px; height: 30px; background-position: -760px -160px; }
+.pkm.pkm-inclement-emerald-magearna-original-color { background-image: url(/assets/img/pokemon-extra.png); width: 20px; height: 28px; background-position: -800px -160px; }
+.pkm.pkm-inclement-emerald-milotic-mega { background-image: url(/assets/img/pokemon-extra.png); width: 27px; height: 22px; background-position: -840px -160px; }
+.pkm.pkm-inclement-emerald-minior-core-blue { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -880px -160px; }
+.pkm.pkm-inclement-emerald-minior-core-green { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -920px -160px; }
+.pkm.pkm-inclement-emerald-minior-core-indigo { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -960px -160px; }
+.pkm.pkm-inclement-emerald-minior-core-orange { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -1000px -160px; }
+.pkm.pkm-inclement-emerald-minior-core-red { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -1040px -160px; }
+.pkm.pkm-inclement-emerald-minior-core-violet { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -1080px -160px; }
+.pkm.pkm-inclement-emerald-minior-core-yellow { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -1120px -160px; }
+.pkm.pkm-inclement-emerald-minior-meteor-blue { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -1160px -160px; }
+.pkm.pkm-inclement-emerald-minior-meteor-green { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -1200px -160px; }
+.pkm.pkm-inclement-emerald-minior-meteor-indigo { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -1240px -160px; }
+.pkm.pkm-inclement-emerald-minior-meteor-orange { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -0px -200px; }
+.pkm.pkm-inclement-emerald-minior-meteor-violet { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -40px -200px; }
+.pkm.pkm-inclement-emerald-minior-meteor-yellow { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 18px; background-position: -80px -200px; }
+.pkm.pkm-inclement-emerald-pikachu-alola-cap { background-image: url(/assets/img/pokemon-extra.png); width: 23px; height: 21px; background-position: -120px -200px; }
+.pkm.pkm-inclement-emerald-pikachu-hoenn-cap { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 21px; background-position: -160px -200px; }
+.pkm.pkm-inclement-emerald-pikachu-kalos-cap { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 21px; background-position: -200px -200px; }
+.pkm.pkm-inclement-emerald-pikachu-original-cap { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 21px; background-position: -240px -200px; }
+.pkm.pkm-inclement-emerald-pikachu-partner-cap { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 21px; background-position: -280px -200px; }
+.pkm.pkm-inclement-emerald-pikachu-sinnoh-cap { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 21px; background-position: -320px -200px; }
+.pkm.pkm-inclement-emerald-pikachu-unova-cap { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 21px; background-position: -360px -200px; }
+.pkm.pkm-inclement-emerald-pikachu-world-cap { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 21px; background-position: -400px -200px; }
+.pkm.pkm-inclement-emerald-rockruff-own-tempo { background-image: url(/assets/img/pokemon-extra.png); width: 19px; height: 22px; background-position: -440px -200px; }
+.pkm.pkm-inclement-emerald-unown-emark { background-image: url(/assets/img/pokemon-extra.png); width: 10px; height: 19px; background-position: -480px -200px; }
+.pkm.pkm-inclement-emerald-unown-qmark { background-image: url(/assets/img/pokemon-extra.png); width: 11px; height: 21px; background-position: -520px -200px; }
+.pkm.pkm-inclement-emerald-zygarde-10-power-construct { background-image: url(/assets/img/pokemon-extra.png); width: 28px; height: 29px; background-position: -560px -200px; }
+.pkm.pkm-inclement-emerald-zygarde-50-power-construct { background-image: url(/assets/img/pokemon-extra.png); width: 28px; height: 30px; background-position: -600px -200px; }
+.pkm.pkm-indeedee-female { background-image: url(/assets/img/pokemon-extra.png); width: 22px; height: 23px; background-position: -640px -200px; }
+.pkm.pkm-iron-boulder { background-image: url(/assets/img/pokemon-extra.png); width: 29px; height: 25px; background-position: -680px -200px; }
+.pkm.pkm-iron-crown { background-image: url(/assets/img/pokemon-extra.png); width: 20px; height: 28px; background-position: -720px -200px; }
+.pkm.pkm-iron-leaves { background-image: url(/assets/img/pokemon-extra.png); width: 21px; height: 26px; background-position: -760px -200px; }
+.pkm.pkm-jellicent-mega { background-image: url(/assets/img/pokemon-extra.png); width: 28px; height: 22px; background-position: -800px -200px; }
+.pkm.pkm-kingdra-mega-y { background-image: url(/assets/img/pokemon-extra.png); width: 20px; height: 24px; background-position: -840px -200px; }
+.pkm.pkm-landorus-incarnate { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 26px; background-position: -880px -200px; }
+.pkm.pkm-lycanroc-midday { background-image: url(/assets/img/pokemon-extra.png); width: 25px; height: 23px; background-position: -920px -200px; }
+.pkm.pkm-medicham-mmega { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 25px; background-position: -960px -200px; }
+.pkm.pkm-milotic-mega { background-image: url(/assets/img/pokemon-extra.png); width: 27px; height: 22px; background-position: -1000px -200px; }
+.pkm.pkm-mt { background-image: url(/assets/img/pokemon-extra.png); width: 29px; height: 21px; background-position: -1040px -200px; }
+.pkm.pkm-mt2 { background-image: url(/assets/img/pokemon-extra.png); width: 29px; height: 21px; background-position: -1080px -200px; }
+.pkm.pkm-munkidori { background-image: url(/assets/img/pokemon-extra.png); width: 15px; height: 30px; background-position: -1120px -200px; }
+.pkm.pkm-necrozma-dawn { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 30px; background-position: -1160px -200px; }
+.pkm.pkm-necrozma-dusk { background-image: url(/assets/img/pokemon-extra.png); width: 34px; height: 30px; background-position: -1200px -200px; }
+.pkm.pkm-ogerpon { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 24px; background-position: -1240px -200px; }
+.pkm.pkm-ogerpon-cornerstone { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 24px; background-position: -0px -240px; }
+.pkm.pkm-ogerpon-hearthflame { background-image: url(/assets/img/pokemon-extra.png); width: 25px; height: 24px; background-position: -40px -240px; }
+.pkm.pkm-ogerpon-wellspring { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 24px; background-position: -80px -240px; }
+.pkm.pkm-okidogi { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 25px; background-position: -120px -240px; }
+.pkm.pkm-oricorio-baile { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 19px; background-position: -160px -240px; }
+.pkm.pkm-pecharunt { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 24px; background-position: -200px -240px; }
+.pkm.pkm-poltchageist { background-image: url(/assets/img/pokemon-extra.png); width: 26px; height: 22px; background-position: -240px -240px; }
+.pkm.pkm-poltchageist-artisan { background-image: url(/assets/img/pokemon-extra.png); width: 26px; height: 22px; background-position: -280px -240px; }
+.pkm.pkm-radical-red-alcremie-mega, .pkm.pkm-alcremie-mega { background-image: url(/assets/img/pokemon-extra.png); width: 26px; height: 30px; background-position: -320px -240px; }
+.pkm.pkm-radical-red-appletun-mega, .pkm.pkm-appletun-mega { background-image: url(/assets/img/pokemon-extra.png); width: 19px; height: 30px; background-position: -360px -240px; }
+.pkm.pkm-radical-red-blitzle-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 17px; height: 22px; background-position: -400px -240px; }
+.pkm.pkm-radical-red-butterfree-mega { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 29px; background-position: -440px -240px; }
+.pkm.pkm-radical-red-carnivine-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 27px; height: 23px; background-position: -480px -240px; }
+.pkm.pkm-radical-red-centiskorch-mega, .pkm.pkm-centiskorch-mega { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 28px; background-position: -520px -240px; }
+.pkm.pkm-radical-red-centiskorch-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 29px; background-position: -560px -240px; }
+.pkm.pkm-radical-red-centiskorch-sevii-mega { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 28px; background-position: -600px -240px; }
+.pkm.pkm-radical-red-chillet, .pkm.pkm-chillet { background-image: url(/assets/img/pokemon-extra.png); width: 23px; height: 21px; background-position: -640px -240px; }
+.pkm.pkm-radical-red-clauncher-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 17px; background-position: -680px -240px; }
+.pkm.pkm-radical-red-clawitzer-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 29px; height: 23px; background-position: -720px -240px; }
+.pkm.pkm-radical-red-coalossal-mega, .pkm.pkm-coalossal-mega { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 30px; background-position: -760px -240px; }
+.pkm.pkm-radical-red-copperajah-mega, .pkm.pkm-copperajah-mega { background-image: url(/assets/img/pokemon-extra.png); width: 27px; height: 30px; background-position: -800px -240px; }
+.pkm.pkm-radical-red-dhelmise-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 25px; height: 25px; background-position: -840px -240px; }
+.pkm.pkm-radical-red-dialga-primal, .pkm.pkm-dialga-primal { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 27px; background-position: -880px -240px; }
+.pkm.pkm-radical-red-dodrio-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 26px; background-position: -920px -240px; }
+.pkm.pkm-radical-red-doduo-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 23px; height: 22px; background-position: -960px -240px; }
+.pkm.pkm-radical-red-drednaw-mega, .pkm.pkm-drednaw-mega { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 30px; background-position: -1000px -240px; }
+.pkm.pkm-radical-red-feebas-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 16px; height: 20px; background-position: -1040px -240px; }
+.pkm.pkm-radical-red-flapple-mega, .pkm.pkm-flapple-mega { background-image: url(/assets/img/pokemon-extra.png); width: 19px; height: 30px; background-position: -1080px -240px; }
+.pkm.pkm-radical-red-garbodor-mega, .pkm.pkm-garbodor-mega { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 30px; background-position: -1120px -240px; }
+.pkm.pkm-radical-red-kingler-mega { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 28px; background-position: -1160px -240px; }
+.pkm.pkm-radical-red-lapras-mega { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 28px; background-position: -1200px -240px; }
+.pkm.pkm-radical-red-lokix-sevii, .pkm.pkm-lokix-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 19px; height: 31px; background-position: -1240px -240px; }
+.pkm.pkm-radical-red-machamp-mega { background-image: url(/assets/img/pokemon-extra.png); width: 29px; height: 30px; background-position: -0px -280px; }
+.pkm.pkm-radical-red-mantine-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 23px; background-position: -40px -280px; }
+.pkm.pkm-radical-red-mantyke-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 21px; height: 17px; background-position: -80px -280px; }
+.pkm.pkm-radical-red-milotic-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 27px; height: 23px; background-position: -120px -280px; }
+.pkm.pkm-radical-red-noibat-sevii, .pkm.pkm-noibat-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 21px; height: 18px; background-position: -160px -280px; }
+.pkm.pkm-radical-red-noivern-sevii, .pkm.pkm-noivern-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 25px; height: 21px; background-position: -200px -280px; }
+.pkm.pkm-radical-red-nymble-sevii, .pkm.pkm-nymble-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 18px; height: 20px; background-position: -240px -280px; }
+.pkm.pkm-radical-red-orbeetle-mega, .pkm.pkm-orbeetle-mega { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 25px; background-position: -280px -280px; }
+.pkm.pkm-radical-red-pikachu-flying, .pkm.pkm-pikachu-flying { background-image: url(/assets/img/pokemon-extra.png); width: 21px; height: 28px; background-position: -320px -280px; }
+.pkm.pkm-radical-red-pikachu-surfing, .pkm.pkm-pikachu-surfing { background-image: url(/assets/img/pokemon-extra.png); width: 21px; height: 22px; background-position: -360px -280px; }
+.pkm.pkm-radical-red-sandaconda-mega, .pkm.pkm-sandaconda-mega { background-image: url(/assets/img/pokemon-extra.png); width: 31px; height: 30px; background-position: -400px -280px; }
+.pkm.pkm-radical-red-sizzlipede-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 13px; background-position: -440px -280px; }
+.pkm.pkm-radical-red-snorlax-mega, .pkm.pkm-snorlax-mega { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 31px; background-position: -480px -280px; }
+.pkm.pkm-radical-red-teddiursa-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 25px; height: 20px; background-position: -520px -280px; }
+.pkm.pkm-radical-red-toxtricity-mega { background-image: url(/assets/img/pokemon-extra.png); width: 27px; height: 30px; background-position: -560px -280px; }
+.pkm.pkm-radical-red-ursaring-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 21px; height: 23px; background-position: -600px -280px; }
+.pkm.pkm-radical-red-wishiwashi-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 18px; background-position: -640px -280px; }
+.pkm.pkm-radical-red-wishiwashi-sevii-school { background-image: url(/assets/img/pokemon-extra.png); width: 29px; height: 16px; background-position: -680px -280px; }
+.pkm.pkm-radical-red-zebstrika-sevii { background-image: url(/assets/img/pokemon-extra.png); width: 27px; height: 23px; background-position: -720px -280px; }
+.pkm.pkm-raging-bolt { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 30px; background-position: -760px -280px; }
+.pkm.pkm-sinistcha { background-image: url(/assets/img/pokemon-extra.png); width: 20px; height: 24px; background-position: -800px -280px; }
+.pkm.pkm-sinistcha-masterpiece { background-image: url(/assets/img/pokemon-extra.png); width: 20px; height: 24px; background-position: -840px -280px; }
+.pkm.pkm-super-mariomon-amazy-dayzee, .pkm.pkm-amazy-dayzee { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -880px -280px; }
+.pkm.pkm-super-mariomon-angry-sun, .pkm.pkm-angry-sun { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -920px -280px; }
+.pkm.pkm-super-mariomon-ant-trooper, .pkm.pkm-ant-trooper { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -960px -280px; }
+.pkm.pkm-super-mariomon-antasma, .pkm.pkm-antasma { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1000px -280px; }
+.pkm.pkm-super-mariomon-baby-bowser, .pkm.pkm-baby-bowser { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1040px -280px; }
+.pkm.pkm-super-mariomon-baby-penguin, .pkm.pkm-baby-penguin { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1080px -280px; }
+.pkm.pkm-super-mariomon-baby-yoshi, .pkm.pkm-baby-yoshi { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1120px -280px; }
+.pkm.pkm-super-mariomon-bald-cleft, .pkm.pkm-bald-cleft { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1160px -280px; }
+.pkm.pkm-super-mariomon-balloon-boo, .pkm.pkm-balloon-boo { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1200px -280px; }
+.pkm.pkm-super-mariomon-bandit, .pkm.pkm-bandit { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1240px -280px; }
+.pkm.pkm-super-mariomon-banzai-bill, .pkm.pkm-banzai-bill { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -0px -320px; }
+.pkm.pkm-super-mariomon-beanie, .pkm.pkm-beanie { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -40px -320px; }
+.pkm.pkm-super-mariomon-biddybud, .pkm.pkm-biddybud { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -80px -320px; }
+.pkm.pkm-super-mariomon-birdo, .pkm.pkm-birdo { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -120px -320px; }
+.pkm.pkm-super-mariomon-blargg, .pkm.pkm-blargg { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -160px -320px; }
+.pkm.pkm-super-mariomon-blooper, .pkm.pkm-blooper { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -200px -320px; }
+.pkm.pkm-super-mariomon-blue-yoshi, .pkm.pkm-blue-yoshi { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -240px -320px; }
+.pkm.pkm-super-mariomon-bob-omb, .pkm.pkm-bob-omb { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -280px -320px; }
+.pkm.pkm-super-mariomon-bonetail, .pkm.pkm-bonetail { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -320px -320px; }
+.pkm.pkm-super-mariomon-boo, .pkm.pkm-boo { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -360px -320px; }
+.pkm.pkm-super-mariomon-boomerang-bro, .pkm.pkm-boomerang-bro { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -400px -320px; }
+.pkm.pkm-super-mariomon-boss-brolder, .pkm.pkm-boss-brolder { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -440px -320px; }
+.pkm.pkm-super-mariomon-bowser, .pkm.pkm-bowser { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -480px -320px; }
+.pkm.pkm-super-mariomon-bowser-form-2, .pkm.pkm-bowser-form-2 { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -520px -320px; }
+.pkm.pkm-super-mariomon-bowser-form-3, .pkm.pkm-bowser-form-3 { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -560px -320px; }
+.pkm.pkm-super-mariomon-bristle, .pkm.pkm-bristle { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -600px -320px; }
+.pkm.pkm-super-mariomon-brolder, .pkm.pkm-brolder { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -640px -320px; }
+.pkm.pkm-super-mariomon-broozer, .pkm.pkm-broozer { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -680px -320px; }
+.pkm.pkm-super-mariomon-bubble-blooper, .pkm.pkm-bubble-blooper { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -720px -320px; }
+.pkm.pkm-super-mariomon-bullet-bill, .pkm.pkm-bullet-bill { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -760px -320px; }
+.pkm.pkm-super-mariomon-bully, .pkm.pkm-bully { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -800px -320px; }
+.pkm.pkm-super-mariomon-buzzy-beetle, .pkm.pkm-buzzy-beetle { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -840px -320px; }
+.pkm.pkm-super-mariomon-cataquack, .pkm.pkm-cataquack { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -880px -320px; }
+.pkm.pkm-super-mariomon-chain-chomp, .pkm.pkm-chain-chomp { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -920px -320px; }
+.pkm.pkm-super-mariomon-chargin-chuck, .pkm.pkm-chargin-chuck { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -960px -320px; }
+.pkm.pkm-super-mariomon-cheep-cheep, .pkm.pkm-cheep-cheep { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1000px -320px; }
+.pkm.pkm-super-mariomon-cheep-chomp, .pkm.pkm-cheep-chomp { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1040px -320px; }
+.pkm.pkm-super-mariomon-chill-bully, .pkm.pkm-chill-bully { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1080px -320px; }
+.pkm.pkm-super-mariomon-chill-virus, .pkm.pkm-chill-virus { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1120px -320px; }
+.pkm.pkm-super-mariomon-chincho, .pkm.pkm-chincho { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1160px -320px; }
+.pkm.pkm-super-mariomon-chuckya, .pkm.pkm-chuckya { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1200px -320px; }
+.pkm.pkm-super-mariomon-clubba, .pkm.pkm-clubba { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1240px -320px; }
+.pkm.pkm-super-mariomon-crazee-dayzee, .pkm.pkm-crazee-dayzee { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -0px -360px; }
+.pkm.pkm-super-mariomon-crystal-king, .pkm.pkm-crystal-king { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -40px -360px; }
+.pkm.pkm-super-mariomon-dino-rhino, .pkm.pkm-dino-rhino { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -80px -360px; }
+.pkm.pkm-super-mariomon-dino-torch, .pkm.pkm-dino-torch { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -120px -360px; }
+.pkm.pkm-super-mariomon-dry-bones, .pkm.pkm-dry-bones { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -160px -360px; }
+.pkm.pkm-super-mariomon-duplighost, .pkm.pkm-duplighost { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -200px -360px; }
+.pkm.pkm-super-mariomon-eerie, .pkm.pkm-eerie { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -240px -360px; }
+.pkm.pkm-super-mariomon-elite-x-naut, .pkm.pkm-elite-x-naut { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -280px -360px; }
+.pkm.pkm-super-mariomon-exor, .pkm.pkm-exor { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -320px -360px; }
+.pkm.pkm-super-mariomon-fang, .pkm.pkm-fang { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -360px -360px; }
+.pkm.pkm-super-mariomon-fever-virus, .pkm.pkm-fever-virus { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -400px -360px; }
+.pkm.pkm-super-mariomon-fighter-fly, .pkm.pkm-fighter-fly { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -440px -360px; }
+.pkm.pkm-super-mariomon-fire-bro, .pkm.pkm-fire-bro { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -480px -360px; }
+.pkm.pkm-super-mariomon-fish-bone, .pkm.pkm-fish-bone { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -520px -360px; }
+.pkm.pkm-super-mariomon-foo, .pkm.pkm-foo { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -560px -360px; }
+.pkm.pkm-super-mariomon-freezie, .pkm.pkm-freezie { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -600px -360px; }
+.pkm.pkm-super-mariomon-fuzzy, .pkm.pkm-fuzzy { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -640px -360px; }
+.pkm.pkm-super-mariomon-fuzzy-swarm, .pkm.pkm-fuzzy-swarm { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -680px -360px; }
+.pkm.pkm-super-mariomon-ghost-mouse, .pkm.pkm-ghost-mouse { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -720px -360px; }
+.pkm.pkm-super-mariomon-giga-bowser, .pkm.pkm-giga-bowser { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -760px -360px; }
+.pkm.pkm-super-mariomon-gloomtail, .pkm.pkm-gloomtail { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -800px -360px; }
+.pkm.pkm-super-mariomon-goomba, .pkm.pkm-goomba { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -840px -360px; }
+.pkm.pkm-super-mariomon-goomba-stack, .pkm.pkm-goomba-stack { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -880px -360px; }
+.pkm.pkm-super-mariomon-gooper-blooper, .pkm.pkm-gooper-blooper { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -920px -360px; }
+.pkm.pkm-super-mariomon-gushen, .pkm.pkm-gushen { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -960px -360px; }
+.pkm.pkm-super-mariomon-hammer-bro, .pkm.pkm-hammer-bro { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1000px -360px; }
+.pkm.pkm-super-mariomon-handfake, .pkm.pkm-handfake { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1040px -360px; }
+.pkm.pkm-super-mariomon-happy-moon, .pkm.pkm-happy-moon { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1080px -360px; }
+.pkm.pkm-super-mariomon-heave-ho, .pkm.pkm-heave-ho { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1120px -360px; }
+.pkm.pkm-super-mariomon-hisstocrat, .pkm.pkm-hisstocrat { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1160px -360px; }
+.pkm.pkm-super-mariomon-hooktail, .pkm.pkm-hooktail { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1200px -360px; }
+.pkm.pkm-super-mariomon-horned-ant-trooper, .pkm.pkm-horned-ant-trooper { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1240px -360px; }
+.pkm.pkm-super-mariomon-huff-n-puff, .pkm.pkm-huff-n-puff { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -0px -400px; }
+.pkm.pkm-super-mariomon-ice-bro, .pkm.pkm-ice-bro { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -40px -400px; }
+.pkm.pkm-super-mariomon-iron-cleft, .pkm.pkm-iron-cleft { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -80px -400px; }
+.pkm.pkm-super-mariomon-jabbi, .pkm.pkm-jabbi { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -120px -400px; }
+.pkm.pkm-super-mariomon-jabble, .pkm.pkm-jabble { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -160px -400px; }
+.pkm.pkm-super-mariomon-king-bob-omb, .pkm.pkm-king-bob-omb { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -200px -400px; }
+.pkm.pkm-super-mariomon-king-boo, .pkm.pkm-king-boo { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -240px -400px; }
+.pkm.pkm-super-mariomon-klepto, .pkm.pkm-klepto { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -280px -400px; }
+.pkm.pkm-super-mariomon-koopa-troopa, .pkm.pkm-koopa-troopa { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -320px -400px; }
+.pkm.pkm-super-mariomon-lakitu, .pkm.pkm-lakitu { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -360px -400px; }
+.pkm.pkm-super-mariomon-lava-drop, .pkm.pkm-lava-drop { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -400px -400px; }
+.pkm.pkm-super-mariomon-lil-sparky, .pkm.pkm-lil-sparky { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -440px -400px; }
+.pkm.pkm-super-mariomon-lubba, .pkm.pkm-lubba { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -480px -400px; }
+.pkm.pkm-super-mariomon-luma, .pkm.pkm-luma { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -520px -400px; }
+.pkm.pkm-super-mariomon-mad-piano, .pkm.pkm-mad-piano { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -560px -400px; }
+.pkm.pkm-super-mariomon-magikoopa, .pkm.pkm-magikoopa { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -600px -400px; }
+.pkm.pkm-super-mariomon-major-burrows, .pkm.pkm-major-burrows { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -640px -400px; }
+.pkm.pkm-super-mariomon-maw-maw, .pkm.pkm-maw-maw { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -680px -400px; }
+.pkm.pkm-super-mariomon-maw-ray, .pkm.pkm-maw-ray { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -720px -400px; }
+.pkm.pkm-super-mariomon-mechachomp, .pkm.pkm-mechachomp { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -760px -400px; }
+.pkm.pkm-super-mariomon-mechakoopa, .pkm.pkm-mechakoopa { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -800px -400px; }
+.pkm.pkm-super-mariomon-mega-mole, .pkm.pkm-mega-mole { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -840px -400px; }
+.pkm.pkm-super-mariomon-mini-yux, .pkm.pkm-mini-yux { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -880px -400px; }
+.pkm.pkm-super-mariomon-minion, .pkm.pkm-minion { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -920px -400px; }
+.pkm.pkm-super-mariomon-mollusque-lanceur, .pkm.pkm-mollusque-lanceur { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -960px -400px; }
+.pkm.pkm-super-mariomon-monty-mole, .pkm.pkm-monty-mole { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1000px -400px; }
+.pkm.pkm-super-mariomon-mr-blizzard, .pkm.pkm-mr-blizzard { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1040px -400px; }
+.pkm.pkm-super-mariomon-mr-i, .pkm.pkm-mr-i { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1080px -400px; }
+.pkm.pkm-super-mariomon-muncher, .pkm.pkm-muncher { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1120px -400px; }
+.pkm.pkm-super-mariomon-nipper, .pkm.pkm-nipper { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1160px -400px; }
+.pkm.pkm-super-mariomon-para-biddybud, .pkm.pkm-para-biddybud { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1200px -400px; }
+.pkm.pkm-super-mariomon-parabeanie, .pkm.pkm-parabeanie { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1240px -400px; }
+.pkm.pkm-super-mariomon-paratroopa, .pkm.pkm-paratroopa { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -0px -440px; }
+.pkm.pkm-super-mariomon-peewee-piranha, .pkm.pkm-peewee-piranha { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -40px -440px; }
+.pkm.pkm-super-mariomon-penguin, .pkm.pkm-penguin { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -80px -440px; }
+.pkm.pkm-super-mariomon-petey-piranha, .pkm.pkm-petey-piranha { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -120px -440px; }
+.pkm.pkm-super-mariomon-phanto, .pkm.pkm-phanto { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -160px -440px; }
+.pkm.pkm-super-mariomon-pidgit, .pkm.pkm-pidgit { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -200px -440px; }
+.pkm.pkm-super-mariomon-piranha-plant, .pkm.pkm-piranha-plant { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -240px -440px; }
+.pkm.pkm-super-mariomon-plungelo, .pkm.pkm-plungelo { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -280px -440px; }
+.pkm.pkm-super-mariomon-podoboo, .pkm.pkm-podoboo { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -320px -440px; }
+.pkm.pkm-super-mariomon-poison-pokey, .pkm.pkm-poison-pokey { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -360px -440px; }
+.pkm.pkm-super-mariomon-pokey, .pkm.pkm-pokey { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -400px -440px; }
+.pkm.pkm-super-mariomon-porcupuffer, .pkm.pkm-porcupuffer { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -440px -440px; }
+.pkm.pkm-super-mariomon-pyoro, .pkm.pkm-pyoro { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -480px -440px; }
+.pkm.pkm-super-mariomon-red-yoshi, .pkm.pkm-red-yoshi { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -520px -440px; }
+.pkm.pkm-super-mariomon-rex, .pkm.pkm-rex { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -560px -440px; }
+.pkm.pkm-super-mariomon-rex-alt, .pkm.pkm-rex-alt { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -600px -440px; }
+.pkm.pkm-super-mariomon-scuttlebug, .pkm.pkm-scuttlebug { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -640px -440px; }
+.pkm.pkm-super-mariomon-shroob, .pkm.pkm-shroob { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -680px -440px; }
+.pkm.pkm-super-mariomon-shrooblet, .pkm.pkm-shrooblet { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -720px -440px; }
+.pkm.pkm-super-mariomon-shrooboid, .pkm.pkm-shrooboid { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -760px -440px; }
+.pkm.pkm-super-mariomon-shy-guy, .pkm.pkm-shy-guy { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -800px -440px; }
+.pkm.pkm-super-mariomon-skeeter, .pkm.pkm-skeeter { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -840px -440px; }
+.pkm.pkm-super-mariomon-snifit, .pkm.pkm-snifit { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -880px -440px; }
+.pkm.pkm-super-mariomon-snoozorb, .pkm.pkm-snoozorb { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -920px -440px; }
+.pkm.pkm-super-mariomon-sonic, .pkm.pkm-sonic { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -960px -440px; }
+.pkm.pkm-super-mariomon-spangler, .pkm.pkm-spangler { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1000px -440px; }
+.pkm.pkm-super-mariomon-spark, .pkm.pkm-spark { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1040px -440px; }
+.pkm.pkm-super-mariomon-spike, .pkm.pkm-spike { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1080px -440px; }
+.pkm.pkm-super-mariomon-spike-top, .pkm.pkm-spike-top { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1120px -440px; }
+.pkm.pkm-super-mariomon-spindrift, .pkm.pkm-spindrift { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1160px -440px; }
+.pkm.pkm-super-mariomon-spiny, .pkm.pkm-spiny { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1200px -440px; }
+.pkm.pkm-super-mariomon-starbag, .pkm.pkm-starbag { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1240px -440px; }
+.pkm.pkm-super-mariomon-strollin-stu, .pkm.pkm-strollin-stu { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -0px -480px; }
+.pkm.pkm-super-mariomon-sumo-bro, .pkm.pkm-sumo-bro { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -40px -480px; }
+.pkm.pkm-super-mariomon-super-fly, .pkm.pkm-super-fly { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -80px -480px; }
+.pkm.pkm-super-mariomon-supersonic, .pkm.pkm-supersonic { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -120px -480px; }
+.pkm.pkm-super-mariomon-swoop, .pkm.pkm-swoop { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -160px -480px; }
+.pkm.pkm-super-mariomon-t-rex, .pkm.pkm-t-rex { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -200px -480px; }
+.pkm.pkm-super-mariomon-tarantox, .pkm.pkm-tarantox { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -240px -480px; }
+.pkm.pkm-super-mariomon-thwimp, .pkm.pkm-thwimp { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -280px -480px; }
+.pkm.pkm-super-mariomon-thwomp, .pkm.pkm-thwomp { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -320px -480px; }
+.pkm.pkm-super-mariomon-tiptron, .pkm.pkm-tiptron { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -360px -480px; }
+.pkm.pkm-super-mariomon-toady, .pkm.pkm-toady { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -400px -480px; }
+.pkm.pkm-super-mariomon-trunkle, .pkm.pkm-trunkle { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -440px -480px; }
+.pkm.pkm-super-mariomon-tuff-puff, .pkm.pkm-tuff-puff { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -480px -480px; }
+.pkm.pkm-super-mariomon-tweester, .pkm.pkm-tweester { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -520px -480px; }
+.pkm.pkm-super-mariomon-twirler, .pkm.pkm-twirler { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -560px -480px; }
+.pkm.pkm-super-mariomon-twirlip, .pkm.pkm-twirlip { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -600px -480px; }
+.pkm.pkm-super-mariomon-ty-foo, .pkm.pkm-ty-foo { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -640px -480px; }
+.pkm.pkm-super-mariomon-ukiki, .pkm.pkm-ukiki { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -680px -480px; }
+.pkm.pkm-super-mariomon-uproot, .pkm.pkm-uproot { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -720px -480px; }
+.pkm.pkm-super-mariomon-uproot-alt, .pkm.pkm-uproot-alt { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -760px -480px; }
+.pkm.pkm-super-mariomon-weird-virus, .pkm.pkm-weird-virus { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -800px -480px; }
+.pkm.pkm-super-mariomon-whomp, .pkm.pkm-whomp { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -840px -480px; }
+.pkm.pkm-super-mariomon-wiggler, .pkm.pkm-wiggler { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -880px -480px; }
+.pkm.pkm-super-mariomon-wiggler-angry, .pkm.pkm-wiggler-angry { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -920px -480px; }
+.pkm.pkm-super-mariomon-x-naut, .pkm.pkm-x-naut { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -960px -480px; }
+.pkm.pkm-super-mariomon-yellow-yoshi, .pkm.pkm-yellow-yoshi { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1000px -480px; }
+.pkm.pkm-super-mariomon-yoob, .pkm.pkm-yoob { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1040px -480px; }
+.pkm.pkm-super-mariomon-yoshi, .pkm.pkm-yoshi { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1080px -480px; }
+.pkm.pkm-super-mariomon-yux, .pkm.pkm-yux { background-image: url(/assets/img/pokemon-extra.png); width: 40px; height: 40px; background-position: -1120px -480px; }
+.pkm.pkm-terapagos { background-image: url(/assets/img/pokemon-extra.png); width: 24px; height: 20px; background-position: -1160px -480px; }
+.pkm.pkm-terapagos-terastal { background-image: url(/assets/img/pokemon-extra.png); width: 32px; height: 22px; background-position: -1200px -480px; }
+.pkm.pkm-toxtricity-amped { background-image: url(/assets/img/pokemon-extra.png); width: 16px; height: 25px; background-position: -1240px -480px; }
+.pkm.pkm-toxtricity-mega { background-image: url(/assets/img/pokemon-extra.png); width: 16px; height: 25px; background-position: -0px -520px; }
+.pkm.pkm-ufo { background-image: url(/assets/img/pokemon-extra.png); width: 29px; height: 21px; background-position: -40px -520px; }
+.pkm.pkm-walking-wake { background-image: url(/assets/img/pokemon-extra.png); width: 30px; height: 29px; background-position: -80px -520px; }
+.pkm.pkm-zygarde-50 { background-image: url(/assets/img/pokemon-extra.png); width: 28px; height: 30px; background-position: -120px -520px; }
