@@ -183,18 +183,18 @@
 
 <style lang="postcss">
   main {
-    @apply container mx-auto mt-16 flex flex-col justify-center;
+    @apply container mx-auto mt-16 flex flex-col justify-center pb-4;
+  }
+
+  /* The page can be taller than the window: the footer comes after it */
+  main ~ :global(footer) {
+    @apply relative bottom-0;
   }
 
   @media (min-width: 640px) {
     main {
-      @apply absolute top-1/2 left-1/2 -mt-8 -translate-y-1/2 -translate-x-1/2;
-    }
-  }
-
-  @media (min-height: 700px) {
-    main {
-      @apply absolute top-1/2 left-1/2 -mt-8 -translate-y-1/2 -translate-x-1/2;
+      @apply mt-0 pt-12;
+      min-height: calc(100vh - 11rem);
     }
   }
 
