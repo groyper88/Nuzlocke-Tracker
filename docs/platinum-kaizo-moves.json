@@ -1,0 +1,3730 @@
+{
+ "pound": {
+  "type": "Normal",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 35,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "karate-chop": {
+  "type": "Fighting",
+  "power": 50,
+  "accuracy": 100,
+  "pp": 25,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "double-slap": {
+  "type": "Normal",
+  "power": 30,
+  "accuracy": 90,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "water-ball": {
+  "type": "Water",
+  "power": 100,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "mega-punch": {
+  "type": "Normal",
+  "power": 80,
+  "accuracy": 85,
+  "pp": 20,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "pay-day": {
+  "type": "Normal",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "fire-punch": {
+  "type": "Fire",
+  "power": 95,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "ice-punch": {
+  "type": "Ice",
+  "power": 95,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "thunder-punch": {
+  "type": "Electric",
+  "power": 95,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "scratch": {
+  "type": "Normal",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 35,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "vise-grip": {
+  "type": "Water",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 30,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "guillotine": {
+  "type": "Normal",
+  "power": 1,
+  "accuracy": 30,
+  "pp": 8,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "razor-wind": {
+  "type": "Normal",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Special"
+ },
+ "swords-dance": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 2,
+  "priority": 0,
+  "category": "Status"
+ },
+ "cut": {
+  "type": "Normal",
+  "power": 50,
+  "accuracy": 100,
+  "pp": 30,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "gust": {
+  "type": "Flying",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 35,
+  "priority": 0,
+  "category": "Special"
+ },
+ "wing-attack": {
+  "type": "Flying",
+  "power": 60,
+  "accuracy": 100,
+  "pp": 35,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "whirlwind": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": -6,
+  "category": "Status"
+ },
+ "fly": {
+  "type": "Flying",
+  "power": 90,
+  "accuracy": 95,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "mystical-fire": {
+  "type": "Fire",
+  "power": 75,
+  "accuracy": null,
+  "pp": 20,
+  "priority": 0,
+  "category": "Special"
+ },
+ "slam": {
+  "type": "Normal",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 8,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "vine-whip": {
+  "type": "Grass",
+  "power": 35,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "stomp": {
+  "type": "Ground",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "double-kick": {
+  "type": "Fighting",
+  "power": 30,
+  "accuracy": 100,
+  "pp": 30,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "mega-kick": {
+  "type": "Normal",
+  "power": 140,
+  "accuracy": 90,
+  "pp": 8,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "jump-kick": {
+  "type": "Fighting",
+  "power": 120,
+  "accuracy": 90,
+  "pp": 25,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "rolling-kick": {
+  "type": "Fighting",
+  "power": 60,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "sand-attack": {
+  "type": "Ground",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Status"
+ },
+ "headbutt": {
+  "type": "Normal",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "fire-ball": {
+  "type": "Fire",
+  "power": 100,
+  "accuracy": 100,
+  "pp": 25,
+  "priority": 0,
+  "category": "Special"
+ },
+ "fury-attack": {
+  "type": "Normal",
+  "power": 15,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "horn-drill": {
+  "type": "Normal",
+  "power": 1,
+  "accuracy": 30,
+  "pp": 5,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "tackle": {
+  "type": "Normal",
+  "power": 35,
+  "accuracy": 100,
+  "pp": 35,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "body-slam": {
+  "type": "Normal",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "wrap": {
+  "type": "Normal",
+  "power": 15,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "take-down": {
+  "type": "Normal",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "thrash": {
+  "type": "Normal",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "double-edge": {
+  "type": "Normal",
+  "power": 140,
+  "accuracy": 100,
+  "pp": 8,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "tail-whip": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 1,
+  "priority": 0,
+  "category": "Status"
+ },
+ "poison-sting": {
+  "type": "Poison",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 35,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "twineedle": {
+  "type": "Bug",
+  "power": 50,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "pin-missile": {
+  "type": "Bug",
+  "power": 25,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "leer": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 30,
+  "priority": 0,
+  "category": "Status"
+ },
+ "bite": {
+  "type": "Dark",
+  "power": 60,
+  "accuracy": 100,
+  "pp": 25,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "growl": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 40,
+  "priority": 0,
+  "category": "Status"
+ },
+ "roar": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": -6,
+  "category": "Status"
+ },
+ "sing": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": 70,
+  "pp": 8,
+  "priority": 0,
+  "category": "Status"
+ },
+ "supersonic": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": 70,
+  "pp": 20,
+  "priority": 0,
+  "category": "Status"
+ },
+ "sonic-boom": {
+  "type": "Normal",
+  "power": 1,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Special"
+ },
+ "disable": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Status"
+ },
+ "acid": {
+  "type": "Poison",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 30,
+  "priority": 0,
+  "category": "Special"
+ },
+ "ember": {
+  "type": "Fire",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 25,
+  "priority": 0,
+  "category": "Special"
+ },
+ "flamethrower": {
+  "type": "Fire",
+  "power": 95,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "mist": {
+  "type": "Ice",
+  "power": 0,
+  "accuracy": null,
+  "pp": 3,
+  "priority": 0,
+  "category": "Status"
+ },
+ "water-gun": {
+  "type": "Water",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 25,
+  "priority": 0,
+  "category": "Special"
+ },
+ "hydro-pump": {
+  "type": "Water",
+  "power": 120,
+  "accuracy": 85,
+  "pp": 8,
+  "priority": 0,
+  "category": "Special"
+ },
+ "surf": {
+  "type": "Water",
+  "power": 95,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "ice-beam": {
+  "type": "Ice",
+  "power": 95,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Special"
+ },
+ "blizzard": {
+  "type": "Ice",
+  "power": 120,
+  "accuracy": 70,
+  "pp": 5,
+  "priority": 0,
+  "category": "Special"
+ },
+ "psybeam": {
+  "type": "Psychic",
+  "power": 65,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Special"
+ },
+ "bubble-beam": {
+  "type": "Water",
+  "power": 65,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Special"
+ },
+ "aurora-beam": {
+  "type": "Ice",
+  "power": 60,
+  "accuracy": null,
+  "pp": 20,
+  "priority": 0,
+  "category": "Special"
+ },
+ "hyper-beam": {
+  "type": "Normal",
+  "power": 180,
+  "accuracy": 100,
+  "pp": 8,
+  "priority": 0,
+  "category": "Special"
+ },
+ "peck": {
+  "type": "Flying",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 35,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "drill-peck": {
+  "type": "Flying",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "submission": {
+  "type": "Fighting",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 8,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "low-kick": {
+  "type": "Fighting",
+  "power": 1,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "counter": {
+  "type": "Fighting",
+  "power": 1,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": -5,
+  "category": "Physical"
+ },
+ "seismic-toss": {
+  "type": "Fighting",
+  "power": 1,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "strength": {
+  "type": "Normal",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "absorb": {
+  "type": "Dark",
+  "power": 60,
+  "accuracy": 100,
+  "pp": 25,
+  "priority": 0,
+  "category": "Special"
+ },
+ "mega-drain": {
+  "type": "Grass",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "leech-seed": {
+  "type": "Grass",
+  "power": 0,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 0,
+  "category": "Status"
+ },
+ "growth": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 5,
+  "priority": 0,
+  "category": "Status"
+ },
+ "razor-leaf": {
+  "type": "Grass",
+  "power": 60,
+  "accuracy": 100,
+  "pp": 25,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "solar-beam": {
+  "type": "Grass",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "poison-powder": {
+  "type": "Poison",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 35,
+  "priority": 0,
+  "category": "Status"
+ },
+ "stun-spore": {
+  "type": "Grass",
+  "power": 0,
+  "accuracy": 90,
+  "pp": 30,
+  "priority": 0,
+  "category": "Status"
+ },
+ "sleep-powder": {
+  "type": "Grass",
+  "power": 0,
+  "accuracy": 75,
+  "pp": 15,
+  "priority": 0,
+  "category": "Status"
+ },
+ "petal-dance": {
+  "type": "Grass",
+  "power": 100,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Special"
+ },
+ "string-shot": {
+  "type": "Bug",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 40,
+  "priority": 0,
+  "category": "Status"
+ },
+ "dragon-rage": {
+  "type": "Dragon",
+  "power": 1,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Special"
+ },
+ "fire-spin": {
+  "type": "Fire",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "thunder-shock": {
+  "type": "Electric",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 30,
+  "priority": 0,
+  "category": "Special"
+ },
+ "thunderbolt": {
+  "type": "Electric",
+  "power": 95,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "thunder-wave": {
+  "type": "Electric",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Status"
+ },
+ "thunder": {
+  "type": "Electric",
+  "power": 120,
+  "accuracy": 70,
+  "pp": 10,
+  "priority": 0,
+  "category": "Special"
+ },
+ "rock-throw": {
+  "type": "Rock",
+  "power": 50,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "earthquake": {
+  "type": "Ground",
+  "power": 100,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "fissure": {
+  "type": "Ground",
+  "power": 1,
+  "accuracy": 30,
+  "pp": 5,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "dig": {
+  "type": "Ground",
+  "power": 60,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "toxic": {
+  "type": "Poison",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Status"
+ },
+ "confusion": {
+  "type": "Psychic",
+  "power": 50,
+  "accuracy": 100,
+  "pp": 25,
+  "priority": 0,
+  "category": "Special"
+ },
+ "psychic": {
+  "type": "Psychic",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Special"
+ },
+ "hypnosis": {
+  "type": "Psychic",
+  "power": 0,
+  "accuracy": 70,
+  "pp": 20,
+  "priority": 0,
+  "category": "Status"
+ },
+ "meditate": {
+  "type": "Psychic",
+  "power": 0,
+  "accuracy": null,
+  "pp": 1,
+  "priority": 0,
+  "category": "Status"
+ },
+ "agility": {
+  "type": "Psychic",
+  "power": 0,
+  "accuracy": null,
+  "pp": 1,
+  "priority": 0,
+  "category": "Status"
+ },
+ "quick-attack": {
+  "type": "Normal",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 30,
+  "priority": 1,
+  "category": "Physical"
+ },
+ "rage": {
+  "type": "Fighting",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "teleport": {
+  "type": "Psychic",
+  "power": 0,
+  "accuracy": null,
+  "pp": 20,
+  "priority": 1,
+  "category": "Status"
+ },
+ "night-shade": {
+  "type": "Ghost",
+  "power": 1,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "mimic": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 0,
+  "category": "Status"
+ },
+ "screech": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Status"
+ },
+ "double-team": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 6,
+  "priority": 0,
+  "category": "Status"
+ },
+ "recover": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 0,
+  "category": "Status"
+ },
+ "harden": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 5,
+  "priority": 0,
+  "category": "Status"
+ },
+ "minimize": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 3,
+  "priority": 0,
+  "category": "Status"
+ },
+ "smokescreen": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Status"
+ },
+ "confuse-ray": {
+  "type": "Ghost",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Status"
+ },
+ "withdraw": {
+  "type": "Water",
+  "power": 0,
+  "accuracy": null,
+  "pp": 5,
+  "priority": 0,
+  "category": "Status"
+ },
+ "rock-ball": {
+  "type": "Rock",
+  "power": 100,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "barrier": {
+  "type": "Psychic",
+  "power": 0,
+  "accuracy": null,
+  "pp": 5,
+  "priority": 0,
+  "category": "Status"
+ },
+ "light-screen": {
+  "type": "Psychic",
+  "power": 0,
+  "accuracy": null,
+  "pp": 2,
+  "priority": 0,
+  "category": "Status"
+ },
+ "haze": {
+  "type": "Ice",
+  "power": 0,
+  "accuracy": null,
+  "pp": 30,
+  "priority": 0,
+  "category": "Status"
+ },
+ "reflect": {
+  "type": "Psychic",
+  "power": 0,
+  "accuracy": null,
+  "pp": 2,
+  "priority": 0,
+  "category": "Status"
+ },
+ "focus-energy": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 5,
+  "priority": 0,
+  "category": "Status"
+ },
+ "bide": {
+  "type": "Dark",
+  "power": 1,
+  "accuracy": null,
+  "pp": 10,
+  "priority": -1,
+  "category": "Physical"
+ },
+ "metronome": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 40,
+  "priority": 0,
+  "category": "Status"
+ },
+ "mirror-move": {
+  "type": "Flying",
+  "power": 0,
+  "accuracy": null,
+  "pp": 20,
+  "priority": 0,
+  "category": "Status"
+ },
+ "self-destruct": {
+  "type": "Normal",
+  "power": 200,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "egg-bomb": {
+  "type": "Grass",
+  "power": 100,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "lick": {
+  "type": "Ghost",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "smog": {
+  "type": "Poison",
+  "power": 60,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Special"
+ },
+ "sludge": {
+  "type": "Poison",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Special"
+ },
+ "bone-club": {
+  "type": "Rock",
+  "power": 65,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "fire-blast": {
+  "type": "Fire",
+  "power": 120,
+  "accuracy": 85,
+  "pp": 5,
+  "priority": 0,
+  "category": "Special"
+ },
+ "waterfall": {
+  "type": "Water",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "clamp": {
+  "type": "Water",
+  "power": 120,
+  "accuracy": 75,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "swift": {
+  "type": "Normal",
+  "power": 60,
+  "accuracy": null,
+  "pp": 20,
+  "priority": 0,
+  "category": "Special"
+ },
+ "hail-ball": {
+  "type": "Ice",
+  "power": 100,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Special"
+ },
+ "constrict": {
+  "type": "Psychic",
+  "power": 255,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": -1,
+  "category": "Special"
+ },
+ "amnesia": {
+  "type": "Psychic",
+  "power": 0,
+  "accuracy": null,
+  "pp": 3,
+  "priority": 0,
+  "category": "Status"
+ },
+ "kinesis": {
+  "type": "Psychic",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Status"
+ },
+ "soft-boiled": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 25,
+  "priority": 0,
+  "category": "Status"
+ },
+ "high-jump-kick": {
+  "type": "Fighting",
+  "power": 150,
+  "accuracy": 90,
+  "pp": 20,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "glare": {
+  "type": "Dark",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 30,
+  "priority": 0,
+  "category": "Status"
+ },
+ "dream-eater": {
+  "type": "Psychic",
+  "power": 100,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "poison-gas": {
+  "type": "Poison",
+  "power": 0,
+  "accuracy": 85,
+  "pp": 40,
+  "priority": 0,
+  "category": "Status"
+ },
+ "hurricane": {
+  "type": "Flying",
+  "power": 120,
+  "accuracy": 70,
+  "pp": 8,
+  "priority": 0,
+  "category": "Special"
+ },
+ "leech-life": {
+  "type": "Bug",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "lovely-kiss": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": 90,
+  "pp": 10,
+  "priority": 0,
+  "category": "Status"
+ },
+ "sky-attack": {
+  "type": "Flying",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "transform": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 1,
+  "category": "Status"
+ },
+ "bubble": {
+  "type": "Water",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 30,
+  "priority": 0,
+  "category": "Special"
+ },
+ "dizzy-punch": {
+  "type": "Normal",
+  "power": 100,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "spore": {
+  "type": "Grass",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Status"
+ },
+ "flash": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Status"
+ },
+ "triple-axel": {
+  "type": "Ice",
+  "power": 20,
+  "accuracy": 95,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "hidden-power-water": {
+  "type": "Water",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Special"
+ },
+ "acid-armor": {
+  "type": "Poison",
+  "power": 0,
+  "accuracy": null,
+  "pp": 1,
+  "priority": 0,
+  "category": "Status"
+ },
+ "crabhammer": {
+  "type": "Water",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "explosion": {
+  "type": "Normal",
+  "power": 250,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "fury-swipes": {
+  "type": "Normal",
+  "power": 30,
+  "accuracy": 90,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "bonemerang": {
+  "type": "Rock",
+  "power": 60,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "rest": {
+  "type": "Psychic",
+  "power": 0,
+  "accuracy": null,
+  "pp": 3,
+  "priority": 0,
+  "category": "Status"
+ },
+ "rock-slide": {
+  "type": "Rock",
+  "power": 75,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "hyper-fang": {
+  "type": "Normal",
+  "power": 95,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "sharpen": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 3,
+  "priority": 0,
+  "category": "Status"
+ },
+ "hidden-power-ice": {
+  "type": "Ice",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 30,
+  "priority": 0,
+  "category": "Special"
+ },
+ "tri-attack": {
+  "type": "Normal",
+  "power": 95,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Special"
+ },
+ "super-fang": {
+  "type": "Dark",
+  "power": 1,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "slash": {
+  "type": "Normal",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "substitute": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 3,
+  "priority": 0,
+  "category": "Status"
+ },
+ "struggle": {
+  "type": "Normal",
+  "power": 50,
+  "accuracy": null,
+  "pp": 1,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "sketch": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 1,
+  "priority": 0,
+  "category": "Status"
+ },
+ "triple-kick": {
+  "type": "Fighting",
+  "power": 30,
+  "accuracy": 95,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "thief": {
+  "type": "Dark",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "spider-web": {
+  "type": "Bug",
+  "power": 0,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 1,
+  "category": "Status"
+ },
+ "mind-reader": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 5,
+  "priority": 0,
+  "category": "Status"
+ },
+ "hidden-power-ghost": {
+  "type": "Ghost",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "flame-wheel": {
+  "type": "Fire",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 25,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "snore": {
+  "type": "Normal",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "curse": {
+  "type": "???",
+  "power": 0,
+  "accuracy": null,
+  "pp": 3,
+  "priority": 0,
+  "category": "Status"
+ },
+ "flail": {
+  "type": "Normal",
+  "power": 1,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "conversion-2": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 30,
+  "priority": 0,
+  "category": "Status"
+ },
+ "aeroblast": {
+  "type": "Flying",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Special"
+ },
+ "cotton-spore": {
+  "type": "Grass",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 40,
+  "priority": 0,
+  "category": "Status"
+ },
+ "reversal": {
+  "type": "Fighting",
+  "power": 1,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "spite": {
+  "type": "Ghost",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 3,
+  "priority": 0,
+  "category": "Status"
+ },
+ "powder-snow": {
+  "type": "Ice",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 25,
+  "priority": 0,
+  "category": "Special"
+ },
+ "protect": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 3,
+  "category": "Status"
+ },
+ "mach-punch": {
+  "type": "Fighting",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 1,
+  "category": "Physical"
+ },
+ "scary-face": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Status"
+ },
+ "feint-attack": {
+  "type": "Dark",
+  "power": 60,
+  "accuracy": null,
+  "pp": 20,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "sweet-kiss": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Status"
+ },
+ "belly-drum": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 1,
+  "priority": 0,
+  "category": "Status"
+ },
+ "sludge-bomb": {
+  "type": "Poison",
+  "power": 95,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Special"
+ },
+ "mud-slap": {
+  "type": "Ground",
+  "power": 20,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Special"
+ },
+ "octazooka": {
+  "type": "Water",
+  "power": 95,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Special"
+ },
+ "spikes": {
+  "type": "Ground",
+  "power": 0,
+  "accuracy": null,
+  "pp": 20,
+  "priority": 1,
+  "category": "Status"
+ },
+ "zap-cannon": {
+  "type": "Electric",
+  "power": 120,
+  "accuracy": 50,
+  "pp": 5,
+  "priority": 0,
+  "category": "Special"
+ },
+ "foresight": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 5,
+  "priority": 0,
+  "category": "Status"
+ },
+ "destiny-bond": {
+  "type": "Ghost",
+  "power": 0,
+  "accuracy": null,
+  "pp": 5,
+  "priority": 0,
+  "category": "Status"
+ },
+ "perish-song": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 5,
+  "priority": 0,
+  "category": "Status"
+ },
+ "icy-wind": {
+  "type": "Ice",
+  "power": 55,
+  "accuracy": 95,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "detect": {
+  "type": "Fighting",
+  "power": 0,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 3,
+  "category": "Status"
+ },
+ "bone-rush": {
+  "type": "Ground",
+  "power": 25,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "lock-on": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 5,
+  "priority": 0,
+  "category": "Status"
+ },
+ "outrage": {
+  "type": "Dragon",
+  "power": 140,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "sandstorm": {
+  "type": "Rock",
+  "power": 0,
+  "accuracy": null,
+  "pp": 1,
+  "priority": 0,
+  "category": "Status"
+ },
+ "giga-drain": {
+  "type": "Grass",
+  "power": 75,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "endure": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 3,
+  "category": "Status"
+ },
+ "charm": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 3,
+  "priority": 0,
+  "category": "Status"
+ },
+ "accelerock": {
+  "type": "Rock",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 1,
+  "category": "Physical"
+ },
+ "false-swipe": {
+  "type": "Normal",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 40,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "swagger": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Status"
+ },
+ "milk-drink": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 0,
+  "category": "Status"
+ },
+ "wild-charge": {
+  "type": "Electric",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "fury-cutter": {
+  "type": "Bug",
+  "power": 20,
+  "accuracy": 95,
+  "pp": 20,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "steel-wing": {
+  "type": "Steel",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 25,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "mean-look": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 5,
+  "priority": 1,
+  "category": "Status"
+ },
+ "attract": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Status"
+ },
+ "sleep-talk": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 20,
+  "priority": 1,
+  "category": "Status"
+ },
+ "heal-bell": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 1,
+  "priority": 0,
+  "category": "Status"
+ },
+ "return": {
+  "type": "Normal",
+  "power": 121,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "present": {
+  "type": "Normal",
+  "power": 1,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "frustration": {
+  "type": "Normal",
+  "power": 121,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "safeguard": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 5,
+  "priority": 0,
+  "category": "Status"
+ },
+ "pain-split": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 20,
+  "priority": 0,
+  "category": "Status"
+ },
+ "sacred-fire": {
+  "type": "Fire",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "bulldoze": {
+  "type": "Ground",
+  "power": 60,
+  "accuracy": 100,
+  "pp": 30,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "dynamic-punch": {
+  "type": "Fighting",
+  "power": 120,
+  "accuracy": 50,
+  "pp": 5,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "megahorn": {
+  "type": "Bug",
+  "power": 120,
+  "accuracy": 85,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "dragon-breath": {
+  "type": "Dragon",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Special"
+ },
+ "baton-pass": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 40,
+  "priority": 1,
+  "category": "Status"
+ },
+ "encore": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 3,
+  "priority": 0,
+  "category": "Status"
+ },
+ "pursuit": {
+  "type": "Dark",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "hidden-power-fire": {
+  "type": "Fire",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "sweet-scent": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 2,
+  "priority": 0,
+  "category": "Status"
+ },
+ "iron-tail": {
+  "type": "Steel",
+  "power": 120,
+  "accuracy": 90,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "metal-claw": {
+  "type": "Steel",
+  "power": 50,
+  "accuracy": 100,
+  "pp": 35,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "vital-throw": {
+  "type": "Fighting",
+  "power": 90,
+  "accuracy": null,
+  "pp": 10,
+  "priority": -1,
+  "category": "Physical"
+ },
+ "morning-sun": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 5,
+  "priority": 0,
+  "category": "Status"
+ },
+ "synthesis": {
+  "type": "Grass",
+  "power": 0,
+  "accuracy": null,
+  "pp": 5,
+  "priority": 0,
+  "category": "Status"
+ },
+ "moonlight": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 5,
+  "priority": 0,
+  "category": "Status"
+ },
+ "hidden-power": {
+  "type": "Normal",
+  "power": 1,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "cross-chop": {
+  "type": "Fighting",
+  "power": 100,
+  "accuracy": 85,
+  "pp": 5,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "twister": {
+  "type": "Dragon",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "rain-dance": {
+  "type": "Water",
+  "power": 0,
+  "accuracy": null,
+  "pp": 1,
+  "priority": 0,
+  "category": "Status"
+ },
+ "sunny-day": {
+  "type": "Fire",
+  "power": 0,
+  "accuracy": null,
+  "pp": 1,
+  "priority": 0,
+  "category": "Status"
+ },
+ "crunch": {
+  "type": "Dark",
+  "power": 95,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "mirror-coat": {
+  "type": "Psychic",
+  "power": 1,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": -5,
+  "category": "Special"
+ },
+ "psych-up": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 0,
+  "category": "Status"
+ },
+ "extreme-speed": {
+  "type": "Normal",
+  "power": 100,
+  "accuracy": 100,
+  "pp": 8,
+  "priority": 2,
+  "category": "Physical"
+ },
+ "ancient-power": {
+  "type": "Rock",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Special"
+ },
+ "shadow-ball": {
+  "type": "Ghost",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "future-sight": {
+  "type": "Psychic",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "rock-smash": {
+  "type": "Fighting",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "whirlpool": {
+  "type": "Water",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "beat-up": {
+  "type": "Dark",
+  "power": 30,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "fake-out": {
+  "type": "Normal",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 3,
+  "category": "Physical"
+ },
+ "uproar": {
+  "type": "Normal",
+  "power": 50,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Special"
+ },
+ "stockpile": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 0,
+  "category": "Status"
+ },
+ "hidden-power-rock": {
+  "type": "Rock",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "swallow": {
+  "type": "Poison",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "heat-wave": {
+  "type": "Fire",
+  "power": 100,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Special"
+ },
+ "hail": {
+  "type": "Ice",
+  "power": 0,
+  "accuracy": null,
+  "pp": 1,
+  "priority": 0,
+  "category": "Status"
+ },
+ "torment": {
+  "type": "Dark",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Status"
+ },
+ "flatter": {
+  "type": "Dark",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Status"
+ },
+ "will-o-wisp": {
+  "type": "Fire",
+  "power": 0,
+  "accuracy": 85,
+  "pp": 15,
+  "priority": 0,
+  "category": "Status"
+ },
+ "memento": {
+  "type": "Dark",
+  "power": 255,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Special"
+ },
+ "facade": {
+  "type": "Normal",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "focus-punch": {
+  "type": "Fighting",
+  "power": 150,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": -3,
+  "category": "Physical"
+ },
+ "smelling-salts": {
+  "type": "Normal",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "follow-me": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 20,
+  "priority": 3,
+  "category": "Status"
+ },
+ "nature-power": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 20,
+  "priority": 0,
+  "category": "Status"
+ },
+ "charge": {
+  "type": "Electric",
+  "power": 0,
+  "accuracy": null,
+  "pp": 1,
+  "priority": 0,
+  "category": "Status"
+ },
+ "hidden-power-dark": {
+  "type": "Dark",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "helping-hand": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 20,
+  "priority": 5,
+  "category": "Status"
+ },
+ "hidden-power-psychic": {
+  "type": "Psychic",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "role-play": {
+  "type": "Psychic",
+  "power": 0,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 0,
+  "category": "Status"
+ },
+ "wish": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 0,
+  "category": "Status"
+ },
+ "assist": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 35,
+  "priority": 0,
+  "category": "Status"
+ },
+ "ingrain": {
+  "type": "Grass",
+  "power": 0,
+  "accuracy": null,
+  "pp": 1,
+  "priority": 0,
+  "category": "Status"
+ },
+ "superpower": {
+  "type": "Fighting",
+  "power": 140,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "magic-coat": {
+  "type": "Psychic",
+  "power": 0,
+  "accuracy": null,
+  "pp": 15,
+  "priority": 4,
+  "category": "Status"
+ },
+ "recycle": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 15,
+  "priority": 0,
+  "category": "Status"
+ },
+ "revenge": {
+  "type": "Fighting",
+  "power": 60,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "brick-break": {
+  "type": "Fighting",
+  "power": 75,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "yawn": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": 70,
+  "pp": 10,
+  "priority": 0,
+  "category": "Status"
+ },
+ "knock-off": {
+  "type": "Dark",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "endeavor": {
+  "type": "???",
+  "power": 1,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "eruption": {
+  "type": "Fire",
+  "power": 150,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Special"
+ },
+ "skill-swap": {
+  "type": "Psychic",
+  "power": 0,
+  "accuracy": null,
+  "pp": 2,
+  "priority": 0,
+  "category": "Status"
+ },
+ "imprison": {
+  "type": "Psychic",
+  "power": 0,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 0,
+  "category": "Status"
+ },
+ "refresh": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 0,
+  "category": "Status"
+ },
+ "grudge": {
+  "type": "Ghost",
+  "power": 0,
+  "accuracy": null,
+  "pp": 5,
+  "priority": 0,
+  "category": "Status"
+ },
+ "drill-run": {
+  "type": "Ground",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "secret-power": {
+  "type": "Normal",
+  "power": 85,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "dive": {
+  "type": "Water",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "hidden-power-fighting": {
+  "type": "Fighting",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "camouflage": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 20,
+  "priority": 0,
+  "category": "Status"
+ },
+ "tail-glow": {
+  "type": "Bug",
+  "power": 0,
+  "accuracy": null,
+  "pp": 20,
+  "priority": 2,
+  "category": "Status"
+ },
+ "luster-purge": {
+  "type": "Psychic",
+  "power": 100,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Special"
+ },
+ "mist-ball": {
+  "type": "Psychic",
+  "power": 100,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Special"
+ },
+ "feather-dance": {
+  "type": "Flying",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 3,
+  "priority": 0,
+  "category": "Status"
+ },
+ "teeter-dance": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Status"
+ },
+ "blaze-kick": {
+  "type": "Fire",
+  "power": 100,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "hidden-power-ground": {
+  "type": "Ground",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "ice-ball": {
+  "type": "Ice",
+  "power": 120,
+  "accuracy": 70,
+  "pp": 8,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "needle-arm": {
+  "type": "Grass",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "slack-off": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 0,
+  "category": "Status"
+ },
+ "hyper-voice": {
+  "type": "Normal",
+  "power": 110,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Special"
+ },
+ "poison-fang": {
+  "type": "Poison",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "crush-claw": {
+  "type": "Normal",
+  "power": 120,
+  "accuracy": 95,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "blast-burn": {
+  "type": "Fire",
+  "power": 150,
+  "accuracy": 95,
+  "pp": 5,
+  "priority": 0,
+  "category": "Special"
+ },
+ "hydro-cannon": {
+  "type": "Water",
+  "power": 150,
+  "accuracy": 95,
+  "pp": 5,
+  "priority": 0,
+  "category": "Special"
+ },
+ "meteor-mash": {
+  "type": "Steel",
+  "power": 100,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "astonish": {
+  "type": "Ghost",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "weather-ball": {
+  "type": "Normal",
+  "power": 50,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Special"
+ },
+ "aromatherapy": {
+  "type": "Grass",
+  "power": 0,
+  "accuracy": null,
+  "pp": 1,
+  "priority": 0,
+  "category": "Status"
+ },
+ "fake-tears": {
+  "type": "Dark",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 3,
+  "priority": 0,
+  "category": "Status"
+ },
+ "air-cutter": {
+  "type": "Flying",
+  "power": 60,
+  "accuracy": 100,
+  "pp": 25,
+  "priority": 0,
+  "category": "Special"
+ },
+ "overheat": {
+  "type": "Fire",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Special"
+ },
+ "odor-sleuth": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 40,
+  "priority": 0,
+  "category": "Status"
+ },
+ "rock-tomb": {
+  "type": "Rock",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "silver-wind": {
+  "type": "Bug",
+  "power": 80,
+  "accuracy": null,
+  "pp": 5,
+  "priority": 0,
+  "category": "Special"
+ },
+ "metal-sound": {
+  "type": "Steel",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 3,
+  "priority": 0,
+  "category": "Status"
+ },
+ "grass-whistle": {
+  "type": "Grass",
+  "power": 0,
+  "accuracy": 70,
+  "pp": 15,
+  "priority": 0,
+  "category": "Status"
+ },
+ "tickle": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 6,
+  "priority": 0,
+  "category": "Status"
+ },
+ "cosmic-power": {
+  "type": "Psychic",
+  "power": 0,
+  "accuracy": null,
+  "pp": 6,
+  "priority": 0,
+  "category": "Status"
+ },
+ "water-spout": {
+  "type": "Water",
+  "power": 150,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Special"
+ },
+ "signal-beam": {
+  "type": "Bug",
+  "power": 95,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "shadow-punch": {
+  "type": "Ghost",
+  "power": 95,
+  "accuracy": null,
+  "pp": 20,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "extrasensory": {
+  "type": "Psychic",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 30,
+  "priority": 0,
+  "category": "Special"
+ },
+ "sky-uppercut": {
+  "type": "Fighting",
+  "power": 95,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "sand-tomb": {
+  "type": "Ground",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "sheer-cold": {
+  "type": "Ice",
+  "power": 70,
+  "accuracy": 50,
+  "pp": 5,
+  "priority": 0,
+  "category": "Special"
+ },
+ "muddy-water": {
+  "type": "Water",
+  "power": 95,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Special"
+ },
+ "bullet-seed": {
+  "type": "Grass",
+  "power": 25,
+  "accuracy": 100,
+  "pp": 30,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "aerial-ace": {
+  "type": "Flying",
+  "power": 60,
+  "accuracy": null,
+  "pp": 20,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "icicle-spear": {
+  "type": "Ice",
+  "power": 25,
+  "accuracy": 100,
+  "pp": 30,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "iron-defense": {
+  "type": "Steel",
+  "power": 0,
+  "accuracy": null,
+  "pp": 3,
+  "priority": 0,
+  "category": "Status"
+ },
+ "block": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 5,
+  "priority": 7,
+  "category": "Status"
+ },
+ "howl": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 3,
+  "priority": 0,
+  "category": "Status"
+ },
+ "dragon-claw": {
+  "type": "Dragon",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "frenzy-plant": {
+  "type": "Grass",
+  "power": 150,
+  "accuracy": 95,
+  "pp": 5,
+  "priority": 0,
+  "category": "Special"
+ },
+ "bulk-up": {
+  "type": "Fighting",
+  "power": 0,
+  "accuracy": null,
+  "pp": 3,
+  "priority": 0,
+  "category": "Status"
+ },
+ "bounce": {
+  "type": "Flying",
+  "power": 85,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "mud-shot": {
+  "type": "Ground",
+  "power": 55,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "poison-tail": {
+  "type": "Poison",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "hidden-power-grass": {
+  "type": "Grass",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "volt-tackle": {
+  "type": "Electric",
+  "power": 150,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "magical-leaf": {
+  "type": "Grass",
+  "power": 60,
+  "accuracy": null,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "scald": {
+  "type": "Water",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "calm-mind": {
+  "type": "Psychic",
+  "power": 0,
+  "accuracy": null,
+  "pp": 3,
+  "priority": 0,
+  "category": "Status"
+ },
+ "leaf-blade": {
+  "type": "Grass",
+  "power": 95,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "dragon-dance": {
+  "type": "Dragon",
+  "power": 0,
+  "accuracy": null,
+  "pp": 1,
+  "priority": 0,
+  "category": "Status"
+ },
+ "rock-blast": {
+  "type": "Rock",
+  "power": 25,
+  "accuracy": 100,
+  "pp": 8,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "shock-wave": {
+  "type": "Electric",
+  "power": 60,
+  "accuracy": null,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "water-pulse": {
+  "type": "Water",
+  "power": 60,
+  "accuracy": null,
+  "pp": 20,
+  "priority": 0,
+  "category": "Special"
+ },
+ "doom-desire": {
+  "type": "Steel",
+  "power": 250,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Special"
+ },
+ "psycho-boost": {
+  "type": "Psychic",
+  "power": 140,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Special"
+ },
+ "roost": {
+  "type": "Flying",
+  "power": 0,
+  "accuracy": null,
+  "pp": 8,
+  "priority": 0,
+  "category": "Status"
+ },
+ "gravity": {
+  "type": "Psychic",
+  "power": 0,
+  "accuracy": null,
+  "pp": 5,
+  "priority": 1,
+  "category": "Status"
+ },
+ "miracle-eye": {
+  "type": "Psychic",
+  "power": 0,
+  "accuracy": null,
+  "pp": 40,
+  "priority": 0,
+  "category": "Status"
+ },
+ "wake-up-slap": {
+  "type": "Fighting",
+  "power": 60,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "hammer-arm": {
+  "type": "Fighting",
+  "power": 100,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "gyro-ball": {
+  "type": "Steel",
+  "power": 1,
+  "accuracy": 100,
+  "pp": 8,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "hidden-power-electric": {
+  "type": "Electric",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "brine": {
+  "type": "Water",
+  "power": 65,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Special"
+ },
+ "natural-gift": {
+  "type": "Normal",
+  "power": 1,
+  "accuracy": 100,
+  "pp": 1,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "feint": {
+  "type": "Normal",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 2,
+  "category": "Physical"
+ },
+ "pluck": {
+  "type": "Flying",
+  "power": 50,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "tailwind": {
+  "type": "Flying",
+  "power": 0,
+  "accuracy": null,
+  "pp": 30,
+  "priority": 5,
+  "category": "Status"
+ },
+ "acupressure": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 30,
+  "priority": 0,
+  "category": "Status"
+ },
+ "metal-burst": {
+  "type": "Steel",
+  "power": 1,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": -2,
+  "category": "Physical"
+ },
+ "u-turn": {
+  "type": "Bug",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "close-combat": {
+  "type": "Fighting",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "payback": {
+  "type": "Dark",
+  "power": 60,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "assurance": {
+  "type": "Dark",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "embargo": {
+  "type": "Dark",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Status"
+ },
+ "fling": {
+  "type": "Dark",
+  "power": 1,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "psycho-shift": {
+  "type": "Psychic",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Status"
+ },
+ "trump-card": {
+  "type": "Normal",
+  "power": 1,
+  "accuracy": null,
+  "pp": 1,
+  "priority": 0,
+  "category": "Special"
+ },
+ "aqua-cutter": {
+  "type": "Water",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "wring-out": {
+  "type": "Normal",
+  "power": 75,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Special"
+ },
+ "power-trick": {
+  "type": "Psychic",
+  "power": 0,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 0,
+  "category": "Status"
+ },
+ "gastro-acid": {
+  "type": "Poison",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Status"
+ },
+ "lucky-chant": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 30,
+  "priority": 2,
+  "category": "Status"
+ },
+ "me-first": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 20,
+  "priority": 1,
+  "category": "Status"
+ },
+ "copycat": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": null,
+  "pp": 20,
+  "priority": 1,
+  "category": "Status"
+ },
+ "power-swap": {
+  "type": "Psychic",
+  "power": 0,
+  "accuracy": null,
+  "pp": 3,
+  "priority": 0,
+  "category": "Status"
+ },
+ "guard-swap": {
+  "type": "Psychic",
+  "power": 0,
+  "accuracy": null,
+  "pp": 3,
+  "priority": 0,
+  "category": "Status"
+ },
+ "punishment": {
+  "type": "Dark",
+  "power": 1,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "last-resort": {
+  "type": "Normal",
+  "power": 130,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "worry-seed": {
+  "type": "Grass",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Status"
+ },
+ "sucker-punch": {
+  "type": "Dark",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 2,
+  "category": "Physical"
+ },
+ "toxic-spikes": {
+  "type": "Poison",
+  "power": 0,
+  "accuracy": null,
+  "pp": 20,
+  "priority": 1,
+  "category": "Status"
+ },
+ "heart-swap": {
+  "type": "Water",
+  "power": 95,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 0,
+  "category": "Special"
+ },
+ "aqua-ring": {
+  "type": "Water",
+  "power": 0,
+  "accuracy": null,
+  "pp": 20,
+  "priority": 0,
+  "category": "Status"
+ },
+ "magnet-rise": {
+  "type": "Electric",
+  "power": 0,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 1,
+  "category": "Status"
+ },
+ "flare-blitz": {
+  "type": "Fire",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 8,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "force-palm": {
+  "type": "Fighting",
+  "power": 85,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "aura-sphere": {
+  "type": "Fighting",
+  "power": 90,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 0,
+  "category": "Special"
+ },
+ "rock-polish": {
+  "type": "Rock",
+  "power": 0,
+  "accuracy": null,
+  "pp": 1,
+  "priority": 0,
+  "category": "Status"
+ },
+ "poison-jab": {
+  "type": "Poison",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "dark-pulse": {
+  "type": "Dark",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "night-slash": {
+  "type": "Dark",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "aqua-tail": {
+  "type": "Water",
+  "power": 120,
+  "accuracy": 85,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "seed-bomb": {
+  "type": "Grass",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "air-slash": {
+  "type": "Flying",
+  "power": 75,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Special"
+ },
+ "x-scissor": {
+  "type": "Bug",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "bug-buzz": {
+  "type": "Bug",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Special"
+ },
+ "dragon-pulse": {
+  "type": "Dragon",
+  "power": 90,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 0,
+  "category": "Special"
+ },
+ "dragon-rush": {
+  "type": "Dragon",
+  "power": 100,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "power-gem": {
+  "type": "Rock",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Special"
+ },
+ "drain-punch": {
+  "type": "Fighting",
+  "power": 75,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "vacuum-wave": {
+  "type": "Fighting",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 30,
+  "priority": 1,
+  "category": "Special"
+ },
+ "focus-blast": {
+  "type": "Fighting",
+  "power": 120,
+  "accuracy": 85,
+  "pp": 5,
+  "priority": 0,
+  "category": "Special"
+ },
+ "energy-ball": {
+  "type": "Grass",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Special"
+ },
+ "brave-bird": {
+  "type": "Flying",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "earth-power": {
+  "type": "Ground",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Special"
+ },
+ "hidden-power-flying": {
+  "type": "Flying",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "giga-impact": {
+  "type": "Normal",
+  "power": 180,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "nasty-plot": {
+  "type": "???",
+  "power": 0,
+  "accuracy": null,
+  "pp": 1,
+  "priority": 0,
+  "category": "Status"
+ },
+ "bullet-punch": {
+  "type": "Steel",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 1,
+  "category": "Physical"
+ },
+ "avalanche": {
+  "type": "Ice",
+  "power": 100,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "ice-shard": {
+  "type": "Ice",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 1,
+  "category": "Physical"
+ },
+ "shadow-claw": {
+  "type": "Ghost",
+  "power": 25,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "thunder-fang": {
+  "type": "Electric",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "ice-fang": {
+  "type": "Ice",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "fire-fang": {
+  "type": "Fire",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "shadow-sneak": {
+  "type": "Ghost",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 1,
+  "category": "Physical"
+ },
+ "mud-bomb": {
+  "type": "Ground",
+  "power": 65,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Special"
+ },
+ "psycho-cut": {
+  "type": "Psychic",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "zen-headbutt": {
+  "type": "Psychic",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "mirror-shot": {
+  "type": "Steel",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Special"
+ },
+ "flash-cannon": {
+  "type": "Steel",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Special"
+ },
+ "rock-climb": {
+  "type": "Rock",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "defog": {
+  "type": "Flying",
+  "power": 0,
+  "accuracy": null,
+  "pp": 1,
+  "priority": 0,
+  "category": "Status"
+ },
+ "trick-room": {
+  "type": "Psychic",
+  "power": 0,
+  "accuracy": null,
+  "pp": 1,
+  "priority": 7,
+  "category": "Status"
+ },
+ "draco-meteor": {
+  "type": "Dragon",
+  "power": 140,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Special"
+ },
+ "discharge": {
+  "type": "Electric",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "lava-plume": {
+  "type": "Fire",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Special"
+ },
+ "leaf-storm": {
+  "type": "Grass",
+  "power": 120,
+  "accuracy": 85,
+  "pp": 5,
+  "priority": 0,
+  "category": "Special"
+ },
+ "power-whip": {
+  "type": "Grass",
+  "power": 120,
+  "accuracy": 85,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "rock-wrecker": {
+  "type": "Rock",
+  "power": 30,
+  "accuracy": 90,
+  "pp": 8,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "cross-poison": {
+  "type": "Poison",
+  "power": 95,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "gunk-shot": {
+  "type": "Poison",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 8,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "iron-head": {
+  "type": "Steel",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "magnet-bomb": {
+  "type": "Steel",
+  "power": 100,
+  "accuracy": null,
+  "pp": 20,
+  "priority": 0,
+  "category": "Special"
+ },
+ "stone-edge": {
+  "type": "Rock",
+  "power": 120,
+  "accuracy": 80,
+  "pp": 5,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "captivate": {
+  "type": "Normal",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 3,
+  "priority": 0,
+  "category": "Status"
+ },
+ "stealth-rock": {
+  "type": "Rock",
+  "power": 0,
+  "accuracy": null,
+  "pp": 20,
+  "priority": 1,
+  "category": "Status"
+ },
+ "grass-knot": {
+  "type": "Grass",
+  "power": 1,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Special"
+ },
+ "chatter": {
+  "type": "Flying",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Special"
+ },
+ "judgment": {
+  "type": "Normal",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Special"
+ },
+ "bug-bite": {
+  "type": "Bug",
+  "power": 60,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "charge-beam": {
+  "type": "Electric",
+  "power": 50,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Special"
+ },
+ "wood-hammer": {
+  "type": "Grass",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "aqua-jet": {
+  "type": "Water",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 1,
+  "category": "Physical"
+ },
+ "attack-order": {
+  "type": "Bug",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "defend-order": {
+  "type": "Bug",
+  "power": 0,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 1,
+  "category": "Status"
+ },
+ "heal-order": {
+  "type": "Bug",
+  "power": 0,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 0,
+  "category": "Status"
+ },
+ "head-smash": {
+  "type": "Rock",
+  "power": 150,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "double-hit": {
+  "type": "Normal",
+  "power": 60,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "roar-of-time": {
+  "type": "Dragon",
+  "power": 150,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Special"
+ },
+ "spacial-rend": {
+  "type": "Dragon",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Special"
+ },
+ "lunar-dance": {
+  "type": "Psychic",
+  "power": 0,
+  "accuracy": null,
+  "pp": 10,
+  "priority": 1,
+  "category": "Status"
+ },
+ "crush-grip": {
+  "type": "Normal",
+  "power": 150,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Physical"
+ },
+ "magma-storm": {
+  "type": "Fire",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Special"
+ },
+ "dark-void": {
+  "type": "Dark",
+  "power": 0,
+  "accuracy": 90,
+  "pp": 5,
+  "priority": 0,
+  "category": "Status"
+ },
+ "seed-flare": {
+  "type": "Grass",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Special"
+ },
+ "ominous-wind": {
+  "type": "Ghost",
+  "power": 80,
+  "accuracy": null,
+  "pp": 5,
+  "priority": 0,
+  "category": "Special"
+ },
+ "shadow-force": {
+  "type": "Ghost",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0,
+  "category": "Physical"
+ }
+}

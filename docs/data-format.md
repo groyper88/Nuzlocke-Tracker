@@ -29,6 +29,15 @@ earliest split and the app marks the later pool when it opens.
 gives pre-gen-6 typings). Do not copy unchanged species or moves. For a gen 3 hack with modern mechanics set
 `baseGen` to the generation its mechanics imitate, e.g. 8 or 9, and `physicalSpecialSplit: true`.
 
+`changes.removedMoves` lists base-game moves the hack replaced. A move may have type `"???"`.
+
+## How a game appears in the app
+- `logo`: file in `static/assets/img/logos`, without `-small.png`. Reuse the original game's logo where there is one.
+- `replaces`: key of the entry in `data/original/games.json` that this file supersedes (e.g. `renplat`). The old entry
+  leaves the new-game list; runs already saved under it keep the old data.
+- boss `group`: `gym-leader`, `elite-four`, `rival`, `evil-team` or `mini-boss`. `image`: trainer picture name.
+- `npm run data` rebuilds the app's files after a change.
+
 ## Abilities
 `mechanics.activeAbilities` is how many are active at once. A tracked Pokemon stores `abilities: string[]`, one per
 slot. Elite Redux uses 4: `abilitySlots: [["A","B","C"],["Innate1"],["Innate2"],["Innate3"]]`.

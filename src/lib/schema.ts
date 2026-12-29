@@ -8,6 +8,10 @@ export interface Game {
   id: string
   title: string
   region: string
+  /** Logo in static/assets/img/logos, without '-small.png'. */
+  logo?: string
+  /** Key of the nuzlocke.app game this file takes over from. */
+  replaces?: string
   platform: 'gb' | 'gbc' | 'gba' | 'nds' | '3ds' | 'switch'
   /** Generation whose species, moves, abilities, learnsets and type chart are the starting point. */
   baseGen: number
@@ -101,6 +105,10 @@ export interface Boss {
   optional?: boolean
   double?: boolean
   specialty?: TypeName
+  /** Which boss filter lists it. Left out: worked out from the id and `endsSplit`. */
+  group?: 'gym-leader' | 'elite-four' | 'rival' | 'evil-team' | 'mini-boss'
+  /** Trainer picture in static/assets/img/leaders, without extension. Left out: matched on region and name. */
+  image?: string
   /** Set when the team depends on the player's starter. */
   variants: { when?: string; team: BossMon[] }[]
   confidence: Confidence
@@ -121,6 +129,8 @@ export interface Changes {
   species: Record<string, SpeciesChange>
   moves: Record<string, MoveChange>
   abilities: Record<string, { name?: string; desc: string }>
+  /** Moves of baseGen that no longer exist in this game. */
+  removedMoves?: string[]
 }
 export interface SpeciesChange {
   /** Required for new forms and fakemon. */
@@ -137,7 +147,8 @@ export interface SpeciesChange {
 }
 export interface MoveChange {
   name?: string
-  type?: TypeName
+  /** '???' is the typeless type of gens 2-4 (Curse, Struggle). */
+  type?: TypeName | '???'
   category?: 'Physical' | 'Special' | 'Status'
   power?: number
   accuracy?: number | null

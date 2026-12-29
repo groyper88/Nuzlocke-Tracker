@@ -1,0 +1,87 @@
+import { browser } from '$app/environment'
+import { getGen } from '$store'
+
+import { DATA } from '$utils/rewrites'
+import { Expanded as Games } from '$lib/data/games.js'
+import { normalise } from '$utils/string'
+
+const data = {}
+export const fetchData = async () => {
+  if (!browser) return
+
+  const gen = await getGen()
+  const uri = `${DATA}/pokemon/${gen}.json`
+
+  if (data[gen]) return data[gen] // Return the raw data if it exists
+
+  if (!data[uri]) {
+    data[uri] = fetch(uri) // "Cache" the promise rather than make a new fetch each time
+      .then((res) => res.json())
+      .then((data) => {
+        let result = { idMap: {}, aliasMap: {}, nameMap: {} }
+        for (const d of data) {
+          result.idMap[d.num] = d
+          result.aliasMap[normalise(d.alias)] = d
+          result.nameMap[normalise(d.name.toLowerCase())] = d
+        }
+        return result
+      })
+  }
+
+  data[gen] = await data[uri]
+  return data[gen]
+}
+
+const league = {}
+export const fetchLeague = async (game, starter = 'fire') => {
+  if (!browser) return
+
+  const id = `${game}@${starter}`
+  const uri = `${DATA}/league/${game}.${starter}.json`
+
+  if (league[id]) return league[id]
+  if (!league[uri]) league[uri] = fetch(uri).then((res) => res.json())
+
+  league[id] = await league[uri]
+  return league[id]
+}
+
+const route = {}
+export const fetchRoute = async (game) => {
+  if (!browser) return
+
+  const uri = `/api/route/${game}.json`
+  if (route[game]) return route[game]
+  if (!route[uri]) route[uri] = fetch(uri).then((res) => res.json())
+
+  route[game] = await route[uri]
+  return route[game]
+}
+
+let trainers
+export const fetchTrainers = async (game) => {
+  if (!browser) return
+  if (!trainers) trainers = fetch(`${DATA}/trainers.json`).then((res) => res.json())
+
+  const all = await trainers
+  return all[Games[game]?.gen?.toLowerCase()] || [...new Set(Object.values(all).flat())]
+}
+
+const abilities = {}
+/** Ability name > what it does, for one game */
+export const fetchAbilities = async (game) => {
+  if (!browser) return {}
+  const cfg = Games[game]
+  const id = cfg?.splitData ? cfg.pid : `gen${cfg?.typing?.gen ?? 9}`
+  if (!abilities[id]) abilities[id] = fetch(`${DATA}/abilities/${id}.json`).then((res) => res.json())
+  return abilities[id]
+}
+
+const guides = {}
+/** What opens in each split. Only games with split data have one. */
+export const fetchGuide = async (game) => {
+  if (!browser || !Games[game]?.splitData) return
+  const { pid } = Games[game]
+  if (!guides[pid]) guides[pid] = fetch(`${DATA}/guide/${pid}.json`).then((res) => res.json())
+  return guides[pid]
+}

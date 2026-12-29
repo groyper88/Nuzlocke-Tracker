@@ -1,0 +1,81 @@
+<script>
+  export let game
+
+  import { getContext } from 'svelte'
+  import { Button, Icon, IconButton } from '$c/core'
+  import { Connect, X } from '$icons'
+  import { activeGame } from '$lib/store'
+  import { LINKABLE, connect, disconnect, live } from '$lib/live'
+
+  const { close } = getContext('simple-modal')
+  const { emulator, tested } = LINKABLE[game]
+
+  let error = ''
+  const start = (again) => async () => {
+    error = ''
+    try {
+      if (await connect($activeGame, game, again)) close()
+      else if (again) error = 'There is no earlier connection to reopen. Choose the file instead.'
+    } catch (e) {
+      error = 'The file could not be opened: ' + e.message
+    }
+  }
+</script>
+
+<section>
+  <IconButton rounded borderless color="orange" containerClassName="absolute top-4 right-4" src={X} on:click={close} title="Close" />
+
+  <h1><Icon inline icon={Connect} class="mr-2 fill-current" /> Connect your game</h1>
+  <p>
+    Optional. While your game runs in {emulator}, the tracker fills in each
+    Pokémon's name, ability, nature, level, IVs, EVs and moves. It only reads the game.
+  </p>
+
+  <ol>
+    <li>
+      Save the <a href="/lua/nuzlocke-link.lua" download>link script</a> to a folder on this computer.
+    </li>
+    <li>
+      Open your game in {emulator}, then load the script:
+      {#if emulator === 'DeSmuME'}Tools, Lua Scripting, New Lua Script Window.{:else}Tools, Scripting, then File, Load script.{/if}
+    </li>
+    <li>
+      Press Connect and choose <code>nuzlocke-link.json</code>, which appears next to the script.
+    </li>
+  </ol>
+
+  {#if !tested}
+    <p class="note">This game has not been tried with the link yet. If its data looks wrong, the link shows an error and changes nothing.</p>
+  {/if}
+  {#if error}<p class="text-red-500">{error}</p>{/if}
+
+  <div class="flex gap-x-2">
+    {#if $live.status}
+      <Button rounded on:click={() => { disconnect(); close() }}>Disconnect</Button>
+    {:else}
+      <Button rounded solid on:click={start(false)}>Connect</Button>
+      <Button rounded on:click={start(true)}>Reconnect last file</Button>
+    {/if}
+  </div>
+</section>
+
+<style lang="postcss">
+  section {
+    @apply relative mx-auto flex max-w-lg flex-col gap-y-4 rounded-xl bg-gray-50 py-8 px-8 text-sm leading-5 text-gray-800;
+  }
+  :global(.dark) section {
+    @apply bg-gray-800 text-white;
+  }
+  h1 {
+    @apply inline-flex items-center text-2xl font-bold;
+  }
+  ol {
+    @apply ml-4 list-outside list-decimal space-y-2;
+  }
+  a {
+    @apply font-bold underline;
+  }
+  .note {
+    @apply text-xs opacity-70;
+  }
+</style>
