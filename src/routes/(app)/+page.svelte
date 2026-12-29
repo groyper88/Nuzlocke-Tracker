@@ -14,6 +14,7 @@
   import { Expanded as Games } from '$lib/data/games'
   import { Logo, Picture, PIcon, Icon } from '$lib/components/core'
   import { Deceased } from '$icons'
+  import DesktopApp from '$lib/components/desktop-app.svelte'
 
   const interval = 5000
   const distance = 300
@@ -64,7 +65,7 @@
   <link rel="preload" as="image" href="{base}/logo.png" />
 </svelte:head>
 
-<main>
+<main class="home">
   <h1 aria-level="1" class="mx-auto text-center font-mono text-4xl">
     Pokémon
     <Picture
@@ -176,22 +177,25 @@
     insights into team match ups, compare stat blocks and get detail on Gym
     movesets & abilities.
   </p>
+
+  <DesktopApp card />
 </main>
 
 <style lang="postcss">
   main {
-    @apply container mx-auto mt-16 flex flex-col justify-center;
+    @apply container mx-auto mt-16 flex flex-col justify-center pb-4;
+  }
+
+  /* The page can be taller than the window: the footer comes after it */
+  :global(body:has(main.home) footer) {
+    position: relative !important;
+    bottom: 0 !important;
   }
 
   @media (min-width: 640px) {
     main {
-      @apply absolute top-1/2 left-1/2 -mt-8 -translate-y-1/2 -translate-x-1/2;
-    }
-  }
-
-  @media (min-height: 700px) {
-    main {
-      @apply absolute top-1/2 left-1/2 -mt-8 -translate-y-1/2 -translate-x-1/2;
+      @apply mt-0 pt-12;
+      min-height: calc(100vh - 11rem);
     }
   }
 

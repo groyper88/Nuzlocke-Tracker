@@ -4,7 +4,8 @@ import { getGameStore, patch } from '$lib/store'
 import { fetchData, fetchRoute } from '$utils/fetchers'
 import { Expanded as Games } from '$lib/data/games.js'
 import { normalise } from '$utils/string'
-import { applyFeed, isSameRun, norm, ownIds } from '$utils/soul'
+import { applyFeed, fromShare, isSameRun, norm, ownIds, toShare } from '$utils/soul'
+import { readSave } from '$utils/gen3-save'
 
 /** Tetherwalk (https://github.com/tetherwalk/tetherwalk) plays these. Its feed only reaches the desktop app, not a website. */
 const SOUL_GAMES = 'emerald em firered fr leafgreen lg radical-red radical-red-hardcore radred radred_hard'.split(' ')
@@ -19,6 +20,9 @@ export const savePort = (p) => localStorage.setItem(PORT, String(p))
 
 /** state: off (no answer from Tetherwalk), idle (no game open), ask (a game this run has not met), live */
 export const soul = writable({ state: 'off' })
+/** The direct connection to the partner's tracker: { state: off | waiting | connected, role, code, problem } */
+export const sharing = writable({ state: 'off' })
+export const canShare = () => browser && !!window.nuzlockeDesktop?.share
 let run = 0, accepted = false
 
 /** Vanilla games are read by the game's own species number, which works in every language. Radical Red numbers its own way, so by name. */
@@ -28,7 +32,28 @@ const finder = async (gameKey) => {
   const all = Object.values(dex.aliasMap)
   const names = new Map([...all.map((p) => [norm(p.name), p]), ...all.map((p) => [norm(p.alias), p])])
   const own = gameKey.startsWith('rad') ? [] : tables.default.gen3.species
-  return (m) => (m && (dex.aliasMap[normalise(own[m.species] || '')] || dex.aliasMap[normalise(m.name || '')] || names.get(norm(m.name)))) || null
+  const find = (m) => (m && (dex.aliasMap[normalise(own[m.species] || '')] || dex.aliasMap[normalise(m.name || '')] || names.get(norm(m.name)))) || null
+  return { find, tables: own.length ? tables.default.gen3 : null }
+}
+
+/** The player's Pokémon from their Tetherwalk save. Radical Red arranges its save in its own way, so not for that one. */
+const saveReader = (tables, find) => {
+  const files = new Map()
+  let list = [], next = 0
+  return async (ids) => {
+    if (!tables || !window.nuzlockeDesktop.tetherwalkSaves) return []
+    if (Date.now() >= next) {
+      next = Date.now() + 5000
+      const found = await window.nuzlockeDesktop.tetherwalkSaves([...files.keys()])
+      for (const f of found) if (f.data) files.set(f.id, readSave(Uint8Array.from(atob(f.data), (c) => c.charCodeAt(0)), tables) || [])
+      for (const id of files.keys()) if (!found.some((f) => f.id === id)) files.delete(id)
+      list = [...files.values()]
+    }
+    const shared = (mons) => mons.filter((m) => ids.includes(m.pid)).length
+    const best = list.reduce((a, b) => (shared(b) > shared(a) ? b : a), [])
+    if (!shared(best)) return []
+    return best.map((m) => ({ ...m, species: find({ name: m.species })?.alias || m.species }))
+  }
 }
 
 export const startSoul = async (gameId, gameKey) => {
@@ -36,11 +61,15 @@ export const startSoul = async (gameId, gameKey) => {
   const me = ++run
   accepted = false
   const store = getGameStore(gameId)
-  const [find, route] = await Promise.all([finder(gameKey), fetchRoute(Games[gameKey].pid)])
+  const [{ find, tables }, route] = await Promise.all([finder(gameKey), fetchRoute(Games[gameKey].pid)])
   const rows = route.map((r, id) => ({ ...r, id })).filter((r) => r.type === 'route')
-  const use = (feed) => {
+  const readOwn = saveReader(tables, find)
+  const use = async (feed) => {
+    const known = JSON.parse(get(store) || '{}').__soul?.ids || []
+    const own = await readOwn([...new Set([...known, ...ownIds(feed)])]).catch((e) => (console.error(e), []))
+    if (me !== run) return
     const save = JSON.parse(get(store) || '{}')
-    const changes = applyFeed({ feed, save, rows, find })
+    const changes = applyFeed({ feed, save, rows, find, own })
     if (Object.keys(changes).length) store.update(patch(changes))
     soul.set({ state: 'live', partner: !!feed.partner?.party })
   }
@@ -52,15 +81,41 @@ export const startSoul = async (gameId, gameKey) => {
     try {
       if (!feed) soul.set({ state: 'off' })
       else if (!feed.live || !ownIds(feed).length) soul.set({ state: 'idle' })
-      else if (isSameRun(JSON.parse(get(store) || '{}'), feed)) { accepted = false; use(feed) }
-      else if (accepted) use(feed)
+      else if (isSameRun(JSON.parse(get(store) || '{}'), feed)) { accepted = false; await use(feed) }
+      else if (accepted) await use(feed)
       else soul.set({ state: 'ask', team: feed.me.party.filter((m) => !m.egg).map((m) => m.nick || m.name), accept: () => { accepted = true; use(feed) } })
     } catch (e) { console.error(e) }
     setTimeout(tick, feed ? 1000 : 3000)
   }
   tick()
+  if (canShare()) exchange(me, gameId, store, find)
 }
+/** Keeps both trackers up to date while they are connected. Without an agreed connection nothing is sent. */
+const exchange = async (me, gameId, store, find) => {
+  const { share } = window.nuzlockeDesktop
+  let seen = 0
+  await share.open(gameId)
+  while (me === run) {
+    try {
+      const s = await share.state(gameId, seen)
+      if (me !== run) return
+      sharing.set(s)
+      if (s.data) {
+        seen = s.seq
+        const save = JSON.parse(get(store) || '{}'), box = fromShare(s.data, find)
+        if (box && JSON.stringify(box) !== JSON.stringify(save.__soul?.box)) store.update(patch({ __soul: { ...save.__soul, box } }))
+      } else if (s.seq < seen) seen = 0
+      if (s.state === 'connected') await share.send(gameId, toShare(JSON.parse(get(store) || '{}')))
+    } catch (e) { console.error(e) }
+    await new Promise((ok) => setTimeout(ok, 1000))
+  }
+}
+/** Each returns once the app knows; the next look at `sharing` shows the result. */
+export const makeCode = (gameId) => window.nuzlockeDesktop.share.create(gameId)
+export const useCode = (gameId, code) => window.nuzlockeDesktop.share.join(gameId, code)
+export const stopSharing = (gameId) => window.nuzlockeDesktop.share.stop(gameId)
 export const stopSoul = () => {
   run++
   soul.set({ state: 'off' })
+  sharing.set({ state: 'off' })
 }

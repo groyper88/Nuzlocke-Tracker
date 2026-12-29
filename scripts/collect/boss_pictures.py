@@ -75,7 +75,7 @@ files = {}
 for d, _, fs in os.walk(ROGUE):
     for f in fs:
         if f.endswith('.png'): files[key(re.sub(r'_front_pic|^leader_|^elite_four_|^champion_', '', f[:-4]))] = os.path.join(d, f)
-ALIAS = {'profkukui': 'kukui', 'profoak': 'professoroak', 'ls7': 'lightningstrike7', 'liza': 'tateliza', 'blue': 'rival'}
+ALIAS = {'raven': 'pokemonbreederf', 'tmk4': 'tails', 'profkukui': 'kukui', 'profoak': 'professoroak', 'ls7': 'lightningstrike7', 'liza': 'tateliza', 'blue': 'rival'}
 pools = json.load(open(f'{ROOT}/data/generated/emerald-rogue.json'))['pools']
 for who in sorted({p.split('|')[0] for k in ('gym-leaders', 'elite-four', 'champions', 'rivals') for p in pools[k]}):
     f = files.get(ALIAS.get(key(who), key(who)))
@@ -102,7 +102,20 @@ for who, img in {'Li': 'gs-elderli', 'Zuki': 'gs-kimono', 'Naoko': 'gs-kimono', 
 # the original app's own entries, by name
 pictures['emrunbun'] = {'Chelle': 'run-and-bun-90', 'Winstrate Vito': 'run-and-bun-3'}
 pictures['blazingem'] = {'Serena': 'xy-serena', 'Bede': 'swsh-bede'}
-pictures['glazed'] = {'Pokemon Trainer Red': 'gs-red', 'Kris': save('sd-kris', f'{SD}/kris.png')}
+put('blazingem', 'Bede', 'swsh-bede')
+
+# ---------- Glazed: read out of the official 9.1 patch; three of the leaders from the wiki
+glazed = {}
+for t in json.load(open(f'{ROM}/glazed/trainers.json'))['trainers']: glazed[key(t['name'])] = t['pic']  # the last entry is the grown-up one
+PEOPLE = {'Pokemon Trainer Red': 'Red', 'PokeFan X': 'Trainer X', 'Spark': 'Sparky'}
+first = json.load(open(f'{ROOT}/data/original/league/glazed.fire.json'))
+for b in first.values():
+    if not b.get('name'): continue
+    names = PEOPLE.get(b['name'], re.sub(r'(Fusion Boss|Champion|Gym Guardian|Alpha Leader|Alpha) ', '', b['name'])).split(' & ')
+    pics = [42 if n == 'Wattson' else glazed.get(key(n)) for n in names]
+    if None in pics or b['name'] == 'Wattson': print('no picture: glazed', b['name']); continue
+    put('glazed', b['name'], save(f'glazed-{"-".join(map(str, pics))}', *[f'{ROM}/glazed/{n}.png' if os.path.exists(f'{ROM}/glazed/{n}.png') else f'{ROM}/glazed/{n:02}.png' for n in pics]))
+put('platinum-kaizo', 'sinister-hooded-figure', save('platinum-kaizo-sinister-hooded-figure', f'{ROM}/platinum-kaizo/sinister-hooded-figure.png'))
 
 json.dump(pictures, open(f'{ROOT}/data/boss-pictures.json', 'w'), indent=1, ensure_ascii=False)
 print(len(made), 'pictures')

@@ -8,13 +8,18 @@ import os from 'node:os'
 import path from 'node:path'
 import { createRequire } from 'node:module'
 import { _electron } from '../../node_modules/playwright-core/index.mjs'
-const E = createRequire(import.meta.url)('../emulators.cjs')
+import { pokemon, saveFile } from '../../tests/gen3-sav.mjs'
+const E = createRequire(import.meta.url)('../emulators.cjs'), { isLocal } = createRequire(import.meta.url)('../share.cjs')
 
 const [exe, dir] = process.argv.slice(2)
 const root = path.join(import.meta.dirname, '..'), data = fs.mkdtempSync(path.join(os.tmpdir(), 'nuz-app-'))
 const packaged = !/electron(\.exe)?$/i.test(exe)
 const env = { ...process.env }; delete env.NODE_OPTIONS
-const launch = (more = ['--offline']) => _electron.launch({ executablePath: exe, args: [...(packaged ? [] : [root]), ...more, '--no-sandbox', '--user-data-dir=' + data], env })
+env.APPDATA = env.XDG_DATA_HOME = path.join(data, 'home')
+const address = Object.values(os.networkInterfaces()).flat().find((i) => !i.internal && i.family === 'IPv4')?.address
+env.TEST_ADDRESS = address
+const launch = (more = ['--offline'], data = main, extra = {}) => _electron.launch({ executablePath: exe, args: [...(packaged ? [] : [root]), ...more, '--no-sandbox', '--user-data-dir=' + data], env: { ...env, ...extra } })
+const main = data
 const site = 'https://groyper88.github.io/Nuzlocke-Tracker'
 const link = path.join(E.linkHome(data, process.env.ProgramData || data), 'desmume', 'nuzlocke-link.json')
 let feeding
@@ -137,11 +142,74 @@ try {
   const pair = p.locator('[data-area="Route 102"]')
   assert.match(await pair.innerText(), /Lost[^]*Ralts[^]*Zigzagoon/)
   assert.match(await p.locator('[data-side="Partner"]').innerText(), /Blaze/)
-  if (dir) { await p.waitForTimeout(600); await p.screenshot({ path: path.join(dir, 'soul-link.png') }) }
-  await p.locator('button', { hasText: 'Mark Ralts as dead' }).click()
-  await p.waitForFunction(() => JSON.parse(localStorage['nuzlocke.' + localStorage.nuzlocke])['Route 102'].status === 5)
-  await p.goto(site + '/box'); await p.locator('text=Leafy').first().waitFor()
-  assert.equal(await p.locator('main', { hasText: 'Blaze' }).count(), 0, "the partner's Pokémon are not in the box")
+  // The partner's half fell, so Ralts is dead too, until the player takes that back
+  const status = (area, n) => p.waitForFunction(([a, n]) => JSON.parse(localStorage['nuzlocke.' + localStorage.nuzlocke])[a]?.status === n, [area, n])
+  await status('Route 102', 5)
+  if (dir) { await p.waitForTimeout(600); await p.screenshot({ path: path.join(dir, 'soul-link.png'), fullPage: true }) }
+  await p.locator('button', { hasText: 'Undo' }).first().click()
+  await status('Route 102', 1)
+  await p.waitForTimeout(2500)
+  await status('Route 102', 1)
+
+  // What the feed leaves out comes from the player's own save file
+  const t = JSON.parse(fs.readFileSync(path.join(root, '..', 'src', 'link', 'tables.json'), 'utf8')).gen3
+  const writeSave = (home, mons) => { const d = path.join(home, ...(process.platform === 'win32' ? ['Godot'] : ['godot']), 'app_userdata', 'Tetherwalk', 'saves'); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'a'.repeat(40) + '.sav'), saveFile({ party: mons.map((m) => pokemon(t, m)), boxed: [] })) }
+  const base = { evs: [4, 252, 0, 252, 0, 0], ivs: [31, 30, 29, 28, 27, 26], met: 5, level: 20 }
+  writeSave(env.APPDATA, [{ ...base, pid: 123456, species: 'treecko', nick: 'Leafy', moves: ['pound', 'absorb'], place: 'Route 101' }])
+  await p.waitForFunction(() => { const s = JSON.parse(localStorage['nuzlocke.' + localStorage.nuzlocke]).Starter; return s?.ability === 'Overgrow' && s.ivs?.spd === 26 && s.moves?.[1] === 'absorb' }, null, { timeout: 20000 })
+
+  // The Box: one tab each, the partner's from the feed until both trackers are connected
+  const other = p.locator('#partner-box')
+  const boxes = async (page) => { await page.goto(site + '/box'); await page.locator('label', { hasText: 'My box' }).waitFor() }
+  await boxes(p); await p.locator('text=Leafy').first().waitFor()
+  assert.equal(await p.locator('main', { hasText: 'Blaze' }).count(), 0, "the partner's Pokémon are not in the player's box")
+  if (dir) { await p.waitForTimeout(600); await p.screenshot({ path: path.join(dir, 'box-mine.png'), fullPage: true }) }
+  await p.locator('label', { hasText: "'s box" }).click()
+  await other.locator('text=Blaze').waitFor()
+  assert.equal(await other.locator('text=Treecko').count(), 0)
+
+  // Two trackers: the partner's app on the same computer, with its own feed, save file and runs
+  const swapped = JSON.parse(JSON.stringify(answer).replace(/"(me|partner)":/g, (_, k) => (k === 'me' ? '"partner":' : '"me":')).replace(/"side":"partner"/g, '"side":"me"'))
+  swapped.me.label = 'You'; swapped.partner.label = 'Friend'
+  const reachable = packaged ? isLocal(address) : !!address
+  if (tether && reachable) {
+    const two = fs.mkdtempSync(path.join(os.tmpdir(), 'nuz-app-')), home = path.join(two, 'home'), feed2 = http.createServer((_q, r) => r.end(JSON.stringify(swapped)))
+    await new Promise((ok) => feed2.listen(0, '127.0.0.1', ok))
+    writeSave(home, [{ ...base, pid: swapped.me.party[0].pid, species: 'torchic', nick: 'Blaze', moves: ['scratch', 'ember'], place: 'Route 101' }])
+    const app1 = app, p1 = p
+    const app2 = app = await launch(['--offline'], two, { APPDATA: home, XDG_DATA_HOME: home })
+    try {
+      await ready(); const p2 = p; p = p1
+      await p2.waitForTimeout(1500)
+      await p2.evaluate((n) => localStorage.setItem('nuzlocke.tetherwalk.port', n), feed2.address().port)
+      await p2.goto(site + '/new'); await p2.click('button[title="Pokemon Emerald"]'); await p2.click('text=Create game'); await p2.waitForURL('**/game')
+      await p2.locator('text=Use this game for this run').click()
+      await p2.locator('label', { hasText: 'Soul link' }).click()
+      await p2.waitForFunction(() => JSON.parse(localStorage['nuzlocke.' + localStorage.nuzlocke]).Starter?.ability === 'Blaze', null, { timeout: 20000 })
+      await p.goto(site + '/game'); await p.locator('label', { hasText: 'Soul link' }).click()
+      await p.locator('button', { hasText: 'Make a code' }).click()
+      const code = await p.locator('code', { hasText: 'NUZ-' }).innerText()
+      if (dir) await p.screenshot({ path: path.join(dir, 'share-code.png'), fullPage: true })
+      await p2.locator('input[name=share-code]').fill('hello'); await p2.locator('button', { hasText: /^\s*Connect\s*$/ }).last().click()
+      await p2.locator("text=That isn't a code").waitFor()
+      await p2.locator('input[name=share-code]').fill(code); await p2.locator('button', { hasText: /^\s*Connect\s*$/ }).last().click()
+      for (const q of [p, p2]) await q.locator('text=Connected. You both see').waitFor()
+      if (dir) await p.screenshot({ path: path.join(dir, 'share-on.png'), fullPage: true })
+      for (const [q, ability, move, nick] of [[p, 'Blaze', 'Ember', 'Blaze'], [p2, 'Overgrow', 'Absorb', 'Leafy']]) {
+        await boxes(q); await q.locator('label', { hasText: "'s box" }).click()
+        const box = q.locator('#partner-box')
+        await box.locator('text=' + move).waitFor()
+        const text = await box.innerText()
+        assert.ok(text.includes(ability) && text.includes(nick) && /252/.test(text) && /31/.test(text), text)
+        assert.equal(await box.locator('button', { hasText: /evolve|dead|edit/i }).count(), 0, 'view only')
+      }
+      if (dir) { await p.waitForTimeout(600); await p.screenshot({ path: path.join(dir, 'box-partner.png'), fullPage: true }) }
+      await p2.goto(site + '/game'); await p2.locator('label', { hasText: 'Soul link' }).click(); await p2.locator('button', { hasText: 'Stop sharing' }).click()
+      await p.goto(site + '/game'); await p.locator('label', { hasText: 'Soul link' }).click(); await p.locator('text=Your partner stopped sharing').waitFor()
+      console.log('two trackers shared')
+    } finally { await app2.close(); app = app1; p = p1; feed2.close(); feed2.closeAllConnections() }
+  } else console.log('sharing between two trackers skipped: no local network address')
+
   // Without Tetherwalk the last known pairs stay
   if (tether) {
     tether.close(); tether.closeAllConnections()

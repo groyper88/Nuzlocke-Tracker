@@ -9,6 +9,9 @@ const [out] = await packager({
   dir: here, out: path.join(here, 'dist'), overwrite: true, platform: 'win32', arch: 'x64',
   name: 'Nuzlocke Tracker', executableName: 'Nuzlocke Tracker', icon: path.join(here, 'icon.ico'),
   asar: { unpack: '**/lua51.dll' }, prune: true, electronLanguages: ['en-US'],
-  ignore: [/^\/(test|dist)($|\/)/, /^\/package\.mjs$/, /^\/package-lock\.json$/, /^\/\.gitignore$/]
+  ignore: [/^\/(test|dist)($|\/)/, /^\/package\.mjs$/, /^\/package-lock\.json$/, /^\/README-windows\.txt$/, /^\/\.gitignore$/]
 })
+// Next to the program: how to start it, and the tracker's own license (LICENSE there is Electron's)
+fs.writeFileSync(path.join(out, 'READ ME FIRST.txt'), fs.readFileSync(path.join(here, 'README-windows.txt'), 'utf8').replace(/\r?\n/g, '\r\n'))
+fs.copyFileSync(path.join(here, '..', 'LICENSE'), path.join(out, 'LICENSE Nuzlocke Tracker.txt'))
 console.log(out)

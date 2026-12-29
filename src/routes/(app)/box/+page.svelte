@@ -6,7 +6,9 @@
 
   import PokemonCard from '$lib/components/pokemon-card.svelte'
 
-  import { LinkPanel } from '$lib/components/Live'
+  import { LinkPanel, PartnerBox, SoulPanel } from '$lib/components/Live'
+  import { canSoul, soul } from '$lib/soul'
+  import { Tabs } from '$c/core'
   import { Settings } from '$lib/components/Settings'
   import { Loader, PIcon, IconButton, Tooltip, Toggle, Icon } from '$c/core'
   import { Ball, Plus, Minus, Shiny, X, Deceased, External } from '$icons'
@@ -52,6 +54,8 @@
   let gameStore,
     teamData = [],
     winData,
+    data = {},
+    whose = 'mine',
     setTeam = (_) => _
 
   onMount(() => {
@@ -64,9 +68,10 @@
     fetchAbilities(gameKey).then((a) => (abilityText = a))
     gameStore = getGameStore(gameId)
     gameStore.subscribe(
-      read((data) => {
-        teamData = readTeam(data)
-        winData = readTeams(data)
+      read((d) => {
+        data = d
+        teamData = readTeam(d)
+        winData = readTeams(d)
       })
     )
 
@@ -288,8 +293,16 @@
           </div>
         </div>
 
-        {#if gameKey}<LinkPanel game={gameKey} />{/if}
+        {#if gameKey && canSoul(gameKey)}<SoulPanel game={gameKey} {data} />{/if}
+        {#if gameKey && $soul.state !== 'live'}<LinkPanel game={gameKey} />{/if}
+        {#if data.__soul}
+          {@const label = data.__soul.partner?.label || 'Partner'}
+          <Tabs name="whose-box" tabs={[{ label: 'My box', val: 'mine' }, { label: `${label}'s box`, val: 'partner' }]} bind:selected={whose} />
+        {/if}
 
+        {#if data.__soul && whose === 'partner'}
+          <PartnerBox {data} {moveOf} {abilityText} {minimal} />
+        {:else}
         <div
           class="z-50 mt-2 inline-flex flex-wrap gap-y-2 gap-x-4 sm:flex-row sm:items-start md:flex-nowrap"
         >
@@ -637,6 +650,7 @@
             </span>
           {/each}
         </div>
+        {/if}
 
         <Footer class="!relative !mt-6 !-mb-20 md:hidden" />
       </main>
