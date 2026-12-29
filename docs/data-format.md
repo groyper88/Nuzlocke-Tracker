@@ -1,0 +1,45 @@
+# Game data format, version 1
+
+One JSON file per game in `data/games/<id>.json`, typed by `src/lib/schema.ts`.
+Check it with `node scripts/validate.mjs data/games/<id>.json`.
+
+## Ids
+- species, moves, items and abilities use Pokemon Showdown names in lower case kebab form: `mr-mime`, `thunder-wave`, `nidoran-f`, `raichu-alola`.
+  The app matches them with punctuation removed. Ability names may be written normally ("Cute Charm").
+- split, boss and area ids are any unique kebab string.
+
+## Rule that matters most
+`from` is the split where the player can **really obtain** the thing, not where they can first walk into the area.
+List every gate in `requires` and every gate's origin in a split's `grantsDuring` or `grantsOnClear`.
+The validator fails when `from` is earlier than a gate. Example, vanilla Emerald:
+
+    split roxanne:  grantsOnClear ["badge-1"]
+    split flannery: grantsOnClear ["badge-4"]
+    split norman:   grantsDuring ["go-goggles"]
+    area rustboro-city: pools [{ method: "fossil", from: "norman", requires: ["go-goggles"], ... }]
+
+So Rustboro never appears before Roxanne. If you cannot establish timing from a source, set
+`confidence: "unverified"` and say why in `note`. Never guess and mark it verified.
+
+An area with grass now and water later is ONE area with two pools with different `from`. It appears at its
+earliest split and the app marks the later pool when it opens.
+
+## Only differences
+`changes` holds only what differs from `baseGen` (data comes from @pkmn/dex for that generation, which already
+gives pre-gen-6 typings). Do not copy unchanged species or moves. For a gen 3 hack with modern mechanics set
+`baseGen` to the generation its mechanics imitate, e.g. 8 or 9, and `physicalSpecialSplit: true`.
+
+## Abilities
+`mechanics.activeAbilities` is how many are active at once. A tracked Pokemon stores `abilities: string[]`, one per
+slot. Elite Redux uses 4: `abilitySlots: [["A","B","C"],["Innate1"],["Innate2"],["Innate3"]]`.
+
+## Emerald Rogue
+`run: "generated"`: splits are the run's stages, `areas` may be empty, and `pools` holds candidate species and items.
+The player (or the Lua link) adds areas during the run; they are stored in the save, not in the game file.
+
+## Tracked Pokemon (what the Lua link writes)
+    { uid, areaId, species, nickname, status, nature, abilities: string[], level,
+      ivs: Stats|null, evs: Stats|null, moves: string[], item: string|null,
+      source: "manual"|"link", personality?: number, updatedAt: ISO string }
+Match a linked Pokemon to an existing one by `personality`, then by species+nickname. A link must never be required.
+Never overwrite a manual status of "dead".
