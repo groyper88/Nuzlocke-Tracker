@@ -185,11 +185,13 @@ local ROM, CHUNK = 0x08000000, 0x20000
 local BALLS = { [1] = "Master", [2] = "Ultra", [3] = "Great", [5] = "Safari", [6] = "Net" }
 local BALLS2 = { [1] = "Pok", [2] = "Great", [3] = "Ultra", [4] = "Master", [5] = "Premier" }
 local LISTS = {
-  { key = "species", id = 1, first = "Bulbasaur", near = { [2] = "Ivysaur", [3] = "Venusaur", [4] = "Charmander", [5] = "Charmeleon" }, need = 3, max = 4000 },
+  { key = "species", id = 1, first = "Bulbasaur", near = { [2] = "Ivysaur", [3] = "Venusaur", [4] = "Charmander", [5] = "Charmeleon" }, need = 3, max = 4000, gap = true },
   { key = "moves", id = 1, first = "Pound", near = { [2] = "Karate", [5] = "Mega", [6] = "Pay", [10] = "Scratch", [14] = "Swords" }, need = 4, max = 1500 },
   { key = "abilities", id = 1, first = "Stench", near = { [2] = "Drizzle", [3] = "Speed", [4] = "Battle", [5] = "Sturdy" }, need = 3, max = 1200 },
   { key = "items", id = 1, first = "Master", near = BALLS, need = 4, max = 2500 },
   { key = "items", id = 4, first = "Master", near = BALLS2, need = 4, max = 2500 },
+  -- SuperMarioMon renames every ball and potion.
+  { key = "items", id = 114, first = "Repel", near = { [115] = "Super", [116] = "Max", [117] = "Lure", [120] = "Escape" }, need = 4, max = 2500 },
 }
 for _, t in ipairs(LISTS) do
   t.first = either(t.first)
@@ -280,12 +282,14 @@ local function addForms(f)
   if names.forms then names.named, names.count = names.count, names.last + 1 end
 end
 
+-- Emerald hacks: each place has its spot on the region map and its name. The last one, Trainer Hill, is number 212.
+local LAST_PLACE = "\8\4\1\1"
 local finder
 local function newFinder()
   local f = { at = 0, pass = 1, hits = {}, tables = {}, found = {}, size = emu:romSize() }
   for _, t in ipairs(LISTS) do for _, w in ipairs(t.first) do f.hits[w] = {} end end
   for w in pairs(ANCHORS) do f.hits[w] = {} end
-  f.hits[BOX_LIST], f.hits[DEX] = {}, {}
+  f.hits[BOX_LIST], f.hits[DEX], f.hits[LAST_PLACE] = {}, {}, {}
   return f
 end
 local function collect(f, words)
@@ -329,6 +333,8 @@ local function countNames(t)
   for id = 1, t.max - 1 do
     local s = nameAt(t, id)
     if s and isName(s) then n, blank, bad = id, 0, 0
+    -- SuperMarioMon blanks the names of 519 later Pokemon and puts its own creatures behind them.
+    elseif t.gap and peek(t.base + id * t.stride, t.stride - 1) == ("\0"):rep(t.stride - 1) then if id - n > 600 then break end
     elseif s then bad = bad + 1; if bad > 3 then break end
     elseif not t.pointer or peek(t.base + id * t.stride, 4) ~= "\0\0\0\0" then blank = blank + 1; if blank > 60 then break end
     elseif id - n > 600 then break end   -- an empty row: Elite Redux leaves hundreds between its items
@@ -348,7 +354,7 @@ local function tableAt(f, t, h, byPointer)
       left = left - 1
     end
     if n >= t.need then
-      local new = { base = h - t.id * d, stride = d, pointer = byPointer, max = t.max }
+      local new = { base = h - t.id * d, stride = d, pointer = byPointer, max = t.max, gap = t.gap and not byPointer }
       new.count = countNames(new)
       local old = f.tables[t.key]
       if not old or new.count > old.count then f.tables[t.key] = new end
@@ -434,8 +440,19 @@ local function rowsJson(t, n)
   return '{"size":' .. keep .. ',"d":"' .. table.concat(out) .. '"}'
 end
 -- FireRed hacks change the place names in the game's own list. Version 1.1 keeps it slightly further on.
-local function placesJson()
+local function placesJson(f)
   local id = peek(ROM + 0xAC, 3)
+  if id == "BPE" then
+    for _, h in ipairs(f.hits[LAST_PLACE]) do
+      local s, ok = peek(h - 212 * 8, 213 * 8), true
+      for i = 0, 212 do
+        local at = i * 8 + 1
+        if #s < 1704 or s:byte(at) > 63 or s:byte(at + 1) > 31 or s:byte(at + 2) > 8 or s:byte(at + 3) > 8 or le32(s, at + 4) < ROM or le32(s, at + 4) >= ROM + 0x02000000 then ok = false; break end
+      end
+      if ok then return namesJson({ base = h - 212 * 8 + 4, stride = 8, pointer = true, count = 213 }) end
+    end
+    return "null"
+  end
   if id ~= "BPR" then return "null" end
   local t = { base = api.u8(ROM + 0xBC) == 0 and 0x083F1CAC or 0x083F1D1C, stride = 4, pointer = true, count = 109 }
   for i = 0, 108 do if not nameAt(t, i) then return "null" end end
@@ -482,7 +499,7 @@ local function stepFinder(f)
   local stats, moves, species = f.tables.stats, f.tables.movedata, f.tables.species
   -- When names live inside the rows or are reached through them, the rows are the table the names were found in.
   if f.tables.moves and f.tables.moves.pointer and f.tables.moves.stride > 8 then moves = f.tables.moves end
-  f.done = '{"names":{' .. table.concat(f.parts, ",") .. ',"places":' .. placesJson() .. '},"stats":' .. (stats and rowsJson(stats, species and species.count or 1) or "null")
+  f.done = '{"names":{' .. table.concat(f.parts, ",") .. ',"places":' .. placesJson(f) .. '},"stats":' .. (stats and rowsJson(stats, species and species.count or 1) or "null")
     .. ',"movedata":' .. (moves and rowsJson(moves, f.tables.moves and f.tables.moves.count or 1) or "null") .. "}"
   return f.done
 end
@@ -598,7 +615,7 @@ local function scanBare(b, n)
     return true
   end
 end
-local function scanBattle(b, n)
+local function scanBattle(b, n, enemy)
   if spot.size == BARE then return scanBare(b, n) end
   -- A fighter's structure starts with its species and then the same five stats as in the party.
   local e = emu:readRange(0x02000000, 0x40000)
@@ -619,7 +636,7 @@ local function scanBattle(b, n)
   end
   local mine, foe
   for k = 0, n - 1 do mine = mine or fighter(b + k * spot.size) end
-  for k = 0, 5 do local m = b + (6 + k) * spot.size; if not foe and ewramMon(m) then foe = fighter(m) end end
+  for k = 0, 5 do local m = enemy + k * spot.size; if not foe and ewramMon(m) then foe = fighter(m) end end
   if mine and foe and foe > mine and foe - mine < 0x200 then
     spot.mons, spot.step = mine, foe - mine
     return true
@@ -672,9 +689,11 @@ local rebuilt = {
       for d = 104, 160, 4 do if ewramMon(spot.party + 6 * d) then spot.size = d; break end end
     end
     local enemy = spot.party + 6 * spot.size
+    -- SuperMarioMon keeps two more parties in between.
+    if spot.size == 100 and not ewramMon(enemy) and ewramMon(enemy + 1200) then enemy = enemy + 1200 end
     local n = countMons(enemy, spot.size)
     if n == 0 or not ewramMon(enemy) then return end
-    if not spot.mons and not scanBattle(spot.party, countMons(spot.party, spot.size)) then return end
+    if not spot.mons and not scanBattle(spot.party, countMons(spot.party, spot.size), enemy) then return end
     return { mons = spot.mons, step = spot.step, monsLen = spot.step * 4, enemy = enemy, enemyN = n, monLen = spot.size }
   end
 }
