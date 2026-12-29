@@ -30,3 +30,12 @@ The first time a run meets a game, the player confirms that they belong together
     node test/windows.mjs <emulators>      # Windows only, with the real emulators
 
 `.github/workflows/desktop.yml` does all of this on Windows and keeps the finished app as a download on the run's page. The app is not signed, so Windows shows a SmartScreen warning the first time.
+
+## Publishing a new version
+The download on the website is a release of this repository. Its link always leads to the newest one:
+https://github.com/groyper88/Nuzlocke-Tracker/releases/latest/download/Nuzlocke-Tracker-Windows.zip
+
+1. Raise `version` in `desktop/package.json`, merge to `main`, and wait until the site is published: the app shows the site.
+2. Build from `main` as above, rename the folder in `desktop/dist` to `Nuzlocke Tracker` and zip that folder as `Nuzlocke-Tracker-Windows.zip`. The file name must stay the same, or the link breaks.
+3. Check that the zip holds no game files, saves or personal paths.
+4. Create the release `desktop-v<version>` with that one file, marked as latest.
