@@ -133,7 +133,7 @@ try {
   // An older game still works
   await p.setViewportSize({ width: 1400, height: 950 })
   await p.goto('http://localhost:4179/new')
-  await p.click('button[title="Pokemon Emerald"]')
+  await p.click('button[title="Pokemon Omega Ruby"]')
   await p.click('text=Create game')
   await field('Route 102', 'Encounter').waitFor()
   await p.click('text=Before each gym')
