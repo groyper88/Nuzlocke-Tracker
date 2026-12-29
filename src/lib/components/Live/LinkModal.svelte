@@ -33,6 +33,14 @@
   </p>
 
   <ol>
+    {#if emulator === 'Azahar'}
+      <li>In Azahar, open Emulation, Configure, Debug, and turn on "Enable RPC server".</li>
+      <li>
+        Save the <a href="{base}/3ds/nuzlocke-link-3ds.mjs" download>3DS helper</a> to a folder on this computer. It
+        needs <a href="https://nodejs.org" target="_blank" rel="noreferrer">Node.js</a>.
+      </li>
+      <li>Open a terminal in that folder and run <code>node nuzlocke-link-3ds.mjs</code>, then open your game.</li>
+    {:else}
     <li>
       Save the <a href="{base}/lua/nuzlocke-link.lua" download>link script</a> to a folder on this computer.
     </li>
@@ -40,8 +48,9 @@
       Open your game in {emulator}, then load the script:
       {#if emulator === 'DeSmuME'}Tools, Lua Scripting, New Lua Script Window.{:else}Tools, Scripting, then File, Load script.{/if}
     </li>
+    {/if}
     <li>
-      Press Connect and choose <code>nuzlocke-link.json</code>, which appears next to the script.
+      Press Connect and choose <code>nuzlocke-link.json</code>, which appears next to the {emulator === 'Azahar' ? 'helper' : 'script'}.
     </li>
   </ol>
 

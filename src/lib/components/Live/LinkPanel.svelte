@@ -21,7 +21,7 @@
   }
   const text = (s) =>
     s.state === 'live' ? 'Connected to your game'
-    : s.state === 'waiting' ? 'Waiting for the game. Check that it is running and the script is loaded.'
+    : s.state === 'waiting' ? `Waiting for the game. Check that it is running and the ${LINKABLE[game]?.emulator === 'Azahar' ? 'helper is started' : 'script is loaded'}.`
     : s.state === 'lost' ? `The connection was lost: ${s.reason}`
     : PROBLEMS[s.problem]
 

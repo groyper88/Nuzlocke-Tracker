@@ -7,6 +7,8 @@ export interface Tables {
   gen3: GenTables
   gen4: GenTables & { growth: number[] }
   gen5: GenTables & { growth: number[] }
+  gen6: GenTables & { growth: number[] }
+  gen7: GenTables & { growth: number[] }
   dex: DexTables
 }
 interface GenTables { species: (string | null)[]; moves: (string | null)[]; abilities: (string | null)[]; items: (string | null)[]; locations: (string | null)[]; chars: Record<string, string> }
@@ -369,6 +371,138 @@ function active3(g: GbaGame, d: DataView, known: LinkedMon[]): ActiveMon | null 
   }
 }
 
+// 3DS -----------------------------------------------------------------------
+const TYPES6 = [...TYPES5, 'Fairy']
+const FORMS6: Record<string, string[]> = {
+  ...FORMS,
+  castform: ['castform', 'castform-sunny', 'castform-rainy', 'castform-snowy'],
+  kyogre: ['kyogre', 'kyogre-primal'], groudon: ['groudon', 'groudon-primal'],
+  keldeo: ['keldeo', 'keldeo-resolute'],
+  greninja: ['greninja', 'greninja-bond', 'greninja-ash'],
+  meowstic: ['meowstic', 'meowstic-f'], floette: ['floette', 'floette', 'floette', 'floette', 'floette', 'floette-eternal'],
+  aegislash: ['aegislash', 'aegislash-blade'],
+  pumpkaboo: ['pumpkaboo', 'pumpkaboo-small', 'pumpkaboo-large', 'pumpkaboo-super'],
+  gourgeist: ['gourgeist', 'gourgeist-small', 'gourgeist-large', 'gourgeist-super'],
+  zygarde: ['zygarde', 'zygarde-10', 'zygarde-10', 'zygarde', 'zygarde-complete'],
+  hoopa: ['hoopa', 'hoopa-unbound'],
+  oricorio: ['oricorio', 'oricorio-pom-pom', 'oricorio-pau', 'oricorio-sensu'],
+  lycanroc: ['lycanroc', 'lycanroc-midnight', 'lycanroc-dusk'],
+  wishiwashi: ['wishiwashi', 'wishiwashi-school'],
+  minior: Array(7).fill('minior-meteor'),
+  mimikyu: ['mimikyu', 'mimikyu-busted'],
+  necrozma: ['necrozma', 'necrozma-dusk-mane', 'necrozma-dawn-wings', 'necrozma-ultra'],
+  pikachu: []
+}
+interface Ctx6 extends Ctx { slugs: Set<string> }
+interface Mon6 { num: number; mon: LinkedMon }
+function form6(c: Ctx6, species: string, form: number): string {
+  const own = FORMS6[species]
+  if (own) return own[form] ?? species
+  const guess = form === 1 ? ['-mega', '-mega-x', c.gen === 7 ? '-alola' : ''] : form === 2 ? ['-mega-y', c.gen === 7 ? '-alola' : ''] : []
+  return guess.filter(Boolean).map((g) => species + g).find((s) => c.slugs.has(s)) ?? species
+}
+/** 232 bytes in a box. In the party 28 more follow with the current numbers. */
+const BOX6 = 232, PARTY6 = 260
+function mon6(c: Ctx6, raw: DataView, party: boolean, slot: number): Mon6 | null | undefined {
+  const key = u32(raw, 0)
+  if (key === 0 && u16(raw, 6) === 0) return null
+  const d = crypt(raw, 8, 224, key)
+  if (sum16(d) !== u16(raw, 6)) return undefined
+  const order = ORDER[((key >>> 13) & 31) % 24], block = (k: string) => cut(d, order.indexOf(k) * 56, 56)
+  const A = block('A'), B = block('B'), C = block('C'), D = block('D'), num = u16(A, 0)
+  if (num === 0) return null
+  const species = c.t.species[num], nature = NATURES[u8(A, 0x14)]
+  if (!species || !nature) return undefined
+  const word = u32(B, 0x34), rate = c.growth(num), loc = u16(D, 0x2a)
+  let nickname = ''
+  for (let i = 0; i < 12; i++) { const v = u16(B, i * 2); if (!v) break; nickname += v === 0xe08e ? '\u2642' : v === 0xe08f ? '\u2640' : String.fromCharCode(v) }
+  const mon: LinkedMon = {
+    personality: u32(A, 0x10), species: form6(c, species, u8(A, 0x15) >> 3), nickname, nature,
+    abilities: [c.t.abilities[u8(A, 0x0c)]].filter((x): x is string => !!x),
+    level: rate === null ? null : levelFromExp(rate, u32(A, 8)), ivs: ivs(word),
+    evs: { hp: u8(A, 0x16), atk: u8(A, 0x17), def: u8(A, 0x18), spe: u8(A, 0x19), spa: u8(A, 0x1a), spd: u8(A, 0x1b) },
+    moves: [0x1a, 0x1c, 0x1e, 0x20].map((o) => moveId(c, u16(B, o))).filter((x): x is string => !!x),
+    item: itemId(c, u16(A, 2)), isEgg: !!((word >>> 30) & 1),
+    metLocation: c.t.locations[loc] || null, metLocationId: loc, metLevel: u8(D, 0x2d) & 127, party, slot
+  }
+  if (party) {
+    const p = crypt(raw, BOX6, 28, key), level = u8(p, 4), hp = u16(p, 8), max = u16(p, 10)
+    if (level > 100 || hp > max || max > 999) return undefined
+    mon.status = SICK5[u32(p, 0)] ?? ''; mon.level = level; mon.hp = hp
+    mon.stats = { hp: max, atk: u16(p, 12), def: u16(p, 14), spe: u16(p, 16), spa: u16(p, 18), spd: u16(p, 20) }
+  }
+  return { num, mon }
+}
+function list6(c: Ctx6, hex: string, size: number) {
+  const d = fromHex(hex), mons: Mon6[] = []
+  let bad = 0
+  for (let i = 0; (i + 1) * size <= d.byteLength; i++) {
+    const m = mon6(c, cut(d, i * size, size), size === PARTY6, i)
+    if (m) mons.push(m)
+    else if (m === undefined) bad++
+  }
+  return { mons, bad }
+}
+/** Where a fighter keeps its numbers. The newer games moved most of them. */
+const AT6 = { sick: 0x18, sickStep: 4, stats: 0xee, types: 0xf8, boosts: 0xfc, moves: 0x10e, ability: 0x146, form: 0x14b }
+const AT7 = { sick: 0x20, sickStep: 8, stats: 0x1d2, types: 0x1dc, boosts: 0x1e2, moves: 0x1f4, ability: 0x22c, form: 0x231 }
+interface Fighter { num: number; max: number; hp: number; level: number; slot: number; exp: number; sent: number; d: DataView }
+function fighters(c: Ctx6, d: DataView, step: number): Fighter[] {
+  const out: Fighter[] = []
+  for (let i = 0; (i + 1) * step <= d.byteLength; i++) {
+    const b = cut(d, i * step, step)
+    const f: Fighter = { exp: u32(b, 0), num: u16(b, 4), max: u16(b, 6), hp: u16(b, 8), level: u8(b, 0x10), slot: u8(b, 0x11), sent: c.gen === 6 ? u16(b, 0x152) : 0, d: b }
+    if (!c.t.species[f.num] || !f.max || f.max > 999 || f.hp > f.max || f.level < 1 || f.level > 100 || f.slot > 23) continue
+    if (out.some((x) => x.slot === f.slot)) continue // X, Y and the Hoenn remakes keep every fighter twice
+    out.push(f)
+  }
+  return out
+}
+const NOT_YET = 10000
+/** Who is on the field: the game's own list by species first, then whoever was sent out last, then the first one standing. */
+function onField(c: Ctx6, side: Fighter[], on: number[]): Fighter[] {
+  const newest = [...side].sort((a, b) => (b.sent === NOT_YET ? -1 : b.sent) - (a.sent === NOT_YET ? -1 : a.sent) || Number(b.hp > 0) - Number(a.hp > 0))
+  const out: Fighter[] = []
+  for (const n of on) { const f = newest.find((x) => x.num === n && !out.includes(x)); if (f) out.push(f) }
+  if (out.length) return out
+  const sent = c.gen === 6 && newest[0]?.sent !== NOT_YET ? newest[0] : null
+  const one = sent ?? side.find((f) => f.hp > 0) ?? side[0]
+  return one ? [one] : []
+}
+function active6(c: Ctx6, f: Fighter, known: Mon6[]): ActiveMon | null {
+  const d = f.d, at = c.gen === 6 ? AT6 : AT7
+  const same = known.filter((k) => k.num === f.num)
+  const base = (same.find((k) => k.mon.level === f.level && k.mon.stats?.hp === f.max) ?? same[0])?.mon
+  const b = (n: number) => Math.max(-6, Math.min(6, u8(d, at.boosts + n) - 6)), stat = (n: number) => u16(d, at.stats + n * 2)
+  const sick = SICK5.findIndex((_, i) => { const v = i ? u8(d, at.sick + (i - 1) * at.sickStep) : 0; return v > 0 && v !== 248 })
+  const form = u8(d, at.form), slug = c.t.species[f.num]!, species = form ? form6(c, slug, form) : base?.species ?? slug
+  const none = { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }
+  return {
+    // Without a full copy of the Pokemon its IVs and EVs are unknown. Its stats are the game's own numbers, so damage is still right.
+    ...(base ?? { personality: 0, nickname: '', nature: 'Hardy', ivs: { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 }, evs: none, isEgg: false, metLocation: null, metLocationId: 0, metLevel: 0, party: true, slot: f.slot % 6 }),
+    species, level: f.level, hp: f.hp, abilities: [c.t.abilities[u8(d, at.ability)]].filter((x): x is string => !!x), item: itemId(c, u16(d, 0x0a)),
+    status: SICK5[sick] ?? '', types: [...new Set([TYPES6[u8(d, at.types)], TYPES6[u8(d, at.types + 1)]].filter(Boolean))],
+    moves: [0, 1, 2, 3].map((i) => moveId(c, u16(d, at.moves + i * 14))).filter((x): x is string => !!x),
+    stats: { hp: f.max, atk: stat(0), def: stat(1), spa: stat(2), spd: stat(3), spe: stat(4) },
+    boosts: { atk: b(0), def: b(1), spa: b(2), spd: b(3), spe: b(4), accuracy: b(5), evasion: b(6) }
+  }
+}
+function decode3ds(f: any, code: string, gen: number, tables: Tables, slots: HackSlots): LinkResult {
+  if (!f.party) return { ok: false, problem: 'no-game', code }
+  const t = gen === 6 ? tables.gen6 : tables.gen7
+  const c: Ctx6 = { gen, t, slots, growth: (n) => t.growth[n] ?? null, slugs: new Set(tables.dex.species.map((s) => s[0])) }
+  const party = list6(c, f.party.d, PARTY6)
+  if (party.bad && !party.mons.length) return { ok: false, problem: 'unreadable', code }
+  let battle: Battle | null = null
+  if (f.battle) {
+    const all = fighters(c, fromHex(f.battle.blocks), f.battle.step), mine = all.filter((x) => x.slot < 12), theirs = all.filter((x) => x.slot >= 12)
+    const copies = list6(c, f.battle.foes.join(''), PARTY6).mons
+    const foes = theirs.map((x) => copies.find((k) => k.num === x.num && k.mon.level === x.level && k.mon.stats?.hp === x.max)).filter((x): x is Mon6 => !!x)
+    battle = battleOf(onField(c, mine, f.battle.on[0]).map((x) => active6(c, x, party.mons)), onField(c, theirs, f.battle.on[1]).map((x) => active6(c, x, foes)), foes.map((x, i) => ({ ...x.mon, slot: i })), null)
+  }
+  return { ok: true, data: { seq: f.seq, code, party: party.mons.map((m) => m.mon), boxes: f.boxes ? list6(c, f.boxes, BOX6).mons.map((m) => m.mon) : null, battle, gameMoves: null, gameSpecies: null } }
+}
+
 // Both ----------------------------------------------------------------------
 /** `pad`: some games leave a few bytes after every box of 30. */
 function list(c: Ctx, hex: string, size: number, party: boolean, read: typeof mon4, pad = 0) {
@@ -388,7 +522,7 @@ const side3 = (w: number): SideState => ({ reflect: !!(w & 1), lightScreen: !!(w
 const weather4 = (w: number): Weather => (w & 3 ? 'Rain' : w & 0xc ? 'Sand' : w & 0x30 ? 'Sun' : w & 0xc0 ? 'Hail' : '')
 const weather3 = (w: number): Weather => (w & 7 ? 'Rain' : w & 0x18 ? 'Sand' : w & 0x60 ? 'Sun' : w & 0x80 ? 'Hail' : '')
 
-const GEN: Record<string, number> = { gba: 3, diamond: 4, platinum: 4, heartgold: 4, black: 5, black2: 5 }
+const GEN: Record<string, number> = { gba: 3, diamond: 4, platinum: 4, heartgold: 4, black: 5, black2: 5, xy: 6, oras: 6, sm: 7, usum: 7 }
 /** Turns the script's file into Pokemon. Throws only when the text is not complete JSON (the file was mid-write: try again). */
 export function decode(text: string, tables: Tables, slots: HackSlots = {}): LinkResult {
   const f = JSON.parse(text), code = String(f.code ?? '')
@@ -397,6 +531,7 @@ export function decode(text: string, tables: Tables, slots: HackSlots = {}): Lin
   const gen = GEN[f.family]
   if (!gen) return { ok: false, problem: 'unsupported-game', code }
   if (gen === 3) return decodeGba(f, code, tables)
+  if (gen >= 6) return decode3ds(f, code, gen, tables, slots)
   const t = gen === 5 ? tables.gen5 : tables.gen4
   const c: Ctx = { gen, t, slots, growth: (n) => t.growth[n] ?? null }
   const size = gen === 5 ? 220 : 236
