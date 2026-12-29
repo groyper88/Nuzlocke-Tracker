@@ -47,6 +47,10 @@ async function play(name, exe, args, kind, code) {
 const all = E.find([emus]), desmume = all.find((f) => /desmume/i.test(path.basename(f))), mgbas = all.filter((f) => /mgba/i.test(path.basename(f)))
 const failures = [], check = (f) => f().catch((e) => { console.error(e); failures.push(e) })
 
+// Test machines have no sound card or graphics card, and both emulators stop on a message about it
+fs.writeFileSync(path.join(path.dirname(desmume), 'desmume.ini'), '[Sound]\r\nSoundCore2=0\r\n')
+for (const exe of mgbas) fs.writeFileSync(E.mgbaIni(exe, process.env.APPDATA), '[General]\ndisplayDriver=0\n')
+
 await check(async () => {
   const rom = path.join(roms, 'Test Game v1.0.nds')
   assert.equal(E.isDesmumeLinked(desmume), false)
