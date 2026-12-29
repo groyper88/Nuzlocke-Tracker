@@ -27,8 +27,8 @@ export const faq = (game, data, { routes, gyms, encounters }) => {
       )
 
   const gymTeamQuestions = [
-    ...gyms['Gym Leader'],
-    ...gyms['Elite Four']
+    ...(gyms['Gym Leader'] || []),
+    ...(gyms['Elite Four'] || [])
   ]
     .map(g => data[g.value])
     .map((data) => {

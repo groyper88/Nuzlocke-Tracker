@@ -9,6 +9,8 @@ const proxy = process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypas
 const b = await chromium.launch({ channel: 'chrome', args: ['--no-sandbox'], proxy })
 const dir = process.argv[2], site = 'http://localhost:4180'
 
+const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
 const check = async (id) => {
   const g = JSON.parse(fs.readFileSync(`static/games/${id}.json`, 'utf8')), errs = []
   const c = await b.newContext({ viewport: { width: 1400, height: 950 }, colorScheme: 'dark' }), p = await c.newPage()
@@ -21,13 +23,16 @@ const check = async (id) => {
     await p.click('text=Create game', { timeout: 3000 }).catch(async () => { await p.click(`button[title="Pokemon ${g.title}"]`); await p.click('text=Create game') }) // clicked before the page was ready
     await p.waitForURL('**/game')
     await p.locator('input[name$=" Encounter"], input[id$=" Encounter"]').first().waitFor()
-    if (['platinum-kaizo', 'renegade-platinum', 'emerald'].includes(id)) await p.locator('button[title^="Connect your emulator"]').waitFor()
+    if (['platinum-kaizo', 'renegade-platinum', 'emerald', 'emerald-kaizo'].includes(id)) await p.locator('button[title^="Connect your emulator"]').waitFor()
     if (dir) { await p.waitForTimeout(500); await p.screenshot({ path: `${dir}/${id}-game.png` }) }
     await p.click('text=Bosses')
     await p.waitForTimeout(500)
     if (dir) await p.screenshot({ path: `${dir}/${id}-bosses.png` })
     await p.click('text=Before each gym')
     await p.locator(`#guide-${g.splits[0].id} h5`).first().waitFor()
+    const bosses = JSON.parse(fs.readFileSync(`static/api/route/${id}.json`, 'utf8')).filter((r) => r.type === 'gym')
+    assert(bosses.filter((r) => r.group === 'gym-leader').length >= 8, 'gym leaders are grouped as such')
+    assert(fs.readdirSync('build/guides').some((f) => f.replace('.html', '') === slug(g.title)), 'the guide page was built')
     const unsure = [...g.items, ...g.areas.flatMap((a) => a.pools)].filter((x) => x.confidence !== 'verified').length
     assert.equal(await p.locator('#guide-unconfirmed').count(), unsure ? 1 : 0, 'unconfirmed things have their own list')
     const first = g.splits[0], sure = g.items.filter((i) => i.from === first.id && i.confidence === 'verified')
@@ -63,7 +68,7 @@ const check = async (id) => {
 }
 
 const todo = fs.readdirSync('static/games').map((f) => f.replace('.json', '')), out = []
-await Promise.all([1, 2, 3, 4].map(async () => { while (todo.length) out.push(await check(todo.shift())) }))
+await Promise.all([1, 2, 3, 4, 5].map(async () => { while (todo.length) out.push(await check(todo.shift())) }))
 console.log(out.join('\n'))
 await b.close()
 await new Promise((r) => s.httpServer.close(r))

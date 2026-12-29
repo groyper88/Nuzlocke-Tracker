@@ -11,6 +11,7 @@ export const LINKABLE = {
   'platinum-kaizo': { emulator: 'DeSmuME', tested: true },
   'renegade-platinum': { emulator: 'DeSmuME', tested: false },
   emerald: { emulator: 'mGBA', tested: false },
+  'emerald-kaizo': { emulator: 'mGBA', tested: false },
   // Keys of runs started on the original lists
   renplat: { emulator: 'DeSmuME', tested: false },
   pt: { emulator: 'DeSmuME', tested: false },

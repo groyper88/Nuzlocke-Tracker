@@ -129,8 +129,15 @@ const imageOf = (g, b) => {
     if (leaders.includes(`${p}-${n}`)) return `/leaders/${p}-${n}`
   }
 }
-const groupOf = (b) => b.group ?? (/^(elite-four|champion)/.test(b.id) ? 'elite-four' : /^leader/.test(b.id) ? 'gym-leader'
-  : /^(rival|barry|may|brendan|wally|silver|gary|blue)/.test(b.id) ? 'rival' : /^(commander|cyrus|archie|maxie|admin|giovanni|executive)/.test(b.id) ? 'evil-team' : 'mini-boss')
+const groupOf = (b, g) => {
+  if (b.group) return b.group
+  const t = b.title ?? '', id = b.id, league = g.splits.find((s) => s.id === b.split)?.boss
+  if (/^leader-/.test(id) || /^Leaders?\b/.test(t)) return 'gym-leader'
+  if (/^(elite-four|champion)\b/.test(id) || /^Champion/.test(t) || (/^Elite Four/.test(t) && /champion|cynthia|ghetsis|iris|lance|elite/.test(league ?? 'elite'))) return 'elite-four'
+  if (/^Rival/.test(t) || /^(rival|barry|may|brendan|wally|silver|gary|blue)(-|$)/.test(id)) return 'rival'
+  if (/^Team |Commander|Admin|Executive|Boss$|^Team leader/.test(t) || /^(commander|cyrus|archie|maxie|admin|giovanni|executive)(-|$)/.test(id)) return 'evil-team'
+  return 'mini-boss'
+}
 const itemName = (id) => { const x = Dex.items.get(id); return x.exists ? x.name : /^[th]m\d+$/.test(id) ? id.toUpperCase() : id.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ').replace(/^Hp Up$/, 'HP Up').replace(/^Pp /, 'PP ').replace(/ Tv$/, ' TV') }
 const tidy = (s) => s.replace(/\bHq\b/, 'HQ')
 const METHOD = { gift: 'gift', static: 'static', fossil: 'fossil', egg: 'egg', trade: 'trade', 'game-corner': 'Game Corner', other: 'special' }
@@ -188,7 +195,7 @@ for (const g of own) {
     for (const p of a.pools.filter((p) => p.separateCatch)) sep.set(p.method, (sep.get(p.method) ?? []).concat(p))
     for (const [m, ps] of sep) addSlot(a, a.pools.some((p) => !p.separateCatch) || sep.size > 1 ? `${a.name} (${METHOD[m] ?? m})` : a.name, ps)
   }
-  const gym = (b) => ({ type: 'gym', name: tidy(b.title), value: b.id, group: groupOf(b), boss: b.name, split: splitNo[b.split], ends: b.endsSplit })
+  const gym = (b) => ({ type: 'gym', name: tidy(b.title), value: b.id, group: groupOf(b, g), boss: b.name, split: splitNo[b.split], ends: b.endsSplit })
   write(`static/api/route/${g.id}.json`, g.splits.flatMap((s, i) => {
     const bosses = g.bosses.filter((b) => b.split === s.id)
     return [...rows[i].routes, ...rows[i].later, ...bosses.filter((b) => !b.endsSplit), ...bosses.filter((b) => b.endsSplit)].map((x) => x.type ? x : gym(x))
