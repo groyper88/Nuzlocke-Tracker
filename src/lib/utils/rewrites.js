@@ -1,8 +1,9 @@
+import { base } from '$app/paths'
 export const SPRITE = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon'
 export const CUSTOM = 'https://img.nuzlocke.app/sprites'
-export const IMG = '/assets/img'
+export const IMG = `${base}/assets/img`
 
-export const DATA = '/api'
+export const DATA = `${base}/api`
 
 export const QRCODE = 'https://cdn.jsdelivr.net/gh/davidshimjs/qrcodejs@gh-pages/qrcode.min.js'
 
@@ -29,7 +30,7 @@ export const bossToImage = (bossData) => {
     if(!img) return img;
 
     if(img.src.startsWith('/leaders/')) {
-      img.src = `/assets/img${img.src}`;
+      img.src = `${base}/assets/img${img.src}`;
     }
     if(img.src.startsWith('/sprite/')) {
       img.src = `${SPRITE}/${img.src.slice(8)}`;

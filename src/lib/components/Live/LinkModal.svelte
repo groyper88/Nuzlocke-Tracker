@@ -1,4 +1,5 @@
 <script>
+  import { base } from '$app/paths'
   export let game
 
   import { getContext } from 'svelte'
@@ -33,7 +34,7 @@
 
   <ol>
     <li>
-      Save the <a href="/lua/nuzlocke-link.lua" download>link script</a> to a folder on this computer.
+      Save the <a href="{base}/lua/nuzlocke-link.lua" download>link script</a> to a folder on this computer.
     </li>
     <li>
       Open your game in {emulator}, then load the script:

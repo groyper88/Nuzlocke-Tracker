@@ -1,4 +1,5 @@
 <script>
+  import { base } from '$app/paths'
   import { slide } from 'svelte/transition'
   import { onMount, getContext } from 'svelte'
 
@@ -58,10 +59,10 @@
     let img = typeof data.img === 'string' ? { src: data.img } : data.img
 
     if(img.src.startsWith('/leaders/')) {
-      img.src = `/assets/img${img.src}`;
+      img.src = `${base}/assets/img${img.src}`;
     }
     if(img.src.startsWith('/sprite/')) {
-      img.src = `/assets/img/pokemon/base-${img.src.slice(8)}`;
+      img.src = `${base}/assets/img/pokemon/base-${img.src.slice(8)}`;
     }
 
     return img;

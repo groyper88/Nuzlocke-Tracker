@@ -293,5 +293,5 @@ write('src/lib/data/charts.json', { 1: chartOf(1, false), 2: chartOf(2, false), 
 // ---------- styles and logos by game id
 const clean = new CleanCSS({ level: 1 })
 for (const [n, f] of Object.entries({ badges: '_badges.css', pokemon: '_pokemon.css', 'pokemon-blazingem': '_pokemon-blazingem.css', 'pokemon-radicalred': '_pokemon-radicalred.css', items: 'items.css' }))
-  write(`static/assets/css/${n}.css`, clean.minify(fs.readFileSync(`src/styles/${f}`, 'utf8')).styles.replace(/url\(\.\.\/img\//g, 'url(/assets/img/'))
+  write(`static/assets/css/${n}.css`, clean.minify(fs.readFileSync(`src/styles/${f}`, 'utf8')).styles.replace(/url\(\/assets\/img\//g, 'url(../img/')) // next to the images, wherever the site is hosted
 console.log(`built ${Object.keys(games).length} games (${own.map((g) => g.id).join(', ')} with split data); corrected ${log.types} boss Pokémon typings, ${log.moves} boss moves and ${log.stats} stat blocks in the older games; moved Rustboro fossils in ${log.fossils.join(', ')}`)

@@ -1,4 +1,5 @@
 <script>
+  import { base } from '$app/paths'
   import { PixelatedContainer } from '$lib/components/containers'
   import { Picture, Icon } from '$lib/components/core'
   import { Heart } from '$icons'
@@ -7,67 +8,67 @@
     {
       name: 'Beliot419',
       href: 'https://www.deviantart.com/beliot419',
-      img: '/assets/img/leaders/sm-hala'
+      img: base + '/assets/img/leaders/sm-hala'
     },
     {
       name: 'Brumirage',
       href: 'https://www.instagram.com/brumirage',
-      img: '/assets/img/leaders/rs-phoebe-oras'
+      img: base + '/assets/img/leaders/rs-phoebe-oras'
     },
     {
       name: 'Drawnamu',
       href: 'https://www.deviantart.com/drawnamu',
-      img: '/assets/img/leaders/sm-acerola'
+      img: base + '/assets/img/leaders/sm-acerola'
     },
     {
       name: 'Gnomowladny',
       href: 'https://www.deviantart.com/gnomowladny',
-      img: '/assets/img/leaders/rs-shelly-oras'
+      img: base + '/assets/img/leaders/rs-shelly-oras'
     },
     {
       name: 'Hyo',
       href: 'https://www.deviantart.com/hyo-oppa',
-      img: '/assets/img/leaders/rs-maxie-oras'
+      img: base + '/assets/img/leaders/rs-maxie-oras'
     },
     {
       name: 'Kyledove',
       href: 'https://www.deviantart.com/kyle-dove',
-      img: '/assets/img/leaders/xy-sycamore'
+      img: base + '/assets/img/leaders/xy-sycamore'
     },
     {
       name: 'Muzyun',
       href: 'https://www.deviantart.com/muzyun',
-      img: '/assets/img/leaders/xy-mable'
+      img: base + '/assets/img/leaders/xy-mable'
     },
     {
       name: 'PKMNTrainerSpriterC',
       href: 'https://www.deviantart.com/PKMNTrainerSpriterC',
-      img: '/assets/img/leaders/rs-wattson-oras'
+      img: base + '/assets/img/leaders/rs-wattson-oras'
     },
     {
       name: 'Poffin Case',
       href: 'https://pokengine.org/trainers/Courtney',
-      img: '/assets/img/leaders/rs-tabitha-oras'
+      img: base + '/assets/img/leaders/rs-tabitha-oras'
     },
     {
       name: 'Sugar and Spice',
       href: 'https://chipsncookies.tumblr.com/',
-      img: '/assets/img/leaders/xy-lysandre'
+      img: base + '/assets/img/leaders/xy-lysandre'
     },
     {
       name: 'TintjeMadelintje101',
       href: 'https://www.deviantart.com/tintjemadelintje101',
-      img: '/assets/img/leaders/xy-serena'
+      img: base + '/assets/img/leaders/xy-serena'
     },
     {
       name: 'tebited15',
       href: 'https://www.deviantart.com/tebited15',
-      img: '/assets/img/leaders/xy-olympia'
+      img: base + '/assets/img/leaders/xy-olympia'
     },
     {
       name: 'Unbound Team',
       href: 'https://www.pokecommunity.com/showthread.php?t=382178',
-      img: '/assets/img/leaders/unbound-mirskle'
+      img: base + '/assets/img/leaders/unbound-mirskle'
     },
     {
       name: 'Struedelmuffin, Wednesday and Rool',

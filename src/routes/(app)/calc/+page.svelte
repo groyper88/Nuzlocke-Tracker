@@ -1,4 +1,5 @@
 <script>
+  import { base } from '$app/paths'
   import { onMount, getContext } from 'svelte'
   import { Loader, PIcon, Tooltip } from '$c/core'
   import AutoComplete from '$c/core/AutoCompleteV2.svelte'
@@ -21,7 +22,7 @@
 
   onMount(async () => {
     const [data, key, id] = readdata()
-    if (!id) return (window.location = '/')
+    if (!id) return (window.location = `${base}/`)
     calc = await loadCalc(key)
     if (!calc) return (loading = false)
     starter = readStarter(data)

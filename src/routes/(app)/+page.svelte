@@ -1,4 +1,5 @@
 <script>
+  import { base } from '$app/paths'
   export let id = 25
 
   import { createImgUrl, IMG } from '$utils/rewrites'
@@ -27,9 +28,9 @@
     active = {},
     summary = {}
   let links = [
-    { title: 'New Game', href: '/new', color: 'blue' },
-    { title: 'Load Game', href: '/saves', color: 'pink' },
-    { title: 'Guides', href: '/guides', color: 'green' }
+    { title: 'New Game', href: `${base}/new`, color: 'blue' },
+    { title: 'Load Game', href: `${base}/saves`, color: 'pink' },
+    { title: 'Guides', href: `${base}/guides`, color: 'green' }
   ]
 
   onMount(() => {
@@ -44,7 +45,7 @@
       links = [
         {
           title: 'Continue',
-          href: '/game',
+          href: `${base}/game`,
           color: 'yellow',
           aria: 'Continue game: ' + active.name
         },
@@ -59,15 +60,15 @@
 </script>
 
 <svelte:head>
-  <link rel="preload" as="image" href="/logo.webp" />
-  <link rel="preload" as="image" href="/logo.png" />
+  <link rel="preload" as="image" href="{base}/logo.webp" />
+  <link rel="preload" as="image" href="{base}/logo.png" />
 </svelte:head>
 
 <main>
   <h1 aria-level="1" class="mx-auto text-center font-mono text-4xl">
     Pokémon
     <Picture
-      src="/logo"
+      src="{base}/logo"
       loading="eager"
       aspect="324x62"
       pixelated
