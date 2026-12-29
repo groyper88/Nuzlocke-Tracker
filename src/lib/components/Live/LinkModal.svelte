@@ -6,6 +6,7 @@
   import { Button, Icon, IconButton } from '$c/core'
   import { Connect, X } from '$icons'
   import { activeGame } from '$lib/store'
+  import { isSoulGame } from '$lib/soul'
   import { LINKABLE, connect, disconnect, inDesktopApp, live } from '$lib/live'
 
   const { close } = getContext('simple-modal')
@@ -62,6 +63,12 @@
   </ol>
   {/if}
 
+  {#if isSoulGame(game)}
+    <p class="note">
+      Playing a soul link in Tetherwalk? {desktop ? 'Open the "Soul link" tab of this run' : "The tracker's Windows app has a \"Soul link\" tab"}
+      with both players' Pokémon.
+    </p>
+  {/if}
   {#if !tested}
     <p class="note">This game has not been tried with the link yet. If its data looks wrong, the link shows an error and changes nothing.</p>
   {/if}

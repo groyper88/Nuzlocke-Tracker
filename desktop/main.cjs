@@ -6,6 +6,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const { pathToFileURL } = require('node:url')
 const E = require('./emulators.cjs')
+const { readTetherwalk } = require('./tetherwalk.cjs')
 
 const SITE = 'https://groyper88.github.io/Nuzlocke-Tracker'
 const LOCAL = path.join(__dirname, 'site')
@@ -135,6 +136,7 @@ const fromSite = (e) => ours(e.senderFrame?.url.split(/[?#]/)[0])
 const fromSetup = (e) => setup && e.sender === setup.webContents
 const known = (exe) => { if (!list().some((x) => x.exe === exe)) throw new Error('Unknown emulator'); return exe }
 ipcMain.handle('link:read', (e) => (fromSite(e) ? E.current(home()) : null))
+ipcMain.handle('tetherwalk:read', (e, port) => (fromSite(e) ? readTetherwalk(port) : null))
 ipcMain.on('link:setup', (e) => { if (fromSite(e)) openSetup() })
 ipcMain.handle('setup:list', (e) => (fromSetup(e) ? list() : []))
 ipcMain.handle('setup:connect', (e, exe) => fromSetup(e) && connect(known(exe)))

@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict'
 import dgram from 'node:dgram'
 import fs from 'node:fs'
+import http from 'node:http'
 import os from 'node:os'
 import path from 'node:path'
 import { createRequire } from 'node:module'
@@ -118,6 +119,35 @@ try {
   await p.locator('text=Import saved game').click()
   await p.setInputFiles('input#file', file)
   await p.waitForFunction(() => Object.keys(localStorage).some((k) => localStorage[k].includes('bibarel')))
+
+  // Tetherwalk: both players' Pokémon, only after the player says which run it is
+  assert.equal(await p.locator('text=Soul link').count(), 0)
+  const answer = JSON.parse(fs.readFileSync(path.join(root, '..', 'tests', 'tetherwalk-feed.json'), 'utf8'))
+  const tether = process.env.TETHERWALK_PORT ? null : http.createServer((_q, r) => r.end(JSON.stringify(answer)))
+  if (tether) await new Promise((ok) => tether.listen(0, '127.0.0.1', ok))
+  const port = Number(process.env.TETHERWALK_PORT) || tether.address().port
+  await p.evaluate((n) => localStorage.setItem('nuzlocke.tetherwalk.port', n), port)
+  await p.goto(site + '/new'); await p.click('button[title="Pokemon Emerald"]'); await p.click('text=Create game'); await p.waitForURL('**/game')
+  const mine = p.locator('text=Use this game for this run')
+  await mine.waitFor()
+  assert.equal((await save()).__soul, undefined)
+  await mine.click()
+  await p.locator('label', { hasText: 'Soul link' }).click()
+  await p.locator('text=Connected to Tetherwalk').waitFor()
+  const pair = p.locator('[data-area="Route 102"]')
+  assert.match(await pair.innerText(), /Lost[^]*Ralts[^]*Zigzagoon/)
+  assert.match(await p.locator('[data-side="Partner"]').innerText(), /Blaze/)
+  if (dir) { await p.waitForTimeout(600); await p.screenshot({ path: path.join(dir, 'soul-link.png') }) }
+  await p.locator('button', { hasText: 'Mark Ralts as dead' }).click()
+  await p.waitForFunction(() => JSON.parse(localStorage['nuzlocke.' + localStorage.nuzlocke])['Route 102'].status === 5)
+  await p.goto(site + '/box'); await p.locator('text=Leafy').first().waitFor()
+  assert.equal(await p.locator('main', { hasText: 'Blaze' }).count(), 0, "the partner's Pokémon are not in the box")
+  // Without Tetherwalk the last known pairs stay
+  if (tether) {
+    tether.close(); tether.closeAllConnections()
+    await p.goto(site + '/game'); await p.locator('label', { hasText: 'Soul link' }).click()
+    await p.locator("text=Tetherwalk isn't answering").waitFor(); await pair.waitFor()
+  }
 
   // Other sites never open inside the app, and pages cannot reach Node
   assert.equal(await p.evaluate(() => typeof require), 'undefined')
