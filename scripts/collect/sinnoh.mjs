@@ -6,7 +6,7 @@ const R=SRC+'pret_pokeplatinum/res/',W=HOME+'/work/sinnoh/',J=f=>JSON.parse(fs.r
 const GAME=process.argv[2]??'platinum',DP=GAME!=='platinum',V=GAME[0]
 const ST=(DP?'roark gardenia maylene wake fantina byron candice volkner league postgame':'roark gardenia fantina maylene wake byron candice volkner league postgame').split(' '),n=s=>ST.indexOf(s),later=(...a)=>ST[Math.max(...a.map(n))]
 const NAME={roark:'Roark',gardenia:'Gardenia',fantina:'Fantina',maylene:'Maylene',wake:'Crasher Wake',byron:'Byron',candice:'Candice',volkner:'Volkner',league:'Pokémon League',postgame:'After the Champion'}
-const pt=J(W+(DP?'dpw.json':'pt.json')),dp=DP?J(W+'dp.json'):null
+const pt=J(W+(DP?'dpw.json':'pt.json')),dp=DP?J(W+(process.env.BDSP?'bdsp.json':'dp.json')):null
 // first split of the bicycle, of Hearthome, and of Surf; Surf's badge
 const BIKE=DP?'maylene':'fantina',SURF=DP?'fantina':'byron',FEN=DP?'badge-4':'badge-5'
 const EXTRA=[['eterna_city_underground_man_house','EXPLORER_KIT'],['route_218_gate_to_jubilife_city','OLD_ROD'],['route_209','GOOD_ROD'],['hearthome_city_dp_gym_leader_room','TM65'],['route_221_house','BLACK_BELT'],['route_221_house','EXPERT_BELT'],['route_221_house','FOCUS_SASH'],['jubilife_city','FASHION_CASE'],['route_209_lost_tower_5f','CLEANSE_TAG']]
@@ -60,6 +60,7 @@ for(const d of HONEY){const f=when(d)??'gardenia';P(d,{method:'honey',from:later
 // Great Marsh lookout species, one per area each day
 {const L=DP?{before_national_dex:'CROAGUNK SKORUPI CARNIVINE GOLDUCK ROSELIA STARAVIA MARILL AZURILL WOOPER QUAGSIRE BIDOOF BIBAREL'.split(' '),after_national_dex:'CROAGUNK SKORUPI CARNIVINE GOLDUCK ROSELIA STARAVIA TOXICROAK DRAPION EXEGGCUTE YANMA SHROOMISH PARAS KANGASKHAN GULPIN'.split(' ')}:J(R+'field/maps/encounters_great_marsh_lookout.json');A('Great Marsh').pools.push({method:'other',from:'wake',requires:[],mons:[...new Set(L.before_national_dex)].map(s=>({species:S(s),rate:null,min:null,max:null})),confidence:'verified',note:'Daily: one of these per section, shown by the lookout'},{method:'other',from:'postgame',requires:['national-dex'],mons:[...new Set(L.after_national_dex)].map(s=>({species:S(s),rate:null,min:null,max:null})),confidence:'verified',note:'Daily, after the National Dex'})}
 A('Mt. Coronet').pools.push({method:'other',from:pt.maps.mt_coronet_b1f.water?.[1]?later(pt.maps.mt_coronet_b1f.water[1],SURF):'volkner',requires:['old-rod',...BADGE.surf],mons:[{species:'feebas',rate:50,min:10,max:20}],confidence:'verified',note:'B1F lake, any rod, only on four water tiles that change each day'})
+if(process.env.BDSP){for(const p of A('Mt. Coronet').pools)p.confidence??='verified';fs.writeFileSync(W+`bdsp-${V}.json`,JSON.stringify([...areas.values()]));process.exit()} // bdsp.mjs goes on from here
 // ---- gifts, statics, trades
 const G=(area,method,from,species,level,note,requires=[],confidence='verified')=>A(area).pools.push({method,from,requires,separateCatch:true,mons:[].concat(species).map(s=>({species:s,rate:null,min:level,max:level})),confidence,...(note?{note}:{})})
 G('Route 201','starter','roark',['turtwig','chimchar','piplup'],5)
