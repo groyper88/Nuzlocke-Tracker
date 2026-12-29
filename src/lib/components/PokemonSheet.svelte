@@ -21,8 +21,8 @@
   const [IV, EV, IVMAX, EVMAX] = old ? ['DV', 'Stat Exp.', 15, 65535] : ['IV', 'EV', 31, 252]
 
   const read = () => JSON.parse(get(store) || '{}')[key] || {}
-  const saved = read()
-  const linked = saved.personality !== undefined
+  let saved = read()
+  $: linked = saved.personality !== undefined
   let level = saved.level ?? null,
     ivs = { ...saved.ivs },
     evs = { ...saved.evs },
@@ -31,7 +31,22 @@
   let dex
   onMount(async () => (dex = await fetchLearnsets(game)))
 
-  const id = norm(pokemon.alias)
+  // While the emulator link is connected, an open sheet follows the game
+  const { getPkmn } = getContext('game')
+  const follow = () => {
+    const now = read()
+    if (now.personality === undefined || JSON.stringify(now) === JSON.stringify(saved)) return
+    if (now.pokemon !== saved.pokemon) getPkmn(now.pokemon).then((p) => p && (pokemon = p))
+    saved = now
+    level = now.level ?? null
+    ivs = { ...now.ivs }
+    evs = { ...now.evs }
+    moves = [0, 1, 2, 3].map((i) => (now.moves?.[i] ? norm(now.moves[i]) : null))
+    was = moves.join()
+  }
+  onMount(() => store.subscribe(follow))
+
+  $: id = norm(pokemon.alias)
   $: sp = dex?.species[id]
   $: learnset = (sp?.learnset || []).filter(([, m]) => dex.moves[m])
   $: tms = (sp?.tms || []).map(norm).filter((m) => dex.moves[m]).sort((a, b) => dex.moves[a].name.localeCompare(dex.moves[b].name))
@@ -44,7 +59,7 @@
     return e.length ? Object.fromEntries(e) : undefined
   }
   const save = () => {
-    const { level: _l, ivs: _i, evs: _e, moves: _m, ...rest } = read()
+    const { level: _l, ivs: _i, evs: _e, moves: _m, stats: _s, ...rest } = read()
     if (!rest.pokemon) return
     const known = moves.filter((m) => m)
     const next = { level: num(level, 100) || undefined, ivs: clean(ivs, IVMAX), evs: clean(evs, EVMAX), moves: known.length ? known : undefined }
@@ -56,11 +71,12 @@
     save()
   }
 
-  const [up, down] = natures[saved.nature] || []
+  $: [up, down] = natures[saved.nature] || []
   $: total = Object.values(clean(evs, EVMAX) || {}).reduce((a, b) => a + b, 0)
   // An empty IV counts as the highest and an empty EV as 0, as in the calculator
   $: real = (s) => {
     const l = num(level, 100), b = pokemon.baseStats[s]
+    if (saved.stats) return saved.stats[s] // the game's own number
     if (!l || old) return null
     if (b === 1) return 1
     const core = Math.floor(((2 * b + (num(ivs[s], 31) ?? 31) + Math.floor((num(evs[s], 252) ?? 0) / 4)) * l) / 100)

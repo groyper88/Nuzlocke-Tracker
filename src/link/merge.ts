@@ -6,6 +6,8 @@ export interface Mon {
   species: string; nickname: string; status: string; nature: string; abilities: string[]
   level: number | null; ivs: Stats | null; evs: Stats | null; moves: string[]; item: string | null
   party: boolean; source: 'manual' | 'link'; personality?: number; updatedAt: string
+  /** The game's own numbers, last seen while it was in the party. */
+  stats?: Stats
 }
 interface Area { id: string; name: string }
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '')
@@ -47,6 +49,10 @@ export function mergeLinked(mons: Record<string, Mon>, linked: LinkedMon[], area
       level: l.level ?? base.level, ivs: l.ivs, evs: l.evs, moves: l.moves, item: l.item, party: l.party,
       status: base.status && base.status !== 'missed' ? base.status : 'captured', source: 'link', personality: l.personality
     }
+    // A boxed Pokemon shows no stats, so the last ones count until something they depend on changes.
+    const same = (['level', 'species', 'nature', 'ivs', 'evs'] as const).every((k) => JSON.stringify(k === 'species' || k === 'nature' ? norm(next[k]) : next[k]) === JSON.stringify(k === 'species' || k === 'nature' ? norm(base[k]) : base[k]))
+    if (l.stats) next.stats = l.stats
+    else if (!same) delete next.stats
     if (l.party && l.hp === 0) res.fainted.push(key)
     if (JSON.stringify({ ...next, updatedAt: 0 }) === JSON.stringify({ ...base, updatedAt: 0 })) continue
     next.updatedAt = new Date().toISOString()

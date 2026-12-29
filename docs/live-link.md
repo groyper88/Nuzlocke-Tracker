@@ -14,6 +14,7 @@ Both are optional. The tracker works without them, and the link button should be
     link.stop()
 
 - `onData` gets `LinkData` (`src/link/types.ts`): `party`, `boxes` (null until first read), `battle`, `gameMoves`, `gameSpecies`.
+- The stats the game shows are saved with each Pokemon as `stats`. A boxed Pokemon has none in the game's memory, so the last ones are kept until its level, species, nature, IVs or EVs change.
 - `mergeLinked(run.mons, [...data.party, ...(data.boxes ?? [])], game.areas, newMon)` returns new `mons` plus `unplaced` (ask which area, often the starter) and `fainted` (offer to mark dead). It never edits a Pokemon marked dead.
 - `damage(game, attacker, defender, moveId, { field, gameMoves })` in `src/calc/damage.ts`. `game` is the built `static/games/<id>.json`. A linked Pokemon can be passed as is. Show `notes`: they list every assumption.
 - `compareWithGame(game, data.gameMoves)` lists every move where the running game disagrees with our data file. Use it to fix the data.

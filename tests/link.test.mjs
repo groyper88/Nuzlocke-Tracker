@@ -176,6 +176,19 @@ test('merge: places by route, keeps the dead dead, follows evolution, reports th
   assert.equal(mergeLinked(r.mons, [{ ...a, personality: 1, nickname: 'Two' }], areas, newMon).unplaced.length, 1)
   const manual = { 'route-201': { ...newMon('route-201'), species: 'bidoof', status: 'captured' } }; assert.equal(mergeLinked(manual, [a], areas, newMon).mons['route-201'].personality, a.personality)
 })
+test('merge: a new catch is added, and level, moves, EVs and real stats follow the game', () => {
+  const areas = [{ id: 'route-201', name: 'Route 201' }, { id: 'lake', name: 'Lake Verity' }]
+  const [a] = good(script('desmume', platinum([mon4(BID)])).frames(30)).party
+  const caught = { ...a, personality: 9, species: 'starly', nickname: 'Star', metLocation: 'Lake Verity', party: false, stats: undefined }
+  let r = mergeLinked({}, [a], areas, newMon); assert.deepEqual(r.mons['route-201'].stats, a.stats)
+  r = mergeLinked(r.mons, [a, caught], areas, newMon); assert.deepEqual(r.added, ['lake']); assert.equal(r.mons.lake.stats, undefined)
+  const up = { ...a, level: 15, moves: ['tackle', 'rollout'], evs: { ...a.evs, hp: 6 }, stats: { ...a.stats, hp: 48 } }
+  r = mergeLinked(r.mons, [up, caught], areas, newMon); const m = r.mons['route-201']
+  assert.deepEqual([m.level, m.moves, m.evs.hp, m.stats.hp], [15, ['tackle', 'rollout'], 6, 48])
+  const boxed = { ...up, party: false, stats: undefined }
+  assert.equal(mergeLinked(r.mons, [boxed], areas, newMon).mons['route-201'].stats.hp, 48, 'put away unchanged')
+  assert.equal(mergeLinked(r.mons, [{ ...boxed, level: 16 }], areas, newMon).mons['route-201'].stats, undefined, 'old numbers never stay')
+})
 test('watch: skips half-written files, reports live and waiting', async () => {
   const text = script('desmume', platinum([mon4(BID)])).frames(30); let body = text.slice(0, 50), mod = 1; const log = []
   const s = await watch({ getFile: async () => ({ lastModified: mod, text: async () => body }) }, { gameId: 'platinum-kaizo', onData: (d) => log.push(d.party[0].nickname), onStatus: (x) => log.push(x.state) }, 5)
