@@ -103,7 +103,7 @@
               {#if split.levelCap}<Label heading="Lvl cap" body={split.levelCap} />{/if}
             </span>
 
-            <div slot="item" class="flex flex-col gap-y-6 pb-8 pt-2 text-sm md:pl-6">
+            <div slot="item" class="flex flex-col gap-y-6 pb-8 pt-8 text-sm md:pl-6">
               {#if moves.length}
                 <div>
                   <h5>TMs, HMs and tutors</h5>
