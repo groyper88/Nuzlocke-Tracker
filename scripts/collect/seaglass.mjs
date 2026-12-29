@@ -117,6 +117,8 @@ let cur;for(const l of fs.readFileSync(D+'bosses.txt','utf8').split('\n')){if(!l
   if(l[0]==='#'){const[id,name,title,area,split,x='']=l.slice(1).split('|');const f=Object.fromEntries(x.split(',').filter(Boolean).map(y=>{const[a,b]=y.split('=');return[a,b??true]}));cur={id,name,title,area,split,endsSplit:!!f.end,...(f.opt?{optional:true}:{}),...(f.double?{double:true}:{}),...(f.type?{specialty:f.type}:{}),variants:[{team:[]}],confidence:'verified'};bosses.push(cur)}
   else if(l[0]==='?'){if(cur.variants[0].team.length||cur.variants[0].when)cur.variants.push({when:l.slice(1),team:[]});else cur.variants[0].when=l.slice(1);cur.variants.at(-1).when=l.slice(1)}
   else cur.variants.at(-1).team.push(mon(l.trim()))}
+{const n=['roxanne','brawly','wattson','flannery','norman','winona','tateliza','juan','league','postgame'],k=b=>n.indexOf(b.split)*4+(b.id==='champion'||b.endsSplit?3:b.title==='Elite Four'?2:1)
+bosses.sort((a,b)=>k(a)-k(b))}
 // ---- changes
 const G9=Dex.forGen(9),mc={},sc={}
 {const T=SRC+'jb_seaglass/tools/character_mode/',a=JSON.parse(fs.readFileSync(T+'move_changes.json')),l=JSON.parse(fs.readFileSync(T+'legacy_changes.json')),o={}
