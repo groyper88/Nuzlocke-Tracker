@@ -40,7 +40,8 @@ const slotsOf = (s, hidden) => { const a = [s.abilities[0], s.abilities[1], hidd
 
 // ---------- Pokemon and forms the original list lacks (base forms such as Thundurus or Lycanroc, gen 9, megas): only where a game uses them
 const formImages = read('data/pokemon-images.json')
-const iconSet = new Set([...fs.readFileSync('src/styles/_pokemon.css', 'utf8').matchAll(/\.pkm-([a-z0-9-]+)/g)].map((m) => m[1]))
+const ownSprites = read('data/own-sprites.json') // Pokemon only one hack has: game -> id -> picture
+const iconSet = new Set([...(fs.readFileSync('src/styles/_pokemon.css', 'utf8') + fs.readFileSync('src/styles/_pokemon-extra.css', 'utf8')).matchAll(/\.pkm-([a-z0-9-]+)/g)].map((m) => m[1]))
 const formOf = (id) => { const s = Dex.species.get(id); return s.exists ? s : null }
 /** Adds what `ids` names and the list lacks; answers with the alias under which the list has a Pokemon */
 const complete = (list, ids, stats, evoAlias) => {
@@ -244,6 +245,12 @@ for (const g of own) {
   const needed = [...new Set(used)].filter((id) => !changed.has(norm(id)) && !looks(id))
   complete(list, needed.concat(needed.flatMap((id) => dex.species[norm(id)]?.evos.map((e) => e.to) ?? [])).filter((id) => !changed.has(norm(id)) && !looks(id)),
     (id) => dex.species[id] && { ...dex.species[id], evos: dex.species[id].evos.map((e) => e.to) }, aliasOf)
+  for (const p of list) {
+    const pic = ownSprites[g.id]?.[p.alias]
+    if (pic) Object.assign(p, { imgUrl: `/assets/img/pokemon/${pic}`, sprite: pic.replace('/', '-') })
+    else if (p.sprite === 'unknown-pokemon2' && iconSet.has(p.alias)) p.sprite = p.alias
+  }
+  const picOf = new Map(list.map((p) => [norm(p.alias), p.imgUrl]))
   write(`static/api/pokemon/${g.id}.json`, list)
 
   // Route rows: one encounter per area, whatever the method. Pokemon that a later split adds stay in the same row, marked with when they open.
@@ -297,7 +304,7 @@ for (const g of own) {
           const ab = m.abilities.map((a) => ({ name: a, effect: dex.abilities[norm(a)]?.desc ?? '' }))
           return { name: p?.alias ?? aliasOf(m.species), level: String(m.level), moves: m.moves.map(mv), ability: ab[0], ...(ab.length > 1 ? { abilities: ab } : {}),
             ...(m.item ? { held: { sprite: kebab(m.item), name: m.item, effect: itemDesc(m.item) } } : {}), ...(m.nature ? { nature: lc(m.nature) } : {}),
-            sprite: String(p?.imgId ?? formImages[norm(m.species)] ?? s.num), types: s.types.map(lc), stats: s.stats }
+            sprite: String(p?.imgId ?? formImages[norm(m.species)] ?? s.num), ...(picOf.get(norm(p?.alias ?? aliasOf(m.species))) ? { imgUrl: picOf.get(norm(p?.alias ?? aliasOf(m.species))) } : {}), types: s.types.map(lc), stats: s.stats }
         })
       }]
     })))
@@ -338,5 +345,5 @@ for (const n of new Set(Object.values(games).filter((g) => !g.splitData).map((g)
 // ---------- styles and logos by game id
 const clean = new CleanCSS({ level: 1 })
 for (const [n, f] of Object.entries({ badges: '_badges.css', pokemon: '_pokemon.css', 'pokemon-blazingem': '_pokemon-blazingem.css', 'pokemon-radicalred': '_pokemon-radicalred.css', items: 'items.css' }))
-  write(`static/assets/css/${n}.css`, clean.minify(fs.readFileSync(`src/styles/${f}`, 'utf8')).styles.replace(/url\(\/assets\/img\//g, 'url(../img/')) // next to the images, wherever the site is hosted
+  write(`static/assets/css/${n}.css`, clean.minify([f, `_${n}-extra.css`].filter((x) => fs.existsSync(`src/styles/${x}`)).map((x) => fs.readFileSync(`src/styles/${x}`, 'utf8')).join('\n')).styles.replace(/url\(\/assets\/img\//g, 'url(../img/')) // next to the images, wherever the site is hosted
 console.log(`built ${Object.keys(games).length} games (${own.map((g) => g.id).join(', ')} with split data); corrected ${log.types} boss Pokémon typings, ${log.moves} boss moves and ${log.stats} stat blocks in the older games; moved Rustboro fossils in ${log.fossils.join(', ')}`)

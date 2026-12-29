@@ -7,7 +7,8 @@ const games = Object.entries(read('src/lib/data/games.json')).filter(([k, g]) =>
   .flatMap(([k, g]) => (g.difficulty ?? [':']).map((d) => [k + (d.split(':')[1] ?? ''), g]))
 const css = (f, re) => new Set([...fs.readFileSync(f, 'utf8').matchAll(re)].map((m) => m[1]))
 const icons = css('src/styles/_pokemon.css', /\.pkm-([a-z0-9-]+)/g), itemIcons = css('src/styles/items.css', /\.pkitem-([a-z0-9-]+)/g)
-for (const f of ['_pokemon-blazingem.css', '_pokemon-radicalred.css']) for (const i of css(`src/styles/${f}`, /\.pkm-([a-z0-9-]+)/g)) icons.add(i)
+for (const i of css('src/styles/_items-extra.css', /\.pkitem-([a-z0-9-]+)/g)) itemIcons.add(i)
+for (const f of ['_pokemon-blazingem.css', '_pokemon-radicalred.css', '_pokemon-extra.css']) for (const i of css(`src/styles/${f}`, /\.pkm-([a-z0-9-]+)/g)) icons.add(i)
 const pictures = new Set(fs.readdirSync('static/assets/img/leaders').map((f) => f.replace(/\.\w+$/, '')))
 const remote = new Map()
 
