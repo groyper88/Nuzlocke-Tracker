@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import { Dex } from '@pkmn/dex'
+import { settle } from './settle.mjs'
 export { Dex }
 export const HOME=process.env.HOME
 export const SRC=HOME+'/src/r/'
@@ -49,7 +50,7 @@ export function diffSpecies(poks,gen,{learnsets=true}={}){
   return out}
 const one=x=>JSON.stringify(x)
 const fmt=g=>'{\n'+Object.entries(g).map(([k,v])=>one(k)+': '+(Array.isArray(v)&&v.length?'[\n '+v.map(one).join(',\n ')+'\n]':k==='changes'?'{\n'+Object.entries(v).map(([a,b])=>' '+one(a)+': {'+(Object.keys(b).length?'\n  '+Object.entries(b).map(([x,y])=>one(x)+': '+one(y)).join(',\n  ')+'\n ':'')+'}').join(',\n')+'\n}':one(v))).join(',\n')+'\n}'
-export const write=(g,extra=[])=>{g={format:g.format,id:g.id,title:g.title,region:g.region,...META[g.id],...g};tagStarters(g);fs.mkdirSync('/home/user/nuzlocke-tracker/data/games',{recursive:true});fs.writeFileSync(`/home/user/nuzlocke-tracker/data/games/${g.id}.json`,fmt(g)+'\n')
+export const write=(g,extra=[])=>{g={format:g.format,id:g.id,title:g.title,region:g.region,...META[g.id],...g};tagStarters(g);settle(g);fs.mkdirSync('/home/user/nuzlocke-tracker/data/games',{recursive:true});fs.writeFileSync(`/home/user/nuzlocke-tracker/data/games/${g.id}.json`,fmt(g)+'\n')
   console.log(g.id,'areas',g.areas.length,'pools',g.areas.reduce((a,x)=>a+x.pools.length,0),'unverified',g.areas.flatMap(a=>a.pools).filter(p=>p.confidence!=='verified').length,'items',g.items.length,'unv',g.items.filter(i=>i.confidence!=='verified').length,'bosses',g.bosses.length,'sp',Object.keys(g.changes.species).length,'mv',Object.keys(g.changes.moves).length)
   console.log('problems',[...new Set(problems)].slice(0,14))}
 /** Item slug, using the modern spelling when the item is known (DeepSeaTooth -> deep-sea-tooth). */
