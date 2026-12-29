@@ -1,0 +1,64 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { calculate, Generations, Pokemon, Move } from '@smogon/calc'
+import { resolve } from '../scripts/build-data.mjs'
+import { damage, compareWithGame } from '../src/calc/damage.ts'
+import fx from './fixture.mjs'
+const game = async (over) => { const g = structuredClone(fx); Object.assign(g, { baseGen: 4, id: 'test' }, over?.top); g.mechanics = { ...g.mechanics, fairy: false, physicalSpecialSplit: true, typeChart: undefined, ...over?.mechanics }; g.changes = { species: {}, moves: {}, abilities: {}, ...over?.changes }; return resolve(g) }
+const mon = (species, o = {}) => ({ species, level: 50, nature: 'Hardy', abilities: ['pressure'], ivs: {}, evs: {}, ...o })
+const sum = (r) => [r.min, r.max]
+
+test('matches @smogon/calc when nothing is changed', async () => {
+  const g = await game(), gen = Generations.get(4)
+  for (const [a, d, m] of [['garchomp', 'tyranitar', 'earthquake'], ['gengar', 'machamp', 'shadow-ball'], ['pikachu', 'gyarados', 'thunderbolt'], ['scizor', 'clefable', 'bullet-punch'], ['heatran', 'skarmory', 'fire-blast']]) {
+    const want = calculate(gen, new Pokemon(gen, a, { level: 50, nature: 'Hardy', ability: 'Pressure' }), new Pokemon(gen, d, { level: 50, nature: 'Hardy', ability: 'Pressure' }), new Move(gen, m)).damage
+    assert.deepEqual(damage(g, mon(a), mon(d), m).rolls, [...want].sort((x, y) => x - y), `${a} ${m}`)
+  }
+})
+test('no Fairy before gen 6: Dragon hits Clefable, Clefable is Normal', async () => {
+  const r = damage(await game(), mon('garchomp'), mon('clefable'), 'dragon-claw'); assert.equal(r.effectiveness, 1); assert(r.min > 0)
+})
+test('a hack\'s move type and power are used: Cut as Grass', async () => {
+  const g = await game({ changes: { moves: { cut: { type: 'Grass', power: 60 } }, species: {}, abilities: {} } }), r = damage(g, mon('bulbasaur'), mon('geodude'), 'cut')
+  assert.deepEqual([r.type, r.power, r.effectiveness], ['Grass', 60, 4])
+  const plain = damage(await game(), mon('bulbasaur'), mon('geodude'), 'cut'); assert.equal(plain.effectiveness, 0.5)
+})
+test('a new move in an old slot works: Water Ball', async () => {
+  const g = await game({ changes: { moves: { 'water-ball': { name: 'Water Ball', type: 'Water', category: 'Special', power: 100 } }, species: {}, abilities: {} } })
+  const a = damage(g, mon('squirtle'), mon('geodude'), 'water-ball'), b = damage(await game(), mon('squirtle'), mon('geodude'), 'surf'); assert.equal(a.effectiveness, 4); assert(a.max > b.max)
+})
+test('changed species types, base stats and type chart are used', async () => {
+  const g = await game({ changes: { moves: {}, abilities: {}, species: { charizard: { types: ['Fire', 'Dragon'], baseStats: { atk: 130 } } } }, mechanics: { typeChart: { Ghost: { Steel: 1 } } } })
+  assert.equal(damage(g, mon('garchomp'), mon('charizard'), 'earthquake').effectiveness, 2); assert.equal(damage(await game(), mon('garchomp'), mon('charizard'), 'earthquake').effectiveness, 0)
+  assert(damage(g, mon('charizard'), mon('mew'), 'slash').min > damage(await game(), mon('charizard'), mon('mew'), 'slash').min)
+  const s = [g, await game()].map((x) => damage(x, mon('gengar'), mon('steelix'), 'shadow-ball').max); assert(s[0] > s[1] * 1.8)
+})
+test('live types with one type replace two', async () => { const g = await game(); assert.equal(damage(g, mon('garchomp'), mon('charizard', { types: ['Fire'] }), 'earthquake').effectiveness, 2); assert(damage(g, mon('garchomp'), mon('charizard', { types: ['Fire'] }), 'earthquake').min > 0) })
+test('before the split, a type change moves the category', async () => {
+  const g = await game({ top: { baseGen: 3 }, mechanics: { physicalSpecialSplit: false }, changes: { species: {}, abilities: {}, moves: { cut: { type: 'Grass' } } } })
+  assert.equal(damage(g, mon('treecko'), mon('mudkip'), 'cut').category, 'Special'); assert.equal(damage(g, mon('treecko'), mon('mudkip'), 'pound').category, 'Physical')
+})
+test('running game wins over the file, and the disagreement is reported', async () => {
+  const g = await game(), live = { cut: { type: 'Grass', power: 50, accuracy: 95, pp: 30, priority: 0, category: 'Physical' } }
+  const r = damage(g, mon('bulbasaur'), mon('geodude'), 'cut', { gameMoves: live }); assert.equal(r.type, 'Grass'); assert(r.notes.some((n) => n.includes('Cut')))
+  assert.deepEqual(compareWithGame(g, live), [{ move: 'cut', field: 'type', game: 'Grass', file: 'Normal' }])
+})
+test('abilities, items, HP, KO chance and notes', async () => {
+  const g = await game()
+  assert.equal(damage(g, mon('garchomp'), mon('gengar', { abilities: ['levitate'] }), 'earthquake').max, 0)
+  assert(damage(g, mon('scizor', { abilities: ['technician'] }), mon('mew'), 'bullet-punch').min > damage(g, mon('scizor'), mon('mew'), 'bullet-punch').min)
+  const r = damage(g, mon('garchomp'), mon('pikachu', { hp: 1 }), 'earthquake'); assert.equal(r.ko[0], 1)
+  const n = damage(g, { species: 'garchomp', level: 50 }, mon('mew'), 'earthquake').notes.join(); assert.match(n, /IVs unknown/); assert.match(n, /no ability/)
+  assert.match(damage(g, mon('garchomp', { stats: { hp: 1, atk: 1, def: 1, spa: 1, spd: 1, spe: 1 } }), mon('mew'), 'earthquake').notes.join(), /does not match/)
+  const k = damage(g, mon('mew'), mon('blissey'), 'double-kick'); assert.equal(k.rolls[0], k.min)
+})
+test('Platinum Kaizo rules: plates 1.5x, fixed Eruption, Wring Out doubles, three-hit moves grow', async () => {
+  const g = await game({ top: { id: 'platinum-kaizo' }, changes: { species: {}, abilities: {}, moves: { eruption: { power: 150 }, 'wring-out': { power: 75 }, 'triple-kick': { power: 20 } } } }), plain = await game()
+  const plate = mon('lapras', { item: 'splash-plate' }); assert(damage(g, plate, mon('mew'), 'surf').max > damage(plain, plate, mon('mew'), 'surf').max)
+  assert.equal(damage(g, mon('typhlosion', { hp: 1 }), mon('mew'), 'eruption').max, damage(g, mon('typhlosion'), mon('mew'), 'eruption').max)
+  const w = [150, 20].map((hp) => damage(g, mon('mew'), mon('mew', { hp }), 'wring-out').max); assert(w[1] > w[0] * 1.8)
+  const t = damage(g, mon('hitmontop'), mon('mew'), 'triple-kick'), one = damage(g, mon('hitmontop'), mon('mew'), 'triple-kick', { hits: 1 }); assert(t.max > one.max * 5)
+})
+test('several abilities at once: the strongest one counts and it says so', async () => {
+  const r = damage(await game(), mon('scizor', { abilities: ['pressure', 'technician'] }), mon('mew'), 'bullet-punch'); assert.equal(r.max, damage(await game(), mon('scizor', { abilities: ['technician'] }), mon('mew'), 'bullet-punch').max); assert.match(r.notes.join(), /Several abilities/)
+})
