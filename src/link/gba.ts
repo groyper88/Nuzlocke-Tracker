@@ -50,6 +50,9 @@ function matcher(known: string[]) {
   return (text: string): string | null => {
     const p = plain(text)
     if (!p || /^\?/.test(text)) return null
+    // New Generations: a Hidden Power for one type
+    const hidden = /^HP ([A-Z][a-z]+)$/i.exec(text)
+    if (hidden) return `hidden-power-${hidden[1].toLowerCase()}`
     const hit = exact.get(p) ?? OLD_NAMES[p]
     if (hit) return hit
     if (p.length >= 9) {
@@ -103,6 +106,13 @@ export function learn(rom: RomTables, chars: Record<string, string>, dex: DexTab
   // Rows of ordinary Pokemon we know, used to learn everything else.
   const known: { row: number; e: DexTables['species'][0] }[] = [], done = new Set<string>()
   plainSpecies.forEach((s, i) => { const e = s && byBase.get(s)?.[0]; if (e && i < count && !done.has(s!)) { done.add(s!); known.push({ row: i * size, e }) } })
+
+  // New Generations wrote Psyduck and Golduck over each other. Two neighbours that each have exactly the other's official numbers are swapped back.
+  const off = (row: number, e: DexTables['species'][0]) => e[3].reduce((n, v, j) => n + Math.abs(v - S[row * size + j]), 0)
+  for (let i = 1; i + 1 < Math.min(count, plainSpecies.length); i++) {
+    const [a, b] = [plainSpecies[i], plainSpecies[i + 1]], x = a && byBase.get(a)?.[0], y = b && byBase.get(b)?.[0]
+    if (a && b && x && y && off(i, x) > 100 && off(i + 1, y) > 100 && off(i, y) + off(i + 1, x) <= 50) { plainSpecies[i] = b; plainSpecies[i + 1] = a }
+  }
 
   // Type numbers: hacks add types and sometimes move them all, so take what the known Pokemon say.
   const votes = new Map<number, Map<string, number>>()

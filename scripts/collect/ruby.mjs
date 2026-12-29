@@ -7,6 +7,7 @@ import {VANILLA,hoennExtra} from './hoenn2.mjs'
 const R=SRC+'pret_pokeruby/',S=source(R),raw=fs.readFileSync(HOME+'/work/hoenn/ruby.json','utf8').replace(/TRICK_HOUSE_ROOMS_COMPLETED=/g,'TRICK_HOUSE_LEVEL=').replace(/, "\+FLAG_WINGULL_DELIVERED_MAIL"/g,'')
 const tmMoves={};for(const m of fs.readFileSync(R+'include/constants/items.h','utf8').matchAll(/ITEM_(TM|HM)(\d\d)_(\w+)/g))tmMoves[m[1]+m[2]]=m[3]
 const J=JSON.parse(fs.readFileSync(R+'src/data/wild_encounters.json','utf8')).wild_encounter_groups.find(g=>g.for_maps)
+if(!Object.keys(S.learn).length)for(const m of fs.readFileSync(R+'src/data/pokemon/level_up_learnsets.h','utf8').matchAll(/u16 g(\w+)LevelUpLearnset\[\][^;]*/g))S.learn['SPECIES_'+m[1].replace(/([a-z])([A-Z])/g,'$1_$2').toUpperCase()]=[...m[0].matchAll(/LEVEL_UP_MOVE\(\s*(\d+),\s*(MOVE_\w+)/g)].map(x=>[+x[1],x[2]])
 const last4=(sp,l)=>{const r=[];for(const[lv,m]of S.learn[sp]??[]){if(lv>l)continue;const x=mvC(m);if(!r.includes(x)){r.push(x);if(r.length>4)r.shift()}}return r}
 const team=k=>{const t=S.trainers[k];if(!t){problems.push('trainer '+k);return[]}return t.party.map(p=>({species:spC(p.sp),level:p.lvl,abilities:[abC(S.species[p.sp].abilities[0])],...(p.item&&p.item!=='ITEM_NONE'?{item:itC(p.item)}:{}),moves:p.moves?p.moves.map(mvC):last4(p.sp,p.lvl)}))}
 for(const V of['Ruby','Sapphire']){
