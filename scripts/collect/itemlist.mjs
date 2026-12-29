@@ -2,7 +2,7 @@
 import {Dex,it,mv,kebab,norm,problems} from './lib.mjs'
 import {kindOf} from './altitems.mjs'
 /** items worth listing that the battle dex does not know */
-export const OK=/^(Protein|Iron|Calcium|Zinc|Carbos|HP Up|PP Up|PP Max|Rare Candy|Exp\.? (Share|All)|Amulet Coin|Everstone|Soothe Bell|Cleanse Tag|Smoke Ball|(Luck|Pure) Incense|Lucky Egg|Ability (Capsule|Patch)|Roller Skates|Dowsing Machine|Mega (Ring|Bracelet)|Intriguing Stone|Elevator Key|Poké Flute|Wailmer Pail|Eon Flute|Z-(Power Ring|Ring)|Bottle Cap|Gold Bottle Cap|Exp\. Candy (XS|S|M|L|XL)|Dynamax Candy|Gigantamax.*|Wishing Piece|Rotom Bike|.* Mint|.*Feather|Macho Brace|Gracidea|Armorite Ore|Max Mushrooms|(Oval|Shiny|Catching) Charm|DNA Splicers|Prison Bottle|N-(Solarizer|Lunarizer)|Key Stone)$/i
+export const OK=/^(Protein|Iron|Calcium|Zinc|Carbos|HP Up|PP Up|PP Max|Rare Candy|Exp\.? (Share|All)|Amulet Coin|Everstone|Soothe Bell|Cleanse Tag|Smoke Ball|(Luck|Pure) Incense|Lucky Egg|Ability (Capsule|Patch)|Roller Skates|Dowsing Machine|Mega (Ring|Bracelet)|Intriguing Stone|Elevator Key|Poké Flute|Wailmer Pail|Eon Flute|Z-(Power Ring|Ring)|Bottle Cap|Gold Bottle Cap|Exp\. Candy (XS|S|M|L|XL)|Dynamax Candy|Gigantamax.*|Wishing Piece|Rotom Bike|.* Mint|.*Feather|Macho Brace|Gracidea|Armorite Ore|Max Mushrooms|(Oval|Shiny|Catching) Charm|DNA Splicers|Prison Bottle|Rotom Catalog|N-(Solarizer|Lunarizer)|Key Stone)$/i
 export const known=n=>OK.test(n)||Dex.items.get(norm(n)).exists
 export function parseItems(text,{REQ,order,tm,opt=()=>true}){
   const out=[],ix=s=>order.indexOf(s);let area,base,breq
