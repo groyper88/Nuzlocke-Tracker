@@ -41,6 +41,7 @@ const slotsOf = (s, hidden) => { const a = [s.abilities[0], s.abilities[1], hidd
 // ---------- Pokemon and forms the original list lacks (base forms such as Thundurus or Lycanroc, gen 9, megas): only where a game uses them
 const formImages = read('data/pokemon-images.json')
 const ownSprites = read('data/own-sprites.json') // Pokemon only one hack has: game -> id -> picture
+const blazingIcons = fs.readFileSync('src/styles/_pokemon-blazingem.css', 'utf8') // only loaded in Blazing Emerald
 const iconSet = new Set([...(fs.readFileSync('src/styles/_pokemon.css', 'utf8') + fs.readFileSync('src/styles/_pokemon-extra.css', 'utf8')).matchAll(/\.pkm-([a-z0-9-]+)/g)].map((m) => m[1]))
 const formOf = (id) => { const s = Dex.species.get(id); return s.exists ? s : null }
 /** Adds what `ids` names and the list lacks; answers with the alias under which the list has a Pokemon */
@@ -249,7 +250,7 @@ for (const g of own) {
     (id) => dex.species[id] && { ...dex.species[id], evos: dex.species[id].evos.map((e) => e.to) }, aliasOf)
   for (const p of list) {
     const pic = ownSprites[g.id]?.[p.alias]
-    if (pic) Object.assign(p, { imgUrl: `/assets/img/pokemon/${pic}`, sprite: pic.replace('/', '-') })
+    if (pic) Object.assign(p, { imgUrl: `/assets/img/pokemon/${pic}`, sprite: g.id === 'blazing-emerald' && blazingIcons.includes(`.pkm-${p.alias} `) ? p.alias : pic.replace('/', '-') })
     else if (p.sprite === 'unknown-pokemon2' && iconSet.has(p.alias)) p.sprite = p.alias
   }
   const picOf = new Map(list.map((p) => [norm(p.alias), p.imgUrl]))

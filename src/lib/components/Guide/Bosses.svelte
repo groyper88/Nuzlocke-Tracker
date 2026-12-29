@@ -14,7 +14,8 @@
   const order = GuideBossOrder.filter(i => gyms[i])
   const identity = i => i
 
-  const rivalVal = gyms['Rival'][0].value
+  // Some games have no known rival team: the first fight stands in
+  const rivalVal = (gyms['Rival'] ?? Object.values(gyms)[0])[0].value
   const champVal = gyms['Elite Four'].slice(-2)[0].value
   // TODO : Fix the games whose guides are failing
   const rivalData = data?.fire[rivalVal] ?? { name: 'your rival', pokemon: [{ name: 'Pokemon'}] }

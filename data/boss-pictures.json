@@ -956,5 +956,11 @@
   "soul-2": "glazed-49",
   "cato-6": "glazed-10",
   "red": "glazed-78"
+ },
+ "blazing-emerald": {
+  "serena": "xy-serena",
+  "bede": "swsh-bede",
+  "blake": "blazing-emerald-blake",
+  "red": "gs-red"
  }
 }

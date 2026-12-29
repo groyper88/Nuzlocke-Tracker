@@ -26,7 +26,7 @@
   afterUpdate(() => {
     const [, id, , game] = readdata()
 
-    if (id === 'blazingem') deferStyles(`${base}/assets/css/pokemon-blazingem.css`)
+    if (id === 'blazingem' || id === 'blazing-emerald') deferStyles(`${base}/assets/css/pokemon-blazingem.css`)
     if (id?.includes('radred')) deferStyles(`${base}/assets/css/pokemon-radicalred.css`)
     if (browser) setTimeout(() => document.body.classList.add('lazy-pkm'), 0)
   })
