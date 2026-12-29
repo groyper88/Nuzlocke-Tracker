@@ -12,14 +12,33 @@ export const currentSplit = (route = [], data = {}) => {
   }, 0)
 }
 
-/** What can be met at a route now: its own split's Pokémon, plus whatever later splits have opened since. */
-export const openEncounters = (route, split) =>
-  (route.encounters || []).concat(...(route.unlocks || []).filter((u) => u.split <= split).map((u) => u.encounters))
+/** Everything a route can give, what is open now first */
+export const allEncounters = (route) => (route.encounters || []).concat(...(route.unlocks || []).map((u) => u.encounters))
+
+/** What the dropdown says next to a Pokémon: how it is met when not by walking, and when it opens if it has not yet */
+export const encounterNotes = (route, split) => {
+  const how = Object.fromEntries(Object.entries(route.how || {}).map(([id, m]) => [id, { text: methodName(m) }]))
+  for (const u of (route.unlocks || []).filter((u) => u.split > split))
+    for (const id of u.encounters) how[id] = { text: [how[id]?.text, u.opens].filter(Boolean).join(', '), closed: true, split: u.split }
+  return how
+}
+
+/** Catches saved when an area's static and gift Pokémon had rows of their own, as rows after that area's one row */
+export const withOldRows = (route, data = {}) => {
+  const names = new Set(route.map((r) => r.name))
+  const old = Object.keys(data).filter((k) => /^.+ \((static|gift|fossil|egg|trade|Game Corner|special|raid)\)( 2)*$/.test(k) && data[k]?.pokemon && !names.has(k))
+  if (!old.length) return route
+  const areaOf = (k) => k.replace(/ \([^()]*\)( 2)*$/, '')
+  const rows = (keys) => keys.map((name) => ({ type: 'route', name, encounters: [], old: true }))
+  return route
+    .flatMap((r) => (r.type === 'route' ? [r, ...rows(old.filter((k) => areaOf(k) === r.name))] : [r]))
+    .concat(rows(old.filter((k) => !names.has(areaOf(k)))))
+}
 
 const METHODS = {
   walk: 'Walking', surf: 'Surfing', 'old-rod': 'Old Rod', 'good-rod': 'Good Rod', 'super-rod': 'Super Rod',
   'rock-smash': 'Rock Smash', headbutt: 'Headbutt', honey: 'Honey tree', gift: 'Gift', starter: 'Starter',
-  static: 'Static', fossil: 'Fossil', egg: 'Egg', trade: 'Trade', 'game-corner': 'Game Corner', raid: 'Raid', other: 'Other'
+  static: 'Static', fossil: 'Fossil', egg: 'Egg', trade: 'Trade', 'game-corner': 'Game Corner', raid: 'Raid', other: 'Special'
 }
 export const methodName = (m) => METHODS[m] || m
 

@@ -4,11 +4,11 @@ const normalise = (s = '') => s.toLowerCase().trim().replace(/é/g, 'e')
 
 /** Search filter functions */
 const routeSearch = (s, route) => {
-  const { name, boss, encounters = [] } = route
+  const { name, boss, encounters = [], unlocks = [] } = route
   return (
     normalise(name).includes(s) ||
     normalise(boss).includes(s) ||
-    encounters.some((i) => normalise(i).includes(s))
+    encounters.concat(...unlocks.map((u) => u.encounters)).some((i) => normalise(i).includes(s))
   )
 }
 

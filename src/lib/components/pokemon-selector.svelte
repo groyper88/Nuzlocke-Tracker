@@ -57,12 +57,21 @@
   let search, statusSearch, natureSearch, abilitySearch
 
   export let encounters = []
+  // What to say next to a suggestion, e.g. that it is a static encounter
+  export let notes = {}
   let encounterItems = []
 
   const encounterF = (_) =>
     getPkmns(encounters).then((e) =>
-      (encounters || []).map((id) => e[id]).filter((i) => i)
+      (encounters || []).map((id) => e[id]).filter((i) => i).sort(bySoonest)
     )
+
+  // Met by walking first, then static, rods and so on, and last what a later boss opens
+  const step = (p) => (notes[p.alias]?.closed ? 2 + notes[p.alias].split : notes[p.alias] ? 1 : 0)
+  const bySoonest = (a, b) =>
+    step(a) - step(b) ||
+    (notes[a.alias]?.text || '').localeCompare(notes[b.alias]?.text || '') ||
+    (a.label || a.name).localeCompare(b.label || b.name)
 
   let Particles, EvoModal, DeathModal
   onMount(() => {
@@ -371,6 +380,7 @@
             <AutoCompleteV2
               inset={selected ? true : '2.4em'}
               itemF={(_) => (fetchSearch ? getEncounterablePkmn() : encounterF())}
+              ordered
               max={fetchSearch ? 16 : (encounters || []).length}
               on:change={(_) => (search = null)}
               bind:search
@@ -395,7 +405,10 @@
                   name={option?.sprite}
                   className="transform -mb-4 -ml-6 -mt-5 -mr-2"
                 />
-                {@html label}
+                <span class:opacity-50={notes[option?.alias]?.closed}>{@html label}</span>
+                {#if notes[option?.alias]}
+                  <span class="encounter-note ml-2 text-tiny text-gray-400">{notes[option.alias].text}</span>
+                {/if}
                 {#if dupes === 1 && (missdupes ? misslines : dupelines).has(option?.evoline)}
                   <span class="dupe__span absolute right-4 text-tiny">dupe</span
                   >

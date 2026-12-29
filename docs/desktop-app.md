@@ -7,16 +7,17 @@
 |---|---|
 | DeSmuME 0.9.13 | Loads the link by itself whenever a game opens. `[Scripting] AutoLoad=1` in `desmume.ini` makes it run `<Lua folder>/<game file name>.lua`, so the app puts a one-line file there for every game it knows: the last ten opened and every .nds next to them. A game from a new folder gets its file within seconds of being opened, so it connects from the second time on. DeSmuME opens a small script window; closing that window stops the link. |
 | mGBA 0.11 or newer | Loads the link by itself at startup, for every game, with no window. The app adds it to mGBA's own list of startup scripts (`[autorunSettings]` in `qt.ini`). |
+| Azahar (3DS) | The app turns on Azahar's memory server ("Enable RPC server") and runs the 3DS helper itself, so neither Node.js nor a terminal is needed. Not tried with a real 3DS game yet. |
 | mGBA 0.10 | Cannot start scripts by itself, so the app asks the player to update. |
 
-An emulator that is open during Connect has to be closed and opened again, because both read these settings only when they start.
+An emulator that is open during Connect has to be closed and opened again, because they read these settings only when they start. Azahar must be closed during Connect, because it overwrites its settings when it closes.
 
 The first time a run meets a game, the player confirms that they belong together ("Use this game for this run"). From then on the page recognises the save by the Pokémon they share, so opening another run or another save never mixes them up.
 
 ## How it fits together
 - The window shows https://groyper88.github.io/Nuzlocke-Tracker, so changes to the website appear in the app without a new download. Without internet it serves the build inside the app at the same address, so runs are the same either way.
 - `emulators.cjs` finds the emulators and changes their settings. Disconnect takes everything back out. Scripts the player made are never overwritten.
-- Each emulator gets its own copy of `nuzlocke-link.lua` in the app's data folder, updated from the site at every start. The app passes on the newest `nuzlocke-link.json` that is less than 15 seconds old. A helper for another emulator only has to write the same file to `link/azahar/`.
+- Each emulator gets its own copy of `nuzlocke-link.lua` in the app's data folder, updated from the site at every start. The app passes on the newest `nuzlocke-link.json` that is less than 15 seconds old. The 3DS helper (`static/3ds/nuzlocke-link-3ds.mjs`) runs inside the app and writes to `link/azahar/`; it is taken from the app's own copy, never from the site.
 - `preload.cjs` gives the page `window.nuzlockeDesktop` with two calls: `read()` and `setup()`. The page side is `desktopHandle` in `src/link/connect.ts` and `guarded` in `src/lib/live.js`.
 - Runs live in the app's own storage, separate from the browser's. Move one with Download save and Import saved game on the saves page.
 

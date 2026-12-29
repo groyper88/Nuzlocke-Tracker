@@ -23,18 +23,28 @@ Load `src/calc/damage.ts` with a dynamic import: `@smogon/calc` is large.
 ## Which games
 | Game | Emulator | State |
 |---|---|---|
-| Platinum Kaizo | DeSmuME 0.9.13 | Works in the real game (Nightmare update final, 2026-12-29): party, boxes, wild battle, switching, stat drops and the move table. The hack's game code is `JAK7`, so the script recognises it by Platinum's party layout. Trainer battles, doubles and weather are not checked yet. |
+| Platinum Kaizo | DeSmuME 0.9.13 | Works in the real game (Nightmare update final, 2026-12-29): party, boxes, wild battle, switching, stat drops and the move table. The hack's game code is `JAK7`, so the script recognises it by Platinum's party layout. Doubles and weather are not checked yet. |
 | Renegade Platinum and other hacks of US Platinum | DeSmuME | Same layout expected. Untested. |
 | HeartGold/SoulSilver, Sacred Gold/Storm Silver | DeSmuME | Party, boxes and battle read correctly on a copy of Storm Silver. |
 | Black/White, Blaze Black/Volt White | DeSmuME | Party and battle read correctly on a copy of Black. |
-| Black 2/White 2, Diamond/Pearl | DeSmuME | Written from published addresses. Untested. |
+| Black 2/White 2, Blaze Black 2/Volt White 2 | DeSmuME | Black 2 checked in the real game (new game, 2026-12-29): the first trainer battle, stats, moves, types and HP after a turn. White 2 has the same layout but was not run. |
+| Diamond/Pearl | DeSmuME | Written from published addresses. Untested. |
 | Emerald, Emerald Kaizo | mGBA 0.10+ | First battle checked, weather and screens included. |
 | FireRed 1.0, Gaia 3.2 | mGBA | First battle checked. Gaia does not scramble its Pokemon. LeafGreen, Ruby and Sapphire are written but untested. |
 | Unbound 2.1 | mGBA | Six party Pokemon match their summary screens; boxes and a wild battle checked. |
 | Run & Bun 1.07, Inclement Emerald 1.13, Emerald Seaglass 3.0, Emerald Rogue 2.2.1-EX | mGBA | First battle checked. The script cannot read weather and screens here (`battle.field` is null); the player sets them. |
 | Elite Redux 2.5 and 2.65 beta 2 | mGBA | First battle checked, all four abilities included. It has its own packed format (`monBare`). Weather and screens are set by the player. IVs are always 31, with a switch for 0 Speed. |
 | Radical Red 4.1 | mGBA | First battle checked. |
-| 3DS hacks | Azahar | Not built. Azahar can share memory over a local network port (its RPC server setting), which a web page cannot open, so this needs a small helper program. |
+| X, Y, Omega Ruby, Alpha Sapphire, Sun, Moon, Ultra Sun, Ultra Moon and hacks of them | Azahar | Built, tested only against a simulated Azahar (`tests/link-3ds.test.mjs`). The addresses come from other trackers. Nobody has run it with a real game yet. |
+| Switch games | - | Not possible: no emulator we can point to shares its memory. |
+
+## 3DS
+Lua is not available in Azahar. It has a memory server instead (Emulation > Configure > Debug > Enable RPC server, off by default), which a web page cannot reach. `static/3ds/nuzlocke-link-3ds.mjs` is a small helper without dependencies that asks this server and writes the same `nuzlocke-link.json`.
+
+- By itself: `node nuzlocke-link-3ds.mjs [folder]` (Node 18 or newer).
+- In the desktop app: `import { start } from './nuzlocke-link-3ds.mjs'`, then `const link = start({ dir, say })`. `link.file` is the file to watch, `link.stop()` ends it. It can start before Azahar and survives Azahar being closed and opened.
+- It recognises the game by its title ID and the update by which party address holds a Pokemon that passes the game's checksum. Hacks that keep the title ID (Rising Ruby, Sinking Sapphire, Photonic Sun, Prismatic Moon) should work the same.
+- Weather and screens are not read; the player sets them. When no full copy of an opponent is found, its `personality` is 0 and its IVs, EVs and nature are placeholders, but its stats, ability, moves and types are the game's own.
 
 Emerald Rogue changes how much experience a level takes, so its boxed Pokemon have no level.
 
@@ -46,15 +56,17 @@ Emerald Rogue changes how much experience a level takes, so its boxed Pokemon ha
 
 ## Still to check in the real game
 1. The page's Connect picker with the real file.
-2. A trainer battle, a double battle and weather.
+2. A double battle and weather.
 3. Plate-boosted hits and Triple Kick's total.
 4. Later battles on mGBA: trainers with several Pokemon, doubles, forms that change in battle.
+5. Any 3DS game.
 
 ## Tests
-`node --test tests/link.test.mjs tests/calc.test.mjs`. The link tests run the real Lua script against a fake memory image, so they prove the script and decoder agree with the documented layout. That each hack uses that layout was checked by playing copies to a battle in a test emulator and comparing with the screen.
+`node --test tests/link.test.mjs tests/link-3ds.test.mjs tests/calc.test.mjs`. The link tests run the real Lua script against a fake memory image, so they prove the script and decoder agree with the documented layout. That each hack uses that layout was checked by playing copies to a battle in a test emulator and comparing with the screen.
 
 ## Sources
 - Memory structures and name lists: pret/pokeplatinum and pret/pokeemerald. `scripts/link-tables.mjs` rebuilds `src/link/tables.json`.
 - Addresses: emilyploszaj/vs-link-ersatz (Platinum Kaizo party and boxes), Brian0255/NDS-Ironmon-Tracker (Platinum battle), besteon/Ironmon-Tracker (Emerald, FireRed, Ruby). Only the numbers are used; no code was copied. The first has no licence and the second is GPL-3.0.
 - Platinum Kaizo's replaced moves and special rules: hzla/Dynamic-Calc-Decomps (no licence; values only).
+- 3DS addresses and battle layout: published trackers for Citra, some GPL-3.0. Only the numbers are used; no code was copied. Azahar's server protocol: its own source.
 - Formulas: `@smogon/calc`, MIT.

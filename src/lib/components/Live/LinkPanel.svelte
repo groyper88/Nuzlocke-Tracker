@@ -27,7 +27,7 @@
   const text = (s, ask) =>
     ask ? 'Your emulator has a game open that shares no Pokémon with this run'
     : s.state === 'live' ? 'Connected to your game'
-    : s.state === 'waiting' ? 'Waiting for the game. Check that it is running and the script is loaded.'
+    : s.state === 'waiting' ? `Waiting for the game. Check that it is running${inDesktopApp() ? ' and connected in the Tracker menu' : ` and the ${LINKABLE[game]?.emulator === 'Azahar' ? 'helper is started' : 'script is loaded'}`}.`
     : s.state === 'lost' ? `The connection was lost: ${s.reason}`
     : PROBLEMS[s.problem]
 

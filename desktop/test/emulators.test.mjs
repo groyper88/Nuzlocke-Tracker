@@ -65,3 +65,14 @@ test('finds the emulators', () => {
   put(path.join(d, 'desmume-0.9.13-win64', 'DeSmuME_0.9.13_x64.exe')); put(path.join(d, 'a', 'mGBA.exe')); put(path.join(d, 'a', 'mgba-sdl.exe'))
   assert.deepEqual(E.find([d]).map((p) => E.kindOf(path.basename(p))).sort(), ['desmume', 'mgba'])
 })
+
+test('Azahar: turns its memory server on and off, and keeps the other settings', () => {
+  const d = tmp(), exe = path.join(d, 'azahar.exe'), ini = path.join(d, 'Azahar', 'config', 'qt-config.ini')
+  put(exe); put(ini, '[Core]\nuse_cpu_jit=true\n\n[Debugging]\nenable_rpc_server\\default=true\nenable_rpc_server=false\n')
+  assert.equal(E.isAzaharLinked(exe, d), false)
+  E.setAzahar(exe, d, true)
+  assert.equal(E.isAzaharLinked(exe, d), true)
+  assert.equal(fs.readFileSync(ini, 'utf8'), '[Core]\nuse_cpu_jit=true\n\n[Debugging]\nenable_rpc_server\\default=false\nenable_rpc_server=true\n')
+  E.setAzahar(exe, d, false)
+  assert.equal(E.isAzaharLinked(exe, d), false)
+})

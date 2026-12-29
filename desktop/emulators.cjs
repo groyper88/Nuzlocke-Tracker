@@ -1,8 +1,10 @@
-// Finds DeSmuME and mGBA and makes them load the link script by themselves. No Electron in here, so it can be tested alone.
+// Finds DeSmuME, mGBA and Azahar and makes them load the link script by themselves. No Electron in here, so it can be tested alone.
 //
 // DeSmuME 0.9.13: with [Scripting] AutoLoad=1 in desmume.ini it runs <Lua folder>/<game file name>.lua when a game opens.
 //   So every game gets a one-line file there that runs our script.
 // mGBA 0.11+: runs the scripts listed under [autorunSettings] in qt.ini at startup. Older versions cannot.
+// Azahar: has no scripts, but shares the game's memory on this computer with [Debugging] enable_rpc_server=true in qt-config.ini.
+//   The app runs static/3ds/nuzlocke-link-3ds.mjs, which reads it and writes the same link file.
 const fs = require('node:fs')
 const path = require('node:path')
 
@@ -42,7 +44,7 @@ function setKey(text, section, key, value) {
 }
 
 // Finding them ---------------------------------------------------------------
-const kindOf = (file) => /^desmume.*\.exe$/i.test(file) ? 'desmume' : /^mgba(-qt)?\.exe$/i.test(file) ? 'mgba' : null
+const kindOf = (file) => /^desmume.*\.exe$/i.test(file) ? 'desmume' : /^mgba(-qt)?\.exe$/i.test(file) ? 'mgba' : /^azahar\.exe$/i.test(file) ? 'azahar' : null
 function find(dirs, depth = 3) {
   const found = new Map()
   const walk = (dir, left) => {
@@ -168,6 +170,26 @@ function unlinkMgba(exe, appData) {
 }
 const isMgbaLinked = (exe, appData) => autorunList(read(mgbaIni(exe, appData))).some(isOurs)
 
+// Azahar ---------------------------------------------------------------------
+const azaharIni = (exe, appData) => {
+  const own = path.join(path.dirname(exe), 'user')
+  return path.join(fs.existsSync(own) ? own : path.join(appData, 'Azahar'), 'config', 'qt-config.ini')
+}
+const RPC = 'enable_rpc_server'
+const isAzaharLinked = (exe, appData) => {
+  const ini = read(azaharIni(exe, appData))
+  return getKey(ini, 'Debugging', RPC) === 'true' && getKey(ini, 'Debugging', RPC + '\\default') !== 'true'
+}
+/** Windows does not let anyone write to a program that is running. */
+const isRunning = (exe) => { try { fs.closeSync(fs.openSync(exe, 'r+')); return false } catch (e) { return e.code === 'EBUSY' } }
+/** Azahar writes all its settings when it closes, so a change made while it is open would be lost. */
+function setAzahar(exe, appData, on) {
+  if (isRunning(exe)) return { running: true }
+  const f = azaharIni(exe, appData)
+  write(f, setKey(setKey(read(f), 'Debugging', RPC + '\\default', on ? 'false' : 'true'), 'Debugging', RPC, String(on)))
+  return { restart: false }
+}
+
 // The file the script writes --------------------------------------------------
 /** The emulators open files with old Windows calls, so the folder must have a plain ASCII path. */
 const linkHome = (userData, programData) => /^[\x20-\x7e]*$/.test(userData) ? path.join(userData, 'link') : path.join(programData, 'Nuzlocke Tracker', 'link')
@@ -194,6 +216,6 @@ const scriptFor = (home, kind) => path.join(home, kind, SCRIPT)
 
 module.exports = {
   MARK, find, kindOf, machine, getKey, setKey, unescape, autorunEntry, autorunList, canAutorun, mgbaIni,
-  linkDesmume, refreshDesmume, unlinkDesmume, isDesmumeLinked, linkMgba, unlinkMgba, isMgbaLinked,
+  linkDesmume, refreshDesmume, unlinkDesmume, isDesmumeLinked, linkMgba, unlinkMgba, isMgbaLinked, setAzahar, isAzaharLinked,
   linkHome, current, installScript, scriptFor
 }

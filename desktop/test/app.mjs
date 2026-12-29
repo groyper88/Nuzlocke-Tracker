@@ -1,6 +1,7 @@
 // Clicks through the desktop app. Usage: node test/app.mjs <electron or packaged program> [screenshot dir]
 // Uses the site copy inside the app (--offline), so desktop/site must hold a fresh build.
 import assert from 'node:assert/strict'
+import dgram from 'node:dgram'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -42,6 +43,12 @@ try {
   assert.equal(await setup.evaluate(() => window.setup.connect('C:\\Windows\\notepad.exe').then(() => 'ok', () => 'refused')), 'refused')
   await setup.close()
   assert.ok(fs.readFileSync(path.join(path.dirname(link), 'nuzlocke-link.lua'), 'utf8').startsWith('-- Nuzlocke Tracker live link'))
+
+  // The 3DS helper runs inside the app: a stand-in Azahar gets asked for its game
+  const azahar = dgram.createSocket('udp4')
+  const asked = await new Promise((ok) => { azahar.on('message', () => ok(true)); azahar.bind(45987, '127.0.0.1'); setTimeout(() => ok(false), 5000) })
+  azahar.close()
+  assert.ok(asked, 'the 3DS helper is running')
 
   // Nothing is filled in until the player says this game belongs to this run
   feed('link-file.json')

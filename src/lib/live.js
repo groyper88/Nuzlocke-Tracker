@@ -10,12 +10,14 @@ import { normalise } from '$utils/string'
 const linkable = (emulator, tested, keys) => keys.split(' ').map((k) => [k, { emulator, tested }])
 export const LINKABLE = Object.fromEntries([
   ...linkable('DeSmuME', true, 'platinum-kaizo sacred-gold-storm-silver sacredgold stormsilv'),
-  ...linkable('DeSmuME', false, 'renegade-platinum renplat platinum pt diamond d pearl p hg ss bl wh bl2n bl2c wh2n wh2c'),
-  ...linkable('DeSmuME', false, 'blaze-black-volt-white blaze volt blaze-black-2-volt-white-2-redux blaze-black-2-volt-white-2-redux-challenge blazevolt2_n blazevolt2_c'),
+  ...linkable('DeSmuME', true, 'bl2n bl2c wh2n wh2c blaze-black-2-volt-white-2-redux blaze-black-2-volt-white-2-redux-challenge blazevolt2_n blazevolt2_c'),
+  ...linkable('DeSmuME', false, 'renegade-platinum renplat platinum pt diamond d pearl p hg heartgold ss soulsilver bl wh'),
+  ...linkable('DeSmuME', false, 'blaze-black-volt-white blaze volt'),
   ...linkable('mGBA', true, 'emerald em emerald-kaizo emkaizo firered fr run-and-bun emrunbun inclement-emerald incem emerald-seaglass gaia emerald-rogue elite-redux'),
   ...linkable('mGBA', true, 'unbound-difficult unbound-expert unbound-insane unbound-vanilla unbound unbound_exp'),
   ...linkable('mGBA', true, 'radical-red radical-red-hardcore radred radred_hard'),
-  ...linkable('mGBA', false, 'leafgreen lg fire-red-omega ruby-version ruby sapphire-version saph')
+  ...linkable('mGBA', false, 'leafgreen lg fire-red-omega ruby-version ruby sapphire-version saph'),
+  ...linkable('Azahar', false, 'x y or as sun moon usun umoon rising-ruby-sinking-sapphire rrss ssaph')
 ])
 /** Set by the optional desktop app (desktop/), which connects without the player picking a file. */
 export const inDesktopApp = () => browser && !!window.nuzlockeDesktop

@@ -4,6 +4,7 @@ const { app, BrowserWindow, Menu, dialog, ipcMain, net, protocol, session, shell
 const { spawn } = require('node:child_process')
 const fs = require('node:fs')
 const path = require('node:path')
+const { pathToFileURL } = require('node:url')
 const E = require('./emulators.cjs')
 
 const SITE = 'https://groyper88.github.io/Nuzlocke-Tracker'
@@ -58,7 +59,10 @@ async function updateScript() {
 // Emulators ------------------------------------------------------------------
 const searchIn = () => ['downloads', 'desktop', 'documents'].map((d) => { try { return app.getPath(d) } catch { return null } })
   .concat(process.env.ProgramFiles, process.env['ProgramFiles(x86)'], process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, 'Programs'))
-const linked = (exe) => { try { return E.kindOf(path.basename(exe)) === 'desmume' ? E.isDesmumeLinked(exe) : E.isMgbaLinked(exe, appData()) } catch { return false } }
+const linked = (exe) => {
+  const check = { desmume: E.isDesmumeLinked, mgba: E.isMgbaLinked, azahar: E.isAzaharLinked }[E.kindOf(path.basename(exe))]
+  try { return check(exe, appData()) } catch { return false }
+}
 let extra = []
 function list() {
   const known = load().emulators.concat(extra).filter((f) => fs.existsSync(f))
@@ -70,14 +74,23 @@ function list() {
 }
 function connect(exe) {
   const kind = E.kindOf(path.basename(exe)), script = E.scriptFor(home(), kind)
-  const r = kind === 'desmume' ? E.linkDesmume(exe, script, DLL) : E.linkMgba(exe, script, appData())
-  if (!r.old) { const s = load(); s.emulators = [...new Set([...s.emulators, exe])]; store(s) }
+  const r = kind === 'desmume' ? E.linkDesmume(exe, script, DLL) : kind === 'mgba' ? E.linkMgba(exe, script, appData()) : E.setAzahar(exe, appData(), true)
+  if (!r.old && !r.running) { const s = load(); s.emulators = [...new Set([...s.emulators, exe])]; store(s) }
   return r
 }
 function disconnect(exe) {
-  if (E.kindOf(path.basename(exe)) === 'desmume') E.unlinkDesmume(exe)
+  const kind = E.kindOf(path.basename(exe))
+  if (kind === 'azahar') { const r = E.setAzahar(exe, appData(), false); if (r.running) return r }
+  else if (kind === 'desmume') E.unlinkDesmume(exe)
   else E.unlinkMgba(exe, appData())
   const s = load(); s.emulators = s.emulators.filter((e) => e !== exe); store(s)
+}
+/** 3DS games: the helper waits for Azahar and reads it. It runs inside the app, so it always comes from the app itself, never from the site. */
+async function startHelper() {
+  const dir = path.dirname(E.scriptFor(home(), 'azahar'))
+  fs.mkdirSync(dir, { recursive: true })
+  const { start } = await import(pathToFileURL(path.join(LOCAL, '3ds', 'nuzlocke-link-3ds.mjs')).href)
+  start({ dir, say: () => {} })
 }
 /** A game the player opens for the first time gets its starter file within seconds, ready for the next time it opens. */
 function refresh() {
@@ -129,10 +142,10 @@ ipcMain.handle('setup:disconnect', (e, exe) => fromSetup(e) && disconnect(known(
 ipcMain.handle('setup:start', (e, exe) => { if (fromSetup(e)) spawn(known(exe), [], { cwd: path.dirname(exe), detached: true, stdio: 'ignore' }).unref() })
 ipcMain.handle('setup:choose', async (e) => {
   if (!fromSetup(e)) return
-  const r = await dialog.showOpenDialog(setup, { title: 'Choose DeSmuME or mGBA', properties: ['openFile'], filters: [{ name: 'Programs', extensions: ['exe'] }] })
+  const r = await dialog.showOpenDialog(setup, { title: 'Choose DeSmuME, mGBA or Azahar', properties: ['openFile'], filters: [{ name: 'Programs', extensions: ['exe'] }] })
   const exe = r.filePaths[0]
   if (!exe) return
-  if (!E.kindOf(path.basename(exe))) throw new Error('That is not DeSmuME or mGBA.')
+  if (!E.kindOf(path.basename(exe))) throw new Error('That is not DeSmuME, mGBA or Azahar.')
   extra.push(exe)
 })
 
@@ -154,6 +167,7 @@ app.whenReady().then(async () => {
   session.defaultSession.setPermissionRequestHandler((wc, what, done) => done(what === 'clipboard-sanitized-write' && wc === win?.webContents))
   if (offline || !(await online())) serveLocal()
   await updateScript().catch((e) => console.error(e.message))
+  startHelper().catch((e) => console.error(e.message))
   openMain()
   refresh()
   setInterval(refresh, 5000)

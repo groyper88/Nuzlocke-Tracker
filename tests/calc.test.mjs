@@ -70,3 +70,15 @@ test('the boss team follows the starter, and random teams are offered', () => {
   assert.deepEqual([variantIndex(game, byStarter, 'fire'), variantIndex(game, byStarter, 'water'), variantIndex(game, random, 'fire')], [1, 0, 0])
   assert.deepEqual([openVariants(game, byStarter).length, openVariants(game, random).length], [0, 2])
 })
+test('an opponent with unknown IVs, EVs and nature uses the stats read from the game', async () => {
+  for (const baseGen of [4, 6, 7]) {
+    const g = await game({ top: { baseGen } }), me = mon('garchomp'), foe = mon('tyranitar', { nature: 'Adamant', ivs: { hp: 3, atk: 9, def: 2, spa: 0, spd: 4, spe: 1 }, evs: { hp: 100, atk: 252 } })
+    const stats = new Pokemon(Generations.get(baseGen), 'tyranitar', { level: 50, nature: 'Adamant', ivs: foe.ivs, evs: foe.evs }).rawStats
+    const seen = { ...foe, ivs: null, evs: null, nature: '', stats, boosts: { atk: 1 } }, full = { ...foe, boosts: { atk: 1 } }
+    for (const [a, b, c, d] of [[me, seen, me, full], [seen, me, full, me]]) {
+      const got = damage(g, a, b, 'earthquake'), want = damage(g, c, d, 'earthquake')
+      assert.deepEqual([got.rolls, got.maxPercent, got.ko], [want.rolls, want.maxPercent, want.ko], `gen ${baseGen}`)
+    }
+    assert(damage(g, me, seen, 'earthquake').notes.some((n) => /stats read from the game/.test(n)))
+  }
+})
