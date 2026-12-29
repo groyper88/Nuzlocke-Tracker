@@ -147,6 +147,7 @@ for (const [key, g] of Object.entries(originalGames)) {
       for (const b of Object.values(league)) for (const m of b.pokemon ?? []) {
         if (!m) continue
         const s = dex.species.get(norm(m.name))
+        if (!m.types?.length && s) Object.assign(m, { types: s.types.map(lc), stats: { ...s.baseStats }, sprite: m.sprite ?? String(s.num) }) // a misspelt name was never looked up
         if (m.types) { const n = fixTypes(norm(m.name), m.types); if (n.join() !== m.types.join()) log.types++; m.types = n }
         if (t.official && s && m.stats) { const n = { ...s.baseStats }; if (Object.keys(n).some((k) => n[k] !== m.stats[k])) log.stats++; m.stats = n }
         for (const mv of m.moves ?? []) {

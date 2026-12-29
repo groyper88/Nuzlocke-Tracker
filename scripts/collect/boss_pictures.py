@@ -123,6 +123,10 @@ for b in first.values():
     pics = [42 if n == 'Wattson' else glazed.get(key(n)) for n in names]
     if None in pics or b['name'] == 'Wattson': print('no picture: glazed', b['name']); continue
     put('glazed', b['name'], save(f'glazed-{"-".join(map(str, pics))}', *[f'{ROM}/glazed/{n}.png' if os.path.exists(f'{ROM}/glazed/{n}.png') else f'{ROM}/glazed/{n:02}.png' for n in pics]))
+# ---------- New Generations: read out of the game, version of April 7 2024
+NG = {'Gym Leader Joey': 82, 'Duff & Eda': 129, 'Franklin': 90, 'Gym Leader Charles': 91, 'Gym Leader AAAAAAAHHH': 126, 'Gym Leader Bob': 83, 'Gym Leader Deidara': 89, 'Gym Leader Eevolove': 14,
+      'Admin': 109, 'Admin 1': 109, 'Admin 2': 109, 'Admin (protecting elevator key)': 109, 'Rival': 124, 'r1': 106, 'r2': 106, 'Champion': 125}
+for who, n in NG.items(): put('newgen', who, save(f'new-generations-{n}', f'{ROM}/new-generations/{n}.png'))
 put('platinum-kaizo', 'sinister-hooded-figure', save('platinum-kaizo-sinister-hooded-figure', f'{ROM}/platinum-kaizo/sinister-hooded-figure.png'))
 
 json.dump(pictures, open(f'{ROOT}/data/boss-pictures.json', 'w'), indent=1, ensure_ascii=False)
