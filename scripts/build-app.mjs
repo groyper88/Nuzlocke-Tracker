@@ -251,7 +251,7 @@ for (const g of own) {
       const v = b.variants.find((v) => (v.starter ?? (v.when && dex.species[norm(v.when)] ? lc(dex.species[norm(v.when)].types[0]) : null)) === st) ?? b.variants[0] ?? { team: [] }
       // Versions that do not follow the starter (game version, random teams): show the first and name the others
       const other = v.when && !v.starter && !dex.species[norm(v.when)] ? b.variants.filter((x) => x !== v && !x.starter) : []
-      const info = [b.confidence === 'unverified' ? 'This team has not been confirmed by a second source.' : '',
+      const info = [b.confidence === 'unverified' ? g.bossNote ?? 'This team has not been confirmed by a second source.' : '',
         ...(other.length ? [`Shown: ${v.when}.`, ...other.map((x) => `${x.when}: ${x.team.map((m) => `${dex.species[norm(m.species)]?.name ?? m.species} ${m.level}`).join(', ')}.`)] : [])].filter(Boolean).join(' ')
       return [b.id, {
         name: b.name, speciality: b.specialty ? lc(b.specialty) : '', ...(imageOf(g, b) ? { img: imageOf(g, b) } : {}), ...(b.double ? { doubleBattle: true } : {}),

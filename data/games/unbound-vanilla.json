@@ -7,6 +7,7 @@
 "platform": "gba",
 "baseGen": 8,
 "gameVersion": "2.1.1.1, Vanilla difficulty",
+"bossNote": "From a list for version 1.1.3.1, the only one for Vanilla. The team may have changed since.",
 "mechanics": {"fairy":true,"physicalSpecialSplit":true,"activeAbilities":1,"hiddenAbilities":true},
 "run": "fixed",
 "splits": [
