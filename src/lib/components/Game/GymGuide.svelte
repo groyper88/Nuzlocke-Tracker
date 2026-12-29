@@ -24,7 +24,29 @@
       getLeague(game, data?.__starter || 'fire').catch(() => ({})),
       getPkmns([...new Set(ids)])
     ])
-    return guide
+    return setAside(guide)
+  }
+
+  // A gym only lists what is confirmed to be obtainable before it. Everything else goes in one list at the end.
+  const setAside = (guide) => {
+    const sure = (x) => x.confidence !== 'unverified'
+    const doubt = { id: 'unconfirmed', name: 'Not confirmed', unsure: true, items: [], areas: [] }
+    const splits = guide.splits.map((s) => {
+      const guess = s.boss ? `Probably ${s.name[0].toLowerCase()}${s.name.slice(1)}` : 'Probably after the Champion'
+      doubt.items.push(...(s.items || []).filter((i) => !sure(i)).map((i) => ({ ...i, guess })))
+      for (const a of s.areas) {
+        const pools = a.pools.filter((p) => !sure(p)).map((p) => ({ ...p, guess }))
+        const seen = doubt.areas.find((x) => x.name === a.name)
+        if (seen) seen.pools.push(...pools)
+        else if (pools.length) doubt.areas.push({ ...a, pools })
+      }
+      return {
+        ...s,
+        items: (s.items || []).filter(sure),
+        areas: s.areas.map((a) => ({ ...a, pools: a.pools.filter(sure) })).filter((a) => a.pools.length)
+      }
+    })
+    return { ...guide, splits: doubt.items.length || doubt.areas.length ? [...splits, doubt] : splits }
   }
 
   const beaten = (id) => (data?.__teams || []).some((t) => t.id === id)
@@ -76,7 +98,7 @@
     {@const moves = view.items.filter(isMove)}
     {@const items = view.items.filter((x) => !isMove(x))}
 
-    {#if !term || view.items.length || view.areas.length}
+    {#if (!term && split.boss) || view.items.length || view.areas.length}
       <section id="guide-{split.id}" class="relative my-2">
         {#key term !== ''}
           <Accordion open={!!term || i === now}>
@@ -104,6 +126,9 @@
             </span>
 
             <div slot="item" class="flex flex-col gap-y-6 pb-8 pt-8 text-sm md:pl-6">
+              {#if split.unsure}
+                <p>No source settles when you can get these, so they are not listed under a gym.</p>
+              {/if}
               {#if moves.length}
                 <div>
                   <h5>TMs, HMs and tutors</h5>
@@ -121,7 +146,7 @@
                         </span>
                         <small>
                           {m.area}{m.how ? `: ${m.how}` : ''}{m.requires ? `. ${need(m.requires)}` : ''}
-                          {#if m.confidence === 'unverified'}<i>Timing not confirmed</i>{/if}
+                          {#if m.guess}<i>{m.guess}</i>{/if}
                         </small>
                       </li>
                     {/each}
@@ -156,8 +181,8 @@
                               </span>
                             {/each}
                           </div>
-                          {#if pool.confidence === 'unverified' || pool.note}
-                            <small><i>{pool.note || 'Timing not confirmed by a second source.'}</i></small>
+                          {#if pool.guess || pool.note}
+                            <small><i>{[pool.guess, pool.note].filter(Boolean).join('. ')}</i></small>
                           {/if}
                         {/each}
                       </li>
@@ -175,7 +200,7 @@
                         <strong>{it.item}{it.qty > 1 ? ` x${it.qty}` : ''}</strong>
                         <small>
                           {it.area}{it.how ? `: ${it.how}` : ''}{it.requires ? `. ${need(it.requires)}` : ''}
-                          {#if it.confidence === 'unverified'}<i>Timing not confirmed</i>{/if}
+                          {#if it.guess}<i>{it.guess}</i>{/if}
                         </small>
                       </li>
                     {/each}

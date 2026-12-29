@@ -15,25 +15,27 @@ const ENDS={roark:'leader-roark',gardenia:'leader-gardenia',fantina:'leader-fant
 const splits=S.map((id,i)=>({id,name:i<10?`Before ${NAMES[i]}`:NAMES[i],boss:ENDS[id],levelCap:CAPS[i],grantsOnClear:i<8?[`badge-${i+1}`]:id==='galactic'?['saved-world']:[],grantsDuring:DURING[id]??[]}))
 const avail={};splits.forEach((s,i)=>{s.grantsDuring.forEach(f=>avail[f]=i);s.grantsOnClear.forEach(f=>avail[f]=i+1)})
 const at=(from,req)=>S[Math.max(S.indexOf(from),...req.map(r=>avail[r]))]
+// Order of the creators' own encounter list and item checklist settles places no trainer split covers. Both put the Battle Zone
+// (Routes 225 to 230) after Snowpoint City and before Route 222, and its wild levels (55 to 65) fit that; Rock Climb parts wait for Volkner.
+// A place is put in the later split when the lists leave a choice, so nothing shows before it can be reached.
 // Where each map is first entered. An asterisk marks a placement no source states outright.
 const REACH={}
 const put=(s,l)=>l.trim().split(/\s+/).forEach(a=>{REACH[a.replace('*','')]=[s,a.endsWith('*')]})
 put('roark','twinleaf-town route-201 verity-lakefront lake-verity sandgem-town route-219 route-202 route-204-south ravaged-path route-218 route-203 oreburgh-gate-1f oreburgh-gate-b1f oreburgh-city route-207 oreburgh-mine jubilife-city poketch-company oreburgh-museum')
 put('gardenia','route-204-north floaroma-town valley-windworks route-205-south eterna-forest route-205-north eterna-city route-211-west')
-put('fantina','route-206 mt-coronet-south route-208 amity-square hearthome-city* contest-hall* galactic-eterna-building')
+put('fantina','route-206 mt-coronet-south route-208 amity-square hearthome-city contest-hall* galactic-eterna-building')
 put('maylene','route-209 solaceon-town solaceon-ruins route-210 route-215 veilstone-city casino')
-put('wake','route-214 maniac-tunnel valor-lakefront grand-lake-restaurant* route-213 pastoria-city great-marsh-area-1 great-marsh-area-2 great-marsh-area-3 great-marsh-area-4 great-marsh-area-5 great-marsh-area-6')
-put('byron','fuego-ironworks floaroma-meadow clamberclaw-cliffs celestic-town route-211 mt-coronet-north canalave-city canalave-library iron-island iron-island-b2f iron-island-b3f underground-deep-sea-room* underground-forest-room* underground-lava-room* underground-icy-room* old-chateau-foyer old-chateau-dining-room old-chateau-side-rooms old-chateau-hallway old-chateau-storeroom old-chateau-bedrooms old-chateau-dining-empty-room lost-tower-1f lost-tower-2f lost-tower-3f lost-tower-4f lost-tower-5f route-212 pokemon-mansion')
-put('candice','lake-valor-drained mt-coronet-b1f route-216 route-217 acuity-lakefront snowpoint-city snowpoint-temple*')
-put('volkner','route-222 sunyshore-city')
-put('galactic','route-220 route-221 wayward-cave-light* wayward-cave-dark* lake-acuity* mt-coronet-2f mt-coronet-3f coronet-highlands-outside-north coronet-highlands-outside-south coronet-highlands-room-1 coronet-highlands-room-2 coronet-highlands-room-3 coronet-highlands-room-4 celestica-ruins distortion-world-area-1 distortion-world-area-2 distortion-world-area-3 sendoff-spring turnback-cave turnback-cave-giratina-room spear-pillar galactic-hq rotom-room*')
+put('wake','route-214 maniac-tunnel valor-lakefront grand-lake-restaurant route-213 pastoria-city great-marsh-area-1 great-marsh-area-2 great-marsh-area-3 great-marsh-area-4 great-marsh-area-5 great-marsh-area-6')
+put('byron','fuego-ironworks floaroma-meadow clamberclaw-cliffs celestic-town route-211 mt-coronet-north canalave-city canalave-library iron-island iron-island-b2f iron-island-b3f underground-deep-sea-room underground-forest-room underground-lava-room underground-icy-room old-chateau-foyer old-chateau-dining-room old-chateau-side-rooms old-chateau-hallway old-chateau-storeroom old-chateau-bedrooms old-chateau-dining-empty-room lost-tower-1f lost-tower-2f lost-tower-3f lost-tower-4f lost-tower-5f route-212 pokemon-mansion')
+put('candice','lake-valor-drained mt-coronet-b1f route-216 route-217 acuity-lakefront snowpoint-city')
+put('volkner','route-222 sunyshore-city snowpoint-temple route-225 route-226 route-227 route-228 route-229 route-230 resort-area stark-mountain stark-mountain-outside')
+put('galactic','route-220 route-221 wayward-cave-light wayward-cave-dark lake-acuity mt-coronet-2f mt-coronet-3f coronet-highlands-outside-north coronet-highlands-outside-south coronet-highlands-room-1 coronet-highlands-room-2 coronet-highlands-room-3 coronet-highlands-room-4 celestica-ruins distortion-world-area-1 distortion-world-area-2 distortion-world-area-3 sendoff-spring turnback-cave turnback-cave-giratina-room spear-pillar galactic-hq rotom-room')
 put('elite-four','route-223 victory-road victory-road-1f victory-road-b1f victory-road-fog victory-road-east victory-road-224-exit route-224 lake-valor pokemon-league verity-cavern valor-cavern acuity-cavern iron-ruins iceberg-ruins rock-peak-ruins')
-put('postgame','route-225* route-226* route-227* route-228* route-229* route-230* resort-area* stark-mountain* stark-mountain-outside*')
-const NEED={'floaroma-meadow':['hm-surf'],'fuego-ironworks':['hm-surf'],'route-220':['hm-surf'],'route-221':['hm-surf'],'route-223':['hm-surf'],'oreburgh-gate-b1f':['hm-rock-smash'],'wayward-cave-light':['hm-cut'],'wayward-cave-dark':['hm-cut'],'lake-acuity':['hm-rock-climb'],'mt-coronet-b1f':['hm-strength']}
+const NEED={'floaroma-meadow':['hm-surf'],'fuego-ironworks':['hm-surf'],'route-220':['hm-surf'],'route-221':['hm-surf'],'route-223':['hm-surf'],'oreburgh-gate-b1f':['hm-rock-smash'],'wayward-cave-light':['hm-cut'],'wayward-cave-dark':['hm-cut'],'lake-acuity':['hm-rock-climb'],'mt-coronet-b1f':['hm-strength'],'route-226':['hm-rock-climb'],'route-227':['hm-rock-climb'],'stark-mountain':['hm-rock-climb'],'stark-mountain-outside':['hm-rock-climb'],'route-230':['hm-surf'],'resort-area':['hm-surf']}
 for(const a of Object.keys(REACH)){if(/^(old-chateau|lost-tower)/.test(a))NEED[a]=['hm-strength'];if(/^coronet-highlands|celestica|mt-coronet-[23]f/.test(a))NEED[a]=['hm-rock-climb']}
 const METHOD={walking:['walk'],surfing:['surf','hm-surf'],'old-rod':['old-rod','old-rod'],'good-rod':['good-rod','good-rod'],'super-rod':['super-rod','super-rod'],rock:['rock-smash','hm-rock-smash'],'global-honey-tree':['honey','honey'],'local-honey-tree':['honey','honey'],gift:['gift'],static:['static'],trade:['trade']}
 // Gifts and fixed encounters whose timing differs from the map they are on.
-const SPECIAL={'valley-windworks/static':['byron',[],true],'eterna-city/gift':['fantina',[],false],'verity-cavern/static':['elite-four',['saved-world']],'valor-cavern/static':['elite-four',['saved-world']],'acuity-cavern/static':['elite-four',['saved-world']],'lake-valor/gift':['candice',[],true]}
+const SPECIAL={'valley-windworks/static':['byron',[],false],'eterna-city/gift':['fantina',[],false],'verity-cavern/static':['elite-four',['saved-world']],'valor-cavern/static':['elite-four',['saved-world']],'acuity-cavern/static':['elite-four',['saved-world']],'lake-valor/gift':['candice',[],true]}
 const sp=n=>{const s=gen.species.get(n);if(!s)throw Error(n);return s.name.toLowerCase().replace(/['.:’]/g,'').replace(/é/g,'e').replace(/♀/,'-f').replace(/♂/,'-m').replace(/ /g,'-')}
 const lv=l=>typeof l==='object'?[l.min,l.max]:[l||null,l||null]
 function mons(list,time){const m=new Map();for(const x of list){const k=sp(x.pokemon),[a,b]=lv(x.level),o=m.get(k);if(o){o.rate+=x.chance;o.min=Math.min(o.min,a);o.max=Math.max(o.max,b)}else m.set(k,{species:k,rate:x.chance,min:a,max:b,...(time?{time:[time]}:{})})}return[...m.values()]}
@@ -55,13 +57,13 @@ for(const e of d.encounters){
     const s=SPECIAL[`${e.area}/${p.type}`],fixed=['gift','static','trade'].includes(method),R=s?s[1]:req
     const egg=method==='gift'&&raw.some?.(x=>/egg/i.test(x.extra??'')),extra=fixed?[...new Set(raw.map(x=>x.extra).filter(Boolean))].join('; '):''
     const note=[where,p.type==='global-honey-tree'?'Any honey tree':'',extra.length<160?extra:'',!s&&guess||s?.[2]?'Timing not confirmed by a source.':''].filter(Boolean).join('. ')
-    a.pools.push({method:e.area==='route-201'&&method==='gift'?'starter':egg?'egg':method,from:at(s?s[0]:from,R),requires:R,...(fixed?{separateCatch:true}:{}),mons:Array.isArray(raw)?mons(raw):dayNight(raw),confidence:(s?s[2]:guess||(e.area==='route-218'&&method==='walk')||(e.area==='route-219'&&method==='surf'))?'unverified':'verified',...(note?{note}:{})})
+    a.pools.push({method:e.area==='route-201'&&method==='gift'?'starter':egg?'egg':method,from:at(s?s[0]:from,R),requires:R,...(fixed?{separateCatch:true}:{}),mons:Array.isArray(raw)?mons(raw):dayNight(raw),confidence:(s?s[2]:guess||(e.area==='route-219'&&method==='surf'))?'unverified':'verified',...(note?{note}:{})})
   }
 }
 const FOSSIL={'helix-fossil':'omanyte','dome-fossil':'kabuto','root-fossil':'lileep','claw-fossil':'anorith','armor-fossil':'shieldon','skull-fossil':'cranidos','old-amber':'aerodactyl'}
-for(const[f,s]of Object.entries(FOSSIL))area('oreburgh-museum').pools.push({method:'fossil',from:at('roark',[f]),requires:[f],separateCatch:true,mons:[{species:s,rate:100,min:null,max:null}],confidence:'unverified',note:`${title(f)}. Placed when the fossil can first be found; revival at the museum is assumed to work as in Platinum.`})
+for(const[f,s]of Object.entries(FOSSIL))area('oreburgh-museum').pools.push({method:'fossil',from:at('roark',[f]),requires:[f],separateCatch:true,mons:[{species:s,rate:100,min:null,max:null}],confidence:f==='old-amber'?'unverified':'verified',note:`${title(f)}. Placed where the fossil can first be found`})
 // Items
-const ITEM_AT={'fight-area':'postgame','survival-area':'postgame','moomoo-cafe':'maylene',underground:'byron','wayward-cave':'galactic','lake-verity':'elite-four','lake-valor':'elite-four','lake-acuity':'elite-four','victory-road':'elite-four','coronet-highlands':'galactic','floaroma-meadow':'gardenia','route-218':'roark','great-marsh':'wake','lost-tower':'byron','old-chateau':'byron','iron-island':'byron','route-210':'maylene'}
+const ITEM_AT={'fight-area':'volkner','survival-area':'volkner','moomoo-cafe':'maylene',underground:'byron','wayward-cave':'galactic','lake-verity':'candice','lake-valor':'elite-four','lake-acuity':'elite-four','victory-road':'elite-four','coronet-highlands':'galactic','floaroma-meadow':'gardenia','route-218':'roark','great-marsh':'wake','lost-tower':'byron','old-chateau':'byron','iron-island':'byron','route-210':'maylene'}
 const HM={'rock climb':'hm-rock-climb','rock smash':'hm-rock-smash',strength:'hm-strength',surf:'hm-surf',cut:'hm-cut',waterfall:'hm-waterfall',fly:'hm-fly'}
 const LEAD=['roark','gardenia','fantina','maylene','crasher wake','byron','candice','volkner']
 const items=[]
@@ -76,12 +78,15 @@ for(const l of d.landmarks)l.items.forEach((it,i)=>{
   if(n==='route-204'&&['tm09-bullet-seed','tm45-attract'].includes(it.item))from='gardenia'
   if(n==='route-207'&&it.item==='timer-ball')from='fantina'
   if(n==='route-211'&&i>2)from='byron'
-  if(n==='route-210'&&i===3)[from,un]=['byron',true]
+  if(n==='route-210'&&i===3)from='byron' // Route 210 North on the checklist
   if(n==='mt-coronet')from=i<9?'byron':/^ultra-ball/.test(it.item)&&i===11||(i>10&&i<22)?'candice':'galactic'
   if(n==='floaroma-meadow'&&i>2)req.add('hm-surf')
   if(n==='eterna-city'&&it.item==='bicycle')from='fantina'
   if(n==='veilstone-city'&&it.item==='blackglasses')from='galactic'
-  if((n==='wayward-cave'&&!req.has('hm-rock-smash'))||n==='underground'||S.indexOf(from)===10||(n==='route-219'&&req.size)||(n==='valor-lakefront'&&it.item==='luxury-ball'))un=true
+  if(n==='wayward-cave'&&!req.has('hm-rock-smash')&&!/Mira/.test(how0))from='candice' // west entrance: listed after Lost Tower, before Snowpoint
+  if(n==='route-219'&&req.size)from='galactic' // past the blockade, with Routes 220 and 221
+  if(n==='valor-lakefront'&&it.item==='luxury-ball')from='volkner' // reached from Route 222
+  if(n==='underground')un=true // random digging
   if(!from)throw Error(`no split for ${n}`)
   const m=/^(tm|hm)(\d+)-(.+)$/.exec(it.item),R=[...req]
   const mv=m&&{'faint-attack':'feint-attack',solarbeam:'solar-beam'}[m[3]]||m?.[3]
@@ -133,6 +138,6 @@ for(const[k,f]of Object.entries({payday:{power:40},triplekick:{power:30},rockwre
 for(const[k,x]of Object.entries(real.moves??real))if(k.startsWith('hidden-power-'))moves[k]={name:'Hidden Power '+k.slice(13).replace(/^./,c=>c.toUpperCase()),type:x.type,category:x.category,power:x.power,accuracy:x.accuracy,pp:x.pp,priority:x.priority,desc:'A move of its own in this game, always this type.'}
 const game={format:1,id:'platinum-kaizo',title:'Platinum Kaizo',region:'sinnoh',logo:'platinum-logo',platform:'nds',baseGen:4,gameVersion:'as documented in December 2026',
   mechanics:{fairy:false,physicalSpecialSplit:true,activeAbilities:1,hiddenAbilities:false},run:'fixed',splits,areas:[...areas.values()],items,bosses,changes:{species,moves,abilities:{},removedMoves},
-  sources:[{label:"Emi's Platinum Kaizo calculator",url:'https://emi.dev/ck+/?pk',note:'Pokémon, moves, encounters, items and trainers.'},{label:'Platinum Kaizo Item Checklist',url:'https://docs.google.com/spreadsheets/d/1h9vW08KEWbL6ucdBIPBZG1Phmc9ZaT9KOt8NADdWIuQ',note:'Item requirements and story order.'},{label:'Rom Hack Guides',url:'https://romhackguides.com/hacks/platinum-kaizo/',note:'Second source for split timing and level caps.'},{label:'My Poke Guide',url:'https://mypokeguide.com/hacks/platinum-kaizo/',note:'Second source for level caps.'},{label:'Move table read from the running game',url:'docs/platinum-kaizo-moves.json',note:'Settles every type, power and category.'}]}
-fs.writeFileSync('data/games/platinum-kaizo.json',JSON.stringify(game,null,1))
+  sources:[{label:"Emi's Platinum Kaizo calculator",url:'https://emi.dev/ck+/?pk',note:'Pokémon, moves, encounters, items and trainers.'},{label:'Platinum Kaizo Item Checklist',url:'https://docs.google.com/spreadsheets/d/1h9vW08KEWbL6ucdBIPBZG1Phmc9ZaT9KOt8NADdWIuQ',note:'Item requirements and story order.'},{label:'Rom Hack Guides',url:'https://romhackguides.com/hacks/platinum-kaizo/',note:'Second source for split timing and level caps.'},{label:'Platinum Kaizo Tracker',url:'https://platinumkaizotracker.com/items',note:'The creators\' lists in story order, with entrances named. Settles the Battle Zone, Wayward Cave and Route 210.'},{label:'My Poke Guide',url:'https://mypokeguide.com/hacks/platinum-kaizo/',note:'Second source for level caps.'},{label:'Move table read from the running game',url:'docs/platinum-kaizo-moves.json',note:'Settles every type, power and category.'}]}
+fs.writeFileSync('data/games/platinum-kaizo.json',JSON.stringify(game))
 console.log('areas',game.areas.length,'items',items.length,'bosses',bosses.length,'moves',Object.keys(moves).length,'removed',removedMoves.length,'skipped',skipped)
