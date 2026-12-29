@@ -1,0 +1,119 @@
+#roxanne|Roxanne|Leader|rustboro-city|roxanne|end,type=Rock
+Anorith Lv12 (Battle Armor) [Tackle, Harden, Bubble, Smack Down]
+Lileep Lv12 (Suction Cups) [Acid, Ingrain, Absorb, Rock Tomb]
+Nosepass Lv15 @Oran Berry (Sturdy) [Block, Harden, Tackle, Rock Tomb]
+#brawly|Brawly|Leader|dewford-town|brawly|end,type=Fighting
+Makuhita Lv16 @Sitrus Berry (Thick Fat) [Arm Thrust, Vital Throw, Knock Off, Bulk Up]
+Meditite Lv16 (Pure Power) [Force Palm, Light Screen, Reflect, Bulk Up]
+Heracross Lv19 @Sitrus Berry (Swarm) [Arm Thrust, Bullet Seed, Knock Off, Bulk Up]
+#wattson|Wattson|Leader|mauville-city|wattson|end,type=Electric
+Volbeat Lv20 (Illuminate) [Infestation, Thunder Shock, Tail Glow, Shock Wave]
+Flaaffy Lv20 (Static) [Shock Wave, Thunder Wave, Power Gem, Cotton Spore]
+Magneton Lv22 (Magnet Pull) [Supersonic, Shock Wave, Thunder Wave, Sonic Boom]
+Manectric Lv24 @Sitrus Berry (Static) [Quick Attack, Thunder Wave, Shock Wave, Howl]
+#tabitha-1|Tabitha|Team Magma|mt-chimney|flannery
+Numel Lv18
+Poochyena Lv20
+Houndour Lv22
+Dunsparce Lv22
+#maxie-1|Maxie|Team Magma|mt-chimney|flannery
+Mightyena Lv24
+Gligar Lv24
+Camerupt Lv25
+#flannery|Flannery|Leader|lavaridge-town|flannery|end,type=Fire
+Slugma Lv24 (Magma Armor) [Overheat, Smog, Light Screen, Sunny Day]
+Flareon Lv24 @Sitrus Berry (Flash Fire) [Overheat, Take Down, Trop Kick, Sunny Day]
+Camerupt Lv26 (Magma Armor) [Overheat, Take Down, Sunny Day, Magnitude]
+Torkoal Lv29 @White Herb (White Smoke) [Overheat, Sunny Day, Body Slam, Attract]
+#norman|Norman|Leader|petalburg-city|norman|end,type=Normal
+Spinda Lv27 (Own Tempo) [Teeter Dance, Psybeam, Facade, Encore]
+Vigoroth Lv27 @Normal Gem (Vital Spirit) [Slash, Facade, Encore, Feint Attack]
+Politoed Lv29 @Quick Claw (Water Absorb) [Body Slam, Dive, Facade, Perish Song]
+Slaking Lv31 @Sitrus Berry (Truant) [Counter, Yawn, Facade, Feint Attack]
+#shelly-1|Shelly|Team Aqua|route-119|winona
+Ludicolo Lv28
+Mightyena Lv28
+#winona|Winona|Leader|fortree-city|winona|end,type=Flying
+Fearow Lv29 (Technician) [Drill Run, Roost, Quick Attack, Aerial Ace]
+Tropius Lv29 (Thick Fat) [Sunny Day, Aerial Ace, Solar Beam, Synthesis]
+Pelipper Lv30 (Keen Eye) [Water Pulse, Supersonic, Protect, Aerial Ace]
+Skarmory Lv31 @Flying Gem (Gale Wings) [Sand Attack, Fury Attack, Steel Wing, Aerial Ace]
+Altaria Lv33 @Sitrus Berry (Natural Cure) [Earthquake, Dragon Breath, Dragon Dance, Aerial Ace]
+#tabitha-2|Tabitha|Team Magma|magma-hideout|tateliza
+Numel Lv26
+Dodrio Lv28
+Mightyena Lv30
+Camerupt Lv33
+#maxie-2|Maxie|Team Magma|magma-hideout|tateliza
+Gliscor Lv37
+Crobat Lv38
+Ursaring Lv38
+Camerupt Lv39
+#matt|Matt|Team Aqua|aqua-hideout|tateliza
+Mightyena Lv34
+Golbat Lv34
+#tateliza|Tate & Liza|Leaders|mossdeep-city|tateliza|end,double,type=Psychic
+Claydol Lv41 (Levitate) [Earthquake, Ancient Power, Psychic, Light Screen]
+Mismagius Lv41 (Levitate) [Psychic, Moonblast, Magical Leaf, Calm Mind]
+Lunatone Lv42 @Sitrus Berry (Levitate) [Light Screen, Psychic, Hypnosis, Calm Mind]
+Solrock Lv42 @Sitrus Berry (Levitate) [Sunny Day, Solar Beam, Psychic, Flamethrower]
+#maxie-3|Maxie|Team Magma|mossdeep-city|juan
+Gliscor Lv42
+Crobat Lv43
+Shiftry Lv43
+Ursaluna Lv43
+Dodrio Lv43
+Camerupt Lv44
+#juan|Juan|Leader|sootopolis-city|juan|end,type=Water
+Starmie Lv41 @Chesto Berry (Illuminate) [Water Pulse, Extrasensory, Thunderbolt, Power Gem]
+Whiscash Lv41 (Oblivious) [Rain Dance, Water Pulse, Amnesia, Earthquake]
+Sealeo Lv43 (Thick Fat) [Encore, Body Slam, Aurora Beam, Water Pulse]
+Octillery Lv43 @Sitrus Berry (Mega Launcher) [Water Pulse, Octazooka, Bullet Seed, Aura Sphere]
+Kingdra Lv46 @Ice Gem (Swift Swim) [Water Pulse, Double Team, Ice Beam, Rest]
+#sidney|Sidney|Elite Four|ever-grande-city|league|type=Dark
+Mightyena Lv46 (Intimidate) [Roar, Double-Edge, Fire Fang, Crunch]
+Cacturne Lv46 (Sand Veil) [Leech Seed, Feint Attack, Needle Arm, Cotton Spore]
+Honchkrow Lv48 (Moxie) [Torment, Double Team, Night Slash, Dual Wingbeat]
+Crawdaunt Lv48 (Hyper Cutter) [Surf, Swords Dance, Strength, Facade]
+Absol Lv49 @Sitrus Berry (Pressure) [Aerial Ace, Rock Slide, Swords Dance, Slash]
+#phoebe|Phoebe|Elite Four|ever-grande-city|league|type=Ghost
+Dusclops Lv48 (Pressure) [Shadow Punch, Confuse Ray, Curse, Protect]
+Froslass Lv49 (Snow Cloak) [Shadow Ball, Ice Beam, Will-O-Wisp, Infernal Parade]
+Banette Lv49 (Insomnia) [Shadow Ball, Psychic, Thunderbolt, Facade]
+Mismagius Lv50 (Levitate) [Shadow Ball, Moonblast, Night Shade, Feint Attack]
+Dusknoir Lv51 @Sitrus Berry (Pressure) [Raging Fury, Ice Beam, Rock Slide, Earthquake]
+#glacia|Glacia|Elite Four|ever-grande-city|league|type=Ice
+Dewgong Lv50 (Thick Fat) [Surf, Signal Beam, Hail, Ice Beam]
+Glalie Lv50 (Strong Jaw) [Avalanche, Crunch, Rock Slide, Ice Beam]
+Glaceon Lv52 (Snow Cloak) [Attract, Chilling Water, Hail, Blizzard]
+Cloyster Lv52 (Shell Armor) [Spike Cannon, Icicle Crash, Hail, Hydro Pump]
+Walrein Lv53 @Sitrus Berry (Thick Fat) [Surf, Body Slam, Ice Beam, Sheer Cold]
+#drake|Drake|Elite Four|ever-grande-city|league|type=Dragon
+Kingdra Lv52 (Swift Swim) [Hydro Pump, Dragon Pulse, Ice Beam, Dragon Dance]
+Steelix Lv53 (Rock Head) [Earthquake, Dragon Tail, Crunch, Iron Defense]
+Flygon Lv53 (Levitate) [Flamethrower, Crunch, Dragon Breath, Earthquake]
+Altaria Lv54 (Natural Cure) [Dazzling Gleam, Dragon Breath, Dragon Dance, Aerial Ace]
+Salamence Lv55 @Sitrus Berry (Intimidate) [Flamethrower, Dragon Claw, Rock Slide, Crunch]
+#champion|Wallace|Champion|ever-grande-city|league|end,type=Water
+Tentacruel Lv55 (Clear Body) [Toxic, Hydro Pump, Sludge Bomb, Ice Beam]
+Ludicolo Lv56 (Swift Swim) [Giga Drain, Surf, Leech Seed, Double Team]
+Whiscash Lv56 (Oblivious) [Earthquake, Surf, Amnesia, Hyper Beam]
+Gyarados Lv56 (Intimidate) [Dragon Dance, Earthquake, Hyper Beam, Surf]
+Wailord Lv57 (Water Veil) [Rain Dance, Water Spout, Double-Edge, Blizzard]
+Milotic Lv58 @Sitrus Berry (Marvel Scale) [Recover, Surf, Ice Beam, Toxic]
+#shelly-2|Shelly|Team Aqua|seafloor-cavern|juan|opt
+Mightyena Lv35
+Glalie Lv35
+Sharpedo Lv37
+Whiscash Lv37
+#archie|Archie|Team Aqua|seafloor-cavern|juan
+Wailord Lv41
+Crobat Lv41
+Breloom Lv41
+Sharpedo Lv43
+#wally-2|Wally|Trainer|victory-road|league
+Magnezone Lv41
+Delcatty Lv43
+Altaria Lv44
+Roserade Lv44
+Gardevoir Lv45
