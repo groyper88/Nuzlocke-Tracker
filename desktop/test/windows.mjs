@@ -50,6 +50,7 @@ const failures = [], check = (f) => f().catch((e) => { console.error(e); failure
 
 // Test machines have no sound card or graphics card, and both emulators stop on a message about it
 fs.writeFileSync(path.join(path.dirname(desmume), 'desmume.ini'), '[Sound]\r\nSoundCore2=0\r\n')
+for (const exe of mgbas) fs.writeFileSync(path.join(path.dirname(E.mgbaIni(exe, process.env.APPDATA)), 'config.ini'), '[ports.qt]\naudioSync=0\nvideoSync=0\n') // or it waits for sound forever
 for (const exe of mgbas) fs.writeFileSync(E.mgbaIni(exe, process.env.APPDATA), `[General]\ndisplayDriver=0\n\n[autorunSettings]\n0=${E.autorunEntry(path.join(work, 'own.lua'))}\n`)
 // A script of the player's own must keep running next to ours. It also tells apart "no script ran" and "the game stands still".
 const own = path.join(work, 'own.lua'), ownOut = path.join(work, 'own.txt')
