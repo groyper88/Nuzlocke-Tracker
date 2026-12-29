@@ -12,11 +12,23 @@ export interface LinkOptions { gameId: string; onData: (d: LinkData) => void; on
 interface Handle { getFile(): Promise<File>; queryPermission?(o: object): Promise<string>; requestPermission?(o: object): Promise<string> }
 
 const POLL = 500, STALE = 15000
+/** What the desktop app (desktop/) adds to the page: it finds the link file by itself. Undefined in a browser. */
+interface Desktop { version: number; read(): Promise<{ time: number; text: string } | null>; setup(): void }
+export const desktop = (): Desktop | undefined => (typeof window === 'undefined' ? undefined : (window as any).nuzlockeDesktop)
 /** Chrome and Edge can keep reading a file you pick. Firefox, Safari and phones cannot, so the button should be hidden there. */
-export const canConnect = () => typeof window !== 'undefined' && 'showOpenFilePicker' in window
+export const canConnect = () => !!desktop() || (typeof window !== 'undefined' && 'showOpenFilePicker' in window)
+/** Stands in for the picked file. No fresh file looks like one that stopped changing, so the page waits instead of giving up. */
+const desktopHandle = (app: Desktop): Handle => ({
+  async getFile() {
+    const f = await app.read()
+    return { lastModified: f?.time ?? 0, text: async () => f?.text ?? '' } as File
+  }
+})
 
 /** Call from a click. Returns null when the player closes the picker. */
 export async function connectGame(o: LinkOptions): Promise<{ stop(): void } | null> {
+  const app = desktop()
+  if (app) return watch(desktopHandle(app), o)
   let h: Handle
   try {
     ;[h] = await (window as any).showOpenFilePicker({ id: 'nuzlocke-link', types: [{ description: 'Nuzlocke link file', accept: { 'application/json': ['.json'] } }] })
@@ -26,6 +38,7 @@ export async function connectGame(o: LinkOptions): Promise<{ stop(): void } | nu
 }
 /** Reopens the file from last time. Call from a click: the browser may ask the player to allow it again. */
 export async function reconnectGame(o: LinkOptions): Promise<{ stop(): void } | null> {
+  if (desktop()) return connectGame(o)
   const h = await recall().catch(() => null)
   if (!h) return null
   const mode = { mode: 'read' }

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'">
+<title>Connect your emulator</title>
+<style>
+  body { margin: 0; padding: 24px 28px; background: #1f2937; color: #f3f4f6; font: 14px/1.5 system-ui, sans-serif; }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  p { margin: 0 0 14px; color: #d1d5db; }
+  li { list-style: none; border: 2px solid #4b5563; border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+  ul { padding: 0; margin: 0 0 14px; }
+  .row { display: flex; align-items: center; gap: 8px; }
+  .row b { flex: 1; font-size: 15px; }
+  small { display: block; color: #9ca3af; overflow-wrap: anywhere; }
+  .say { color: #fde68a; }
+  .on { color: #4ade80; font-weight: 600; }
+  button { font: inherit; border: 2px solid #6b7280; background: none; color: inherit; border-radius: 8px; padding: 4px 12px; cursor: pointer; }
+  button:hover, button:focus-visible { border-color: #fde047; }
+  button.main { background: #fde047; color: #111827; border-color: #fde047; }
+  a { color: #fde047; }
+</style>
+<h1>Connect your emulator</h1>
+<p>Press Connect once. After that the emulator loads the link by itself whenever you open a game, and the tracker fills in your Pokémon. It only reads the game, and your saves are not touched.</p>
+<ul id="list"><li>Looking for DeSmuME and mGBA...</li></ul>
+<button id="choose">Choose another emulator...</button>
+<script src="setup.js"></script>
+</html>

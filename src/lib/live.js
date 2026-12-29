@@ -17,9 +17,11 @@ export const LINKABLE = Object.fromEntries([
   ...linkable('mGBA', true, 'radical-red radical-red-hardcore radred radred_hard'),
   ...linkable('mGBA', false, 'leafgreen lg fire-red-omega ruby-version ruby sapphire-version saph')
 ])
-export const canLink = (game) => browser && !!LINKABLE[game] && 'showOpenFilePicker' in window
+/** Set by the optional desktop app (desktop/), which connects without the player picking a file. */
+export const inDesktopApp = () => browser && !!window.nuzlockeDesktop
+export const canLink = (game) => browser && !!LINKABLE[game] && (inDesktopApp() || 'showOpenFilePicker' in window)
 
-/** { status, data, unplaced, fainted } */
+/** { status, data, unplaced, fainted, ask } */
 export const live = writable({ status: null })
 let connection
 
@@ -80,9 +82,32 @@ export const skip = (gameId, { mon }) => {
   live.update((l) => ({ ...l, unplaced: l.unplaced.filter((u) => u.mon.personality !== mon.personality) }))
 }
 
+/**
+ * The desktop app connects by itself, so the game that is open may belong to another run.
+ * It counts as this run's game once they share a Pokémon; until then the player is asked.
+ */
+let accepted = false
+const sameRun = (gameId, data) => {
+  const save = JSON.parse(get(getGameStore(gameId)) || '{}')
+  const ids = new Set(Object.values(save).map((p) => p?.personality).filter((p) => p !== undefined))
+  return data.party.concat(data.boxes || []).some((m) => ids.has(m.personality))
+}
+const guarded = (gameId, use) => (data) => {
+  if (sameRun(gameId, data)) accepted = false // from here on the shared Pokémon decide
+  else if (!accepted) {
+    const team = data.party.filter((m) => !m.isEgg)
+    return live.update((l) => ({ ...l, data: null, unplaced: [], fainted: [], ask: team.length ? { team, accept: () => { accepted = true; use(data) } } : null }))
+  }
+  use(data)
+}
+
+const receive = (gameId, gameKey) => (d) => {
+  live.update((l) => ({ ...l, ask: null }))
+  return apply(gameId, gameKey)(d).catch((e) => console.error(e))
+}
 const options = (gameId, gameKey) => ({
   gameId: gameKey,
-  onData: (d) => apply(gameId, gameKey)(d).catch((e) => console.error(e)),
+  onData: inDesktopApp() ? guarded(gameId, receive(gameId, gameKey)) : receive(gameId, gameKey),
   onStatus: (status) => live.update((l) => ({ ...l, status }))
 })
 /** Both must be called from a click, because the browser asks the player which file to read. */
@@ -96,5 +121,6 @@ export const connect = async (gameId, gameKey, again = false) => {
 export const disconnect = () => {
   connection?.stop()
   connection = null
+  accepted = false
   live.set({ status: null })
 }
