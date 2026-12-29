@@ -50,9 +50,9 @@ import {ALT} from './altitems.mjs'
 const taken=new Set()
 for(const r of repl){r.n=TK(r.n);const p=PAGE[kebab(r.area)]??kebab(r.area);if(!BYID[p]){problems.push('item area '+r.area);continue}
   // find the original row to learn where it lies and what it needs
-  const cand=[];for(const[cap,ts]of Object.entries(ALT.Unova[p]?.items??{}))if(/^Black and White/.test(cap))for(const t of ts)if(!t.head.includes('Price'))for(const row of t.rows){const nm=row[0].replace(/ \(\d+x\)/,'');if(norm(nm)===norm(r.old.replace('Accuarcy','Accuracy').replace('Telekenesis','Telekinesis')))cand.push(row)}
+  const cand=[];for(const[cap,ts]of Object.entries(ALT.Unova[p]?.items??{}))if(/^Black and White/.test(cap))for(const t of ts)if(!t.head.includes('Price'))for(const row of t.rows){const nm=row[0].replace(/ \(\d+x\)/,'');if(norm(nm)===norm(r.old.replace('Accuarcy','Accuracy').replace('Telekenesis','Telekinesis')))cand.push(Object.assign(row,{part:cap.match(/\(([^)]*)\)$/)?.[1]??''}))}
   const key=c=>p+'|'+JSON.stringify(c);let row=cand.find(c=>!taken.has(key(c))&&r.npc===/^(On [^,]*, )?[Oo]btained/.test(c.at(-2)))??cand.find(c=>!taken.has(key(c)));if(row)taken.add(key(row))
-  const where=row?.at(-2)??'',note=row?.at(-1)??'';let P=place(p,where,note,row?.[0]??r.old);let from=P.from,req=[...P.req],un=P.un||cand.length!==1
+  const where=row?.at(-2)??'',note=row?.at(-1)??'';let P=place(p,where,note,row?.[0]??r.old,row?.part);let from=P.from,req=[...P.req],un=P.un||cand.length!==1
   if(row){const j=items.findIndex(x=>x._p===p&&norm(x._n)===norm(row[0].replace(/ \(\d+x\)/,''))&&x.how.startsWith(where));if(j>=0)items.splice(j,1)}
   for(const[w,g]of Object.entries(gates))if(new RegExp('Requires[^.]*\\b'+w+'\\b').test(note)){from=later(from,g.from);req.push(...g.req)}
   for(const[w,g]of Object.entries(after))if(new RegExp('after defeating '+w).test(note)){from=later(from,g);P.sure=true}

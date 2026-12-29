@@ -7,7 +7,7 @@ export const KEY=/^(C-Gear|Pal Pad|Bicycle|Mach Bike|Acro Bike|Bike|.* Rod|Dowsi
 export const kindOf=n=>/^TM\d/.test(n)?'tm':/^HM\d/.test(n)?'hm':KEY.test(n)?'key':/Berr(y|ies)$/.test(n)?'berry':'item'
 const words={one:1,two:2,three:3}
 /** place(page,where,note)->{from,req?,un?} | null to leave the item out. gates: {Surf:{from,req}} per HM word. */
-export function altItems({region,caption,games=[],pages,place,gates,badges,league,exclude=()=>false,later,mart=true,after={}}){
+export function altItems({region,caption,games=[],pages,place,gates,badges,league,exclude=()=>false,later,mart=true,after={},showPart=false}){
   const out=[]
   for(const p of pages??Object.keys(ALT[region])){const pg=ALT[region][p];if(!pg)continue
     for(const [cap,tables] of Object.entries(pg.items)){if(!caption.test(cap))continue
@@ -18,7 +18,7 @@ export function altItems({region,caption,games=[],pages,place,gates,badges,leagu
           if(isMart&&(!mart||!/^(TM|HM)\d|Stone$|Orb$|Band$|Lens$/.test(name)))continue
           if(!isMart&&SKIP.test(name))continue
           if(exclude(name,p,where,note))continue
-          const base=place(p,where,note,name);if(!base)continue
+          const part=cap.match(/\(([^)]*)\)$/)?.[1]??'',base=place(p,where,note,name,part);if(!base)continue
           let from=base.from,req=[...(base.req??[])],un=!!base.un
           for(const[w,g]of Object.entries(gates))if(new RegExp('Requires[^.]*\\b'+w+'\\b').test(note)||base.need?.includes(w)){from=later(from,g.from);req.push(...g.req)}
           if(/different Trainer IDs|win streak|another player|\d+ Musicals|Loto|lottery/i.test(note+where))continue
@@ -27,5 +27,5 @@ export function altItems({region,caption,games=[],pages,place,gates,badges,leagu
           if(/Elite Four|Champion|Hall of Fame/i.test(note))from=later(from,league)
           else if(/^Only (after|if|when)|only after/i.test(note)&&!b&&!base.sure)un=true
           const mm=name.match(/^(TM|HM)(\d+) (.+)$/)
-          out.push({item:mm?(mm[1]+mm[2]).toLowerCase():it(name),kind:mm?mm[1].toLowerCase():isMart?'mart':kindOf(name),...(mm?{move:mv(mm[3])}:{}),area:p,from,requires:[...new Set(req)],...(qty>1?{qty}:{}),how:[where+(isMart&&r[1]?`, ${r[1]}`:''),ver&&!/^(\w+\/)*$/.test(ver)?'':'',note].filter(Boolean).join('. ').replace(/\.\.+/g,'.'),confidence:un?'unverified':'verified',_n:name,_p:p})}}}}
+          out.push({item:mm?(mm[1]+mm[2]).toLowerCase():it(name),kind:mm?mm[1].toLowerCase():isMart?'mart':kindOf(name),...(mm?{move:mv(mm[3])}:{}),area:p,from,requires:[...new Set(req)],...(qty>1?{qty}:{}),how:[(showPart&&part&&!isMart?part.replace('Interior - ','')+': ':'')+where+(isMart&&r[1]?`, ${r[1]}`:''),ver&&!/^(\w+\/)*$/.test(ver)?'':'',note].filter(Boolean).join('. ').replace(/\.\.+/g,'.'),confidence:un?'unverified':'verified',_n:name,_p:p})}}}}
   return out}
