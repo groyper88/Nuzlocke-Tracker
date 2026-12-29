@@ -61,7 +61,7 @@ function script(kind, ram) {
     ? `memory={readbyte=function(a) return _r(a,1) end,readword=function(a) return _r(a,2) end,readdword=function(a) return _r(a,4) end,
        readbyterange=function(a,n) local s=_s(a,n) local t={} for i=1,n do t[i]=s:byte(i) end return t end} gui={register=function(f) _frame=f end} emu={}`
     : `local ud=setmetatable({},{}) local real=type type=function(x) if x==emu or x==callbacks or x==console then return x and "userdata" or "nil" end return real(x) end
-       emu={read8=function(_,a) return math.floor(_r(a,1)) end,read16=function(_,a) return math.floor(_r(a,2)) end,read32=function(_,a) return math.floor(_r(a,4)) end,readRange=function(_,a,n) return _s(a,n) end}
+       emu={read8=function(_,a) return math.floor(_r(a,1)) end,read16=function(_,a) return math.floor(_r(a,2)) end,read32=function(_,a) return math.floor(_r(a,4)) end,readRange=function(_,a,n) return _s(a,n) end,romSize=function() return ${ram.size ?? 0x400000} end}
        callbacks={add=function(_,n,f) assert(n=="frame") _frame=f end} console={log=function() end}`
   const run = (src) => { if (lauxlib.luaL_dostring(S, L(src))) throw new Error(J(lua.lua_tostring(S, -1))) }
   run(shim + `\nprint=function() end\nio.open=function() local b={} return {write=function(_,...) for _,v in ipairs({...}) do b[#b+1]=tostring(v) end end,close=function() _w(table.concat(b)) end} end`)
@@ -94,7 +94,7 @@ test('DeSmuME: party with name, ability, IVs, EVs, nature, item, place', () => {
 })
 test('Platinum Kaizo changes the game code; the party position identifies it', () => {
   const r = platinum([mon4(BID)]); r.text(0x027ffe0c, 'JAK7'); assert.equal(good(script('desmume', r).frames(30)).party[0].species, 'bidoof')
-  const other = new Ram(); other.text(0x027ffe0c, 'IRBO'); assert.equal(decode(script('desmume', other).frames(30), T).problem, 'unsupported-game')
+  const other = new Ram(); other.text(0x027ffe0c, 'ZZZZ'); assert.equal(decode(script('desmume', other).frames(30), T).problem, 'unsupported-game')
 })
 test('every scramble order decodes, scrambled or not', () => {
   for (let i = 0; i < 32; i++) for (const open of [0, 3]) assert.equal(good(script('desmume', platinum([mon4({ ...BID, pid: ((i << 13) | 5) >>> 0, open })])).frames(30)).party[0]?.nickname, 'Bidoof', `order ${i} open ${open}`)
@@ -111,13 +111,54 @@ test('battle: foe, boosts, weather, screens and the game\'s own move data', () =
   assert.equal(b.weather, 'Rain'); assert.deepEqual([b.sides.player.reflect, b.sides.foe.reflect], [false, true])
   assert.deepEqual(d.gameMoves['water-ball'], { type: 'Water', power: 100, accuracy: 100, pp: 15, priority: 0, category: 'Special' }); assert.equal(d.gameMoves.cut.type, 'Grass')
 })
-test('mGBA: Emerald party, with the ability looked up in the game\'s own species table', () => {
-  const r = new Ram(); r.text(0x080000ac, 'BPEE'); r.num(0x020244e9, 1, 1); r.put(0x020244ec, mon3({ pid: 12345, species: 288, moves: [33, 45, 0, 0], alt: 1 }))
-  for (let n = 1; n < 355; n++) { const at = 0x0831c898 + n * 12; r.num(at + 1, 1, 40); r.num(at + 2, 1, n === 15 ? 12 : 0); r.num(at + 3, 1, 100); r.num(at + 4, 1, 35) }
-  const sp = 0x083203cc + 288 * 28; [38, 30, 41, 60, 30, 41, 0, 0].forEach((v, i) => r.num(sp + i, 1, v)); r.num(sp + 22, 1, 53); r.num(sp + 23, 1, 82 - 5)
-  const d = good(script('mgba', r).frames(30)), m = d.party[0]
-  assert.deepEqual([m.species, m.nickname, m.abilities, m.item, m.level, m.metLocation], ['zigzagoon', 'ZIGGY', [T.gen3.abilities[77]], 'leftovers', 9, 'Route 101']); assert.deepEqual(m.ivs, IV); assert.deepEqual(m.evs, EV)
-  assert.equal(d.gameMoves.cut.type, 'Grass'); assert.equal(d.gameSpecies.zigzagoon.baseStats.spe, 60)
+const TYPE3 = 'Normal Fighting Flying Poison Ground Rock Bug Ghost Steel ? Fire Water Grass Electric Psychic Ice Dragon Dark'.split(' ')
+/** A pretend cartridge: name lists and number tables like the real games', at the places given, so the script has to find them. */
+function cartridge(r, code3, at = {}) {
+  const put = (base, stride, list, pick) => list.forEach((v, i) => { const b = new Uint8Array(stride); [...pick(v)].slice(0, stride - 1).forEach((c, k) => (b[k] = code(T.gen3.chars, c))); b[Math.min(pick(v).length, stride - 1)] = 255; r.put(base + i * stride, b) })
+  const title = (v) => (v ?? '?').split('-').map((p) => p[0].toUpperCase() + p.slice(1)).join(' ')
+  r.text(0x080000ac, code3); r.num(0x080000b2, 1, 0x96)
+  put(at.species ?? 0x08200000, 11, T.gen3.species, title); put(at.names ?? 0x08210000, 13, T.gen3.moves, title); put(at.abilities ?? 0x08220000, 13, T.gen3.abilities, title); put(at.items ?? 0x08230000, 44, T.gen3.items, title)
+  const dex = new Map(T.dex.species.map((e) => [e[0], e])), mv = new Map(T.dex.moves.map((e) => [e[0], e]))
+  T.gen3.species.forEach((n, i) => {
+    const e = dex.get(n); if (!e) return
+    const b = new Uint8Array(28), t = e[2].split('/').map((x) => Math.max(0, TYPE3.indexOf(x))), ab = e[4].filter((x) => x[0] !== '*').map((x) => Math.max(0, T.gen3.abilities.indexOf(x)))
+    b.set([e[3][0], e[3][1], e[3][2], e[3][3], e[3][4], e[3][5], t[0], t[1] ?? t[0]]); b[19] = e[5] ?? 0; b[22] = ab[0]; b[23] = ab[1] ?? 0; r.put((at.stats ?? 0x08240000) + i * 28, b)
+  })
+  T.gen3.moves.forEach((n, i) => { const e = mv.get(n); if (e) r.put((at.moves ?? 0x0831c898) + i * 12, [0, e[2], n === 'cut' ? TYPE3.indexOf('Grass') : Math.max(0, TYPE3.indexOf(e[1])), e[3] ?? 0, e[4], 0, 0, e[6] & 255, 0, 0, 0, 0]) })
+  return r
+}
+const ZIG = { pid: 12345, species: 288, moves: [33, 45, 15, 0] }
+test('mGBA: Emerald party, with abilities and moves learned from the cartridge', () => {
+  const r = cartridge(new Ram(), 'BPEE'); r.num(0x020244e9, 1, 1); r.put(0x020244ec, mon3(ZIG))
+  const d = good(script('mgba', r).frames(240)), m = d.party[0]
+  assert.deepEqual([m.species, m.nickname, m.abilities, m.item, m.level, m.metLocation], ['zigzagoon', 'ZIGGY', ['pickup'], 'leftovers', 9, 'Route 101']); assert.deepEqual(m.ivs, IV); assert.deepEqual(m.evs, EV)
+  assert.equal(d.gameMoves.cut.type, 'Grass'); assert.equal(d.gameMoves.surf.type, 'Water'); assert.equal(d.gameSpecies.zigzagoon.baseStats.spe, 60)
+})
+const SB = { trainer: 0x02008000, places: 0x02009000, boxes: 0x0200d000 }
+const pointers = (r) => { r.num(0x03004000, 4, SB.places); r.num(0x03004004, 4, SB.trainer); r.num(0x03004008, 4, SB.boxes) }
+test('mGBA: a rebuilt hack keeps everything somewhere else; party and boxes are found', () => {
+  const r = cartridge(new Ram(), 'ZZZZ', { moves: 0x08300010 }); r.size = 0x1000000; pointers(r)
+  r.put(0x02031234, mon3(ZIG)); r.put(SB.places + 0x238, mon3({ ...ZIG, nick: 'OLD' })); r.put(SB.boxes + 4 + 80 * 419, mon3({ ...ZIG, pid: 9, nick: 'LAST' }).slice(0, 80))
+  const d = good(script('mgba', r).frames(600))
+  assert.deepEqual(d.party.map((m) => [m.nickname, m.species, m.level]), [['ZIGGY', 'zigzagoon', 9]]); assert.deepEqual(d.boxes.map((m) => [m.nickname, m.slot, m.level]), [['LAST', 419, 9]])
+})
+/** Elite Redux since 2.5: numbers packed bit by bit. */
+function bare({ pid, species, moves, ability = 1, nature = 3, nick = 'ZIGGY', level = 9, item = 200, box = false }) {
+  const m = new Uint8Array(76), set = (bit, n, v) => { for (let i = 0; i < n; i++) if (Math.floor(v / 2 ** i) & 1) m[(bit + i) >> 3] |= 1 << ((bit + i) & 7) }
+  w(m, 0, 4, pid); w(m, 4, 4, 0x12345678); set(64, 11, moves[0]); set(75, 21, 729); set(96, 11, moves[1]); set(107, 11, moves[2]); set(144, 11, moves[3]); w(m, 16, 2, species); set(160, 10, item); set(170, 5, nature); set(190, 2, ability); set(179, 7, 3)
+  ;['hp', 'atk', 'def', 'spe', 'spa', 'spd'].forEach((k, i) => (m[24 + i] = EV[k])); m[30] = 16; [...nick].forEach((c, i) => (m[38 + i] = code(T.gen3.chars, c))); m[38 + nick.length] = 255
+  if (box) return m.slice(0, 52)
+  m[60] = level; m[61] = 255; [20, 25, 11, 12, 13, 14, 15].forEach((v, i) => w(m, 62 + i * 2, 2, v)); return m
+}
+test('mGBA: Elite Redux packs its Pokemon differently', () => {
+  const r = cartridge(new Ram(), 'BPEE', { moves: 0x08300010 }); r.size = 0x1000000; pointers(r)
+  const mine = { ...ZIG, moves: [33, 45, 15, 150] }; r.put(0x02031234, bare(mine)); r.put(0x02031234 + 76 * 6, bare({ ...mine, pid: 77, species: 4, nick: 'FOE' })); r.put(SB.boxes + 4 + 52 * 779, bare({ ...mine, pid: 9, nick: 'LAST', box: true }))
+  const fight = (at, pid, species, nick, drop) => { const b = new Uint8Array(0x60); w(b, 0, 4, pid); w(b, 12, 4, 0x12345678); w(b, 16, 2, species); [11, 12, 13, 14, 15].forEach((v, i) => w(b, 18 + i * 2, 2, v)); w(b, 28, 2, 15); [53, 9, 66, 0].forEach((v, i) => w(b, 36 + i * 2, 2, v)); w(b, 44, 2, 17); w(b, 46, 2, 25); b.fill(6, 50, 58); b[51] = 6 - drop; b[58] = b[59] = b[60] = 0; b[65] = 9; [...nick].forEach((c, i) => (b[67 + i] = code(T.gen3.chars, c))); b[67 + nick.length] = 255; r.put(at, b) }
+  fight(0x0201c000, ZIG.pid, 288, 'ZIGGY', 1); fight(0x0201c060, 77, 4, 'FOE', 0)
+  const d = good(script('mgba', r).frames(600)), m = d.party[0], b = d.battle
+  assert.deepEqual([m.species, m.nickname, m.nature, m.level, m.moves, m.item], ['zigzagoon', 'ZIGGY', 'Adamant', 9, ['tackle', 'growl', 'cut', 'splash'], 'leftovers']); assert.deepEqual(m.evs, EV)
+  assert.deepEqual([b.player[0].boosts.atk, b.player[0].hp, b.player[0].abilities, b.foe[0].species], [-1, 17, ['pickup', 'static', 'blaze'], 'charmander'])
+  assert.deepEqual(d.boxes.map((x) => [x.nickname, x.slot, x.level]), [['LAST', 779, 9]])
 })
 test('unsupported or moved games say so and never show wrong Pokemon', () => {
   const r = new Ram(); r.text(0x080000ac, 'BPEE'); assert.equal(decode(script('mgba', r).frames(30), T).problem, 'unsupported-game')

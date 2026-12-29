@@ -131,6 +131,19 @@ try {
   await p.waitForTimeout(400)
   assert.equal((await save())['Route 201'].ivs.atk, 5, 'editing by hand keeps what the game reported')
 
+  // A game where the script cannot read weather and screens: the player sets them
+  await p.addInitScript((text) => { window.showOpenFilePicker = async () => [{ getFile: async () => new File([text], 'nuzlocke-link.json', { lastModified: Date.now() }) }] }, fs.readFileSync('tests/link-file-gba.json', 'utf8'))
+  await p.goto(site + '/new')
+  await p.click('button[title="Pokemon Elite Redux"]')
+  await p.click('text=Create game')
+  await p.click('button[title^="Connect your emulator"]')
+  await p.locator('section button', { hasText: /^\s*Connect\s*$/ }).click()
+  const hit = p.locator('aside li', { hasText: 'Cut' }).first().locator('b')
+  const open = +(await hit.innerText()).split(' to ')[1]
+  await p.locator('aside input[name=foe-reflect]').check()
+  await p.waitForFunction((n) => +document.querySelector('aside li b').innerText.split(' to ')[1] < n, open)
+  await shot('link-gba')
+
   // An older game still works
   await p.setViewportSize({ width: 1400, height: 950 })
   await p.goto(site + '/new')
