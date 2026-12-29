@@ -24,7 +24,12 @@ nds.write('NUZLINKTEST\0CNZE00', 0, 'latin1')
 fs.writeFileSync(path.join(roms, 'Test Game v1.0.nds'), nds)
 
 E.installScript(home, fs.readFileSync(path.join(root, '..', 'static', 'lua', 'nuzlocke-link.lua'), 'utf8'))
-const shot = (name) => { if (dir) try { execFileSync('powershell', ['-NoProfile', '-Command', `Add-Type -A System.Windows.Forms,System.Drawing; $b=[Windows.Forms.SystemInformation]::VirtualScreen; $i=New-Object Drawing.Bitmap $b.Width,$b.Height; [Drawing.Graphics]::FromImage($i).CopyFromScreen(0,0,0,0,$i.Size); $i.Save('${path.join(dir, name)}.png')`]) } catch (e) { console.log('no screenshot', e.message) } }
+// Saved for the run's page, and printed small, because the log is easier to reach than the pictures
+const shot = (name) => {
+  if (!dir) return
+  const file = path.join(dir, name), ps = `Add-Type -A System.Windows.Forms,System.Drawing; $b=[Windows.Forms.SystemInformation]::VirtualScreen; $i=New-Object Drawing.Bitmap $b.Width,$b.Height; [Drawing.Graphics]::FromImage($i).CopyFromScreen(0,0,0,0,$i.Size); $i.Save('${file}.png'); (New-Object Drawing.Bitmap $i,([int]($b.Width*0.7)),([int]($b.Height*0.7))).Save('${file}.jpg',[Drawing.Imaging.ImageFormat]::Jpeg)`
+  try { execFileSync('powershell', ['-NoProfile', '-Command', ps]); console.log(`picture ${name} ${fs.readFileSync(file + '.jpg').toString('base64')}`) } catch (e) { console.log('no picture', e.message) }
+}
 const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 async function play(name, exe, args, kind, code) {
   const file = path.join(home, kind, 'nuzlocke-link.json')
@@ -46,7 +51,7 @@ await check(async () => {
   const rom = path.join(roms, 'Test Game v1.0.nds')
   assert.equal(E.isDesmumeLinked(desmume), false)
   // Opened once before connecting, as a player would have
-  const p = spawn(desmume, [rom], { cwd: path.dirname(desmume), stdio: 'ignore' }); await wait(6000); p.kill(); await wait(1000)
+  const p = spawn(desmume, [rom], { cwd: path.dirname(desmume), stdio: 'ignore' }); await wait(10000); shot('desmume-first'); p.kill(); await wait(1000)
   const r = E.linkDesmume(desmume, E.scriptFor(home, 'desmume'), path.join(root, 'lua', 'lua51.dll'))
   console.log('DeSmuME', r)
   await play('desmume', desmume, [rom], 'desmume', 'CNZE')
