@@ -1,3 +1,9 @@
 node_modules
-dist
-public/games
+build
+.svelte-kit
+# Written by scripts/build-app.mjs
+static/api
+static/games
+static/assets/css
+src/lib/data/games.json
+src/lib/data/charts.json

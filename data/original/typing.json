@@ -1,0 +1,21 @@
+{
+  "official": { "I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "IX": 9 },
+  "hacks": {
+    "emkaizo": { "gen": 3, "fairy": false },
+    "sacredgold": { "gen": 4, "fairy": false },
+    "stormsilv": { "gen": 4, "fairy": false },
+    "renplat": { "gen": 4, "fairy": true },
+    "blaze": { "gen": 5, "fairy": false },
+    "volt": { "gen": 5, "fairy": false },
+    "blazevolt2": { "gen": 5, "fairy": true },
+    "rrss": { "gen": 6, "fairy": true },
+    "ssaph": { "gen": 6, "fairy": true },
+    "glazed": { "gen": 6, "fairy": true },
+    "newgen": { "gen": 8, "fairy": true },
+    "blazingem": { "gen": 8, "fairy": true },
+    "emrunbun": { "gen": 8, "fairy": true },
+    "unbound": { "gen": 8, "fairy": true },
+    "radred": { "gen": 8, "fairy": true },
+    "incem": { "gen": 8, "fairy": true }
+  }
+}

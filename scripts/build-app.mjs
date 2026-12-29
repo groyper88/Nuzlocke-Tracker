@@ -1,0 +1,225 @@
+// Writes everything the app fetches (static/api, static/games, static/assets/css, src/lib/data/games.json)
+// from data/games (split-aware format) and data/original (the games that came with nuzlocke.app).
+import fs from 'node:fs'
+import path from 'node:path'
+import CleanCSS from 'clean-css'
+import { Dex } from '@pkmn/dex'
+import { Generations } from '@pkmn/data'
+import { validate } from './validate.mjs'
+import { norm, resolve } from './build-data.mjs'
+
+const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'))
+const write = (f, d) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, typeof d === 'string' ? d : JSON.stringify(d)) }
+const gens = new Generations(Dex)
+const lc = (s) => s.toLowerCase()
+const kebab = (s) => s.toLowerCase().replace(/é/g, 'e').replace(/['’.,:]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const sum = (o) => Object.values(o).reduce((a, b) => a + b, 0)
+const STARTERS = ['fire', 'water', 'grass']
+
+for (const d of ['static/api', 'static/games', 'static/assets/css']) fs.rmSync(d, { recursive: true, force: true })
+
+const O = 'data/original'
+const originalGames = read(`${O}/games.json`), typing = read(`${O}/typing.json`), patches = read(`${O}/patches.json`), routes = read(`${O}/routes.json`)
+
+// ---------- base Pokemon list
+const label = ({ name, alias }) => {
+  for (const [s, n] of [['-galar', 'Galarian'], ['-alola', 'Alolan'], ['-hisui', 'Hisuian'], ['-paldea', 'Paldean']]) if (alias.endsWith(s)) return `${n} ${name}`
+  return name
+}
+const base = read(`${O}/pokemon.json`).map((p) => ({
+  evos: p.evos.map(lc), evoline: p.evoline, types: p.types.map(lc), name: p.name, sprite: p.sprite, label: label(p), alias: p.alias,
+  imgId: p.imgId, baseStats: p.baseStats, total: p.total, num: p.num, canEncounter: p.canEncounter
+}))
+const deoxys = base.find((p) => p.alias === 'deoxys')
+base.push({ ...deoxys, name: 'Deoxys-Defense', label: 'Deoxys-Defense', alias: 'deoxys-defense', sprite: 'deoxys-defense', imgId: 10002, baseStats: { hp: 50, atk: 70, def: 160, spa: 70, spd: 160, spe: 90 } })
+const ALIAS = { shaymin: 'shaymin-land', nidoranf: 'nidoran-f', nidoranm: 'nidoran-m' }
+const byNorm = new Map(base.map((p) => [norm(p.alias), p]))
+const find = (s) => byNorm.get(norm(ALIAS[norm(s)] ?? s))
+const dexId = (p) => ({ shayminland: 'shaymin', deoxysnormal: 'deoxys' })[norm(p.alias)] ?? norm(p.alias)
+const slotsOf = (s, hidden) => { const a = [s.abilities[0], s.abilities[1], hidden ? s.abilities.H : null].filter((x) => x && x !== 'No Ability'); return a.length ? [a] : [] }
+
+// ---------- type charts: gens 1, 2-5 and 6+
+const chartOf = (gen, fairy) => {
+  const g = gens.get(fairy ? Math.max(gen, 6) : Math.min(gen, 5)), out = {}
+  const types = [...g.types].map((t) => t.name).filter((t) => !['???', 'Stellar'].includes(t))
+  for (const a of types) { out[lc(a)] = {}; for (const d of types) { const x = g.types.get(a).effectiveness[d]; if (x !== 1) out[lc(a)][lc(d)] = x } }
+  return out
+}
+
+const games = {}, log = { types: 0, moves: 0, stats: 0 }
+const trainerMeta = (k, g) => {
+  const root = Object.keys(typing.hacks).find((h) => k === h || k.startsWith(h + '_'))
+  if (g.gen === 'romhack') return { ...typing.hacks[root ?? k], official: false }
+  const gen = typing.official[g.gen]
+  return { gen, fairy: gen >= 6, official: true }
+}
+
+// ---------- games that came with nuzlocke.app
+const own = fs.readdirSync('data/games').filter((f) => f.endsWith('.json')).sort().map((f) => read(`data/games/${f}`))
+const replaced = Object.fromEntries(own.filter((g) => g.replaces).map((g) => [g.replaces, g.id]))
+for (const [key, g] of Object.entries(originalGames)) {
+  const variants = (g.difficulty ?? [':']).map((d) => key + (d.split(':')[1] ?? ''))
+  const t = trainerMeta(key, g)
+  if (!t.gen) throw new Error(`data/original/typing.json has no entry for ${key}`)
+  games[key] = { ...g, typing: { gen: t.gen, fairy: t.fairy, chart: `${t.fairy ? 6 : Math.min(t.gen, 5)}` }, ...(replaced[key] ? { supported: false } : {}) }
+  const dex = gens.get(t.gen)
+  const fixTypes = (id, types) => {
+    const s = dex.species.get(id) ?? gens.get(5).species.get(id)
+    if (t.official && s) return s.types.map(lc)
+    if (!t.fairy && types.includes('fairy')) return s ? s.types.map(lc) : types.filter((x) => x !== 'fairy').concat(types.length === 1 ? 'normal' : [])
+    return types
+  }
+  const patch = patches[g.patchId] ?? {}
+  const list = base.map((p) => {
+    const x = patch.pokemon?.[p.alias] ?? patch.pokemon?.[p.sprite] ?? {}, s = dex.species.get(dexId(p))
+    const baseStats = { ...p.baseStats, ...(t.official && s ? s.baseStats : {}), ...x.stats }
+    return { ...p, types: x.types ?? fixTypes(dexId(p), p.types), evos: x.evos ?? p.evos, evoline: x.evoline ?? p.evoline, baseStats, total: sum(baseStats),
+      abilities: s ? slotsOf(s, t.gen >= 5) : slotsOf(Dex.species.get(dexId(p)), true) }
+  }).concat(Object.values(patch.fakemon ?? {}))
+  for (const v of variants) {
+    write(`static/api/pokemon/${v}.json`, list)
+    if (routes[v]) write(`static/api/route/${v}.json`, routes[v])
+    for (const st of STARTERS) {
+      const f = `${O}/league/${v}.${st}.json`
+      if (!fs.existsSync(f)) continue
+      const league = read(f)
+      for (const b of Object.values(league)) for (const m of b.pokemon ?? []) {
+        if (!m) continue
+        const s = dex.species.get(norm(m.name))
+        if (m.types) { const n = fixTypes(norm(m.name), m.types); if (n.join() !== m.types.join()) log.types++; m.types = n }
+        if (t.official && s && m.stats) { const n = { ...s.baseStats }; if (Object.keys(n).some((k) => n[k] !== m.stats[k])) log.stats++; m.stats = n }
+        for (const mv of m.moves ?? []) {
+          if (!mv?.type) continue
+          const id = norm(mv.name ?? ''), d = dex.moves.get(id)
+          if (id.startsWith('hiddenpower')) continue
+          if (t.official && d) {
+            const n = { type: lc(d.type), damage_class: lc(d.category), power: d.basePower > 1 ? d.basePower : mv.power }
+            if (d.type !== '???' && (n.type !== mv.type || n.damage_class !== mv.damage_class || n.power !== mv.power)) { log.moves++; Object.assign(mv, n) }
+          } else if (!t.fairy && lc(mv.type) === 'fairy') { mv.type = lc((d ?? gens.get(5).moves.get(id))?.type ?? 'normal'); log.moves++ }
+        }
+      }
+      write(`static/api/league/${v}.${st}.json`, league)
+    }
+  }
+}
+
+// ---------- split-aware games
+const leaders = [...new Set(fs.readdirSync('static/assets/img/leaders').map((f) => f.replace(/\.\w+$/, '')))]
+const PREFIX = { sinnoh: ['dp'], hoenn: ['rs', 'em'], kanto: ['frlg', 'rb', 'yel'], johto: ['hgss', 'gsc'], unova: ['blwh', 'b2w2'], kalos: ['xy'] }
+const imageOf = (g, b) => {
+  if (b.image) return `/leaders/${b.image}`
+  const n = kebab(b.name.replace(/\(.*\)/, '').replace(/^(Commander|Crasher|Leader|Champion|Admin) /, ''))
+  for (const p of PREFIX[lc(g.region)] ?? []) if (leaders.includes(`${p}-${n}`)) return `/leaders/${p}-${n}`
+}
+const groupOf = (b) => b.group ?? (/^(elite-four|champion)/.test(b.id) ? 'elite-four' : /^leader/.test(b.id) ? 'gym-leader'
+  : /^(rival|barry|may|brendan|wally|silver|gary|blue)/.test(b.id) ? 'rival' : /^(commander|cyrus|archie|maxie|admin|giovanni|executive)/.test(b.id) ? 'evil-team' : 'mini-boss')
+const tidy = (s) => s.replace(/\bHq\b/, 'HQ')
+const METHOD = { gift: 'gift', static: 'static', fossil: 'fossil', egg: 'egg', trade: 'trade', 'game-corner': 'Game Corner', other: 'special' }
+
+for (const g of own) {
+  const { err } = validate(g)
+  if (err.length) { console.error(g.id, err.join('\n')); process.exit(1) }
+  const full = await resolve(g), { dex } = full
+  write(`static/games/${g.id}.json`, full)
+  games[g.id] = {
+    pid: g.id, lid: g.id, logo: g.logo ?? 'platinum-logo', title: g.title, gen: 'romhack', supported: true, region: lc(g.region), splitData: true,
+    typing: { gen: g.baseGen, fairy: g.mechanics.fairy, chart: g.id, abilitySlots: g.mechanics.activeAbilities }
+  }
+
+  // Pokemon
+  const known = new Set(), list = []
+  const aliasOf = (id) => find(id)?.alias ?? id
+  for (const p of base) {
+    const s = dex.species[dexId(p)] ?? dex.species[norm(p.alias)]
+    if (!s) continue
+    known.add(dexId(p))
+    list.push({ ...p, types: s.types.map(lc), baseStats: s.stats, total: sum(s.stats), abilities: s.slots, evos: s.evos.map((e) => aliasOf(e.to)) })
+  }
+  for (const [id, s] of Object.entries(dex.species)) if (!known.has(id) && g.changes.species[id]?.name && !find(id)) list.push({ evos: s.evos.map((e) => aliasOf(e.to)), evoline: id, types: s.types.map(lc), name: s.name, sprite: id, label: s.name, alias: id, imgId: s.num, baseStats: s.stats, total: sum(s.stats), num: s.num, abilities: s.slots, canEncounter: true })
+  write(`static/api/pokemon/${g.id}.json`, list)
+
+  // Route rows. A pool opens in the split where it can really be reached; later pools of the same catch get a note row there.
+  const splitNo = Object.fromEntries(g.splits.map((s, i) => [s.id, i])), rows = g.splits.map(() => ({ routes: [], later: [] }))
+  const names = new Map()
+  const addSlot = (a, name, pools) => {
+    if (!pools.length) return
+    while (names.has(name)) name += ' 2'
+    names.set(name, 1)
+    const by = new Map()
+    for (const p of pools) for (const m of p.mons) {
+      const i = splitNo[p.from], al = aliasOf(m.species)
+      if (!by.has(al) || by.get(al).split > i) by.set(al, { split: i, method: p.method })
+    }
+    const first = Math.min(...[...by.values()].map((x) => x.split))
+    const row = { type: 'route', name, area: a.id, split: first, encounters: [...by].filter(([, x]) => x.split === first).map(([k]) => k), unlocks: [] }
+    for (let i = first + 1; i < g.splits.length; i++) {
+      const enc = [...by].filter(([, x]) => x.split === i).map(([k]) => k)
+      if (!enc.length) continue
+      const methods = [...new Set([...by.values()].filter((x) => x.split === i).map((x) => x.method))]
+      row.unlocks.push({ split: i, encounters: enc })
+      rows[i].later.push({ type: 'later', name: `${name} later ${i}`, route: name, split: i, encounters: enc, methods })
+    }
+    const starter = pools.every((p) => p.method === 'starter')
+    if (starter) rows[first].routes.unshift({ ...row, name: 'Starter' })
+    else rows[first].routes.push(row)
+  }
+  for (const a of g.areas) {
+    addSlot(a, a.name, a.pools.filter((p) => !p.separateCatch))
+    const sep = new Map()
+    for (const p of a.pools.filter((p) => p.separateCatch)) sep.set(p.method, (sep.get(p.method) ?? []).concat(p))
+    for (const [m, ps] of sep) addSlot(a, a.pools.some((p) => !p.separateCatch) || sep.size > 1 ? `${a.name} (${METHOD[m] ?? m})` : a.name, ps)
+  }
+  const gym = (b) => ({ type: 'gym', name: tidy(b.title), value: b.id, group: groupOf(b), boss: b.name, split: splitNo[b.split], ends: b.endsSplit })
+  write(`static/api/route/${g.id}.json`, g.splits.flatMap((s, i) => {
+    const bosses = g.bosses.filter((b) => b.split === s.id)
+    return [...rows[i].routes, ...rows[i].later, ...bosses.filter((b) => !b.endsSplit), ...bosses.filter((b) => b.endsSplit)].map((x) => x.type ? x : gym(x))
+  }))
+
+  // Boss teams
+  const nameOf = (al) => dex.species[norm(al)]?.name ?? al
+  const mv = (m) => { const x = dex.moves[norm(m)]; if (!x) throw new Error(`${g.id}: unknown move ${m}`); return { ...(x.power > 1 ? { power: x.power } : {}), type: lc(x.type), damage_class: lc(x.category), name: x.name, effect: x.desc ?? '', ...(x.priority ? { priority: x.priority } : {}) } }
+  const itemDesc = (i) => { const x = gens.get(g.baseGen).items.get(i) ?? Dex.items.get(i); return x?.shortDesc || x?.desc || '' }
+  for (const st of STARTERS) {
+    write(`static/api/league/${g.id}.${st}.json`, Object.fromEntries(g.bosses.map((b) => {
+      const v = b.variants.find((v) => !v.when || lc(dex.species[norm(v.when)].types[0]) === st) ?? b.variants[0]
+      return [b.id, {
+        name: b.name, speciality: b.specialty ? lc(b.specialty) : '', img: imageOf(g, b) ?? '', ...(b.double ? { doubleBattle: true } : {}),
+        ...(b.confidence === 'unverified' ? { info: 'This team has not been confirmed by a second source.' } : {}),
+        pokemon: v.team.map((m) => {
+          const p = find(m.species), s = dex.species[norm(m.species)]
+          const ab = m.abilities.map((a) => ({ name: a, effect: dex.abilities[norm(a)]?.desc ?? '' }))
+          return { name: p?.alias ?? norm(m.species), level: String(m.level), moves: m.moves.map(mv), ability: ab[0], ...(ab.length > 1 ? { abilities: ab } : {}),
+            ...(m.item ? { held: { sprite: kebab(m.item), name: m.item, effect: itemDesc(m.item) } } : {}), ...(m.nature ? { nature: lc(m.nature) } : {}),
+            sprite: String(p?.imgId ?? s.num), types: s.types.map(lc), stats: s.stats }
+        })
+      }]
+    })))
+  }
+
+  // "Before each gym": everything that opens in one split
+  const areaName = Object.fromEntries(g.areas.map((a) => [a.id, a.name]))
+  write(`static/api/guide/${g.id}.json`, {
+    splits: g.splits.map((s) => ({
+      id: s.id, name: s.name, boss: s.boss, levelCap: s.levelCap,
+      areas: g.areas.map((a) => ({ name: a.name, pools: a.pools.filter((p) => p.from === s.id).map((p) => ({ method: p.method, confidence: p.confidence, ...(p.note ? { note: p.note } : {}), ...(p.requires.length ? { requires: p.requires } : {}),
+        mons: p.mons.map((m) => ({ id: aliasOf(m.species), name: find(m.species)?.label ?? nameOf(m.species), rate: m.rate, min: m.min, max: m.max, ...(m.time ? { time: m.time } : {}) })) })) })).filter((a) => a.pools.length),
+      items: g.items.filter((i) => i.from === s.id).map((i) => ({ item: i.item, kind: i.kind, area: areaName[i.area] ?? i.area, how: i.how, qty: i.qty, confidence: i.confidence, ...(i.requires.length ? { requires: i.requires } : {}), ...(i.move ? { move: mv(i.move) } : {}) }))
+    }))
+  })
+  // Lookups the tracker needs: ability texts and the move changes list
+  const o = {}
+  for (const a of full.dex.types) { o[lc(a)] = {}; for (const d of full.dex.types) if (dex.chart[a][d] !== 1) o[lc(a)][lc(d)] = dex.chart[a][d] }
+  games[g.id].typing.table = o
+  write(`static/api/abilities/${g.id}.json`, Object.fromEntries(Object.values(dex.abilities).filter((a) => a.name !== 'No Ability').map((a) => [a.name, a.desc])))
+}
+for (const gen of [1, 2, 3, 4, 5, 6, 7, 8, 9]) write(`static/api/abilities/gen${gen}.json`, Object.fromEntries([...gens.get(gen).abilities].filter((a) => a.name !== 'No Ability').map((a) => [a.name, a.shortDesc || a.desc || ''])))
+
+write('static/api/trainers.json', read('src/lib/data/trainers.json'))
+write('src/lib/data/games.json', Object.fromEntries(Object.entries(games).sort(([, a], [, b]) => (b.splitData ? 1 : 0) - (a.splitData ? 1 : 0))))
+write('src/lib/data/charts.json', { 1: chartOf(1, false), 2: chartOf(2, false), 3: chartOf(3, false), 4: chartOf(4, false), 5: chartOf(5, false), 6: chartOf(6, true) })
+
+// ---------- styles and logos by game id
+const clean = new CleanCSS({ level: 1 })
+for (const [n, f] of Object.entries({ badges: '_badges.css', pokemon: '_pokemon.css', 'pokemon-blazingem': '_pokemon-blazingem.css', 'pokemon-radicalred': '_pokemon-radicalred.css', items: 'items.css' }))
+  write(`static/assets/css/${n}.css`, clean.minify(fs.readFileSync(`src/styles/${f}`, 'utf8')).styles.replace(/url\(\.\.\/img\//g, 'url(/assets/img/'))
+console.log(`built ${Object.keys(games).length} games (${own.map((g) => g.id).join(', ')} with split data); corrected ${log.types} boss Pokémon typings, ${log.moves} boss moves and ${log.stats} stat blocks in the older games`)

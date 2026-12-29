@@ -1,4 +1,4 @@
-// Merges each data/games/*.json with its base generation into public/games/<id>.json, which is what the app loads.
+// Merges each data/games/*.json with its base generation into static/games/<id>.json, which is what the app loads.
 import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -36,7 +36,7 @@ export async function resolve(g){
 function fromAny(id){const m=Dex.moves.get(id);return m.exists?{name:m.name,type:m.type,category:m.category,power:m.basePower,accuracy:m.accuracy===true?null:m.accuracy,pp:m.pp,priority:m.priority,desc:m.shortDesc}:{}}
 function evoText(s){if(s.evoLevel)return`Level ${s.evoLevel}`;if(s.evoItem)return s.evoItem;if(s.evoType==='trade')return'Trade';if(s.evoType==='levelFriendship')return'Friendship';if(s.evoMove)return`Knows ${s.evoMove}`;return s.evoCondition||'Special'}
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
-  const out='public/games';fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true})
+  const out='static/games';fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true})
   const index=[],dirs=['data/games',...process.argv.slice(2)]
   for(const d of dirs)for(const f of fs.readdirSync(d).filter(f=>f.endsWith('.json')).sort()){
     const g=JSON.parse(fs.readFileSync(path.join(d,f),'utf8')),{err}=validate(g)
