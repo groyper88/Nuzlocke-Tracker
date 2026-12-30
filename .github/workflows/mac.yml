@@ -7,14 +7,31 @@ on:
     branches: [main, 'claude/project-thread-*']
     paths: ['desktop/**', '.github/workflows/mac.yml']
   schedule:
-    - cron: '20 7 * * 1' # keeps the copy of the site inside the app fresh
+    - cron: '20 */4 * * *' # see the job "needed"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
+  # GitHub cancels a job that got no Mac after 15 minutes. So every four hours this looks whether the site still offers an older
+  # Mac app than the code, and only then asks for a Mac again. Once a week it always does, to keep the copy of the site inside the app fresh.
+  needed:
+    runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.look.outputs.build }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: look
+        run: |
+          ours=$(jq -r .version desktop/package.json)
+          live=$(curl -fsSL --retry 3 "https://groyper88.github.io/Nuzlocke-Tracker/download/latest.json?t=$GITHUB_RUN_ID" | jq -r '.darwin.version // "none"')
+          echo "code $ours, site $live"
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$ours" = "$live" ] && [ "$(date -u +%u%H)" != 108 ]; then echo build=false; else echo build=true; fi | tee -a "$GITHUB_OUTPUT"
+
   mac:
+    needs: needed
+    if: needs.needed.outputs.build == 'true'
     strategy:
       fail-fast: false
       matrix:
