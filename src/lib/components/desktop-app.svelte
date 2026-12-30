@@ -9,10 +9,12 @@
   // The publish workflow puts the newest versions there
   const files = [
     { os: 'Windows', name: 'Windows', file: 'Nuzlocke-Tracker-Windows.zip' },
+    { os: 'Mac', name: 'Mac', file: 'Nuzlocke-Tracker-Mac.dmg' },
     { os: 'Linux', name: 'Linux', file: 'Nuzlocke-Tracker-Linux.tar.xz' }
   ]
   const first = {
     Windows: 'Unpack the zip and open "Nuzlocke Tracker.exe". The app is not signed, so Windows may show a warning first: choose More info, then Run anyway.',
+    Mac: 'For macOS 13 or newer, on Apple and Intel Macs. Open the file, drag "Nuzlocke Tracker" into Applications and open it there. The app is not signed, so macOS stops it the first time: press Done, then choose Open Anyway in System Settings, Privacy & Security. mGBA 0.11 connects; DeSmuME for Mac cannot.',
     Linux: 'Unpack it into a folder whose path has no spaces, then run ./nuzlocke-tracker/nuzlocke-tracker in a terminal once. After that it is in your applications menu. mGBA 0.11 connects as it is; DeSmuME needs its Windows version, run in Wine.'
   }
   let show = false,
@@ -31,7 +33,7 @@
   <aside class:card data-testid="desktop-app">
     <p>
       <strong>Track your Pokémon automatically.</strong>
-      The free app for Windows and Linux connects to DeSmuME and mGBA by itself and fills in your Pokémon's moves, stats, IVs and EVs while you play.
+      The free app connects to mGBA and DeSmuME by itself and fills in your Pokémon's moves, stats, IVs and EVs while you play.
     </p>
     <div>
       {#each files as f}
@@ -39,8 +41,8 @@
       {/each}
     </div>
     <small>
-      {#if first[here]}{first[here]}{:else if here === 'Mac'}There is no Mac version yet.{:else}It runs on a computer, not on a phone or tablet, so open this site there to download it.{/if}
-      64-bit, 120 to 200 MB.
+      {#if first[here]}{first[here]}{:else}It runs on a computer, not on a phone or tablet, so open this site there to download it.{/if}
+      64-bit, 120 to 220 MB.
     </small>
   </aside>
 {/if}
