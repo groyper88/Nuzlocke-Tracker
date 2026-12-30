@@ -130,6 +130,12 @@ try {
   await p.locator('.sheet', { hasText: 'Wing Attack' }).waitFor()
   await p.locator('.sheet', { hasText: 'Friendship 0 of 255' }).waitFor()
   await shot('box')
+  // Cards drawn before the game's moves have loaded get their names and types afterwards
+  await p.route('**/games/platinum-kaizo.json', async (r) => { await new Promise((ok) => setTimeout(ok, 1500)); await r.continue() })
+  await p.reload()
+  await p.locator('.sheet', { hasText: 'wingattack' }).waitFor()
+  await p.locator('.sheet', { hasText: 'Wing Attack' }).waitFor()
+  await p.unroute('**/games/platinum-kaizo.json')
 
   await p.goto(site + '/game')
   await p.click('text=Before each split')
