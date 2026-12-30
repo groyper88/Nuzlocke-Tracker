@@ -55,9 +55,13 @@ try {
   const said = await app.evaluate(() => globalThis.said)
   assert.equal(said.length, 1); assert.match(said[0].message, /99\.0\.0 is out/); assert.deepEqual(said[0].buttons, ['Install now', 'Later'])
   assert.equal(fs.existsSync(marker), false)
-  const closed = new Promise((ok) => app.on('close', ok)), before = Date.now()
+  const proc = app.process(), closed = new Promise((ok) => proc.on('exit', ok)), before = Date.now()
   await app.evaluate(({ Menu }) => Menu.getApplicationMenu().items[0].submenu.items.find((i) => /updates/.test(i.label)).click())
-  await Promise.race([closed, new Promise((_, no) => setTimeout(() => no(new Error('the app did not close: ')), 180e3))]).catch(async (e) => { console.log(await app.evaluate(() => globalThis.said)); throw e })
+  let quit = false; closed.then(() => { quit = true })
+  await wait('the app to close', () => quit).catch(async (e) => {
+    console.log(await Promise.race([app.evaluate(() => globalThis.said).catch((x) => x.message.split('\n')[0]), new Promise((ok) => setTimeout(() => ok('no answer'), 5000))]))
+    throw e
+  })
   console.log(`downloaded and unpacked in ${Math.round((Date.now() - before) / 1000)} s`)
   const known = asked
   await wait('the new files', () => fs.existsSync(marker))
@@ -68,7 +72,11 @@ try {
   if (!mac) assert.equal(fs.readFileSync(path.join(target, 'my save.nzsav'), 'utf8'), 'mine')
   if (mac) execFileSync('codesign', ['--verify', '--deep', '--strict', target], { stdio: 'inherit' })
   console.log('update test passed')
-} catch (e) { console.error(e); process.exitCode = 1 } finally {
+} catch (e) {
+  const look = (d, n) => { try { return fs.readdirSync(d).slice(0, 40).map((f) => (n && fs.statSync(path.join(d, f)).isDirectory() ? { [f]: look(path.join(d, f), n - 1) } : f)) } catch (x) { return x.code } }
+  console.log('stage:', JSON.stringify(look(mac ? path.join(data, 'update') : path.join(target, '.update'), 1)))
+  if (win) console.log(execFileSync('powershell', ['-NoProfile', '-Command', "Get-CimInstance Win32_Process -Filter \"Name like 'Nuzlocke%'\" | ForEach-Object { \"$($_.ProcessId) $($_.ParentProcessId) $($_.CommandLine)\" }"], { encoding: 'utf8' }))
+  console.error(e); process.exitCode = 1 } finally {
   try { win ? execFileSync('taskkill', ['/F', '/T', '/IM', NAME + '.exe']) : execFileSync('pkill', ['-f', '--', '--user-data-dir=' + data]) } catch {}
   server.close(); server.closeAllConnections()
   await new Promise((r) => setTimeout(r, 2000))
