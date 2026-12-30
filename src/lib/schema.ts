@@ -12,7 +12,7 @@ export interface Game {
   logo?: string
   /** Key, or keys, of the nuzlocke.app games this file takes over from. */
   replaces?: string | string[]
-  platform: 'gb' | 'gbc' | 'gba' | 'nds' | '3ds' | 'switch'
+  platform: 'gb' | 'gbc' | 'gba' | 'nds' | '3ds' | 'switch' | 'pc'
   /** Generation whose species, moves, abilities, learnsets and type chart are the starting point. */
   baseGen: number
   /** Hack version the data describes. */

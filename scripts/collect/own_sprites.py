@@ -3,7 +3,7 @@ Usage: python own_sprites.py <folder with <game>/<id>.png and <id>-icon.png>"""
 import json, os, sys
 from PIL import Image
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
-SHARED = {'blazingem': ['blazingem', 'blazing-emerald'], 'radical-red': ['radical-red', 'radical-red-hardcore']}
+SHARED = {'insurgence': ['insurgence-easy', 'insurgence-normal', 'insurgence-hard'], 'blazingem': ['blazingem', 'blazing-emerald'], 'radical-red': ['radical-red', 'radical-red-hardcore']}
 out = {}
 for g in sorted(os.listdir(sys.argv[1])):
     d = f'{ROOT}/static/assets/img/pokemon/{g}'; os.makedirs(d, exist_ok=True)
