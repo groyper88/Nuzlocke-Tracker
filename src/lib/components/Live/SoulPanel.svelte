@@ -2,6 +2,8 @@
   /** On the run's page and in the Box of a Tetherwalk game: reads the feed, asks which run it belongs to, and says who was marked dead. */
   export let game
   export let data = {}
+  /** Also say so when all is well */
+  export let live = false
 
   import { onDestroy, onMount } from 'svelte'
   import { Button, PIcon } from '$c/core'
@@ -15,9 +17,20 @@
 
   $: news = deaths(data).filter((d) => !d.seen)
   const nameOf = (d) => data[d.key].nickname || regionise(capitalise(data[d.key].pokemon))
+  const time = (at) => new Date(at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
   const change = (f) => getGameStore($activeGame).update(patch(f(data)))
 </script>
 
+{#if data?.__soul && ($soul.tried || $soul.state === 'idle' || (live && $soul.state === 'live'))}
+  <p class="flex items-baseline gap-x-2 rounded-lg border-2 border-gray-200 px-4 py-3 text-sm dark:border-gray-600">
+    <span class="h-2 w-2 shrink-0 rounded-full {$soul.state === 'live' ? 'bg-green-400' : 'bg-orange-400'}" />
+    <span>
+      {#if $soul.state === 'live'}Live from Tetherwalk.{#if $soul.details}&nbsp;Abilities, moves, IVs and EVs are from {time($soul.details)}.{/if}
+      {:else if $soul.state === 'idle'}Tetherwalk is running. Open your game in it for live updates.
+      {:else}Nothing updates, because Tetherwalk isn't answering. Open it on this computer and turn on Settings, OBS view, "Serve the OBS view on this computer".{/if}
+    </span>
+  </p>
+{/if}
 {#if $soul.state === 'ask' || news.length}
   <aside class="rounded-lg border-2 border-gray-200 px-4 py-3 text-sm dark:border-gray-600">
     {#if $soul.state === 'ask'}
