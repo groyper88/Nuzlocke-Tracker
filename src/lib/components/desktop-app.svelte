@@ -39,7 +39,7 @@
         Download it once, close this app, and use the new one instead of this one. After that, the app updates itself. Your runs stay.
       {:else}
         <strong>Track your Pokémon automatically.</strong>
-        The free app connects to mGBA and DeSmuME by itself and fills in your Pokémon's moves, stats, IVs and EVs while you play.
+        The free app connects to mGBA, DeSmuME and Pokémon Insurgence by itself and fills in your Pokémon's moves, stats, IVs and EVs while you play.
       {/if}
     </p>
     <div>

@@ -242,6 +242,15 @@ for (const g of own) {
     list.push({ ...p, types: s.types.map(lc), baseStats: s.stats, total: sum(s.stats), abilities: s.slots, evos: s.evos.map((e) => aliasOf(e.to)) })
   }
   for (const [key, id] of changed) { const s = dex.species[id] ?? dex.species[key]; if (!known.has(key)) list.push({ evos: s.evos.map((e) => aliasOf(e.to)), evoline: id, types: s.types.map(lc), name: s.name, sprite: id, label: s.name, alias: id, imgId: s.num, baseStats: s.stats, total: sum(s.stats), num: s.num, abilities: s.slots, canEncounter: true }) }
+  // One line per family, for the dupes clause and the starter: down to the first stage, and a Mega counts as its Pokemon
+  {
+    const own = new Set(changed.values()), by = new Map(list.map((p) => [p.alias, p])), before = new Map(list.flatMap((p) => p.evos.map((e) => [e, p])))
+    const root = (p, seen = new Set()) => {
+      const from = before.get(p.alias) ?? by.get(p.alias.replace(/(-shadow)?-(mega(-\w+)?|armor|primal|shadow)$/, ''))
+      return !own.has(p.alias) || !from || from === p || seen.has(p) ? p.evoline : root(from, seen.add(p))
+    }
+    for (const p of list) if (own.has(p.alias)) p.evoline = root(p)
+  }
   // Whatever the areas, teams and pools name must be on the list, or the app cannot show it
   const used = [...g.areas.flatMap((a) => a.pools.flatMap((p) => p.mons.map((m) => m.species))), ...g.bosses.flatMap((b) => b.variants.flatMap((v) => v.team.map((m) => m.species))),
     ...Object.entries(g.pools ?? {}).filter(([k]) => /^(wild:|legendary$)/.test(k)).flatMap(([, v]) => v)]

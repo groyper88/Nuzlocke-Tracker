@@ -89,6 +89,8 @@ for (const r of rows) {
 }
 // ---- Mega Evolutions, armors and primal forms only this hack has. Stats: the game. Types and abilities: the wiki's Mega Evolution page.
 export const forms = {}
+/** '3_1' -> venusaur-mega, for the live link (scripts/link-insurgence.mjs) */
+export const formId = {}
 {
   const W = JSON.parse(fs.readFileSync(process.env.WIKI ?? '/tmp/wiki.json', 'utf8'))['Mega Evolution'].megas
   const names = Object.fromEntries(T('form_data.txt').map(([i, , f, n]) => [i + '_' + f, n])), stats = Object.fromEntries(T('form_override_data.txt').map(([i, f, s]) => [i + '_' + f, s.split(' ').map(Number)]))
@@ -102,7 +104,9 @@ export const forms = {}
     const base = idOf[i], row = W.find((w) => w.img.replace(/^0+/, '') === key), kind = /Mega Shadow/.test(name) ? 'shadow-mega' : /Shadow/.test(name) ? 'shadow' : /Mega/.test(name) ? 'mega' : /Armored/.test(name) ? 'armor' : 'primal'
     let id = `${base}-${kind}`
     if (/Male/.test(name)) id += '-m'; if (i === '208') id += f === '1' ? '-fire' : ''
-    const off = D6.species.get(id + (/ [XY]$/.test(name) ? '-' + name.slice(-1) : '')); if (off.exists && off.gen <= 6 && !off.isNonstandard?.match(/Future|CAP/) && i !== '208') continue
+    const off = D6.species.get(id + (/ [XY]$/.test(name) ? '-' + name.slice(-1) : '')); 
+    formId[key] = off.exists && i !== '208' ? kebab(off.name) : i === '208' && f === '2' ? 'steelix-mega' : id
+    if (off.exists && off.gen <= 6 && !off.isNonstandard?.match(/Future|CAP/) && i !== '208') continue
     if (i === '208' && f === '2') continue
     const [types, a] = OTHER[key] ?? [row?.types, row?.abilities[0]]
     if (!types?.length || !a) { problems.push(`form? ${key} ${id}`); continue }

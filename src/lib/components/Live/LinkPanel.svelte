@@ -18,16 +18,20 @@
   // The desktop app needs no button: opening a run is enough
   onMount(() => (inDesktopApp() && canLink(game) ? autoConnect($activeGame, game) : undefined))
 
+  const insurgence = LINKABLE[game]?.emulator === 'Insurgence'
   const PROBLEMS = {
-    'no-game': LINKABLE[game]?.emulator === 'mGBA'
+    'no-game': insurgence ? 'Insurgence is open. Load your save in the game.' : LINKABLE[game]?.emulator === 'mGBA'
       ? 'Reading the game, which takes a few seconds. If this stays, load your save in the game.'
       : 'The script is running, but no save is loaded in the game yet.',
     'unsupported-game': 'The script does not know this game.',
     unreadable: "This game's data is laid out differently, so nothing was read."
   }
   const text = (s, ask) =>
-    ask ? 'Your emulator has a game open that shares no Pokémon with this run'
+    ask && insurgence ? 'Your Insurgence game shares no Pokémon with this run'
+    : ask ? 'Your emulator has a game open that shares no Pokémon with this run'
     : s.state === 'live' ? 'Connected to your game'
+    : s.state === 'saved' ? `Read from your save file of ${new Date(s.time).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}. It updates each time you save in the game.`
+    : s.state === 'waiting' && insurgence ? 'Waiting for Insurgence. Start the game, or save in it once.'
     : s.state === 'waiting' ? `Waiting for the game. Check that it is running${inDesktopApp() ? ' and connected in the Tracker menu' : ` and the ${LINKABLE[game]?.emulator === 'Azahar' ? 'helper is started' : 'script is loaded'}`}.`
     : s.state === 'lost' ? `The connection was lost: ${s.reason}`
     : PROBLEMS[s.problem]
@@ -46,7 +50,7 @@
 {#if $live.status && !(quiet && $live.status.state === 'waiting')}
   <aside transition:slide|local class="rounded-lg border-2 border-gray-200 px-4 py-3 text-sm dark:border-gray-600">
     <p class="flex items-center gap-x-2">
-      <span class="h-2 w-2 rounded-full {$live.status.state === 'live' && !$live.ask ? 'bg-green-400' : 'bg-orange-400'}" />
+      <span class="h-2 w-2 rounded-full {['live', 'saved'].includes($live.status.state) && !$live.ask ? 'bg-green-400' : 'bg-orange-400'}" />
       {text($live.status, $live.ask)}
     </p>
 

@@ -39,6 +39,8 @@ Load `src/calc/damage.ts` with a dynamic import: `@smogon/calc` is large.
 | New Generations (April 7 2024) | mGBA | First battle checked on a copy. Its moves, types and stats agree with our data file. The game writes Psyduck and Golduck over each other; `src/link/gba.ts` puts that right by their stats. |
 | Radical Red 4.1 | mGBA | First battle checked. |
 | X, Y, Omega Ruby, Alpha Sapphire, Sun, Moon, Ultra Sun, Ultra Moon and hacks of them | Azahar | Built, tested only against a simulated Azahar (`tests/link-3ds.test.mjs`). The addresses come from other trackers. Nobody has run it with a real game yet. |
+| Insurgence 2 | none, see below | Checked in the real game: party, boxes and a wild battle. |
+| Insurgence 1.2 | none, see below | From the save file, each time the player saves. |
 | Switch games | - | Not possible: no emulator we can point to shares its memory. |
 
 ## 3DS
@@ -50,6 +52,17 @@ Lua is not available in Azahar. It has a memory server instead (Emulation > Conf
 - Weather and screens are not read; the player sets them. When no full copy of an opponent is found, its `personality` is 0 and its IVs, EVs and nature are placeholders, but its stats, ability, moves and types are the game's own.
 
 Emerald Rogue changes how much experience a level takes, so its boxed Pokemon have no level.
+
+## Pokemon Insurgence
+Insurgence is a computer game of its own (RPG Maker XP), so there is no emulator. Two ways in, both read by `src/link/insurgence.ts`:
+
+1. **Live, Insurgence 2.** Version 2 runs on mkxp-z, which loads the Ruby files named under `preloadScript` in `mkxp.json`. It also reads a second `mkxp.json` in the player's own folder (`%APPDATA%\Pokemon Insurgence`, `~/.local/share/Pokemon Insurgence`, `~/Library/Application Support/Pokemon Insurgence`). The desktop app puts `static/rgss/nuzlocke-link.rb` and that setting there (`desktop/insurgence.cjs`), so no file of the game is changed and an update of the game keeps the link. The script looks at the party, the boxes and the battle twice a second and writes `nuzlocke-link.json`.
+2. **Save file, any version.** `src/link/rxdata.ts` reads `Game.rxdata` (Ruby Marshal; it only builds plain data). It updates when the player saves, and does not name the place a Pokemon was met, because a save only has the map's number: the page asks. In a browser the player picks the file; the desktop app takes the newest one in either folder by itself.
+
+- `src/link/insurgence.json` says what the game's numbers mean. `scripts/link-insurgence.mjs` rebuilds it.
+- The script must use `alias_method` on `Graphics.update`, not `prepend`: the game wraps the same method that way, and mixing the two never ends.
+- Checked on 2026-12-30 with the official 2.0.1 and a 1.2 save with 32 Pokemon: script and save file agree on every value, and a wild battle is read. The Linux build was tested with the desktop app; the Windows build runs the script in Wine. Trainer and double battles were not tried.
+- Tests: `tests/insurgence-link.test.mjs` runs the script in a made-up game (needs Ruby), `desktop/test/insurgence-app.mjs` does the same with the app.
 
 ## Checked in the real game (Platinum Kaizo, DeSmuME 0.9.13)
 - The script loads and reads the game. All 5 party and 5 box Pokemon match the save file, and one was compared with its summary screens: level, nature, met place, stats, ability and moves are the same.

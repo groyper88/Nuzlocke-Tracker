@@ -11,7 +11,7 @@ Ubuntu 23.10 and newer block the browser sandbox that the app uses. If so, the a
 that allow it for this app. They are needed again only if you update by hand.
 
 To connect an emulator
-The app asks for it the first time. Later it is in the menu under "Tracker", "Connect your emulator".
+The app asks for it the first time. Later it is in the menu under "Tracker", "Connect your game".
 Close the emulator first.
   - mGBA 0.11 or newer for Game Boy Advance games (package, AppImage or Flatpak)
   - Azahar for 3DS games (new, not yet tried with a real game)

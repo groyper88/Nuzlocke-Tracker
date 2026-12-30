@@ -8,7 +8,7 @@ To start
    open System Settings, "Privacy & Security", scroll down, and press "Open Anyway". Your Mac asks for your password.
 
 To connect an emulator
-The app asks for it the first time. Later it is in the menu "Nuzlocke Tracker", "Connect your emulator".
+The app asks for it the first time. Later it is in the menu "Nuzlocke Tracker", "Connect your game".
 Close the emulator first.
   - mGBA 0.11 or newer for Game Boy Advance games
   - Azahar for 3DS games (new, not yet tried with a real game)

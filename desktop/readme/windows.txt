@@ -8,12 +8,14 @@ To start
    If you downloaded it from https://groyper88.github.io/Nuzlocke-Tracker,
    choose "More info", then "Run anyway".
 
-To connect an emulator
+To connect your game
 The app asks for it the first time. Later it is in the menu under "Tracker", "Connect your
-emulator". Close the emulator first.
+game". Close the emulator first.
   - DeSmuME 0.9.13 for DS games
   - mGBA 0.11 or newer for Game Boy Advance games
   - Azahar for 3DS games (new, not yet tried with a real game)
+  - Pokemon Insurgence 2 needs no emulator: press Connect, then start the game as always.
+    Older versions update the tracker each time you save.
 After that it connects by itself. Each run asks once whether the open game belongs to it.
 
 Your runs

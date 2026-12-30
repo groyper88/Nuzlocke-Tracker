@@ -6,7 +6,7 @@ A fork of [nuzlocke.app](https://github.com/Bassel-T/nuzlocke.app) with the same
 - encounters listed only once they are really obtainable, with later ones marked 
 - a "Before each split" tab with the encounters, TMs and items that open before each gym
 - typings, type charts and moves per game, so no Fairy before gen 6 unless a hack adds it
-- an exact damage calculator, and an optional link to DeSmuME or mGBA (`docs/live-link.md`)
+- an exact damage calculator, and an optional link to DeSmuME, mGBA or Pokemon Insurgence (`docs/live-link.md`)
 - a soul-link tab with both players' Pokemon for runs played in Tetherwalk, in the desktop app (`docs/soul-link.md`)
 - an optional app for Windows, Mac and Linux that shows this site and connects to the emulator by itself (`docs/desktop-app.md`)
 

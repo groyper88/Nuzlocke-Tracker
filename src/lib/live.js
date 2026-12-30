@@ -17,6 +17,8 @@ export const LINKABLE = Object.fromEntries([
   ...linkable('mGBA', true, 'unbound-difficult unbound-expert unbound-insane unbound-vanilla unbound unbound_exp'),
   ...linkable('mGBA', true, 'radical-red radical-red-hardcore radred radred_hard'),
   ...linkable('mGBA', false, 'leafgreen lg fire-red-omega pokemon-glazed blazing-emerald ruby-version ruby sapphire-version saph'),
+  // Runs by itself on a computer: a script inside the game, or its save file
+  ...linkable('Insurgence', true, 'insurgence-easy insurgence-normal insurgence-hard'),
   ...linkable('Azahar', false, 'x y or as omega-ruby alpha-sapphire x-version y-version sun moon usun umoon sun-version moon-version ultra-sun-version ultra-moon-version rising-ruby-sinking-sapphire rrss ssaph')
 ])
 /** Set by the optional desktop app (desktop/), which connects without the player picking a file. */

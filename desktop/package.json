@@ -2,8 +2,8 @@
   "name": "nuzlocke-tracker-desktop",
   "productName": "Nuzlocke Tracker",
   "private": true,
-  "version": "0.5.0",
-  "description": "The Nuzlocke Tracker website in its own window, connected to DeSmuME or mGBA by itself",
+  "version": "0.6.0",
+  "description": "The Nuzlocke Tracker website in its own window, connected to your emulator or Pokemon Insurgence by itself",
   "license": "GPL-3.0-only",
   "main": "main.cjs",
   "scripts": {

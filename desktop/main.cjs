@@ -6,6 +6,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const { pathToFileURL } = require('node:url')
 const E = require('./emulators.cjs')
+const I = require('./insurgence.cjs')
 const { readTetherwalk } = require('./tetherwalk.cjs')
 const { readSaves } = require('./tether-saves.cjs')
 const { createShare } = require('./share.cjs')
@@ -48,16 +49,21 @@ const online = async () => {
 }
 
 /** The script comes from the same place as the page, so the two always understand each other. */
-async function updateScript() {
-  let text = null
+async function siteScript(file, start) {
   if (!offline) {
     try {
-      const r = await net.fetch(SITE + '/lua/nuzlocke-link.lua', { cache: 'no-store', signal: AbortSignal.timeout(8000) })
+      const r = await net.fetch(SITE + '/' + file, { cache: 'no-store', signal: AbortSignal.timeout(8000) })
       const t = await r.text()
-      if (r.ok && t.startsWith('-- Nuzlocke Tracker live link')) text = t
+      if (r.ok && t.startsWith(start)) return t
     } catch {}
   }
-  E.installScript(home(), text ?? fs.readFileSync(path.join(LOCAL, 'lua', 'nuzlocke-link.lua'), 'utf8'))
+  return fs.readFileSync(path.join(LOCAL, ...file.split('/')), 'utf8')
+}
+let insurgenceScript = null
+async function updateScript() {
+  const [lua, rb] = await Promise.all([siteScript('lua/nuzlocke-link.lua', '-- Nuzlocke Tracker live link'), siteScript('rgss/nuzlocke-link.rb', '# Nuzlocke Tracker live link')])
+  insurgenceScript = rb
+  E.installScript(home(), lua)
 }
 
 // Emulators ------------------------------------------------------------------
@@ -75,23 +81,29 @@ const linked = (exe) => {
   try { return check(exe, appData()) } catch { return false }
 }
 let extra = []
+const INSURGENCE = 'insurgence' // no emulator and no program to find, so its name stands in for the path
+const remember = (exe) => { const s = load(); s.emulators = [...new Set([...s.emulators, exe])]; store(s) }
 function list() {
   const known = load().emulators.concat(extra).filter((f) => fs.existsSync(f))
   const all = [...new Map([...known, ...E.find(searchIn())].map((f) => [f.toLowerCase(), f])).values()]
-  return all.map((exe) => {
+  const emulators = all.map((exe) => {
     const kind = E.kindOf(path.basename(exe))
     return { exe, kind, linked: linked(exe), old: kind === 'mgba' && !E.canAutorun(exe) }
   })
+  const linkedInsurgence = load().emulators.includes(INSURGENCE)
+  return I.present() || linkedInsurgence ? [...emulators, { exe: INSURGENCE, kind: INSURGENCE, linked: linkedInsurgence, old: false }] : emulators
 }
 function connect(exe) {
+  if (exe === INSURGENCE) { const r = I.link(insurgenceScript); remember(exe); return r }
   const kind = E.kindOf(path.basename(exe)), script = E.scriptFor(home(), kind)
   const r = kind === 'desmume' ? E.linkDesmume(exe, script, DLL) : kind === 'mgba' ? E.linkMgba(exe, script, appData()) : E.setAzahar(exe, appData(), true)
-  if (!r.old && !r.running) { const s = load(); s.emulators = [...new Set([...s.emulators, exe])]; store(s) }
+  if (!r.old && !r.running) remember(exe)
   return r
 }
 function disconnect(exe) {
   const kind = E.kindOf(path.basename(exe))
-  if (kind === 'azahar') { const r = E.setAzahar(exe, appData(), false); if (r.running) return r }
+  if (exe === INSURGENCE) I.unlink()
+  else if (kind === 'azahar') { const r = E.setAzahar(exe, appData(), false); if (r.running) return r }
   else if (kind === 'desmume') E.unlinkDesmume(exe)
   else E.unlinkMgba(exe, appData())
   const s = load(); s.emulators = s.emulators.filter((e) => e !== exe); store(s)
@@ -106,6 +118,8 @@ async function startHelper() {
 /** A game the player opens for the first time gets its starter file within seconds, ready for the next time it opens. */
 function refresh() {
   for (const exe of load().emulators) {
+    // It gets a folder of its own when the player starts version 2 for the first time
+    if (exe === INSURGENCE && insurgenceScript) { try { if (!I.isLinked()) I.link(insurgenceScript) } catch (e) { console.error(e.message) } continue }
     if (E.kindOf(path.basename(exe)) !== 'desmume' || !fs.existsSync(exe) || !linked(exe)) continue
     try { E.refreshDesmume(exe, E.scriptFor(home(), 'desmume')) } catch (e) { console.error(e.message) }
   }
@@ -131,7 +145,7 @@ function openMain() {
 function openSetup() {
   if (setup) return setup.focus()
   setup = new BrowserWindow({
-    parent: win, width: 640, height: 520, title: 'Connect your emulator', icon: ICON, autoHideMenuBar: true, backgroundColor: '#1f2937',
+    parent: win, width: 640, height: 520, title: 'Connect your game', icon: ICON, autoHideMenuBar: true, backgroundColor: '#1f2937',
     webPreferences: { ...web, preload: path.join(__dirname, 'setup-preload.cjs') }
   })
   setup.setMenu(null)
@@ -145,7 +159,7 @@ function openSetup() {
 const fromSite = (e) => ours(e.senderFrame?.url.split(/[?#]/)[0])
 const fromSetup = (e) => setup && e.sender === setup.webContents
 const known = (exe) => { if (!list().some((x) => x.exe === exe)) throw new Error('Unknown emulator'); return exe }
-ipcMain.handle('link:read', (e) => (fromSite(e) ? E.current(home()) : null))
+ipcMain.handle('link:read', (e, game) => (fromSite(e) ? (game === INSURGENCE ? I.current() : E.current(home())) : null))
 ipcMain.handle('tetherwalk:read', (e, port) => (fromSite(e) ? readTetherwalk(port) : null))
 ipcMain.handle('tetherwalk:saves', (e, have) => (fromSite(e) ? readSaves(have) : []))
 let sharing
@@ -218,7 +232,7 @@ async function checkUpdate(byHand = false) {
 }
 const menu = () => Menu.buildFromTemplate([
   { label: 'Tracker', submenu: [
-    { label: 'Connect your emulator...', click: openSetup },
+    { label: 'Connect your game...', click: openSetup },
     { label: 'Your runs', click: () => win?.loadURL(SITE + '/saves') },
     { label: 'Open the website', click: () => shell.openExternal(SITE + '/') },
     { label: 'Check for updates...', click: () => checkUpdate(true) },
@@ -235,6 +249,7 @@ app.whenReady().then(async () => {
   session.defaultSession.setPermissionRequestHandler((wc, what, done) => done(what === 'clipboard-sanitized-write' && wc === win?.webContents))
   if (offline || !(await online())) serveLocal()
   await updateScript().catch((e) => console.error(e.message))
+  if (insurgenceScript && load().emulators.includes(INSURGENCE)) try { I.link(insurgenceScript) } catch (e) { console.error(e.message) }
   startHelper().catch((e) => console.error(e.message))
   openMain()
   refresh()

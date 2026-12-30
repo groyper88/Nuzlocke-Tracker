@@ -4,7 +4,7 @@ name: Desktop app
 on:
   push:
     branches: [main, 'claude/project-thread-*']
-    paths: ['desktop/**', 'src/link/**', 'src/lib/live.js', 'src/lib/components/Live/**', 'static/lua/**', '.github/workflows/desktop.yml']
+    paths: ['desktop/**', 'src/link/**', 'src/lib/live.js', 'src/lib/components/Live/**', 'static/lua/**', 'static/rgss/**', '.github/workflows/desktop.yml']
   workflow_dispatch:
 
 permissions:
@@ -36,6 +36,7 @@ jobs:
         run: |
           mkdir shots
           node desktop/test/app.mjs "desktop/dist/Nuzlocke Tracker/Nuzlocke Tracker.exe" shots
+          node desktop/test/insurgence-app.mjs "desktop/dist/Nuzlocke Tracker/Nuzlocke Tracker.exe" shots
       - name: It updates itself
         run: node desktop/test/update.mjs "desktop/dist/Nuzlocke Tracker"
       - uses: actions/upload-artifact@v5
@@ -103,6 +104,7 @@ jobs:
           cat ~/.local/share/applications/nuzlocke-tracker.desktop
           cd ../../..
           xvfb-run -a node desktop/test/app.mjs "$PWD/desktop/dist/nuzlocke-tracker/nuzlocke-tracker-app" shots
+          xvfb-run -a node desktop/test/insurgence-app.mjs "$PWD/desktop/dist/nuzlocke-tracker/nuzlocke-tracker-app" shots
       - name: It updates itself
         run: xvfb-run -a node desktop/test/update.mjs desktop/dist/nuzlocke-tracker
       - name: The emulators load the link by themselves
