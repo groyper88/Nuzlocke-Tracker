@@ -7,7 +7,8 @@ import { decode, levelFromExp } from '../src/link/decode.ts'
 import { HACK_SLOTS } from '../src/link/hacks.ts'
 import { mergeLinked } from '../src/link/merge.ts'
 import { watch } from '../src/link/connect.ts'
-import { newMon } from '../src/lib/utils/live-save.js'
+import { newMon, toMons, toSave } from '../src/lib/utils/live-save.js'
+import { nonnull } from '../src/lib/utils/obj.js'
 const { lua, lauxlib, lualib, to_luastring: L, to_jsstring: J } = fengari
 const T = JSON.parse(fs.readFileSync('src/link/tables.json'))
 const ORDER = 'ABCD ABDC ACBD ACDB ADBC ADCB BACD BADC BCAD BCDA BDAC BDCA CABD CADB CBAD CBDA CDAB CDBA DABC DACB DBAC DBCA DCAB DCBA'.split(' ')
@@ -19,7 +20,7 @@ const IV = { hp: 31, atk: 5, def: 12, spa: 30, spd: 7, spe: 19 }, EV = { hp: 4, 
 
 function mon4({ pid, species, ability, moves, item = 0, nick = 'Bidoof', level = 14, hp = 40, loc = 16, party = true, form = 0, exp = 14 ** 3, open = 0 }) {
   const m = new Uint8Array(party ? 236 : 136), blk = { A: new Uint8Array(32), B: new Uint8Array(32), C: new Uint8Array(32), D: new Uint8Array(32) }
-  w(blk.A, 0, 2, species); w(blk.A, 2, 2, item); w(blk.A, 8, 4, exp); blk.A[13] = ability
+  w(blk.A, 0, 2, species); w(blk.A, 2, 2, item); w(blk.A, 8, 4, exp); blk.A[13] = ability; blk.A[12] = 77
   ;['hp', 'atk', 'def', 'spe', 'spa', 'spd'].forEach((k, i) => (blk.A[16 + i] = EV[k]))
   moves.forEach((v, i) => w(blk.B, i * 2, 2, v)); w(blk.B, 16, 4, ivWord(IV)); blk.B[24] = form << 3; w(blk.B, 30, 2, loc)
   ;[...nick].forEach((c, i) => w(blk.C, i * 2, 2, code(T.gen4.chars, c))); w(blk.C, nick.length * 2, 2, 0xffff)
@@ -33,7 +34,7 @@ function mon4({ pid, species, ability, moves, item = 0, nick = 'Bidoof', level =
 }
 function mon3({ pid, ot = 0x12345678, species, moves, alt = 0, nick = 'ZIGGY', level = 9, hp = 20, loc = 16 }) {
   const m = new Uint8Array(100), blk = { A: new Uint8Array(12), B: new Uint8Array(12), C: new Uint8Array(12), D: new Uint8Array(12) }
-  w(blk.A, 0, 2, species); w(blk.A, 2, 2, 200); w(blk.A, 4, 4, 729); moves.forEach((v, i) => w(blk.B, i * 2, 2, v))
+  w(blk.A, 0, 2, species); w(blk.A, 2, 2, 200); w(blk.A, 4, 4, 729); blk.A[9] = 66; moves.forEach((v, i) => w(blk.B, i * 2, 2, v))
   ;['hp', 'atk', 'def', 'spe', 'spa', 'spd'].forEach((k, i) => (blk.C[i] = EV[k])); blk.D[1] = loc; w(blk.D, 2, 2, 3); w(blk.D, 4, 4, ivWord(IV) + alt * 2 ** 31)
   ;[...ORDER[pid % 24]].forEach((k, i) => m.set(blk[k], 32 + i * 12))
   let sum = 0; for (let i = 32; i < 80; i += 2) sum = (sum + (m[i] | m[i + 1] << 8)) & 0xffff
@@ -145,7 +146,7 @@ test('mGBA: a rebuilt hack keeps everything somewhere else; party and boxes are 
 /** Elite Redux since 2.5: numbers packed bit by bit. */
 function bare({ pid, species, moves, ability = 1, nature = 3, nick = 'ZIGGY', level = 9, item = 200, box = false }) {
   const m = new Uint8Array(76), set = (bit, n, v) => { for (let i = 0; i < n; i++) if (Math.floor(v / 2 ** i) & 1) m[(bit + i) >> 3] |= 1 << ((bit + i) & 7) }
-  w(m, 0, 4, pid); w(m, 4, 4, 0x12345678); set(64, 11, moves[0]); set(75, 21, 729); set(96, 11, moves[1]); set(107, 11, moves[2]); set(144, 11, moves[3]); w(m, 16, 2, species); set(160, 10, item); set(170, 5, nature); set(190, 2, ability); set(179, 7, 3)
+  w(m, 0, 4, pid); w(m, 4, 4, 0x12345678); set(64, 11, moves[0]); set(75, 21, 729); set(96, 11, moves[1]); set(107, 11, moves[2]); set(118, 8, 201); set(144, 11, moves[3]); w(m, 16, 2, species); set(160, 10, item); set(170, 5, nature); set(190, 2, ability); set(179, 7, 3)
   ;['hp', 'atk', 'def', 'spe', 'spa', 'spd'].forEach((k, i) => (m[24 + i] = EV[k])); m[30] = 16; [...nick].forEach((c, i) => (m[38 + i] = code(T.gen3.chars, c))); m[38 + nick.length] = 255
   if (box) return m.slice(0, 52)
   m[60] = level; m[61] = 255; [20, 25, 11, 12, 13, 14, 15].forEach((v, i) => w(m, 62 + i * 2, 2, v)); return m
@@ -158,6 +159,7 @@ test('mGBA: Elite Redux packs its Pokemon differently', () => {
   const d = good(script('mgba', r).frames(600)), m = d.party[0], b = d.battle
   assert.deepEqual([m.species, m.nickname, m.nature, m.level, m.moves, m.item], ['zigzagoon', 'ZIGGY', 'Adamant', 9, ['tackle', 'growl', 'cut', 'splash'], 'leftovers']); assert.deepEqual(m.evs, EV)
   assert.deepEqual([b.player[0].boosts.atk, b.player[0].hp, b.player[0].abilities, b.foe[0].species], [-1, 17, ['pickup', 'static', 'blaze'], 'charmander'])
+  assert.deepEqual([m.friendship, d.boxes[0].friendship], [201, 201])
   assert.deepEqual(d.boxes.map((x) => [x.nickname, x.slot, x.level]), [['LAST', 779, 9]])
 })
 test('mGBA: SuperMarioMon keeps its creatures behind a gap, renames places and puts the other team further on', () => {
@@ -194,6 +196,20 @@ test('merge: places by route, keeps the dead dead, follows evolution, reports th
   const dead = { 'route-201': { ...r.mons['route-201'], status: 'dead' } }; assert.deepEqual(mergeLinked(dead, [{ ...a, level: 50 }], areas, newMon).mons, dead)
   assert.equal(mergeLinked(r.mons, [{ ...a, personality: 1, nickname: 'Two' }], areas, newMon).unplaced.length, 1)
   const manual = { 'route-201': { ...newMon('route-201'), species: 'bidoof', status: 'captured' } }; assert.equal(mergeLinked(manual, [a], areas, newMon).mons['route-201'].personality, a.personality)
+})
+test('friendship: read in DS and GBA games, party and boxes, and kept up to date', () => {
+  const ds = good(script('desmume', platinum([mon4(BID)], [[3, mon4({ ...BID, pid: 5, party: false })]])).frames(200))
+  assert.deepEqual([ds.party[0].friendship, ds.boxes[0].friendship], [77, 77])
+  const areas = [{ id: 'route-201', name: 'Route 201' }], [a] = ds.party
+  let r = mergeLinked({}, [a], areas, newMon); assert.equal(r.mons['route-201'].friendship, 77)
+  r = mergeLinked(r.mons, [{ ...a, friendship: 0 }], areas, newMon); assert.deepEqual([r.updated, r.mons['route-201'].friendship], [['route-201'], 0])
+  // The encounter row writes without empty values; what the link then writes must be the same, or the two overwrite each other for ever
+  const row = nonnull(toSave(r.mons['route-201'], 'route-201', { id: 1, alias: 'bidoof' })), saved = toMons({ 'route-201': row })
+  const again = mergeLinked(saved, [{ ...a, friendship: 0 }], areas, newMon).mons['route-201']
+  assert.deepEqual(nonnull(toSave(again, 'route-201', { old: row, alias: 'bidoof' })), toSave(again, 'route-201', { old: row, alias: 'bidoof' })); assert.equal(row.friendship, 0)
+  const gba = new Ram(); cartridge(gba, 'BPEE'); gba.num(0x020244e9, 1, 1); gba.put(0x020244ec, mon3(ZIG))
+  assert.equal(good(script('mgba', gba).frames(200)).party[0].friendship, 66)
+  const { friendship: _, ...unknown } = a; assert.equal(mergeLinked(saved, [unknown], areas, newMon).mons['route-201'].friendship, 0, 'where a game does not say, the old number stays')
 })
 test('merge: the first partner goes to the starter row, not to the town it was given in', () => {
   const areas = [{ id: 'Starter', name: 'Starter' }, { id: 'Aspertia City', name: 'Aspertia City' }, { id: 'Route 20', name: 'Route 20' }]

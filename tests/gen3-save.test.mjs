@@ -13,7 +13,7 @@ for (const firered of [false, true])
     const mons = readSave(saveFile({ firered, party: [pokemon(t, leafy), pokemon(t, { ...leafy, pid: 8, egg: 1 })], boxed: many }), t)
     assert.equal(mons.length, 25)
     const { exp, ...first } = mons[0]
-    assert.deepEqual(first, { pid: 123456, species: 'treecko', nickname: 'Leafy', nature: first.nature, abilitySlot: 0, egg: false, ivs: { hp: 31, atk: 30, def: 29, spe: 28, spa: 27, spd: 26 }, evs: { hp: 1, atk: 2, def: 3, spe: 4, spa: 5, spd: 6 }, moves: ['pound', 'absorb'], item: 'master-ball', metLocation: 'Route 101', metLevel: 5, level: 20, party: true })
+    assert.deepEqual(first, { pid: 123456, species: 'treecko', nickname: 'Leafy', nature: first.nature, abilitySlot: 0, egg: false, ivs: { hp: 31, atk: 30, def: 29, spe: 28, spa: 27, spd: 26 }, evs: { hp: 1, atk: 2, def: 3, spe: 4, spa: 5, spd: 6 }, moves: ['pound', 'absorb'], item: 'master-ball', friendship: 120, metLocation: 'Route 101', metLevel: 5, level: 20, party: true })
     assert.equal(first.nature, ['Hardy', 'Lonely', 'Brave', 'Adamant', 'Naughty', 'Bold', 'Docile'][123456 % 25])
     assert.ok(mons.slice(1).every((m, i) => m.pid === 4000000000 + i && m.nickname === 'R' + i && m.abilitySlot === i % 2 && m.ivs.spd === 26 && m.metLocation === 'Route 102'))
   })

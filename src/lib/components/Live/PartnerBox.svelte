@@ -68,6 +68,7 @@
               </ul>
             {/if}
             {#if m.level}<p class="mb-1">Level <b>{m.level}</b>{m.item ? `, ${capitalise(unslugify(m.item))}` : ''}{m.team ? ', in the party' : ''}</p>{/if}
+            {#if m.friendship || m.friendship === 0}<p class="mb-1">Friendship <b>{m.friendship}</b> of 255</p>{/if}
             {#if m.ivs || m.evs}
               <div class="mb-2 grid grid-cols-7 gap-x-1">
                 <span />

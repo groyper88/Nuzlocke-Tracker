@@ -114,6 +114,7 @@ try {
   await p.locator('button', { hasText: 'Moves, IVs, EVs and learnset' }).first().click()
   await p.locator('.learnset li').first().waitFor()
   await p.locator('input[name=level]').fill('50')
+  await p.locator('input[name=friendship]').fill('0')
   for (const [s, iv, ev] of [['HP', 10, 4], ['Atk', 31, 252]]) { await p.fill(`input[aria-label="${s} IV"]`, `${iv}`); await p.fill(`input[aria-label="${s} EV"]`, `${ev}`) }
   await p.click('input[name="Move 1"]')
   await p.fill('input[name="Move 1"]', 'Wing Att')
@@ -122,10 +123,12 @@ try {
   const base = JSON.parse(fs.readFileSync('static/api/pokemon/platinum-kaizo.json', 'utf8')).find((x) => x.alias === 'staravia').baseStats
   assert.equal(await p.locator('b[data-stat=hp]').innerText(), `${Math.floor(((2 * base.hp + 10 + 1) * 50) / 100) + 60}`)
   const kept = (await save())['Route 201']
+  assert.equal(kept.friendship, 0)
   assert.deepEqual([kept.level, kept.ivs, kept.evs, kept.moves, kept.nickname], [50, { hp: 10, atk: 31 }, { hp: 4, atk: 252 }, ['wingattack'], 'Momo'])
   await shot('sheet')
   await p.keyboard.press('Escape')
   await p.locator('.sheet', { hasText: 'Wing Attack' }).waitFor()
+  await p.locator('.sheet', { hasText: 'Friendship 0 of 255' }).waitFor()
   await shot('box')
 
   await p.goto(site + '/game')

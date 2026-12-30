@@ -540,6 +540,7 @@
                       </ul>
                     {/if}
                     {#if p.level}<p class="mb-1">Level <b>{p.level}</b></p>{/if}
+                    {#if p.friendship || p.friendship === 0}<p class="mb-1">Friendship <b>{p.friendship}</b> of 255</p>{/if}
                     {#if p.ivs || p.evs || p.stats}
                       <div class="mb-2 grid grid-cols-7 gap-x-1">
                         <span />

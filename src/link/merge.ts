@@ -4,7 +4,7 @@ import type { LinkedMon } from './types.ts'
 /** The parts of a saved Pokemon this file reads or writes. The app's own type may hold more; everything else is kept. */
 export interface Mon {
   species: string; nickname: string; status: string; nature: string; abilities: string[]
-  level: number | null; ivs: Stats | null; evs: Stats | null; moves: string[]; item: string | null
+  level: number | null; ivs: Stats | null; evs: Stats | null; moves: string[]; item: string | null; friendship?: number
   party: boolean; source: 'manual' | 'link'; personality?: number; updatedAt: string
   /** The game's own numbers, last seen while it was in the party. */
   stats?: Stats
@@ -55,7 +55,7 @@ export function mergeLinked(mons: Record<string, Mon>, linked: LinkedMon[], area
     if (base.status === 'dead') continue
     const next: Mon = {
       ...base, species: l.species, nickname: l.nickname, nature: l.nature, abilities: l.abilities.length ? l.abilities : base.abilities,
-      level: l.level ?? base.level, ivs: l.ivs, evs: l.evs, moves: l.moves, item: l.item, party: l.party,
+      level: l.level ?? base.level, ivs: l.ivs, evs: l.evs, moves: l.moves, item: l.item, party: l.party, ...(l.friendship === undefined ? {} : { friendship: l.friendship }),
       status: base.status && base.status !== 'missed' ? base.status : 'captured', source: 'link', personality: l.personality
     }
     // A boxed Pokemon shows no stats, so the last ones count until something they depend on changes.

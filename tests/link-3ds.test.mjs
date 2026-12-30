@@ -13,13 +13,13 @@ const IV = { hp: 31, atk: 5, def: 12, spa: 30, spd: 7, spe: 19 }, EV = { hp: 4, 
 const wait = (ms) => new Promise((ok) => setTimeout(ok, ms))
 const scramble = (b, from, to, key) => { for (let i = from; i < to; i += 2) { key = (Math.imul(key, 0x41c64e6d) + 0x6073) >>> 0; b.writeUInt16LE(b.readUInt16LE(i) ^ (key >>> 16), i) } }
 
-function mon({ key, pid = key ^ 0x5555, num, ability, nature = 3, form = 0, moves, item = 0, nick, level = 30, exp = 27000, hp = 80, max = 90, met = 18, sick = 0, egg = 0 }) {
+function mon({ key, pid = key ^ 0x5555, num, ability, nature = 3, form = 0, moves, item = 0, nick, level = 30, exp = 27000, hp = 80, max = 90, met = 18, sick = 0, egg = 0, traded = 0 }) {
   const p = Buffer.alloc(232), out = Buffer.alloc(484)
   p.writeUInt16LE(num, 8); p.writeUInt16LE(item, 0xa); p.writeUInt32LE(exp, 0x10); p[0x14] = ability; p.writeUInt32LE(pid >>> 0, 0x18); p[0x1c] = nature; p[0x1d] = form << 3
   ;['hp', 'atk', 'def', 'spe', 'spa', 'spd'].forEach((k, i) => (p[0x1e + i] = EV[k]))
   p.write(nick, 0x40, 'utf16le'); moves.forEach((m, i) => p.writeUInt16LE(m, 0x5a + i * 2))
   p.writeUInt32LE((IV.hp + IV.atk * 32 + IV.def * 1024 + IV.spe * 32768 + IV.spa * 2 ** 20 + IV.spd * 2 ** 25 + egg * 2 ** 30) >>> 0, 0x74)
-  p.writeUInt16LE(met, 0xda); p[0xdd] = 5 | 128
+  p.writeUInt16LE(met, 0xda); p[0xdd] = 5 | 128; p[0xca] = 91; p[0xa2] = 55; p[0x93] = traded
   let sum = 0
   for (let i = 8; i < 232; i += 2) sum = (sum + p.readUInt16LE(i)) & 0xffff
   p.copy(out, 0, 0, 8); out.writeUInt32LE(key, 0); out.writeUInt16LE(sum, 6)
@@ -86,7 +86,7 @@ for (const [title, g] of Object.entries(GAMES)) {
   const aggron = { num: num(k, 'aggron'), ability: ab(k, 'sturdy'), moves: ['iron-head'].map((m) => mv(k, m)) }
   assert.ok(absol.num > 0 && absol.ability > 0 && absol.moves.every((m) => m > 0) && aggron.moves[0] > 0)
   for (const at of g.party) test(`3DS ${g.code} (party at ${at.toString(16)}): party, boxes, a battle and its end`, () => run(title, async (game, until) => {
-    game.put(at, mon({ key: 0x12345678, ...absol, nick: 'Doom♂', sick: 4 })); game.put(at + 484, mon({ key: 0x9abcdef1, ...aggron, nick: 'Tank' }))
+    game.put(at, mon({ key: 0x12345678, ...absol, nick: 'Doom♂', sick: 4 })); game.put(at + 484, mon({ key: 0x9abcdef1, ...aggron, nick: 'Tank', traded: 1 }))
     for (let i = 2; i < 6; i++) game.put(at + i * 484, Buffer.alloc(484))
     const box = g.boxesAt ?? at + g.boxes
     game.put(box + 31 * 232, mon({ key: 0x77777777, ...aggron, nick: 'Boxed' }).subarray(0, 232))
@@ -95,6 +95,7 @@ for (const [title, g] of Object.entries(GAMES)) {
     const m = r.data.party[0]
     assert.equal(r.data.party.length, 2)
     assert.deepEqual([m.species, m.nickname, m.nature, m.abilities, m.moves, m.level, m.hp, m.status, m.metLevel], ['absol', 'Doom♂', 'Adamant', ['pressure'], ['bite', 'swords-dance'], 30, 80, 'brn', 5])
+    assert.deepEqual(r.data.party.map((x) => x.friendship), [91, 55], 'a traded one has its own number')
     assert.deepEqual(m.ivs, IV); assert.deepEqual(m.evs, EV); assert.deepEqual(m.stats, { hp: 90, atk: 41, def: 42, spe: 43, spa: 44, spd: 45 })
     assert.deepEqual([r.data.boxes[0].nickname, r.data.boxes[0].slot, r.data.boxes[0].level], ['Boxed', 31, r.data.boxes[0].level]); assert.equal(r.data.battle, null)
 
