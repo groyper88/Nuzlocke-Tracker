@@ -1,6 +1,7 @@
-// Windows only: proves that the real emulators load the link by themselves after one Connect.
-// Usage: node test/windows.mjs <folder with the unpacked emulators> [screenshot dir]
+// Proves that the real emulators load the link by themselves after one Connect. On Linux DeSmuME runs in Wine; on a Mac there is only mGBA.
+// Usage: node test/real-emulators.mjs <folder with the unpacked emulators> [screenshot dir]
 // The two games are made here: an endless loop with a valid header, no Nintendo code.
+// mGBA asks about games in a temporary folder, so on Mac and Linux they lie in the home folder.
 import assert from 'node:assert/strict'
 import { execFileSync, spawn } from 'node:child_process'
 import fs from 'node:fs'
@@ -9,7 +10,7 @@ import path from 'node:path'
 import { createRequire } from 'node:module'
 const E = createRequire(import.meta.url)('../emulators.cjs')
 const [emus, dir] = process.argv.slice(2).map((d) => path.resolve(d)), root = path.join(import.meta.dirname, '..')
-const work = fs.mkdtempSync(path.join(os.tmpdir(), 'nuz-emu-')), home = path.join(work, 'link'), roms = path.join(work, 'my games')
+const work = fs.mkdtempSync(path.join(process.platform === 'win32' ? os.tmpdir() : os.homedir(), 'nuz-emu-')), home = path.join(work, 'link'), roms = path.join(work, 'my games')
 fs.mkdirSync(roms)
 
 const LOOP = 0xeafffffe
@@ -27,18 +28,26 @@ E.installScript(home, fs.readFileSync(path.join(root, '..', 'static', 'lua', 'nu
 // Saved for the run's page, and printed small, because the log is easier to reach than the pictures
 const shot = (name) => {
   if (!dir) return
+  if (process.platform === 'darwin') { try { execFileSync('screencapture', ['-x', path.join(dir, name + '.png')]) } catch {} return }
+  if (process.platform === 'linux') { try { execFileSync('import', ['-window', 'root', path.join(dir, name + '.png')], { stdio: 'ignore' }) } catch {} return }
   const file = path.join(dir, name), ps = `Add-Type -A System.Windows.Forms,System.Drawing; $b=[Windows.Forms.SystemInformation]::VirtualScreen; $i=New-Object Drawing.Bitmap $b.Width,$b.Height; [Drawing.Graphics]::FromImage($i).CopyFromScreen(0,0,0,0,$i.Size); $i.Save('${file}.png'); (New-Object Drawing.Bitmap $i,([int]($b.Width*0.7)),([int]($b.Height*0.7))).Save('${file}.jpg',[Drawing.Imaging.ImageFormat]::Jpeg)`
   try { execFileSync('powershell', ['-NoProfile', '-Command', ps]); console.log(`picture ${name} ${fs.readFileSync(file + '.jpg').toString('base64')}`) } catch (e) { console.log('no picture', e.message) }
 }
+// What the program really is: inside a Mac's .app, or behind Wine
+const start = (exe, args) => {
+  const real = /\.app$/.test(exe) ? path.join(exe, 'Contents', 'MacOS', 'mGBA') : exe, wine = process.platform === 'linux' && /\.exe$/.test(exe), [program, first] = wine ? E.opener(exe) : [real, []]
+  return spawn(program, [...first, ...(wine ? args.map(E.toWine) : args)], { cwd: path.dirname(exe), stdio: 'ignore', detached: process.platform === 'linux' })
+}
+const stop = (p) => { try { if (process.platform === 'linux') process.kill(-p.pid, 'SIGKILL'); else p.kill() } catch {} }
 const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 async function play(name, exe, args, kind, code) {
   const file = path.join(home, kind, 'nuzlocke-link.json')
   fs.rmSync(file, { force: true })
-  const p = spawn(exe, args, { cwd: path.dirname(exe), stdio: 'ignore' })
+  const p = start(exe, args)
   let got = null
   for (let i = 0; !got && i < 60; i++) { await wait(500); try { got = JSON.parse(fs.readFileSync(file, 'utf8')) } catch {} }
   shot(name)
-  p.kill(); await wait(1500)
+  stop(p); await wait(1500)
   if (kind === 'mgba') console.log('own script:', fs.existsSync(ownOut) && fs.readFileSync(ownOut, 'utf8'))
   if (!got && kind === 'mgba') console.log(fs.readFileSync(E.mgbaIni(exe, process.env.APPDATA), 'latin1').slice(0, 3000), 'exit code', p.exitCode)
   console.log(name, got ? `loaded the link by itself: ${JSON.stringify(got)}` : 'did NOT load the link')
@@ -46,10 +55,12 @@ async function play(name, exe, args, kind, code) {
 }
 
 const all = E.find([emus]), desmume = all.find((f) => /desmume/i.test(path.basename(f))), mgbas = all.filter((f) => /mgba/i.test(path.basename(f)))
+assert.ok(mgbas.length >= 2 && (desmume || process.platform === 'darwin'), 'found: ' + all)
 const failures = [], check = (f) => f().catch((e) => { console.error(e); failures.push(e) })
 
 // Test machines have no sound card or graphics card, and both emulators stop on a message about it
-fs.writeFileSync(path.join(path.dirname(desmume), 'desmume.ini'), '[Sound]\r\nSoundCore2=0\r\n')
+if (desmume) fs.writeFileSync(path.join(path.dirname(desmume), 'desmume.ini'), '[Sound]\r\nSoundCore2=0\r\n')
+for (const exe of mgbas) fs.mkdirSync(path.dirname(E.mgbaIni(exe, process.env.APPDATA)), { recursive: true })
 for (const exe of mgbas) fs.writeFileSync(path.join(path.dirname(E.mgbaIni(exe, process.env.APPDATA)), 'config.ini'), '[ports.qt]\naudioSync=0\nvideoSync=0\n') // or it waits for sound forever
 for (const exe of mgbas) fs.writeFileSync(E.mgbaIni(exe, process.env.APPDATA), `[General]\ndisplayDriver=0\n\n[autorunSettings]\n0=${E.autorunEntry(path.join(work, 'own.lua'))}\n`)
 // A script of the player's own must keep running next to ours. It also tells apart "no script ran" and "the game stands still".
@@ -60,11 +71,11 @@ out("loaded " .. type(emu) .. " " .. type(callbacks) .. " " .. type(console))
 callbacks:add("start", function() out("start " .. type(emu)) end)
 callbacks:add("frame", function() n = n + 1; if n == 1 or n == 60 then out("frame " .. n .. " " .. type(emu)) end end)`)
 
-await check(async () => {
+if (desmume) await check(async () => {
   const rom = path.join(roms, 'Test Game v1.0.nds')
   assert.equal(E.isDesmumeLinked(desmume), false)
   // Opened once before connecting, as a player would have
-  const p = spawn(desmume, [rom], { cwd: path.dirname(desmume), stdio: 'ignore' }); await wait(10000); shot('desmume-first'); p.kill(); await wait(1000)
+  const p = start(desmume, [rom]); await wait(10000); for (let i = 0; i < 40 && !/Recent Rom 0=./.test(fs.readFileSync(path.join(path.dirname(desmume), 'desmume.ini'), 'latin1')); i++) await wait(1000); shot('desmume-first'); stop(p); await wait(1000)
   const r = E.linkDesmume(desmume, E.scriptFor(home, 'desmume'), path.join(root, 'lua', 'lua51.dll'))
   console.log('DeSmuME', r)
   await play('desmume', desmume, [rom], 'desmume', 'CNZE')
@@ -72,7 +83,7 @@ await check(async () => {
 for (const exe of mgbas) await check(async () => {
   const rom = path.join(roms, 'Test Game v1.0.gba'), r = E.linkMgba(exe, E.scriptFor(home, 'mgba'), process.env.APPDATA)
   console.log(exe, r)
-  if (/0\.10/.test(exe)) return assert.deepEqual(r, { old: true })
+  if (/0\.10|old/.test(exe)) return assert.deepEqual(r, { old: true })
   await play('mgba', exe, [rom], 'mgba', 'BNZE')
   await play('mgba-again', exe, [rom], 'mgba', 'BNZE') // mGBA has rewritten its settings by now
   assert.equal(E.isMgbaLinked(exe, process.env.APPDATA), true)

@@ -60,8 +60,15 @@ async function updateScript() {
 }
 
 // Emulators ------------------------------------------------------------------
-const searchIn = () => ['downloads', 'desktop', 'documents'].map((d) => { try { return app.getPath(d) } catch { return null } })
-  .concat(process.env.ProgramFiles, process.env['ProgramFiles(x86)'], process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, 'Programs'))
+// A Mac asks the player before an app may look into Downloads, Desktop or Documents, so there only the places for programs are searched
+const ICON = path.join(__dirname, process.platform === 'win32' ? 'icon.ico' : 'icon.png')
+const HOME = app.getPath('home')
+const PLACES = {
+  darwin: ['/Applications', path.join(HOME, 'Applications')],
+  linux: ['/usr/bin', '/usr/local/bin', '/usr/games', '/var/lib/flatpak/exports/bin', path.join(HOME, '.local', 'share', 'flatpak', 'exports', 'bin'), path.join(HOME, '.local', 'bin'), path.join(HOME, 'Applications'), path.join(HOME, 'Games')]
+}
+const searchIn = () => (process.platform === 'darwin' ? [] : ['downloads', 'desktop', 'documents']).map((d) => { try { return app.getPath(d) } catch { return null } })
+  .concat(PLACES[process.platform] || [], process.env.ProgramFiles, process.env['ProgramFiles(x86)'], process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, 'Programs'))
 const linked = (exe) => {
   const check = { desmume: E.isDesmumeLinked, mgba: E.isMgbaLinked, azahar: E.isAzaharLinked }[E.kindOf(path.basename(exe))]
   try { return check(exe, appData()) } catch { return false }
@@ -108,7 +115,7 @@ const outside = (url) => { if (/^https?:\/\//.test(url)) shell.openExternal(url)
 const web = { contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false }
 function openMain() {
   win = new BrowserWindow({
-    width: 1360, height: 900, minWidth: 420, title: 'Nuzlocke Tracker', icon: path.join(__dirname, 'icon.ico'), backgroundColor: '#ffffff',
+    width: 1360, height: 900, minWidth: 420, title: 'Nuzlocke Tracker', icon: ICON, backgroundColor: '#ffffff',
     webPreferences: { ...web, preload: path.join(__dirname, 'preload.cjs'), backgroundThrottling: false }
   })
   win.webContents.setWindowOpenHandler(({ url }) => { if (ours(url)) win.loadURL(url); else outside(url); return { action: 'deny' } })
@@ -123,7 +130,7 @@ function openMain() {
 function openSetup() {
   if (setup) return setup.focus()
   setup = new BrowserWindow({
-    parent: win, width: 640, height: 520, title: 'Connect your emulator', icon: path.join(__dirname, 'icon.ico'), autoHideMenuBar: true, backgroundColor: '#1f2937',
+    parent: win, width: 640, height: 520, title: 'Connect your emulator', icon: ICON, autoHideMenuBar: true, backgroundColor: '#1f2937',
     webPreferences: { ...web, preload: path.join(__dirname, 'setup-preload.cjs') }
   })
   setup.setMenu(null)
@@ -150,10 +157,18 @@ ipcMain.on('link:setup', (e) => { if (fromSite(e)) openSetup() })
 ipcMain.handle('setup:list', (e) => (fromSetup(e) ? list() : []))
 ipcMain.handle('setup:connect', (e, exe) => fromSetup(e) && connect(known(exe)))
 ipcMain.handle('setup:disconnect', (e, exe) => fromSetup(e) && disconnect(known(exe)))
-ipcMain.handle('setup:start', (e, exe) => { if (fromSetup(e)) spawn(known(exe), [], { cwd: path.dirname(exe), detached: true, stdio: 'ignore' }).unref() })
+ipcMain.handle('setup:start', (e, exe) => {
+  if (!fromSetup(e)) return
+  const [program, args] = E.opener(known(exe))
+  return new Promise((ok, no) => {
+    const p = spawn(program, args, { cwd: path.dirname(exe), detached: true, stdio: 'ignore' })
+    p.on('error', () => no(new Error(program === 'wine' ? 'Install Wine first. It runs the Windows DeSmuME.' : 'It could not be started. Open it yourself.')))
+    p.on('spawn', () => { p.unref(); ok() })
+  })
+})
 ipcMain.handle('setup:choose', async (e) => {
   if (!fromSetup(e)) return
-  const r = await dialog.showOpenDialog(setup, { title: 'Choose DeSmuME, mGBA or Azahar', properties: ['openFile'], filters: [{ name: 'Programs', extensions: ['exe'] }] })
+  const r = await dialog.showOpenDialog(setup, { title: 'Choose DeSmuME, mGBA or Azahar', properties: ['openFile'], ...(process.platform === 'linux' ? {} : { filters: [{ name: 'Programs', extensions: ['exe', 'app'] }] }) })
   const exe = r.filePaths[0]
   if (!exe) return
   if (!E.kindOf(path.basename(exe))) throw new Error('That is not DeSmuME, mGBA or Azahar.')

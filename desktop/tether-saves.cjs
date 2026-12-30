@@ -6,6 +6,7 @@ const path = require('node:path')
 
 const folder = () => process.platform === 'win32'
   ? path.join(process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming'), 'Godot', 'app_userdata', 'Tetherwalk', 'saves')
+  : process.platform === 'darwin' && !process.env.XDG_DATA_HOME ? path.join(os.homedir(), 'Library', 'Application Support', 'Godot', 'app_userdata', 'Tetherwalk', 'saves')
   : path.join(process.env.XDG_DATA_HOME || path.join(os.homedir(), '.local', 'share'), 'godot', 'app_userdata', 'Tetherwalk', 'saves')
 
 /** [{ id, data }]: the newest saves, data as base64. `have` lists the ids the page holds already; those come without data. */

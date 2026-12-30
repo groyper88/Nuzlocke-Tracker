@@ -5,6 +5,11 @@ name: Publish the site
 on:
   push:
     branches: [main]
+  # A new Mac app
+  workflow_run:
+    workflows: [Mac app]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
@@ -16,10 +21,12 @@ permissions:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: read
       pages: read
+      actions: read
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -34,15 +41,31 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
-      # The Windows app, made from the same code, so the download on the site is always the newest
-      - run: npm ci && npm test && node package.mjs
+      # The Windows and Linux apps, made from the same code, so the downloads on the site are always the newest
+      - run: npm ci && npm test && node package.mjs win32 && node package.mjs linux
         working-directory: desktop
       - run: |
-          mv "dist/Nuzlocke Tracker-win32-x64" "dist/Nuzlocke Tracker"
-          mkdir -p ../build/download
-          (cd dist && zip -qr ../../build/download/Nuzlocke-Tracker-Windows.zip "Nuzlocke Tracker")
-          ls -l ../build/download
-        working-directory: desktop
+          mkdir ../../build/download
+          zip -9 -qr ../../build/download/Nuzlocke-Tracker-Windows.zip "Nuzlocke Tracker" & zip=$!
+          XZ_OPT="-T3 -6" tar --owner=0 --group=0 -cJf ../../build/download/Nuzlocke-Tracker-Linux.tar.xz nuzlocke-tracker
+          wait $zip
+        working-directory: desktop/dist
+      # mac.yml makes this one. Its files are kept for 90 days; after that, or if GitHub has none, the one on the site now stays.
+      - name: The newest Mac app
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          f=Nuzlocke-Tracker-Mac.dmg
+          run=$(gh run list -w mac.yml -b main -s success -L 1 --json databaseId -q '.[0].databaseId' || true)
+          { [ -n "$run" ] && gh run download "$run" -n download-mac -D build/download; } ||
+            curl -fsSL -o "build/download/$f" "${{ steps.pages.outputs.base_url }}/download/$f" ||
+            { rm -f "build/download/$f"; echo "::warning::There is no Mac app yet"; }
+      - name: Everything is there and fits
+        run: |
+          ls -l build/download
+          for f in Windows.zip Linux.tar.xz; do test -s "build/download/Nuzlocke-Tracker-$f"; done
+          size=$(du -sm build | cut -f1); echo "The site is $size MB"
+          if [ "$size" -gt 950 ]; then echo "::error::The site is $size MB. GitHub Pages allows 1000 MB, so nothing was published."; exit 1; fi
       - uses: actions/upload-pages-artifact@v4
         with:
           path: build
@@ -59,7 +82,10 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
-      - name: The Windows download answers
+      - name: The downloads answer
         run: |
-          curl -fsSL --retry 5 --retry-all-errors -o app.zip "${{ steps.deployment.outputs.page_url }}download/Nuzlocke-Tracker-Windows.zip"
-          unzip -tq app.zip && ls -l app.zip && sha256sum app.zip
+          get() { curl -fsSL --retry 5 --retry-all-errors -O "${{ steps.deployment.outputs.page_url }}download/Nuzlocke-Tracker-$1"; }
+          get Windows.zip && get Linux.tar.xz
+          get Mac.dmg || echo "::warning::There is no Mac download"
+          unzip -tq Nuzlocke-Tracker-Windows.zip && tar -tJf Nuzlocke-Tracker-Linux.tar.xz > /dev/null
+          ls -l Nuzlocke-Tracker-* && sha256sum Nuzlocke-Tracker-*

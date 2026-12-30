@@ -45,7 +45,7 @@ try {
   for (let i = 0; !setup && i < 60; i++) { setup = app.windows().find((w) => w.url().includes('setup.html')); if (!setup) await p.waitForTimeout(250) }
   await setup.locator('text=Looking for').waitFor({ state: 'detached' })
   if (dir) await setup.screenshot({ path: path.join(dir, 'setup.png') })
-  assert.deepEqual(await setup.evaluate(() => [typeof require, Object.keys(window.setup).length]), ['undefined', 5])
+  assert.deepEqual(await setup.evaluate(() => [typeof require, Object.keys(window.setup).length]), ['undefined', 6])
   assert.equal(await setup.evaluate(() => window.setup.connect('C:\\Windows\\notepad.exe').then(() => 'ok', () => 'refused')), 'refused')
   await setup.close()
   assert.ok(fs.readFileSync(path.join(path.dirname(link), 'nuzlocke-link.lua'), 'utf8').startsWith('-- Nuzlocke Tracker live link'))

@@ -1,0 +1,68 @@
+# Builds the Mac app and tries it with the real mGBA, on Apple and Intel Macs. pages.yml puts the newest one from main on the website.
+# It has a file of its own because GitHub's Macs are sometimes not available, and the website should not wait for them.
+name: Mac app
+
+on:
+  push:
+    branches: [main, 'claude/project-thread-*']
+    paths: ['desktop/**', '.github/workflows/mac.yml']
+  schedule:
+    - cron: '20 7 * * 1' # keeps the copy of the site inside the app fresh
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            desktop/package-lock.json
+      - run: npm ci
+      - run: npm run build
+        env:
+          BASE_PATH: /Nuzlocke-Tracker
+      - run: npm ci && npm test && node package.mjs darwin
+        working-directory: desktop
+      - name: The app itself
+        run: |
+          mkdir -p shots
+          APP="desktop/dist/Nuzlocke Tracker/Nuzlocke Tracker.app"
+          lipo -archs "$APP/Contents/MacOS/Nuzlocke Tracker"; plutil -extract LSMinimumSystemVersion raw "$APP/Contents/Info.plist"
+          codesign -dv "$APP"; spctl --assess -v "$APP" || true
+          node desktop/test/app.mjs "$PWD/$APP/Contents/MacOS/Nuzlocke Tracker" shots
+      - name: The emulators load the link by themselves
+        run: |
+          mkdir -p emus/old && cd emus
+          get() { curl -sSfL --retry 3 -O "https://github.com/$1"; }
+          for v in 0.11.0 0.10.5; do
+            get mgba-emu/mgba/releases/download/$v/mGBA-$v-macos.dmg
+            hdiutil attach -quiet -nobrowse -mountpoint /tmp/mgba-$v mGBA-$v-macos.dmg
+            [ $v = 0.11.0 ] && to=. || to=old
+            cp -R "$(find /tmp/mgba-$v -maxdepth 2 -name 'mGBA.app' | head -1)" $to/
+          done
+          cd .. && node desktop/test/real-emulators.mjs emus shots
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: screenshots-${{ matrix.os }}
+          path: shots
+      - run: |
+          mkdir downloads
+          hdiutil create -quiet -volname "Nuzlocke Tracker" -srcfolder "desktop/dist/Nuzlocke Tracker" -format ULMO downloads/Nuzlocke-Tracker-Mac.dmg
+          hdiutil verify -quiet downloads/Nuzlocke-Tracker-Mac.dmg
+          ls -l downloads
+      - uses: actions/upload-artifact@v5
+        if: matrix.os == 'macos-latest'
+        with: { name: download-mac, path: downloads, compression-level: 0 }
