@@ -18,9 +18,11 @@
     Linux: 'Unpack it into a folder whose path has no spaces, then run ./nuzlocke-tracker/nuzlocke-tracker in a terminal once. After that it is in your applications menu. mGBA 0.11 connects as it is; DeSmuME needs its Windows version, run in Wine.'
   }
   let show = false,
+    old = false, // an app from before 0.5.0, which cannot update itself
     here = ''
   onMount(() => {
-    show = !inDesktopApp()
+    old = card && inDesktopApp() && !window.nuzlockeDesktop.update
+    show = old || !inDesktopApp()
     const ua = navigator.userAgent
     // An iPad calls itself a Mac, but has a touch screen
     if (/Windows NT/.test(ua)) here = 'Windows'
@@ -32,8 +34,13 @@
 {#if show}
   <aside class:card data-testid="desktop-app">
     <p>
-      <strong>Track your Pokémon automatically.</strong>
-      The free app connects to mGBA and DeSmuME by itself and fills in your Pokémon's moves, stats, IVs and EVs while you play.
+      {#if old}
+        <strong>A new version of this app is out.</strong>
+        Download it once, close this app, and use the new one instead of this one. After that, the app updates itself. Your runs stay.
+      {:else}
+        <strong>Track your Pokémon automatically.</strong>
+        The free app connects to mGBA and DeSmuME by itself and fills in your Pokémon's moves, stats, IVs and EVs while you play.
+      {/if}
     </p>
     <div>
       {#each files as f}
