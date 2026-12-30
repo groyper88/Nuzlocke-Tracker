@@ -28,5 +28,8 @@ What listens, when, and what can be read or written (`desktop/share.cjs`):
 - A starter is met on Route 101 or in Pallet Town for the game, but goes to the tracker's "Starter" row.
 - With Tetherwalk's death rules off, a Pokemon at 0 HP counts as fainted, not lost.
 
+- `applyFeed` never writes empty values. The encounter row drops them, so an empty one would make the two overwrite each other every second, once for every encounter (this was the lag of 2026-12-30). `desktop/test/app.mjs` counts the writes.
+- While another window is in front, the desktop app's page pauses its animations (`resting` in the app layout).
+
 ## Tested
 `tests/soul.test.mjs`, `tests/gen3-save.test.mjs`, `desktop/test/*.test.mjs` and the end of `desktop/test/app.mjs`, where two copies of the app pair with a code on one computer. The answer in `tests/tetherwalk-feed.json` came from Tetherwalk's own server code (main, 2026-12-29) fed with two made-up games; the save files are built by `tests/gen3-sav.mjs`. Not tried yet: a real game with two players, two computers, a real Tetherwalk save, and Radical Red.

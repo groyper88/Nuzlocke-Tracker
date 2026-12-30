@@ -153,9 +153,18 @@ try {
   // What the feed leaves out comes from the player's own save file
   const t = JSON.parse(fs.readFileSync(path.join(root, '..', 'src', 'link', 'tables.json'), 'utf8')).gen3
   const writeSave = (home, mons) => { const d = path.join(home, ...(process.platform === 'win32' ? ['Godot'] : ['godot']), 'app_userdata', 'Tetherwalk', 'saves'); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'a'.repeat(40) + '.sav'), saveFile({ party: mons.map((m) => pokemon(t, m)), boxed: [] })) }
-  const base = { evs: [4, 252, 0, 252, 0, 0], ivs: [31, 30, 29, 28, 27, 26], met: 5, level: 20 }
+  const base = { evs: [4, 252, 0, 252, 0, 0], ivs: [31, 30, 29, 28, 27, 26], met: 5, level: 20 } // no held item
   writeSave(env.APPDATA, [{ ...base, pid: 123456, species: 'treecko', nick: 'Leafy', moves: ['pound', 'absorb'], place: 'Route 101' }])
   await p.waitForFunction(() => { const s = JSON.parse(localStorage['nuzlocke.' + localStorage.nuzlocke]).Starter; return s?.ability === 'Overgrow' && s.ivs?.spd === 26 && s.moves?.[1] === 'absorb' }, null, { timeout: 20000 })
+
+  // With nothing new in the game nothing is written. The page and the feed once overwrote each other every second, which made it lag.
+  await p.goto(site + '/game'); await p.locator('text=Connected to Tetherwalk').or(p.locator('label', { hasText: 'Soul link' })).first().waitFor(); await p.waitForTimeout(3000)
+  assert.equal(await p.evaluate(async () => {
+    const own = Storage.prototype.setItem, key = 'nuzlocke.' + localStorage.nuzlocke; let n = 0
+    Storage.prototype.setItem = function (k, v) { if (k === key) n++; return own.call(this, k, v) }
+    await new Promise((ok) => setTimeout(ok, 3500)); Storage.prototype.setItem = own
+    return n
+  }), 0, 'the run is not rewritten for nothing')
 
   // The Box: one tab each, the partner's from the feed until both trackers are connected
   const other = p.locator('#partner-box')
@@ -163,6 +172,9 @@ try {
   await boxes(p); await p.locator('text=Leafy').first().waitFor()
   assert.equal(await p.locator('main', { hasText: 'Blaze' }).count(), 0, "the partner's Pokémon are not in the player's box")
   if (dir) { await p.waitForTimeout(600); await p.screenshot({ path: path.join(dir, 'box-mine.png'), fullPage: true }) }
+  // The cards stand still while another window is in front
+  const moving = (event) => p.evaluate((e) => { window.dispatchEvent(new Event(e)); return document.getAnimations().filter((a) => a.playState === 'running').length }, event)
+  assert.ok(await moving('focus') > 0); assert.equal(await moving('blur'), 0); assert.ok(await moving('focus') > 0)
   await p.locator('label', { hasText: "'s box" }).click()
   await other.locator('text=Blaze').waitFor()
   assert.equal(await other.locator('text=Treecko').count(), 0)

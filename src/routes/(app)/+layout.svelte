@@ -61,10 +61,13 @@
 
   const onresize = () => (document.body.height = window.innerHeight)
 
+  // The desktop app often stands next to a running game: while the player is in the game, nothing moves here
+  const rest = (on) => window.nuzlockeDesktop && document.body.classList.toggle('resting', on)
+
   $: createUser()
 </script>
 
-<svelte:window on:resize={onresize} />
+<svelte:window on:resize={onresize} on:focus={() => rest(false)} on:blur={() => rest(true)} />
 <svelte:head>
   <meta name="robots" content="follow, index" />
 
@@ -85,3 +88,7 @@
   {/if}
   <slot />
 </Modal>
+
+<style>
+  :global(body.resting *), :global(body.resting *::before), :global(body.resting *::after) { animation-play-state: paused !important; }
+</style>

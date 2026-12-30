@@ -30,6 +30,6 @@ const run = async ([title, mon, move, says, not, extra = {}]) => {
   assert.deepEqual(errs, [])
 }
 try {
-  await Promise.all([['Gaia', 'pidgey', 'Gust', "We don't have this list for Gaia", '', { ability: 'Keen Eye', nature: 'gentle' }], ['Elite Redux', 'pidgey', 'Gust', 'IVs', '', { ability: 'Keen Eye', nickname: 'Longnickname', nature: 'careful' }], ['Red', 'pidgey', 'Gust', 'DVs', "We don't have"], ['Scarlet', 'lechonk', 'Tackle', 'IVs', "We don't have"], ['Radical Red', 'pidgey', 'Gust', 'IVs', "We don't have", { nickname: 'Chuu' }]].map(run))
+  await Promise.all([['Gaia', 'pidgey', 'Gust', 'IVs', "We don't have", { ability: 'Keen Eye', nature: 'gentle' }], ['Elite Redux', 'pidgey', 'Gust', 'IVs', '', { ability: 'Keen Eye', nickname: 'Longnickname', nature: 'careful' }], ['Red', 'pidgey', 'Gust', 'DVs', "We don't have"], ['Scarlet', 'lechonk', 'Tackle', 'IVs', "We don't have"], ['Radical Red', 'pidgey', 'Gust', 'IVs', "We don't have", { nickname: 'Chuu' }]].map(run))
   console.log('sheet test passed')
 } finally { await b.close(); s.httpServer.close() }
