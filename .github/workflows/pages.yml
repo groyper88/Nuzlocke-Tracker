@@ -20,7 +20,26 @@ permissions:
   contents: read
 
 jobs:
+  # Most Mac runs end without a new Mac app. Then there is nothing to publish.
+  news:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    outputs:
+      publish: ${{ steps.look.outputs.publish }}
+    steps:
+      - id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.event.workflow_run.id }}
+        run: |
+          n=1
+          if [ -n "$RUN" ]; then n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/artifacts" -q '[.artifacts[] | select(.name == "download-mac")] | length'); fi
+          if [ "$n" -gt 0 ]; then echo publish=true; else echo publish=false; fi | tee -a "$GITHUB_OUTPUT"
+
   build:
+    needs: news
+    if: needs.news.outputs.publish == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
