@@ -31,7 +31,8 @@ if (platform === 'darwin') {
   execFileSync('codesign', ['--verify', '--deep', '--strict', bundle], { stdio: 'inherit' })
   fs.symlinkSync('/Applications', path.join(out, 'Applications'))
 }
-const final = path.join(here, 'dist', NAME)
+// No space on Linux: Chromium cannot start its sandbox helper from a path with one
+const final = path.join(here, 'dist', platform === 'linux' ? 'nuzlocke-tracker' : NAME)
 fs.rmSync(final, { recursive: true, force: true })
 fs.renameSync(out, final)
 console.log(final)

@@ -40,7 +40,7 @@ jobs:
       - run: zip -9 -qr ../../build/download/Nuzlocke-Tracker-Windows.zip "Nuzlocke Tracker"
         working-directory: desktop/dist
       # package.mjs copies ../build into the app, so the downloads must not be in there yet
-      - run: mv build/download downloads && cd desktop && node package.mjs linux && cd dist && XZ_OPT="-T0 -9" tar --owner=0 --group=0 -cJf ../../downloads/Nuzlocke-Tracker-Linux.tar.xz "Nuzlocke Tracker"
+      - run: mv build/download downloads && cd desktop && node package.mjs linux && cd dist && XZ_OPT="-T0 -6" tar --owner=0 --group=0 -cJf ../../downloads/Nuzlocke-Tracker-Linux.tar.xz nuzlocke-tracker
       - uses: actions/upload-artifact@v5
         with: { name: site, path: build, compression-level: 1, retention-days: 1, include-hidden-files: true }
       - uses: actions/upload-artifact@v5

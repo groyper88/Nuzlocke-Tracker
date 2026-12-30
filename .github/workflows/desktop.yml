@@ -100,13 +100,13 @@ jobs:
         if: matrix.platform == 'linux'
         run: |
           mkdir -p shots
-          cd "desktop/dist/Nuzlocke Tracker"
+          cd desktop/dist/nuzlocke-tracker
           echo "Before it is allowed:"; ./nuzlocke-tracker --version 2>&1 || true
           sudo chown root:root chrome-sandbox && sudo chmod 4755 chrome-sandbox
           xvfb-run -a sh -c './nuzlocke-tracker --offline & sleep 12; pgrep -af "type=renderer" | grep -v no-sandbox && kill %1'
           cat ~/.local/share/applications/nuzlocke-tracker.desktop
           cd ../../..
-          xvfb-run -a node desktop/test/app.mjs "$PWD/desktop/dist/Nuzlocke Tracker/nuzlocke-tracker-app" shots
+          xvfb-run -a node desktop/test/app.mjs "$PWD/desktop/dist/nuzlocke-tracker/nuzlocke-tracker-app" shots
       - name: The app itself, on a Mac
         if: matrix.platform == 'darwin'
         run: |

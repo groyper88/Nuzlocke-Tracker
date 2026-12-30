@@ -107,7 +107,7 @@ test('Mac: finds the apps, and uses the folders they use there', () => {
     assert.deepEqual(E.opener(mgba), ['open', [mgba]])
   })
 })
-test('Linux: DeSmuME in Wine gets Windows paths, in either drive', () => {
+test('Linux: DeSmuME in Wine gets Windows paths, in either drive', { skip: process.platform === 'win32' }, () => {
   const d = tmp(), exe = path.join(d, 'emu', 'DeSmuME_0.9.13_x64.exe'), c = path.join(d, '.wine', 'drive_c')
   put(exe, Buffer.alloc(4096)); put(path.join(d, 'roms', 'One.nds')); put(path.join(d, 'roms', 'Two.nds')); put(path.join(c, 'games', 'Three.nds'))
   on('linux', d, () => {

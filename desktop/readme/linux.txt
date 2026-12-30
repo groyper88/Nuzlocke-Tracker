@@ -2,11 +2,13 @@ Nuzlocke Tracker for Linux (64-bit, x86)
 ========================================
 
 To start
-1. Unpack the archive where the app should stay:   tar -xf Nuzlocke-Tracker-Linux.tar.xz
-2. Run it from a terminal once:                    "./Nuzlocke Tracker/nuzlocke-tracker"
+1. Unpack the archive where the app should stay. The path must not have spaces in it.
+     tar -xf Nuzlocke-Tracker-Linux.tar.xz
+2. Run it from a terminal once.
+     ./nuzlocke-tracker/nuzlocke-tracker
    After that it is also in your applications menu.
-Ubuntu 23.10 and newer block the browser sandbox that the app uses. If so, the app says it once in the
-terminal and shows the two commands that allow it for this app.
+Ubuntu 23.10 and newer block the browser sandbox that the app uses. If so, the app shows two commands
+that allow it for this app. They are needed again after an update.
 
 To connect an emulator
 The app asks for it the first time. Later it is in the menu under "Tracker", "Connect your emulator".
