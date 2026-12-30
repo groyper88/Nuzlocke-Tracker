@@ -6,7 +6,6 @@ To start
 2. The first time, macOS says it could not verify the app, because it isn't signed by a developer Apple knows.
    Press Done, not "Move to Trash". If you downloaded it from https://groyper88.github.io/Nuzlocke-Tracker,
    open System Settings, "Privacy & Security", scroll down, and press "Open Anyway". Your Mac asks for your password.
-   This is needed once per version.
 
 To connect an emulator
 The app asks for it the first time. Later it is in the menu "Nuzlocke Tracker", "Connect your emulator".
@@ -20,4 +19,5 @@ Your runs
 Runs in the app and in your browser are stored separately. Move one with "Download save" and "Import saved game".
 
 To update
-Download the newest file and replace the app in Applications. Your runs stay.
+The app asks when there is a new version, and installs it if you say yes. Your runs stay.
+By hand: download the newest file and replace the app in Applications. Then macOS wants "Open Anyway" again.

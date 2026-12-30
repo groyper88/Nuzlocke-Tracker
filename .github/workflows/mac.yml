@@ -42,6 +42,8 @@ jobs:
           lipo -archs "$APP/Contents/MacOS/Nuzlocke Tracker"; plutil -extract LSMinimumSystemVersion raw "$APP/Contents/Info.plist"
           codesign -dv "$APP"; spctl --assess -v "$APP" || true
           node desktop/test/app.mjs "$PWD/$APP/Contents/MacOS/Nuzlocke Tracker" shots
+      - name: It updates itself
+        run: node desktop/test/update.mjs "desktop/dist/Nuzlocke Tracker"
       - name: The emulators load the link by themselves
         run: |
           mkdir -p emus/old && cd emus
@@ -62,6 +64,7 @@ jobs:
           mkdir downloads
           hdiutil create -quiet -volname "Nuzlocke Tracker" -srcfolder "desktop/dist/Nuzlocke Tracker" -format ULMO downloads/Nuzlocke-Tracker-Mac.dmg
           hdiutil verify -quiet downloads/Nuzlocke-Tracker-Mac.dmg
+          node -p 'JSON.stringify({ version: require("./desktop/package.json").version })' > downloads/Nuzlocke-Tracker-Mac.json
           ls -l downloads
       - uses: actions/upload-artifact@v5
         if: matrix.os == 'macos-15-intel' # the same file on both; GitHub has these more often

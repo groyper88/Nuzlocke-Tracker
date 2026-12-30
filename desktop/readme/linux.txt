@@ -8,7 +8,7 @@ To start
      ./nuzlocke-tracker/nuzlocke-tracker
    After that it is also in your applications menu.
 Ubuntu 23.10 and newer block the browser sandbox that the app uses. If so, the app shows two commands
-that allow it for this app. They are needed again after an update.
+that allow it for this app. They are needed again only if you update by hand.
 
 To connect an emulator
 The app asks for it the first time. Later it is in the menu under "Tracker", "Connect your emulator".
@@ -23,7 +23,8 @@ Your runs
 Runs in the app and in your browser are stored separately. Move one with "Download save" and "Import saved game".
 
 To update
-Unpack the newest archive over the old folder. Your runs stay.
+The app asks when there is a new version, and installs it if you say yes. Your runs stay.
+By hand: unpack the newest archive over the old folder.
 
 To remove
 Delete the folder and ~/.local/share/applications/nuzlocke-tracker.desktop. Your runs are kept in

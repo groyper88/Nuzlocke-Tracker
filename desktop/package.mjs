@@ -13,7 +13,7 @@ const [out] = await packager({
   asar: { unpack: '**/lua51.dll' }, prune: true, electronLanguages: ['en-US', 'en'],
   appBundleId: 'io.github.groyper88.nuzlocke-tracker', appCategoryType: 'public.app-category.games',
   extendInfo: { NSLocalNetworkUsageDescription: 'Only for soul-link runs: connects to your partner\'s tracker when you both agree.' },
-  ignore: [/^\/(test|dist|readme)($|\/)/, /^\/package\.mjs$/, /^\/package-lock\.json$/, /^\/nuzlocke-tracker\.sh$/, /^\/icon\.icns$/, /^\/\.gitignore$/]
+  ignore: [/^\/(test|dist|readme)($|\/)/, /^\/(package|latest)\.mjs$/, /^\/package-lock\.json$/, /^\/nuzlocke-tracker\.sh$/, /^\/icon\.icns$/, /^\/\.gitignore$/]
 })
 // Next to the program: how to start it, and the tracker's own licenses (LICENSE there is Electron's)
 const text = fs.readFileSync(path.join(here, 'readme', { win32: 'windows', linux: 'linux', darwin: 'mac' }[platform] + '.txt'), 'utf8')

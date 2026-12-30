@@ -61,8 +61,10 @@ jobs:
           done
           echo "Mac app from run: ${run:-none}"
           { [ -n "$run" ] && gh run download "$run" -n download-mac -D build/download; } ||
-            curl -fsSL -o "build/download/$f" "${{ steps.pages.outputs.base_url }}/download/$f" ||
+            { curl -fsSL -o "build/download/$f" "${{ steps.pages.outputs.base_url }}/download/$f" && { curl -fsSL -o build/download/Nuzlocke-Tracker-Mac.json "${{ steps.pages.outputs.base_url }}/download/Nuzlocke-Tracker-Mac.json" || true; }; } ||
             { rm -f "build/download/$f"; echo "::warning::There is no Mac app yet"; }
+      # Tells the apps that are out there which version is the newest
+      - run: node desktop/latest.mjs build/download
       - name: Everything is there and fits
         run: |
           ls -l build/download
@@ -92,3 +94,5 @@ jobs:
           get Mac.dmg || echo "::warning::There is no Mac download"
           unzip -tq Nuzlocke-Tracker-Windows.zip && tar -tJf Nuzlocke-Tracker-Linux.tar.xz > /dev/null
           ls -l Nuzlocke-Tracker-* && sha256sum Nuzlocke-Tracker-*
+          curl -fsSL "${{ steps.deployment.outputs.page_url }}download/latest.json?t=$GITHUB_RUN_ID" | tee latest.json
+          grep -q "$(sha256sum < Nuzlocke-Tracker-Windows.zip | cut -c1-64)" latest.json || echo "::warning::latest.json and the Windows zip are not from the same publish yet"

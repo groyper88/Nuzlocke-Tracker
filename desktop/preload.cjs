@@ -3,6 +3,7 @@
 const { contextBridge, ipcRenderer } = require('electron')
 contextBridge.exposeInMainWorld('nuzlockeDesktop', {
   version: 1,
+  update: true, // this app updates itself (main.cjs)
   read: () => ipcRenderer.invoke('link:read'),
   setup: () => ipcRenderer.send('link:setup'),
   tetherwalk: (port) => ipcRenderer.invoke('tetherwalk:read', port),
