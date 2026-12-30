@@ -43,7 +43,7 @@ try {
   for (let i = 0; !fs.existsSync(path.join(two, 'mkxp.json')) && i < 60; i++) await p.waitForTimeout(250)
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(two, 'mkxp.json'), 'utf8')).preloadScript, [script.replace(/\\/g, '/')])
   play(script) // the second start, with the installed script
-  feeding = setInterval(() => fs.copyFileSync(path.join(made, 'nuzlocke-link-battle.json'), path.join(two, 'nuzlocke-link.json')), 1000)
+  feeding = setInterval(() => fs.writeFileSync(path.join(two, 'nuzlocke-link.json'), fs.readFileSync(path.join(made, 'nuzlocke-link-battle.json'))), 1000) // not a copy: on Windows that keeps the old date, and the app ignores old files
   await p.locator('text=Connected to your game').waitFor()
   const scizor = await mon('Route 3')
   assert.deepEqual([scizor.pokemon, scizor.ability, scizor.level, scizor.stats.atk, scizor.ivs.spd, scizor.evs.hp, scizor.friendship], ['delta-scizor', 'Tough Claws', 101, 295, 13, 91, 230])
