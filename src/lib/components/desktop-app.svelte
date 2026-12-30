@@ -9,9 +9,8 @@
   // The publish workflow puts the newest versions there
   const files = [
     { os: 'Windows', name: 'Windows', file: 'Nuzlocke-Tracker-Windows.zip' },
-    { os: 'Mac', name: 'Mac (Apple chip)', file: 'Nuzlocke-Tracker-Mac-Apple.zip' },
-    { os: 'Mac', name: 'Mac (Intel)', file: 'Nuzlocke-Tracker-Mac-Intel.zip' },
-    { os: 'Linux', name: 'Linux', file: 'Nuzlocke-Tracker-Linux.tar.gz' }
+    { os: 'Mac', name: 'Mac', file: 'Nuzlocke-Tracker-Mac.dmg' },
+    { os: 'Linux', name: 'Linux', file: 'Nuzlocke-Tracker-Linux.tar.xz' }
   ]
   const first = {
     Windows: 'Unpack the zip and open "Nuzlocke Tracker.exe". The app is not signed, so Windows may show a warning first: choose More info, then Run anyway.',
