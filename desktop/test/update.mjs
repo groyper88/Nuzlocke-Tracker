@@ -8,11 +8,11 @@ import os from 'node:os'
 import path from 'node:path'
 import { createRequire } from 'node:module'
 import { _electron } from '../../node_modules/playwright-core/index.mjs'
-const { FILES } = createRequire(import.meta.url)('../update.cjs')
+const require = createRequire(import.meta.url), { FILES } = require('../update.cjs'), { copyAll } = require('../swap.cjs')
 const dist = path.resolve(process.argv[2]), mac = process.platform === 'darwin', win = process.platform === 'win32', NAME = 'Nuzlocke Tracker'
 const work = fs.mkdtempSync(path.join(os.homedir(), 'nuz-up-')), data = path.join(work, 'data'), downloads = path.join(work, 'download')
 fs.mkdirSync(downloads)
-const cp = (from, to) => (mac ? execFileSync('ditto', [from, to]) : fs.cpSync(from, to, { recursive: true, verbatimSymlinks: true }))
+const cp = (from, to) => (mac ? execFileSync('ditto', [from, to]) : (fs.mkdirSync(path.dirname(to), { recursive: true }), copyAll(from, to)))
 
 // The newer version, packed the way pages.yml and mac.yml do it
 const folder = path.basename(dist), src = path.join(work, 'src', folder)
@@ -39,6 +39,8 @@ await new Promise((ok) => server.listen(0, '127.0.0.1', ok))
 const home = mac ? '/Applications' : path.join(work, 'Jos\u00e9', folder)
 const target = mac ? path.join(home, NAME + '.app') : home
 if (mac) cp(path.join(dist, NAME + '.app'), target); else { cp(dist, target); fs.writeFileSync(path.join(target, 'my save.nzsav'), 'mine') }
+// On Ubuntu the player has allowed the sandbox once, as root, and that must last
+if (process.env.CI && process.platform === 'linux') for (const c of [['chown', 'root:root'], ['chmod', '4755']]) execFileSync('sudo', [...c, path.join(target, 'chrome-sandbox')])
 const exe = path.join(target, ...(mac ? ['Contents', 'MacOS', NAME] : win ? [NAME + '.exe'] : ['nuzlocke-tracker-app']))
 const marker = path.join(inside(mac ? home : target), 'marker.txt')
 const wait = async (what, f, s = 180) => { for (let i = 0; i < s * 2; i++) { if (f()) return; await new Promise((r) => setTimeout(r, 500)) } assert.fail('waited too long for: ' + what) }

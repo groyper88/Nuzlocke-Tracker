@@ -8,7 +8,15 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 const gone = (pid) => { try { process.kill(pid, 0); return false } catch (e) { return e.code === 'ESRCH' } }
 /** Windows keeps files locked for a moment after a program closes. */
 async function patient(f, tries = 60) { for (let i = 1; ; i++) try { return f() } catch (e) { if (i >= tries) throw e; await wait(500) } }
-const copy = (from, to, platform) => platform === 'darwin' ? execFileSync('/usr/bin/ditto', [from, to]) : fs.cpSync(from, to, { recursive: true, verbatimSymlinks: true })
+/** Not fs.cpSync, which writes to the wrong place on Windows when the path has an accent in it (Node 22). */
+function copyAll(from, to) {
+  const s = fs.lstatSync(from)
+  if (s.isSymbolicLink()) fs.symlinkSync(fs.readlinkSync(from), to)
+  else if (s.isDirectory()) { fs.mkdirSync(to, { recursive: true }); for (const n of fs.readdirSync(from)) copyAll(path.join(from, n), path.join(to, n)) }
+  else if (s.isFile()) fs.copyFileSync(from, to) // keeps the mode
+  else throw new Error('unexpected file')
+}
+const copy = (from, to, platform) => platform === 'darwin' ? execFileSync('/usr/bin/ditto', [from, to]) : copyAll(from, to)
 /** On Linux the player may have allowed this file once, as root. It is the same in every version, so it stays. */
 const allowed = (f) => { try { const s = fs.statSync(f); return s.uid === 0 && (s.mode & 0o4000) !== 0 } catch { return false } }
 
@@ -41,5 +49,5 @@ async function main(job) {
   const env = { ...process.env }; delete env.ELECTRON_RUN_AS_NODE
   spawn(opener(job.target), args, { cwd: path.dirname(opener(job.target)), detached: true, stdio: 'ignore', env }).unref()
 }
-module.exports = { swap }
+module.exports = { swap, copyAll }
 if (process.env.ELECTRON_RUN_AS_NODE && process.argv[2]) main(JSON.parse(process.argv[2]))
