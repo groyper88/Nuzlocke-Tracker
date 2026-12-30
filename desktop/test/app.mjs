@@ -65,7 +65,6 @@ try {
   if (dir) await p.screenshot({ path: path.join(dir, 'ask.png') })
   await use.click()
   await p.locator('text=Connected to your game').waitFor()
-  await p.locator('aside button', { hasText: 'Add' }).click()
   await p.waitForFunction(() => JSON.parse(localStorage['nuzlocke.' + localStorage.nuzlocke]).Starter?.pokemon === 'turtwig')
   assert.deepEqual([(await save())['Route 201'].pokemon, (await save())['Route 201'].ability], ['bidoof', 'Simple'])
   if (dir) await p.screenshot({ path: path.join(dir, 'connected.png') })
