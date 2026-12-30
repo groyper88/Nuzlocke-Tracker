@@ -64,5 +64,5 @@ jobs:
           hdiutil verify -quiet downloads/Nuzlocke-Tracker-Mac.dmg
           ls -l downloads
       - uses: actions/upload-artifact@v5
-        if: matrix.os == 'macos-latest'
+        if: matrix.os == 'macos-15-intel' # the same file on both; GitHub has these more often
         with: { name: download-mac, path: downloads, compression-level: 0 }
