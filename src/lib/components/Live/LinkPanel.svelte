@@ -1,5 +1,7 @@
 <script>
   export let game
+  /** A run played in Tetherwalk: only speak up once an emulator answers */
+  export let quiet = false
 
   import { onMount } from 'svelte'
   import { slide } from 'svelte/transition'
@@ -41,7 +43,7 @@
   $: fainted = ($live.fainted || []).filter((k) => data[k]?.pokemon && data[k].status !== 5)
 </script>
 
-{#if $live.status}
+{#if $live.status && !(quiet && $live.status.state === 'waiting')}
   <aside transition:slide|local class="rounded-lg border-2 border-gray-200 px-4 py-3 text-sm dark:border-gray-600">
     <p class="flex items-center gap-x-2">
       <span class="h-2 w-2 rounded-full {$live.status.state === 'live' && !$live.ask ? 'bg-green-400' : 'bg-orange-400'}" />

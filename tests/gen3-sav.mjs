@@ -31,3 +31,13 @@ export const saveFile = ({ party, boxed, firered = false, counter = 7 }) => {
   }
   return f
 }
+/** An mGBA checkpoint: the console's memory, with the party and the boxes where the game keeps them. */
+export const stateFile = ({ party, boxed, firered = false }) => {
+  const f = Buffer.alloc(0x61000), ew = (a) => a - 0x02000000 + 0x21000, boxes = 0x02029808
+  f.writeUInt32LE(0x01000006, 0)
+  f[ew(firered ? 0x02024029 : 0x020244e9)] = party.length
+  party.forEach((p, i) => p.copy(f, ew(firered ? 0x02024284 : 0x020244ec) + i * 100))
+  f.writeUInt32LE(boxes, (firered ? 0x03004f60 : 0x03005d94) - 0x03000000 + 0x19000)
+  boxed.forEach(([n, p]) => p.copy(f, ew(boxes) + 4 + n * 80, 0, 80))
+  return f
+}

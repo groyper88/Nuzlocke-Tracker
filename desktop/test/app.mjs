@@ -8,7 +8,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { createRequire } from 'node:module'
 import { _electron } from '../../node_modules/playwright-core/index.mjs'
-import { pokemon, saveFile } from '../../tests/gen3-sav.mjs'
+import { pokemon, saveFile, stateFile } from '../../tests/gen3-sav.mjs'
 const E = createRequire(import.meta.url)('../emulators.cjs'), { isLocal } = createRequire(import.meta.url)('../share.cjs')
 
 const [exe, dir] = process.argv.slice(2)
@@ -157,6 +157,12 @@ try {
   writeSave(env.APPDATA, [{ ...base, pid: 123456, species: 'treecko', nick: 'Leafy', moves: ['pound', 'absorb'], place: 'Route 101' }])
   await p.waitForFunction(() => { const s = JSON.parse(localStorage['nuzlocke.' + localStorage.nuzlocke]).Starter; return s?.ability === 'Overgrow' && s.ivs?.spd === 26 && s.moves?.[1] === 'absorb' }, null, { timeout: 20000 })
 
+  // Tetherwalk's own checkpoint is newer than the last save in the game, so it wins
+  const points = path.join(env.APPDATA, process.platform === 'win32' ? 'Godot' : 'godot', 'app_userdata', 'Tetherwalk', 'checkpoints', 'a'.repeat(40))
+  fs.mkdirSync(points, { recursive: true })
+  fs.writeFileSync(path.join(points, '0a1b2c3d-12.ss'), stateFile({ party: [pokemon(t, { ...base, pid: 123456, species: 'treecko', nick: 'Leafy', moves: ['pound', 'absorb', 'quick-attack'], evs: [5, 252, 0, 252, 0, 0], place: 'Route 101' })], boxed: [] }))
+  await p.waitForFunction(() => { const s = JSON.parse(localStorage['nuzlocke.' + localStorage.nuzlocke]).Starter; return s.evs?.hp === 5 && s.moves?.[2] === 'quick-attack' }, null, { timeout: 20000 })
+
   // With nothing new in the game nothing is written. The page and the feed once overwrote each other every second, which made it lag.
   await p.goto(site + '/game'); await p.locator('text=Connected to Tetherwalk').or(p.locator('label', { hasText: 'Soul link' })).first().waitFor(); await p.waitForTimeout(3000)
   assert.equal(await p.evaluate(async () => {
@@ -171,6 +177,8 @@ try {
   const boxes = async (page) => { await page.goto(site + '/box'); await page.locator('label', { hasText: 'My box' }).waitFor() }
   await boxes(p); await p.locator('text=Leafy').first().waitFor()
   assert.equal(await p.locator('main', { hasText: 'Blaze' }).count(), 0, "the partner's Pokémon are not in the player's box")
+  await p.locator('text=Live from Tetherwalk').waitFor()
+  assert.equal(await p.locator('text=Waiting for the game').count(), 0)
   if (dir) { await p.waitForTimeout(600); await p.screenshot({ path: path.join(dir, 'box-mine.png'), fullPage: true }) }
   // The cards stand still while another window is in front
   const moving = (event) => p.evaluate((e) => { window.dispatchEvent(new Event(e)); return document.getAnimations().filter((a) => a.playState === 'running').length }, event)
@@ -224,8 +232,11 @@ try {
   // Without Tetherwalk the last known pairs stay
   if (tether) {
     tether.close(); tether.closeAllConnections()
+    await p.goto(site + '/box'); await p.locator('text=Nothing updates, because').waitFor()
+    assert.equal(await p.locator('text=Waiting for the game').count(), 0)
+    if (dir) await p.screenshot({ path: path.join(dir, 'box-off.png') })
     await p.goto(site + '/game'); await p.locator('label', { hasText: 'Soul link' }).click()
-    await p.locator("text=Tetherwalk isn't answering").waitFor(); await pair.waitFor()
+    await p.locator("text=Tetherwalk isn't answering, so").waitFor(); await pair.waitFor()
   }
 
   // Other sites never open inside the app, and pages cannot reach Node

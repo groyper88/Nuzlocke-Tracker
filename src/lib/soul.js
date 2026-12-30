@@ -5,7 +5,7 @@ import { fetchData, fetchRoute } from '$utils/fetchers'
 import { Expanded as Games } from '$lib/data/games.js'
 import { normalise } from '$utils/string'
 import { applyFeed, fromShare, isSameRun, norm, ownIds, toShare } from '$utils/soul'
-import { readSave } from '$utils/gen3-save'
+import { newest, readSave, readState } from '$utils/gen3-save'
 
 /** Tetherwalk (https://github.com/tetherwalk/tetherwalk) plays these. Its feed only reaches the desktop app, not a website. */
 const SOUL_GAMES = 'emerald em firered fr leafgreen lg radical-red radical-red-hardcore radred radred_hard'.split(' ')
@@ -36,23 +36,26 @@ const finder = async (gameKey) => {
   return { find, tables: own.length ? tables.default.gen3 : null }
 }
 
-/** The player's Pokémon from their Tetherwalk save. Radical Red arranges its save in its own way, so not for that one. */
+/** The player's Pokémon from Tetherwalk's save and checkpoint files. Radical Red arranges its save in its own way, so not for that one. */
 const saveReader = (tables, find) => {
   const files = new Map()
-  let list = [], next = 0
+  let next = 0
   return async (ids) => {
-    if (!tables || !window.nuzlockeDesktop.tetherwalkSaves) return []
+    if (!tables || !window.nuzlockeDesktop.tetherwalkSaves) return { mons: [] }
     if (Date.now() >= next) {
       next = Date.now() + 5000
       const found = await window.nuzlockeDesktop.tetherwalkSaves([...files.keys()])
-      for (const f of found) if (f.data) files.set(f.id, readSave(Uint8Array.from(atob(f.data), (c) => c.charCodeAt(0)), tables) || [])
+      for (const f of found) {
+        if (f.data) {
+          const bytes = Uint8Array.from(atob(f.data), (c) => c.charCodeAt(0))
+          files.set(f.id, { mons: readSave(bytes, tables) || readState(bytes, tables) || [] })
+        }
+        if (files.has(f.id)) files.get(f.id).at = f.at || 0 // app 0.4.0 does not say when
+      }
       for (const id of files.keys()) if (!found.some((f) => f.id === id)) files.delete(id)
-      list = [...files.values()]
     }
-    const shared = (mons) => mons.filter((m) => ids.includes(m.pid)).length
-    const best = list.reduce((a, b) => (shared(b) > shared(a) ? b : a), [])
-    if (!shared(best)) return []
-    return best.map((m) => ({ ...m, species: find({ name: m.species })?.alias || m.species }))
+    const mine = [...files.values()].filter((f) => f.mons.some((m) => ids.includes(m.pid)))
+    return { at: Math.max(0, ...mine.map((f) => f.at)), mons: newest(mine).map((m) => ({ ...m, species: find({ name: m.species })?.alias || m.species })) }
   }
 }
 
@@ -66,12 +69,12 @@ export const startSoul = async (gameId, gameKey) => {
   const readOwn = saveReader(tables, find)
   const use = async (feed) => {
     const known = JSON.parse(get(store) || '{}').__soul?.ids || []
-    const own = await readOwn([...new Set([...known, ...ownIds(feed)])]).catch((e) => (console.error(e), []))
+    const own = await readOwn([...new Set([...known, ...ownIds(feed)])]).catch((e) => (console.error(e), { mons: [] }))
     if (me !== run) return
     const save = JSON.parse(get(store) || '{}')
-    const changes = applyFeed({ feed, save, rows, find, own })
+    const changes = applyFeed({ feed, save, rows, find, own: own.mons })
     if (Object.keys(changes).length) store.update(patch(changes))
-    soul.set({ state: 'live', partner: !!feed.partner?.party })
+    soul.set({ state: 'live', partner: !!feed.partner?.party, details: own.at || null })
   }
   const tick = async () => {
     if (me !== run) return
@@ -79,7 +82,7 @@ export const startSoul = async (gameId, gameKey) => {
     try { feed = await window.nuzlockeDesktop.tetherwalk(readPort()) } catch (e) { console.error(e) }
     if (me !== run) return
     try {
-      if (!feed) soul.set({ state: 'off' })
+      if (!feed) soul.set({ state: 'off', tried: true })
       else if (!feed.live || !ownIds(feed).length) soul.set({ state: 'idle' })
       else if (isSameRun(JSON.parse(get(store) || '{}'), feed)) { accepted = false; await use(feed) }
       else if (accepted) await use(feed)

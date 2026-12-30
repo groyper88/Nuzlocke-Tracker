@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import test from 'node:test'
-import { readSave } from '../src/lib/utils/gen3-save.js'
-import { pokemon, saveFile } from './gen3-sav.mjs'
+import { newest, readSave, readState } from '../src/lib/utils/gen3-save.js'
+import { pokemon, saveFile, stateFile } from './gen3-sav.mjs'
 const t = JSON.parse(fs.readFileSync(new URL('../src/link/tables.json', import.meta.url))).gen3
 const leafy = { pid: 123456, species: 'treecko', nick: 'Leafy', item: 1, moves: ['pound', 'absorb'], evs: [1, 2, 3, 4, 5, 6], ivs: [31, 30, 29, 28, 27, 26], place: 'Route 101', met: 5, level: 20 }
 // In box 2, across the border between two sectors: every order of the four blocks is used
@@ -27,4 +27,22 @@ test('takes the newer half, and the older one when the newer is damaged', () => 
 test('an empty or foreign file is no save', () => {
   assert.equal(readSave(Buffer.alloc(131072, 0xff), t), null)
   assert.equal(readSave(Buffer.alloc(50), t), null)
+})
+
+for (const firered of [false, true])
+  test(`a checkpoint says the same as a save (${firered ? 'FireRed' : 'Emerald'})`, () => {
+    const game = { firered, party: [pokemon(t, leafy), pokemon(t, { ...leafy, pid: 8, egg: 1 })], boxed: many }
+    assert.deepEqual(readState(stateFile(game), t), readSave(saveFile(game), t))
+    assert.equal(readSave(stateFile(game), t), null)
+  })
+test('a checkpoint we cannot read gives nothing', () => {
+  const f = stateFile({ party: [pokemon(t, leafy)], boxed: [] })
+  assert.equal(readState(Buffer.alloc(0x61000), t), null)
+  assert.equal(readState(f.subarray(0, 0x60000), t), null)
+  f[0x21000 + 0x244ec + 40] ^= 1
+  assert.equal(readState(f, t), null)
+})
+test('the newest file decides, one Pokémon at a time', () => {
+  const at = (n, ...mons) => ({ at: n, mons: mons.map(([pid, level]) => ({ pid, level })) })
+  assert.deepEqual(newest([at(30, [1, 12]), at(10, [1, 10], [2, 5])]), [{ pid: 1, level: 12 }, { pid: 2, level: 5 }])
 })

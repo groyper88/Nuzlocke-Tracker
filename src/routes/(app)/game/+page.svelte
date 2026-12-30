@@ -216,7 +216,7 @@
 
         {#if canSoul(gameKey)}<SoulPanel game={gameKey} data={gameData} />{/if}
         <!-- A game that runs in Tetherwalk is not in mGBA, so there is nothing to wait for -->
-        {#if $soul.state !== 'live'}<LinkPanel game={gameKey} />{/if}
+        {#if $soul.state !== 'live'}<LinkPanel game={gameKey} quiet={canSoul(gameKey) && !!gameData?.__soul} />{/if}
 
         {#if filter === 'guide' && generated}
           <RunGuide {search} game={gameKey} data={gameData} store={gameStore} />

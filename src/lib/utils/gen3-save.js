@@ -71,3 +71,33 @@ export const readSave = (bytes, t) => {
   for (let i = 0; i < 420; i++) boxed.push(mon(box, 4 + i * 80, t, false))
   return party.concat(boxed).filter((m) => m && !m.egg)
 }
+
+// Where the games keep the party, and the pointers to the boxes (they differ by release): pret/pokeemerald and pret/pokefirered.
+// Emulator checkpoints of mGBA 0.10 hold the console's memory as it is (include/mgba/internal/gba/serialize.h).
+const STATE = 0x61000, IWRAM = 0x19000 - 0x03000000, EWRAM = 0x21000 - 0x02000000
+const GAMES = [{ count: 0x020244e9, party: 0x020244ec, boxes: [0x03005d94] }, { count: 0x02024029, party: 0x02024284, boxes: [0x03005010, 0x03004f60] }]
+
+/** The same from an emulator checkpoint, which has the game as it was at that moment, saved or not. */
+export const readState = (bytes, t) => {
+  if (bytes.byteLength < STATE) return null
+  const d = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+  // mGBA counts its format up in the lowest digits
+  if ((d.getUint32(0, true) & 0xffffff00) >>> 0 !== 0x01000000) return null
+  for (const g of GAMES) {
+    const count = d.getUint8(EWRAM + g.count)
+    if (!count || count > 6) continue
+    const party = Array.from({ length: count }, (_, i) => mon(d, EWRAM + g.party + i * 100, t, true))
+    if (!party.every(Boolean)) continue
+    for (const pointer of g.boxes) {
+      const at = d.getUint32(IWRAM + pointer, true)
+      if (at < 0x02000000 || at + 4 + 420 * 80 > 0x02040000) continue
+      const boxed = Array.from({ length: 420 }, (_, i) => mon(d, EWRAM + at + 4 + i * 80, t, false))
+      return party.concat(boxed).filter((m) => m && !m.egg)
+    }
+    return party.filter((m) => !m.egg)
+  }
+  return null
+}
+
+/** files: [{ at, mons }] of one game, at = when each was written. Every Pokémon as the newest file has it. */
+export const newest = (files) => [...new Map([...files].sort((a, b) => a.at - b.at).flatMap((f) => f.mons.map((m) => [m.pid, m]))).values()]

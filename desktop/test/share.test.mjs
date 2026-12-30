@@ -67,12 +67,21 @@ test('only home and virtual networks count', () => {
   assert.equal(parse(encode({ port: 38126, secret, ips: ['8.8.8.8'] })), null)
   assert.equal(parse(encode({ port: 80, secret, ips: ['192.168.1.5'] })), null)
 })
-test('save files: only the ones Tetherwalk names, each sent once', () => {
-  const d = fs.mkdtempSync(path.join(dir, 'saves-')), name = 'a'.repeat(40)
-  for (const [f, size] of [[name + '.sav', 131072], [name + '.s3.sav', 131072], ['notes.sav', 131072], [name + '.solo.sav', 9]]) fs.writeFileSync(path.join(d, f), Buffer.alloc(size, f.length))
-  const first = readSaves([], d)
-  assert.equal(first.length, 2)
-  assert.equal(Buffer.from(first[0].data, 'base64').length, 131072)
-  assert.deepEqual(readSaves(first.map((f) => f.id), d).map((f) => f.data), [undefined, undefined])
+test('save files: only the ones Tetherwalk names, each sent once, and read again only when it changed', () => {
+  const d = fs.mkdtempSync(path.join(dir, 'tw-')), name = 'a'.repeat(40), put = (f, size, fill) => { const p = path.join(d, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, Buffer.alloc(size, fill)); return p }
+  put(`saves/${name}.sav`, 131072, 1); put(`saves/${name}.s3.sav`, 131072, 2); put('saves/notes.sav', 131072, 3); put(`saves/${name}.solo.sav`, 9, 4)
+  const point = put(`checkpoints/${name}/0a1b2c3d-12.ss`, 0x61000, 5)
+  put(`checkpoints/${name}/0a1b2c3d-13.ss.tmp`, 0x61000, 6); put(`checkpoints/${name}/index.json`, 20, 7); put('checkpoints/other/solo-1.ss', 0x61000, 8)
+  const first = readSaves([], d), ids = first.map((f) => f.id)
+  assert.deepEqual(first.map((f) => Buffer.from(f.data, 'base64').length).sort(), [131072, 131072, 0x61000])
+  assert.ok(first.every((f) => f.at > 1e12))
+  const read = fs.readFileSync; let reads = 0
+  fs.readFileSync = (...a) => { reads++; return read(...a) }
+  try {
+    assert.deepEqual(readSaves(ids, d).map((f) => f.data), [undefined, undefined, undefined]); assert.equal(reads, 0)
+    fs.writeFileSync(point, Buffer.alloc(0x61000, 9)); fs.utimesSync(point, new Date(), new Date(Date.now() + 5000))
+    assert.equal(readSaves(ids, d).filter((f) => f.data).length, 1); assert.equal(reads, 1)
+  } finally { fs.readFileSync = read }
+  assert.equal(readSaves([], d).filter((f) => f.data).length, 3, 'a page that starts again gets everything')
   assert.deepEqual(readSaves([], path.join(d, 'none')), [])
 })

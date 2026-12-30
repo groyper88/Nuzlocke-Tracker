@@ -9,7 +9,7 @@
 - **The Box has two tabs** in such a run: the player's own, and the partner's, view only.
 
 ## Abilities, moves, IVs and EVs
-They come from the player's own Tetherwalk save files (`%APPDATA%/Godot/app_userdata/Tetherwalk/saves`), matched to the feed by personality values. So they change when the player saves in the game, not during a battle. Not for Radical Red, which arranges its save differently.
+They come from the player's own Tetherwalk save files (`%APPDATA%/Godot/app_userdata/Tetherwalk/saves`), matched to the feed by personality values. From app 0.4.1 also from Tetherwalk's own checkpoints (`checkpoints/<rom>/<id>.ss`, raw mGBA 0.10 states with the console's memory), which it writes every five minutes, at story moments and on every save in the game; so these details follow within about five minutes. Each Pokemon is taken from the newest file. The feed itself is read every second. Not for Radical Red, which arranges its save differently.
 
 The partner sees them only when both agree: one makes a code in the "Soul link" tab, the other pastes it. The two apps then talk directly over the same Wi-Fi or virtual network that Tetherwalk needs. No server, no account.
 
@@ -19,7 +19,7 @@ What listens, when, and what can be read or written (`desktop/share.cjs`):
 - Only home and virtual network addresses are connected to or accepted (10/8, 172.16/12, 192.168/16, 100.64/10, 25/8, 26/8). At most 4 unproven connections, 5 seconds each, 50 failed tries per code.
 - All messages are AES-256-GCM with a key per direction and connection, and a counter against repeats. At most 512 KB each. There are four: hello, ping, the Pokemon list, stop.
 - Sent: the run's Pokemon (species, nickname, nature, ability, level, item, moves, IVs, EVs, area, dead or not). Nothing else of the save. Received: the same fields; everything is checked in `fromShare`, unknown fields and species are dropped, and text is shown as text.
-- The page can only call `create`, `join`, `open`, `send`, `state`, `stop` and `tetherwalkSaves`. It never passes an address other than inside a code, nor a file path. `tether-saves.cjs` reads one fixed folder and writes nothing.
+- The page can only call `create`, `join`, `open`, `send`, `state`, `stop` and `tetherwalkSaves`. It never passes an address other than inside a code, nor a file path. `tether-saves.cjs` reads two fixed folders (`saves` and `checkpoints` of Tetherwalk) and writes nothing; a file is read again only when its time or size changed.
 
 ## In the code
 - `src/lib/utils/soul.js`: feed to pairs, without browser code. `src/lib/soul.js`: polling, once a second on the run's page. `SoulPanel.svelte`: which run the game belongs to, and the notes about the fallen. `SoulLink.svelte`: the tab. `SoulShare.svelte`: the code. `PartnerBox.svelte`: the partner's tab in the Box. `src/lib/utils/gen3-save.js`: the save reader.
@@ -32,4 +32,4 @@ What listens, when, and what can be read or written (`desktop/share.cjs`):
 - While another window is in front, the desktop app's page pauses its animations (`resting` in the app layout).
 
 ## Tested
-`tests/soul.test.mjs`, `tests/gen3-save.test.mjs`, `desktop/test/*.test.mjs` and the end of `desktop/test/app.mjs`, where two copies of the app pair with a code on one computer. The answer in `tests/tetherwalk-feed.json` came from Tetherwalk's own server code (main, 2026-12-29) fed with two made-up games; the save files are built by `tests/gen3-sav.mjs`. Not tried yet: a real game with two players, two computers, a real Tetherwalk save, and Radical Red.
+`tests/soul.test.mjs`, `tests/gen3-save.test.mjs`, `desktop/test/*.test.mjs` and the end of `desktop/test/app.mjs`, where two copies of the app pair with a code on one computer. The answer in `tests/tetherwalk-feed.json` came from Tetherwalk's own server code (main, 2026-12-29) fed with two made-up games; the save files are built by `tests/gen3-sav.mjs`. Not tried yet: a real game with two players, two computers, a real Tetherwalk save or checkpoint, and Radical Red.
