@@ -195,6 +195,19 @@ test('merge: places by route, keeps the dead dead, follows evolution, reports th
   assert.equal(mergeLinked(r.mons, [{ ...a, personality: 1, nickname: 'Two' }], areas, newMon).unplaced.length, 1)
   const manual = { 'route-201': { ...newMon('route-201'), species: 'bidoof', status: 'captured' } }; assert.equal(mergeLinked(manual, [a], areas, newMon).mons['route-201'].personality, a.personality)
 })
+test('merge: the first partner goes to the starter row, not to the town it was given in', () => {
+  const areas = [{ id: 'Starter', name: 'Starter' }, { id: 'Aspertia City', name: 'Aspertia City' }, { id: 'Route 20', name: 'Route 20' }]
+  const [a] = good(script('desmume', platinum([mon4(BID)])).frames(30)).party
+  const osha = { ...a, personality: 5, species: 'oshawott', nickname: 'Otto', metLocation: 'Aspertia City', metLevel: 5 }
+  const starter = { id: 'Starter', is: (l, at) => /oshawott|dewott/.test(l.species) && at !== 'Route 20' }
+  const run = (mons, linked) => mergeLinked(mons, linked, areas, newMon, starter)
+  let r = run({}, [osha]); assert.deepEqual(Object.keys(r.mons), ['Starter'])
+  assert.deepEqual(run(r.mons, [osha]).mons, r.mons)
+  const later = run(r.mons, [osha, { ...osha, personality: 6 }]); assert.equal(later.mons.Starter.personality, 5); assert.equal(later.mons['Aspertia City'].personality, 6)
+  const old = mergeLinked({}, [osha], areas, newMon).mons; assert.deepEqual(Object.keys(run(old, [osha]).mons), ['Aspertia City'], 'a saved one stays')
+  assert.deepEqual(Object.keys(run({}, [{ ...osha, metLocation: 'Route 20' }]).mons), ['Route 20'], 'caught where it lives')
+  const own = { Starter: { ...newMon(), species: 'tepig', status: 'captured' } }; assert.equal(run(own, [osha]).mons.Starter.species, 'tepig', 'what the player wrote stays')
+})
 test('merge: a new catch is added, and level, moves, EVs and real stats follow the game', () => {
   const areas = [{ id: 'route-201', name: 'Route 201' }, { id: 'lake', name: 'Lake Verity' }]
   const [a] = good(script('desmume', platinum([mon4(BID)])).frames(30)).party

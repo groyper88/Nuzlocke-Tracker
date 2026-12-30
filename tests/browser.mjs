@@ -156,10 +156,9 @@ try {
   await p.click('button[title^="Connect your emulator"]')
   await p.locator('section button', { hasText: /^\s*Connect\s*$/ }).click()
   await p.locator('text=Connected to your game').waitFor()
-  await p.locator('text=Where did').waitFor()
   await p.locator('aside >> text=attacking').first().waitFor()
   await shot('link')
-  await p.locator('aside button', { hasText: 'Add' }).click()
+  // The first partner finds its own row, although the game names a town
   await p.waitForFunction(() => JSON.parse(localStorage['nuzlocke.' + localStorage.nuzlocke]).Starter?.pokemon === 'turtwig')
   const linked = (await save())['Route 201']
   assert.deepEqual([linked.pokemon, linked.ability, linked.level, linked.ivs.atk, linked.evs.atk, linked.status], ['bidoof', 'Simple', 14, 5, 252, 1])

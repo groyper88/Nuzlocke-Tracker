@@ -43,10 +43,15 @@ const apply = (gameId, gameKey) => async (data) => {
   const areas = rows.map((r) => ({ id: r.name, name: r.name })).concat((save.__custom || []).map((c) => ({ id: c.id, name: c.name })))
   const before = toMons(save)
   const linked = data.party.concat(data.boxes || [])
-  const res = mergeLinked(before, linked, areas, newMon)
 
-  // The game calls the first partner's meeting place a normal town, so it is matched on species instead
+  // The game calls the first partner's meeting place a normal town, so it is matched on species instead,
+  // unless that place really has this family to offer
+  const line = (s) => find(s)?.evoline
   const starter = rows.find((r) => r.name === 'Starter')
+  const starters = new Set((starter?.encounters || []).map(line).filter((l) => l !== undefined))
+  const offers = (r) => (r?.encounters || []).concat(Object.keys(r?.how || {}), (r?.unlocks || []).flatMap((u) => u.encounters))
+  const isStarter = (l, area) => !(save.__skipLink || []).includes(l.personality) && starters.has(line(l.species)) && !offers(rows.find((r) => r.name === area)).some((e) => line(e) === line(l.species))
+  const res = mergeLinked(before, linked, areas, newMon, starter && { id: 'Starter', is: isStarter })
   const rest = res.unplaced.filter((l) => !(save.__skipLink || []).includes(l.personality))
   const changes = {}
   for (const key of res.added.concat(res.updated)) {
@@ -61,8 +66,7 @@ const apply = (gameId, gameKey) => async (data) => {
     ...l, data, fainted: res.fainted,
     unplaced: rest.map((mon) => {
       const pokemon = find(mon.species)
-      const family = pokemon && starter?.encounters.some((e) => find(e)?.evoline === pokemon.evoline)
-      return { mon, pokemon, suggest: family && !save.Starter?.pokemon ? 'Starter' : null }
+      return { mon, pokemon, suggest: pokemon && starters.has(pokemon.evoline) && !(changes.Starter || save.Starter)?.pokemon ? 'Starter' : null }
     }),
     free: rows.filter((r) => !(save[r.name]?.pokemon || changes[r.name])).map((r) => r.name)
   }))
