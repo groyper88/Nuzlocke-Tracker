@@ -47,7 +47,7 @@ const mon = (d, o, t, party) => {
     ivs: { hp: iv(0), atk: iv(1), def: iv(2), spe: iv(3), spa: iv(4), spd: iv(5) },
     evs: { hp: ev(0), atk: ev(1), def: ev(2), spe: ev(3), spa: ev(4), spd: ev(5) },
     moves: [0, 2, 4, 6].map((n) => t.moves[b.getUint16(A + n, true)]).filter(Boolean),
-    item: t.items[b.getUint16(G + 2, true)] || null, metLocation: t.locations[b.getUint8(M + 1)] || null, metLevel: b.getUint16(M + 2, true) & 127,
+    item: t.items[b.getUint16(G + 2, true)] || null, friendship: b.getUint8(G + 9), metLocation: t.locations[b.getUint8(M + 1)] || null, metLevel: b.getUint16(M + 2, true) & 127,
     level: party ? d.getUint8(o + 84) : null, party
   }
 }

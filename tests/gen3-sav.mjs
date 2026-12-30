@@ -3,7 +3,7 @@ const PERM = ['GAEM', 'GAME', 'GEAM', 'GEMA', 'GMAE', 'GMEA', 'AGEM', 'AGME', 'A
 export const pokemon = (t, { pid, ot = 0x12345678, species, nick, item = 0, exp = 100, moves, evs, ivs, slot = 0, place, met, level, egg = 0 }) => {
   const b = Buffer.alloc(100), s = Buffer.alloc(48), code = Object.fromEntries(Object.entries(t.chars).map(([k, v]) => [v, +k])), at = (k) => PERM[pid % 24].indexOf(k) * 12
   b.writeUInt32LE(pid, 0); b.writeUInt32LE(ot, 4); b.fill(0xff, 8, 18);[...nick].forEach((c, i) => { b[8 + i] = code[c] })
-  s.writeUInt16LE(t.species.indexOf(species), at('G')); s.writeUInt16LE(item, at('G') + 2); s.writeUInt32LE(exp, at('G') + 4)
+  s.writeUInt16LE(t.species.indexOf(species), at('G')); s.writeUInt16LE(item, at('G') + 2); s.writeUInt32LE(exp, at('G') + 4); s[at('G') + 9] = 120
   moves.forEach((m, i) => s.writeUInt16LE(t.moves.indexOf(m), at('A') + 2 * i)); evs.forEach((v, i) => { s[at('E') + i] = v })
   s[at('M') + 1] = t.locations.indexOf(place); s.writeUInt16LE(met, at('M') + 2)
   s.writeUInt32LE((ivs.reduce((w, v, i) => w + v * 2 ** (5 * i), 0) + egg * 2 ** 30 + slot * 2 ** 31) >>> 0, at('M') + 4)

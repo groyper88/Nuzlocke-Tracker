@@ -18,12 +18,14 @@
   const norm = (s = '') => s.toLowerCase().replace(/[^a-z0-9]/g, '')
   // Before gen 3 these were DVs up to 15, and stat experience
   const old = Games[game]?.typing?.gen < 3
+  const first = Games[game]?.typing?.gen < 2 // no friendship yet
   const [IV, EV, IVMAX, EVMAX] = old ? ['DV', 'Stat Exp.', 15, 65535] : ['IV', 'EV', 31, 252]
 
   const read = () => JSON.parse(get(store) || '{}')[key] || {}
   let saved = read()
   $: linked = saved.personality !== undefined
   let level = saved.level ?? null,
+    friendship = saved.friendship ?? null,
     ivs = { ...saved.ivs },
     evs = { ...saved.evs },
     moves = [0, 1, 2, 3].map((i) => (saved.moves?.[i] ? norm(saved.moves[i]) : null))
@@ -39,6 +41,7 @@
     if (now.pokemon !== saved.pokemon) getPkmn(now.pokemon).then((p) => p && (pokemon = p))
     saved = now
     level = now.level ?? null
+    friendship = now.friendship ?? null
     ivs = { ...now.ivs }
     evs = { ...now.evs }
     moves = [0, 1, 2, 3].map((i) => (now.moves?.[i] ? norm(now.moves[i]) : null))
@@ -59,10 +62,10 @@
     return e.length ? Object.fromEntries(e) : undefined
   }
   const save = () => {
-    const { level: _l, ivs: _i, evs: _e, moves: _m, stats: _s, ...rest } = read()
+    const { level: _l, friendship: _f, ivs: _i, evs: _e, moves: _m, stats: _s, ...rest } = read()
     if (!rest.pokemon) return
     const known = moves.filter((m) => m)
-    const next = { level: num(level, 100) || undefined, ivs: clean(ivs, IVMAX), evs: clean(evs, EVMAX), moves: known.length ? known : undefined }
+    const next = { level: num(level, 100) || undefined, friendship: num(friendship, 255) ?? undefined, ivs: clean(ivs, IVMAX), evs: clean(evs, EVMAX), moves: known.length ? known : undefined }
     store.update(patch({ [key]: { ...rest, ...JSON.parse(JSON.stringify(next)) } }))
   }
   let was = moves.join()
@@ -98,7 +101,10 @@
     {/if}
   </p>
 
-  <label class="level">Level <input name="level" type="number" min="1" max="100" bind:value={level} on:change={save} /></label>
+  <div class="level">
+    <label>Level <input name="level" type="number" min="1" max="100" bind:value={level} on:change={save} /></label>
+    {#if !first}<label>Friendship <input name="friendship" type="number" min="0" max="255" placeholder="?" bind:value={friendship} on:change={save} /> of 255</label>{/if}
+  </div>
 
   <div class="stats">
     <span />
@@ -210,6 +216,9 @@
   input {
     @apply h-9 w-full rounded-lg border-2 border-gray-200 px-1 text-center text-xs dark:border-gray-600;
     background-color: var(--input-bg);
+  }
+  .level {
+    @apply flex flex-wrap gap-x-6 gap-y-2;
   }
   .level input {
     @apply ml-2 w-16;

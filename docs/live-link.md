@@ -64,6 +64,8 @@ Emerald Rogue changes how much experience a level takes, so its boxed Pokemon ha
 4. Later battles on mGBA: trainers with several Pokemon, doubles, forms that change in battle.
 5. Any 3DS game.
 
+- Friendship (byte 9 of the growth block on GBA, byte 12 of block A on DS, the current handler's on 3DS): layouts from pret/pokeemerald, pokeemerald-expansion, CFRU, Emerald Rogue and PKHeX; tested with made-up Pokemon only. Elite Redux keeps it in bits 118 to 125.
+
 ## Tests
 `node --test tests/link.test.mjs tests/link-3ds.test.mjs tests/calc.test.mjs`. The link tests run the real Lua script against a fake memory image, so they prove the script and decoder agree with the documented layout. That each hack uses that layout was checked by playing copies to a battle in a test emulator and comparing with the screen.
 

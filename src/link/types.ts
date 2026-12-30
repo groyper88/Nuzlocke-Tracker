@@ -14,6 +14,8 @@ export interface LinkedMon {
   evs: Stats
   moves: string[]
   item: string | null
+  /** 0 to 255. Left out where the game's layout is not known. */
+  friendship?: number
   isEgg: boolean
   /** The game's place name, e.g. "Route 201". Use it to suggest the area. */
   metLocation: string | null

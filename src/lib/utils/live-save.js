@@ -1,6 +1,6 @@
 /** Translates between a save (keyed by location, status as a number) and the live link's own Pokémon type. */
 
-const FIELDS = ['level', 'ivs', 'evs', 'moves', 'item', 'personality', 'stats']
+const FIELDS = ['level', 'ivs', 'evs', 'moves', 'item', 'friendship', 'personality', 'stats']
 const DEAD = 5, MISSED = 4, CAPTURED = 1
 
 /** The parts of a saved Pokémon that only the emulator link writes */

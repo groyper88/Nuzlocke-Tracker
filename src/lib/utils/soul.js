@@ -67,7 +67,7 @@ export const applyFeed = ({ feed, save, rows, find, own = [] }) => {
       status: entry?.pokemon && entry.status ? entry.status : CAPTURED,
       ...(m || known ? { personality: (m || known).pid } : {}), ...(level ? { level } : {}), ...(nature ? { nature: nature.toLowerCase() } : {}),
       ...(nick && ![norm(mine.name), norm(mine.alias), norm(known?.species)].includes(norm(nick)) ? { nickname: nick } : {}),
-      ...(known ? { ivs: known.ivs, evs: known.evs, moves: known.moves, item: known.item, ...(slots.length ? { ability: slots[known.abilitySlot] || slots[0] } : {}) } : {})
+      ...(known ? { ivs: known.ivs, evs: known.evs, moves: known.moves, item: known.item, friendship: known.friendship, ...(slots.length ? { ability: slots[known.abilitySlot] || slots[0] } : {}) } : {})
     })
     if (JSON.stringify(next) !== JSON.stringify(entry)) changes[key] = next
   }
@@ -136,7 +136,7 @@ const spread = (o, max) => {
 }
 const card = (p, area, team) => ({
   area: text(area), pokemon: text(p.pokemon), nickname: text(p.nickname), nature: text(p.nature, 12), ability: text(p.ability), item: text(p.item),
-  level: int(p.level, 100), ivs: spread(p.ivs, 31), evs: spread(p.evs, 255), moves: (Array.isArray(p.moves) ? p.moves : []).slice(0, 4).map((m) => text(m)).filter(Boolean),
+  level: int(p.level, 100), friendship: int(p.friendship, 255), ivs: spread(p.ivs, 31), evs: spread(p.evs, 255), moves: (Array.isArray(p.moves) ? p.moves : []).slice(0, 4).map((m) => text(m)).filter(Boolean),
   shiny: p.status === 6 || p.shiny === true, dead: p.status === DEAD || p.dead === true, team: !!team
 })
 /** The player's own Pokémon, as the partner gets them. Nothing else of the run is sent. */

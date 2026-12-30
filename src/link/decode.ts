@@ -131,7 +131,7 @@ function mon4(c: Ctx, raw: DataView, party: boolean, slot: number): LinkedMon | 
     level: rate === null ? null : levelFromExp(rate, u32(A, 8)), ivs: ivs(iv),
     evs: { hp: u8(A, 16), atk: u8(A, 17), def: u8(A, 18), spe: u8(A, 19), spa: u8(A, 20), spd: u8(A, 21) },
     moves: [0, 2, 4, 6].map((o) => moveId(c, u16(B, o))).filter((x): x is string => !!x),
-    item: itemId(c, u16(A, 2)), isEgg: !!((iv >>> 30) & 1),
+    item: itemId(c, u16(A, 2)), friendship: u8(A, 0x0c), isEgg: !!((iv >>> 30) & 1),
     metLocation: c.t.locations[loc] ?? null, metLocationId: loc, metLevel: u8(D, 0x1c) & 127, party, slot
   }
   if (party) {
@@ -242,7 +242,7 @@ function monBare(c: Ctx, g: GbaGame, raw: DataView, party: boolean, slot: number
     abilities: [...new Set([own[bits(raw, 190, 2)] ?? own[0], ...g.innates(num)].filter((x): x is string => !!x))],
     level: rate === null ? null : levelFromExp(rate, bits(raw, 75, 21)), ivs: ivsBare(raw), evs: evsOf(raw),
     moves: [64, 96, 107, 144].map((o) => g.moves[bits(raw, o, 11)]).filter((x): x is string => !!x),
-    item: g.items[bits(raw, 160, 10)] ?? null, isEgg: !!bits(raw, 175, 1),
+    item: g.items[bits(raw, 160, 10)] ?? null, friendship: bits(raw, 118, 8), isEgg: !!bits(raw, 175, 1),
     metLocation: place(g, loc, c.t.locations[loc]) ?? c.t.locations[loc] ?? null, metLocationId: loc, metLevel: bits(raw, 179, 7), party, slot
   }
   if (party) {
@@ -328,7 +328,7 @@ function mon3(c: Ctx, g: GbaGame, st: Style, m: Raw3, party: boolean, slot: numb
     abilities: [...new Set([pick, ...g.innates(num)].filter((x): x is string => !!x))],
     level: rate === null ? null : levelFromExp(rate, st.pack.exp(b)), ivs: iv, evs,
     moves: [12, 14, 16, 18].map((o) => g.moves[st.pack.move(u16(b, o))]).filter((x): x is string => !!x),
-    item: g.items[st.pack.item(b)] ?? null, isEgg: !!((word >>> 30) & 1),
+    item: g.items[st.pack.item(b)] ?? null, friendship: u8(b, 9), isEgg: !!((word >>> 30) & 1),
     metLocation: place(g, loc, c.t.locations[loc]) ?? c.t.locations[loc] ?? null, metLocationId: loc, metLevel: u16(b, 38) & 127, party, slot
   }
   if (party) {
@@ -428,7 +428,8 @@ function mon6(c: Ctx6, raw: DataView, party: boolean, slot: number): Mon6 | null
     level: rate === null ? null : levelFromExp(rate, u32(A, 8)), ivs: ivs(word),
     evs: { hp: u8(A, 0x16), atk: u8(A, 0x17), def: u8(A, 0x18), spe: u8(A, 0x19), spa: u8(A, 0x1a), spd: u8(A, 0x1b) },
     moves: [0x1a, 0x1c, 0x1e, 0x20].map((o) => moveId(c, u16(B, o))).filter((x): x is string => !!x),
-    item: itemId(c, u16(A, 2)), isEgg: !!((word >>> 30) & 1),
+    // One number for the first trainer and one for whoever has it after a trade
+    item: itemId(c, u16(A, 2)), friendship: u8(C, 0x1b) ? u8(C, 0x2a) : u8(D, 0x1a), isEgg: !!((word >>> 30) & 1),
     metLocation: c.t.locations[loc] || null, metLocationId: loc, metLevel: u8(D, 0x2d) & 127, party, slot
   }
   if (party) {
