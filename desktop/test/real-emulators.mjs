@@ -1,6 +1,7 @@
 // Proves that the real emulators load the link by themselves after one Connect. On Linux DeSmuME runs in Wine; on a Mac there is only mGBA.
 // Usage: node test/real-emulators.mjs <folder with the unpacked emulators> [screenshot dir]
 // The two games are made here: an endless loop with a valid header, no Nintendo code.
+// mGBA asks about games in a temporary folder, so on Mac and Linux they lie in the home folder.
 import assert from 'node:assert/strict'
 import { execFileSync, spawn } from 'node:child_process'
 import fs from 'node:fs'
@@ -9,7 +10,7 @@ import path from 'node:path'
 import { createRequire } from 'node:module'
 const E = createRequire(import.meta.url)('../emulators.cjs')
 const [emus, dir] = process.argv.slice(2).map((d) => path.resolve(d)), root = path.join(import.meta.dirname, '..')
-const work = fs.mkdtempSync(path.join(os.tmpdir(), 'nuz-emu-')), home = path.join(work, 'link'), roms = path.join(work, 'my games')
+const work = fs.mkdtempSync(path.join(process.platform === 'win32' ? os.tmpdir() : os.homedir(), 'nuz-emu-')), home = path.join(work, 'link'), roms = path.join(work, 'my games')
 fs.mkdirSync(roms)
 
 const LOOP = 0xeafffffe
@@ -34,8 +35,8 @@ const shot = (name) => {
 }
 // What the program really is: inside a Mac's .app, or behind Wine
 const start = (exe, args) => {
-  const real = /\.app$/.test(exe) ? path.join(exe, 'Contents', 'MacOS', 'mGBA') : exe, [program, first] = /\.exe$/.test(exe) ? E.opener(exe) : [real, []]
-  return spawn(program, [...first, ...args], { cwd: path.dirname(exe), stdio: 'ignore', detached: process.platform === 'linux' })
+  const real = /\.app$/.test(exe) ? path.join(exe, 'Contents', 'MacOS', 'mGBA') : exe, wine = process.platform === 'linux' && /\.exe$/.test(exe), [program, first] = wine ? E.opener(exe) : [real, []]
+  return spawn(program, [...first, ...(wine ? args.map(E.toWine) : args)], { cwd: path.dirname(exe), stdio: 'ignore', detached: process.platform === 'linux' })
 }
 const stop = (p) => { try { if (process.platform === 'linux') process.kill(-p.pid, 'SIGKILL'); else p.kill() } catch {} }
 const wait = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -74,7 +75,7 @@ if (desmume) await check(async () => {
   const rom = path.join(roms, 'Test Game v1.0.nds')
   assert.equal(E.isDesmumeLinked(desmume), false)
   // Opened once before connecting, as a player would have
-  const p = start(desmume, [rom]); await wait(10000); shot('desmume-first'); stop(p); await wait(1000)
+  const p = start(desmume, [rom]); await wait(10000); for (let i = 0; i < 40 && !/Recent Rom 0=./.test(fs.readFileSync(path.join(path.dirname(desmume), 'desmume.ini'), 'latin1')); i++) await wait(1000); shot('desmume-first'); stop(p); await wait(1000)
   const r = E.linkDesmume(desmume, E.scriptFor(home, 'desmume'), path.join(root, 'lua', 'lua51.dll'))
   console.log('DeSmuME', r)
   await play('desmume', desmume, [rom], 'desmume', 'CNZE')

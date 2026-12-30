@@ -275,7 +275,7 @@ const scriptFor = (home, kind) => path.join(home, kind, SCRIPT)
 const opener = (exe) => /\.app$/i.test(exe) ? ['open', [exe]] : !windows() && /\.exe$/i.test(exe) ? ['wine', [exe]] : [exe, []]
 
 module.exports = {
-  MARK, sys, opener, isRunning, find, kindOf, machine, getKey, setKey, unescape, autorunEntry, autorunList, canAutorun, mgbaIni,
+  MARK, sys, toWine, opener, isRunning, find, kindOf, machine, getKey, setKey, unescape, autorunEntry, autorunList, canAutorun, mgbaIni,
   linkDesmume, refreshDesmume, unlinkDesmume, isDesmumeLinked, linkMgba, unlinkMgba, isMgbaLinked, setAzahar, isAzaharLinked,
   linkHome, current, installScript, scriptFor
 }
