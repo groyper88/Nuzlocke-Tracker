@@ -187,7 +187,8 @@
 
   /** Level, IVs, EVs, moves and learnset */
   const STATS = { hp: 'HP', atk: 'Atk', def: 'Def', spa: 'SpA', spd: 'SpD', spe: 'Spe' }
-  const moveOf = (m) => dex?.moves[m.toLowerCase().replace(/[^a-z0-9]/g, '')] || { name: m }
+  // Made anew once the game's moves have loaded, so that cards drawn before then get names and types too
+  $: moveOf = (m) => dex?.moves[m.toLowerCase().replace(/[^a-z0-9]/g, '')] || { name: m }
   const openSheet = (p) => () =>
     import('$lib/components/PokemonSheet.svelte').then((m) =>
       open(m.default, { game: gameKey, store: gameStore, pokemon: Pokemon[p.pokemon], key: locid(p) })
