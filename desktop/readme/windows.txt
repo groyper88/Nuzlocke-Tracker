@@ -21,7 +21,8 @@ Runs in the app and in your browser are stored separately. Move one with "Downlo
 "Import saved game".
 
 To update
-Download the newest zip and use the new folder instead of the old one. Your runs stay.
+The app asks when there is a new version, and installs it if you say yes. Your runs stay.
+By hand: download the newest zip and use the new folder instead of the old one.
 
 To remove
 Delete the folder. Your runs are kept in %APPDATA%.

@@ -46,3 +46,12 @@ The first time a run meets a game, the player confirms that they belong together
 - Raise `version` in `desktop/package.json` when something in `desktop/` changes.
 - It is built from the repository alone, which holds no game files or saves. Keep it that way.
 - GitHub Pages allows 1 GB for the whole site and about 100 GB of downloads a month (a soft limit, several hundred downloads of the app). A GitHub release has more room if that gets tight.
+
+## Updates
+From 0.5.0 on the app looks at `download/latest.json` on the site when it starts and every six hours, and asks "Install now" or "Later" when its number there is higher than its own. The menu has "Check for updates..." too. So players only get a prompt when `version` in `desktop/package.json` was raised; changes to the website reach the app without that.
+- `update.cjs` downloads the file for this system from the site, compares size and SHA-256 with `latest.json`, and unpacks it. Then the app closes, `swap.cjs` puts the new files in place and opens the app again. If a step fails, the old files come back. Files of the player's in the same folder are not touched.
+- The app isn't signed, so an update is as trustworthy as the site itself: whoever can publish the site can publish an app. Keep access to the repository safe.
+- Where the app may not change its own folder (Program Files, or on a Mac when it runs from the disk image), it offers the website instead.
+- On Linux `chrome-sandbox` stays as it is once the player has allowed it, so that is not needed again.
+- `latest.mjs` writes `latest.json` during publishing. The Mac entry has the version of the Mac file, which can be older.
+- Test: `node test/update.mjs <folder in dist>` installs a made-up version 99 over a real packaged app.

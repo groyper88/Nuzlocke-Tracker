@@ -9,6 +9,7 @@ const E = require('./emulators.cjs')
 const { readTetherwalk } = require('./tetherwalk.cjs')
 const { readSaves } = require('./tether-saves.cjs')
 const { createShare } = require('./share.cjs')
+const U = require('./update.cjs')
 
 const SITE = 'https://groyper88.github.io/Nuzlocke-Tracker'
 const LOCAL = path.join(__dirname, 'site')
@@ -175,11 +176,52 @@ ipcMain.handle('setup:choose', async (e) => {
   extra.push(exe)
 })
 
+// Updates --------------------------------------------------------------------
+const spot = () => U.places(app.getPath('exe'), app.getPath('userData'))
+// Tests bring their own newer version, from this computer only
+const updates = /^http:\/\/127\.0\.0\.1:\d+$/.test(process.env.NUZLOCKE_TEST_UPDATES || '') ? process.env.NUZLOCKE_TEST_UPDATES : SITE
+const fetchUpdate = (url, o) => net.fetch(url, { ...o, bypassCustomProtocolHandlers: true })
+let updating = false, later = null
+/** Asks once per start and version; from the menu always. */
+async function checkUpdate(byHand = false) {
+  if (updating || !win || (!app.isPackaged && !byHand)) return
+  updating = true
+  const say = (type, message, detail, buttons = ['OK']) => dialog.showMessageBox(win, { type, message, detail, buttons, defaultId: 0, cancelId: buttons.length - 1, noLink: true })
+  const page = () => shell.openExternal(SITE + '/')
+  try {
+    let latest
+    try { latest = await U.newest(updates, app.getVersion(), fetchUpdate) } catch (e) { if (byHand) await say('info', 'The website did not answer.', 'Check your internet connection and try again.'); return }
+    if (!latest) { if (byHand) await say('info', 'You have the newest version.', `Version ${app.getVersion()}`); return }
+    if (!byHand && later === latest.version) return
+    const size = Math.round(latest.size / 1e6)
+    if (!U.canReplace(spot())) {
+      const hint = process.platform === 'darwin' ? 'Move the app into Applications, and it can update itself from there.' : 'This app is in a folder that it may not change, so it cannot update itself there.'
+      if ((await say('question', `Version ${latest.version} is out.`, hint + ' You can also download the new version from the website.', ['Open the website', 'Later'])).response === 0) page(); else later = latest.version
+      return
+    }
+    const { response } = await say('question', `Version ${latest.version} is out. Install it now?`, `You have ${app.getVersion()}. The app downloads ${size} MB, closes, and opens again by itself. Your runs stay as they are.`, ['Install now', 'Later'])
+    if (response !== 0) { later = latest.version; return }
+    try {
+      const title = win.getTitle()
+      const show = (part) => { if (win) { win.setProgressBar(part); win.setTitle(part < 1 ? `Downloading version ${latest.version}: ${Math.floor(part * 100)}%` : 'Installing, the app opens again in a moment...') } }
+      show(0)
+      let fresh
+      try { fresh = await U.prepare(updates, latest, spot(), fetchUpdate, show) } finally { if (win) { win.setProgressBar(-1); if (!fresh) win.setTitle(title) } }
+      U.handOver(fresh, spot(), process.argv.slice(1).filter((a) => !a.startsWith('--update-failed')))
+      session.defaultSession.flushStorageData() // the player's runs
+      app.quit()
+    } catch (e) {
+      console.error(e.message); U.clean(spot())
+      if (win && (await say('warning', 'The update did not work. Nothing was changed.', e.message, ['Open the website', 'Close'])).response === 0) page()
+    }
+  } finally { updating = false }
+}
 const menu = () => Menu.buildFromTemplate([
   { label: 'Tracker', submenu: [
     { label: 'Connect your emulator...', click: openSetup },
     { label: 'Your runs', click: () => win?.loadURL(SITE + '/saves') },
     { label: 'Open the website', click: () => shell.openExternal(SITE + '/') },
+    { label: 'Check for updates...', click: () => checkUpdate(true) },
     { type: 'separator' }, { role: 'quit' }
   ] },
   { role: 'editMenu' },
@@ -198,5 +240,13 @@ app.whenReady().then(async () => {
   refresh()
   setInterval(refresh, 5000)
   const s = load()
+  const failed = process.argv.find((a) => a.startsWith('--update-failed='))
+  if (failed) dialog.showMessageBox(win, { type: 'warning', message: 'The update did not work, so the old version is back.', detail: `Reason: ${failed.slice(16)}. You can download the new version from the website instead.`, buttons: ['OK'] })
+  else setTimeout(async () => {
+    // What the last update left behind. Its helper may need a moment to close.
+    for (let i = 0; app.isPackaged && !updating && !U.clean(spot()) && i < 20; i++) await new Promise((r) => setTimeout(r, 1000))
+    checkUpdate()
+  }, 5000)
+  setInterval(() => checkUpdate(), 6 * 3600e3)
   if (!s.asked) { store({ ...s, asked: true }); win.webContents.once('did-finish-load', openSetup) }
 })
