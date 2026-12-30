@@ -10,7 +10,7 @@ const lines = [['treecko', 'grovyle', 'sceptile'], ['torchic', 'combusken'], ['m
 const dex = Object.fromEntries(lines.flatMap((l, i) => l.map((alias) => [norm(alias), { alias, evoline: i }])))
 const find = (m) => (m && (dex[norm(own[m.species] || '')] || dex[norm(m.name || '')])) || null
 const rows = [{ id: 0, name: 'Starter', encounters: ['treecko', 'torchic', 'mudkip'] }, { id: 1, name: 'Route 101' }, { id: 2, name: 'Route 102' }, { id: 3, name: 'Route 104' }]
-const run = (save = {}, f = feed()) => ({ ...save, ...applyFeed({ feed: f, save, rows, find }) })
+const run = (save = {}, f = feed(), own) => ({ ...save, ...applyFeed({ feed: f, save, rows, find, own }) })
 
 test('both sides are paired by area and the player\'s own encounters are filled in', () => {
   const s = run()
@@ -91,3 +91,12 @@ test('two of a species: no nickname or nature is guessed', () => {
   assert.deepEqual([run({}, f)['Route 102'].pokemon, run({}, f)['Route 102'].personality], ['ralts', undefined])
 })
 test('the two Nidoran are told apart by name', () => assert.deepEqual(['Nidoran♀', 'Nidoran♂'].map((name) => find({ name }).alias), ['nidoran-f', 'nidoran-m']))
+
+test('nothing empty is written, so the page and the feed never overwrite each other in turns', () => {
+  const mine = { pid: 5, species: 'ralts', nickname: 'RALTS', nature: 'Adamant', abilitySlot: 0, ivs: { hp: 0 }, evs: { hp: 0 }, moves: ['growl'], item: null, metLocation: 'Route 102', metLevel: 4, level: null }
+  const once = run({}, feed(), [mine])
+  for (const k of ['Starter', 'Route 102', 'Route 104']) assert.ok(Object.values(once[k]).every(Boolean), k + JSON.stringify(once[k]))
+  assert.deepEqual(applyFeed({ feed: feed(), save: once, rows, find, own: [mine] }), {})
+  const odd = feed(); odd.me.party[0].nature = 'Hart' // a game in another language
+  assert.equal(run({}, odd).Starter.nature, undefined)
+})

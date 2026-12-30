@@ -2,8 +2,11 @@
  * Soul-link runs played in Tetherwalk: turns its local feed (its docs/feed-api.md, v1) into pairs of Pokémon by area.
  * No Svelte and no browser here, so tests/soul.test.mjs can check it.
  */
+import { nonnull } from './obj.js'
+
 export const norm = (s = '') => s.toLowerCase().replace(/♀/g, ' f').replace(/♂/g, ' m').normalize('NFD').replace(/[^a-z0-9]/g, '')
 const DEAD = 5, CAPTURED = 1
+const NATURES = 'bashful docile hardy quirky serious adamant brave lonely naughty bold impish lax relaxed modest mild quiet rash calm careful gentle sassy hasty jolly naive timid'.split(' ')
 
 /** Personality values of the player's own party: they tell one save from another. */
 export const ownIds = (feed) => (feed?.me?.party || []).filter((m) => m.pid && !m.egg).map((m) => m.pid)
@@ -56,15 +59,16 @@ export const applyFeed = ({ feed, save, rows, find, own = [] }) => {
     const met = family.find((o) => o.pid === entry?.personality) || family.find((o) => norm(o.metLocation || '') === norm(link.area) && o.metLevel === link.me.level)
     const m = (met && party.find((x) => x.pid === met.pid)) || (!met && twins.length === 1 && linked.length === 1 && (entry?.personality === undefined || entry.personality === twins[0].pid) ? twins[0] : null)
     const known = met || (m && family.find((o) => o.pid === m.pid))
-    const nick = m?.nick || known?.nickname, nature = m?.nature || known?.nature, level = m?.level || known?.level || entry?.level
+    const nick = m?.nick || known?.nickname, nature = [known?.nature, m?.nature].find((n) => NATURES.includes(n?.toLowerCase())), level = m?.level || known?.level || entry?.level
     const slots = mine.abilities?.[0] || []
-    const next = {
+    // Without empty values, as the encounter row writes them. Otherwise the two would overwrite each other for ever.
+    const next = nonnull({
       ...entry, id: entry?.id ?? rows.find((r) => r.name === key).id, pokemon: mine.alias, location: entry?.location || key,
       status: entry?.pokemon && entry.status ? entry.status : CAPTURED,
       ...(m || known ? { personality: (m || known).pid } : {}), ...(level ? { level } : {}), ...(nature ? { nature: nature.toLowerCase() } : {}),
       ...(nick && ![norm(mine.name), norm(mine.alias), norm(known?.species)].includes(norm(nick)) ? { nickname: nick } : {}),
       ...(known ? { ivs: known.ivs, evs: known.evs, moves: known.moves, item: known.item, ...(slots.length ? { ability: slots[known.abilitySlot] || slots[0] } : {}) } : {})
-    }
+    })
     if (JSON.stringify(next) !== JSON.stringify(entry)) changes[key] = next
   }
 
