@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.2.0",
   "type": "module",
-  "license": "BSD-3-Clause",
+  "license": "GPL-3.0-only",
   "scripts": {
     "data": "node scripts/build-app.mjs",
     "predev": "npm run data",
