@@ -6,13 +6,24 @@
   import { base } from '$app/paths'
   import { inDesktopApp } from '$lib/live'
 
-  // The publish workflow puts the newest version there
-  const href = `${base}/download/Nuzlocke-Tracker-Windows.zip`
+  // The publish workflow puts the newest versions there
+  const files = [
+    { os: 'Windows', name: 'Windows', file: 'Nuzlocke-Tracker-Windows.zip' },
+    { os: 'Linux', name: 'Linux', file: 'Nuzlocke-Tracker-Linux.tar.xz' }
+  ]
+  const first = {
+    Windows: 'Unpack the zip and open "Nuzlocke Tracker.exe". The app is not signed, so Windows may show a warning first: choose More info, then Run anyway.',
+    Linux: 'Unpack it into a folder whose path has no spaces, then run ./nuzlocke-tracker/nuzlocke-tracker in a terminal once. After that it is in your applications menu. mGBA 0.11 connects as it is; DeSmuME needs its Windows version, run in Wine.'
+  }
   let show = false,
-    windows = true
+    here = ''
   onMount(() => {
     show = !inDesktopApp()
-    windows = /Windows NT/.test(navigator.userAgent)
+    const ua = navigator.userAgent
+    // An iPad calls itself a Mac, but has a touch screen
+    if (/Windows NT/.test(ua)) here = 'Windows'
+    else if (/Macintosh/.test(ua) && !navigator.maxTouchPoints) here = 'Mac'
+    else if (/Linux/.test(ua) && !/Android/.test(ua)) here = 'Linux'
   })
 </script>
 
@@ -20,12 +31,16 @@
   <aside class:card data-testid="desktop-app">
     <p>
       <strong>Track your Pokémon automatically.</strong>
-      The free Windows app connects to DeSmuME and mGBA by itself and fills in your Pokémon's moves, stats, IVs and EVs while you play.
+      The free app for Windows and Linux connects to DeSmuME and mGBA by itself and fills in your Pokémon's moves, stats, IVs and EVs while you play.
     </p>
-    <a {href} download rel="external">Download for Windows</a>
+    <div>
+      {#each files as f}
+        <a href="{base}/download/{f.file}" class:other={here && f.os !== here} download rel="external">Download for {f.name}</a>
+      {/each}
+    </div>
     <small>
-      {#if !windows}It runs only on a Windows PC, so open this site there to download it.{/if}
-      64-bit, about 200 MB. Unpack the zip and open "Nuzlocke Tracker.exe". The app is not signed, so Windows may show a warning first: choose More info, then Run anyway.
+      {#if first[here]}{first[here]}{:else if here === 'Mac'}There is no Mac version yet.{:else}It runs on a computer, not on a phone or tablet, so open this site there to download it.{/if}
+      64-bit, 120 to 200 MB.
     </small>
   </aside>
 {/if}
@@ -40,8 +55,17 @@
   :global(.dark) .card {
     @apply border-gray-700 text-gray-200;
   }
+  div {
+    @apply flex flex-wrap gap-2;
+  }
+  .card div {
+    @apply justify-center;
+  }
   a {
     @apply rounded-lg bg-yellow-400 px-4 py-2 font-bold text-gray-900 transition hover:bg-yellow-300;
+  }
+  .other {
+    @apply bg-transparent font-normal text-inherit ring-1 ring-inset ring-gray-400 hover:bg-yellow-400 hover:text-gray-900;
   }
   small {
     @apply text-xs leading-4 opacity-70;
