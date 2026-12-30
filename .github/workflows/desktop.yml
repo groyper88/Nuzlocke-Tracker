@@ -71,16 +71,9 @@ jobs:
           name: screenshots-emulators
           path: shots
 
-  # The same app and the same tests on Linux and on Macs of both kinds
-  unix:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { os: ubuntu-latest, platform: linux }
-          - { os: macos-latest, platform: darwin }
-          - { os: macos-15-intel, platform: darwin }
-    runs-on: ${{ matrix.os }}
+  # The same app and the same tests on Linux. The Mac ones are in mac.yml.
+  linux:
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -94,50 +87,33 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /Nuzlocke-Tracker
-      - run: npm ci && npm test && node package.mjs ${{ matrix.platform }}
+      - run: npm ci && npm test && node package.mjs linux
         working-directory: desktop
-      - name: The app itself, on Linux
-        if: matrix.platform == 'linux'
+      - name: The app itself
         run: |
           mkdir -p shots
           cd desktop/dist/nuzlocke-tracker
           echo "Before it is allowed:"; ./nuzlocke-tracker --version 2>&1 || true
           sudo chown root:root chrome-sandbox && sudo chmod 4755 chrome-sandbox
-          xvfb-run -a sh -c './nuzlocke-tracker --offline & sleep 12; pgrep -af "type=renderer" | grep -v no-sandbox && kill %1'
+          (xvfb-run -a ./nuzlocke-tracker --offline > /dev/null 2>&1 &)
+          sleep 12; pgrep -af "type=renderer" | grep -v no-sandbox  # it runs, with its sandbox
+          pkill -f nuzlocke-tracker-app; sleep 2
           cat ~/.local/share/applications/nuzlocke-tracker.desktop
           cd ../../..
           xvfb-run -a node desktop/test/app.mjs "$PWD/desktop/dist/nuzlocke-tracker/nuzlocke-tracker-app" shots
-      - name: The app itself, on a Mac
-        if: matrix.platform == 'darwin'
-        run: |
-          mkdir -p shots
-          APP="desktop/dist/Nuzlocke Tracker/Nuzlocke Tracker.app"
-          lipo -archs "$APP/Contents/MacOS/Nuzlocke Tracker"; plutil -extract LSMinimumSystemVersion raw "$APP/Contents/Info.plist"
-          codesign -dv "$APP"; spctl --assess -v "$APP" || true
-          node desktop/test/app.mjs "$PWD/$APP/Contents/MacOS/Nuzlocke Tracker" shots
       - name: The emulators load the link by themselves
         run: |
           mkdir -p emus/old && cd emus
           get() { curl -sSfL --retry 3 -O "https://github.com/$1"; }
-          if [ "${{ matrix.platform }}" = linux ]; then
-            sudo apt-get update -q && sudo apt-get install -y -q wine wine64 imagemagick libegl1 libopengl0 libfuse2t64 libxcb-cursor0 > /dev/null
-            get mgba-emu/mgba/releases/download/0.11.0/mGBA-0.11.0-appimage-x64.appimage
-            get mgba-emu/mgba/releases/download/0.10.5/mGBA-0.10.5-appimage-x64.appimage
-            chmod +x *.appimage
-            get TASEmulators/desmume/releases/download/release_0_9_13/desmume-0.9.13-win64.zip
-            7z x -y -odesmume desmume-0.9.13-win64.zip > /dev/null
-            cd .. && WINEDEBUG=-all xvfb-run -a -s "-screen 0 1400x1000x24" node desktop/test/real-emulators.mjs emus shots
-          else
-            for v in 0.11.0 0.10.5; do
-              get mgba-emu/mgba/releases/download/$v/mGBA-$v-macos.dmg
-              hdiutil attach -quiet -nobrowse -mountpoint /tmp/mgba-$v mGBA-$v-macos.dmg
-              [ $v = 0.11.0 ] && to=. || to=old
-              cp -R "$(find /tmp/mgba-$v -maxdepth 2 -name 'mGBA.app' | head -1)" $to/
-            done
-            cd .. && node desktop/test/real-emulators.mjs emus shots
-          fi
+          sudo apt-get update -q && sudo apt-get install -y -q wine wine64 imagemagick libegl1 libopengl0 libfuse2t64 libxcb-cursor0 > /dev/null
+          get mgba-emu/mgba/releases/download/0.11.0/mGBA-0.11.0-appimage-x64.appimage
+          get mgba-emu/mgba/releases/download/0.10.5/mGBA-0.10.5-appimage-x64.appimage
+          chmod +x *.appimage
+          get TASEmulators/desmume/releases/download/release_0_9_13/desmume-0.9.13-win64.zip
+          7z x -y -odesmume desmume-0.9.13-win64.zip > /dev/null
+          cd .. && WINEDEBUG=-all xvfb-run -a -s "-screen 0 1400x1000x24" node desktop/test/real-emulators.mjs emus shots
       - uses: actions/upload-artifact@v5
         if: always()
         with:
-          name: screenshots-${{ matrix.os }}
+          name: screenshots-linux
           path: shots

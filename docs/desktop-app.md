@@ -1,4 +1,4 @@
-# Desktop app (optional, Windows)
+# Desktop app (optional, for Windows, Mac and Linux)
 
 `desktop/` is the tracker's website in its own window (Electron), plus the one thing a website cannot do: set up the emulators and read the link file without asking. There is no second copy of the tracker. The website works the same without it.
 
@@ -14,6 +14,13 @@ An emulator that is open during Connect has to be closed and opened again, becau
 
 The first time a run meets a game, the player confirms that they belong together ("Use this game for this run"). From then on the page recognises the save by the Pokémon they share, so opening another run or another save never mixes them up.
 
+## Mac and Linux
+- mGBA 0.11 connects as on Windows, through `~/.config/mgba/qt.ini` on both (Flatpak: `~/.var/app/io.mgba.mGBA/config`). Packages, AppImages and Flatpaks are found.
+- Azahar: `~/.config/azahar-emu/qt-config.ini`, on a Mac `~/Library/Application Support/Azahar/config`. Not tried with a real 3DS game.
+- DeSmuME for Mac and Linux has no scripts: its Lua code is left out of every build that isn't for Windows. The Windows DeSmuME inside Wine works on Linux, and the app sets it up like on Windows (`toWine` and `fromIni` translate the paths). On a Mac the same code runs, but nobody has tried it.
+- The Mac app is one file for Apple and Intel Macs. It has only an ad-hoc signature, so macOS asks the player to allow it in System Settings, Privacy & Security. It searches only the Applications folders, because looking into Downloads would make macOS ask the player.
+- The Linux app keeps Chromium's sandbox. Ubuntu 23.10 and newer block it for unpacked programs, so `nuzlocke-tracker.sh` then shows the two commands that allow it. The path may not contain a space, or the sandbox helper doesn't start.
+
 ## How it fits together
 - The window shows https://groyper88.github.io/Nuzlocke-Tracker, so changes to the website appear in the app without a new download. Without internet it serves the build inside the app at the same address, so runs are the same either way.
 - `emulators.cjs` finds the emulators and changes their settings. Disconnect takes everything back out. Scripts the player made are never overwritten.
@@ -25,17 +32,17 @@ The first time a run meets a game, the player confirms that they belong together
     BASE_PATH=/Nuzlocke-Tracker npm run build
     cd desktop && npm ci
     npm test
-    node package.mjs                       # desktop/dist, works on Linux too
+    node package.mjs [win32|linux|darwin]  # desktop/dist; the Mac app needs a Mac
     node test/app.mjs <program> [shots]    # clicks through the app
-    node test/real-emulators.mjs <emulators>      # Windows only, with the real emulators
+    node test/real-emulators.mjs <emulators>      # with the real emulators
 
-`.github/workflows/desktop.yml` does all of this on Windows and keeps the finished app as a download on the run's page. The app is not signed, so Windows shows a SmartScreen warning the first time.
+`.github/workflows/desktop.yml` does all of this on Windows and Linux, and `mac.yml` on an Apple and an Intel Mac. The app is not signed, so Windows shows a SmartScreen warning the first time.
 
 ## The download on the website
-`.github/workflows/pages.yml` builds the Windows app from the same code each time the site is published, and puts it on the site itself. This link always leads to the newest version:
-https://groyper88.github.io/Nuzlocke-Tracker/download/Nuzlocke-Tracker-Windows.zip
+`.github/workflows/pages.yml` builds the Windows and Linux apps from the same code each time the site is published, and puts them on the site itself. These links always lead to the newest version, in https://groyper88.github.io/Nuzlocke-Tracker/download/:
+`Nuzlocke-Tracker-Windows.zip`, `Nuzlocke-Tracker-Linux.tar.xz` and `Nuzlocke-Tracker-Mac.dmg`. Only a Mac can build the last one, and GitHub's Macs are not always available, so `mac.yml` builds it separately and the newest one that passed its tests is used.
 
 - After publishing, the same workflow downloads the file and checks that the zip is whole. If the app can't be built, nothing is published and the last site stays.
 - Raise `version` in `desktop/package.json` when something in `desktop/` changes.
 - It is built from the repository alone, which holds no game files or saves. Keep it that way.
-- GitHub Pages allows 1 GB for the whole site and about 100 GB of downloads a month (a soft limit, around 500 downloads of the app). A GitHub release has more room if that gets tight.
+- GitHub Pages allows 1 GB for the whole site and about 100 GB of downloads a month (a soft limit, several hundred downloads of the app). A GitHub release has more room if that gets tight.
