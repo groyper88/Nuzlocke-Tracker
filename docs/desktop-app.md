@@ -27,7 +27,7 @@ The first time a run meets a game, the player confirms that they belong together
     npm test
     node package.mjs                       # desktop/dist, works on Linux too
     node test/app.mjs <program> [shots]    # clicks through the app
-    node test/windows.mjs <emulators>      # Windows only, with the real emulators
+    node test/real-emulators.mjs <emulators>      # Windows only, with the real emulators
 
 `.github/workflows/desktop.yml` does all of this on Windows and keeps the finished app as a download on the run's page. The app is not signed, so Windows shows a SmartScreen warning the first time.
 

@@ -31,7 +31,9 @@ async function draw() {
     if (said[exe]) item.append(el('small', { className: 'say', textContent: said[exe] }))
     return item
   }))
-  if (!found.length) list.append(el('li', { textContent: 'No DeSmuME, mGBA or Azahar found in your Downloads, Desktop, Documents or Program Files. Choose it below.' }))
+  if (!found.length) list.append(el('li', { textContent: (setup.platform === 'darwin' ? 'No mGBA or Azahar found in Applications.' : setup.platform === 'linux' ? 'No mGBA, Azahar or Windows DeSmuME found among your programs, or in Downloads, Desktop, Documents or Games.' : 'No DeSmuME, mGBA or Azahar found in your Downloads, Desktop, Documents or Program Files.') + ' Choose it below.' }))
 }
+if (setup.platform !== 'win32') Object.assign(document.getElementById('note'), { hidden: false, textContent:
+  `DS games: DeSmuME for ${setup.platform === 'darwin' ? 'Mac' : 'Linux'} cannot load scripts, so it can't connect. The Windows version of DeSmuME (64-bit) inside Wine can.` })
 document.getElementById('choose').onclick = async () => { try { await setup.choose() } catch (e) { alert(e.message.replace(/^Error invoking.*?Error: /, '')) } draw() }
 draw()

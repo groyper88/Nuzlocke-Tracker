@@ -5,8 +5,16 @@
 // mGBA 0.11+: runs the scripts listed under [autorunSettings] in qt.ini at startup. Older versions cannot.
 // Azahar: has no scripts, but shares the game's memory on this computer with [Debugging] enable_rpc_server=true in qt-config.ini.
 //   The app runs static/3ds/nuzlocke-link-3ds.mjs, which reads it and writes the same link file.
+// On Mac and Linux mGBA and Azahar work the same way. DeSmuME has no scripts there at all (its Lua is Windows only), but the Windows
+// DeSmuME inside Wine does, so that one is accepted. An "exe" below is a program, a Mac .app folder, or a Flatpak's launcher.
+const { execFileSync } = require('node:child_process')
 const fs = require('node:fs')
+const os = require('node:os')
 const path = require('node:path')
+
+/** Where we are. Tests change it. */
+const sys = { platform: process.platform, home: os.homedir(), env: process.env }
+const windows = () => sys.platform === 'win32'
 
 const MARK = '-- Nuzlocke Tracker desktop app: starts the live link for this game. Safe to delete.'
 const SCRIPT = 'nuzlocke-link.lua', DATA = 'nuzlocke-link.json'
@@ -44,7 +52,12 @@ function setKey(text, section, key, value) {
 }
 
 // Finding them ---------------------------------------------------------------
-const kindOf = (file) => /^desmume.*\.exe$/i.test(file) ? 'desmume' : /^mgba(-qt)?\.exe$/i.test(file) ? 'mgba' : /^azahar\.exe$/i.test(file) ? 'azahar' : null
+const NAMES = {
+  win32: [/^desmume.*\.exe$/i, /^mgba(-qt)?\.exe$/i, /^azahar\.exe$/i],
+  darwin: [/^desmume.*\.exe$/i, /^mgba.*\.app$/i, /^azahar.*\.app$/i],
+  linux: [/^desmume.*\.exe$/i, /^(mgba-qt|mgba.*\.appimage|io\.mgba\.mGBA)$/i, /^(azahar|azahar.*\.appimage|org\.azahar_emu\.Azahar)$/i]
+}
+const kindOf = (file) => ['desmume', 'mgba', 'azahar'][(NAMES[sys.platform] || NAMES.linux).findIndex((r) => r.test(file))] || null
 function find(dirs, depth = 3) {
   const found = new Map()
   const walk = (dir, left) => {
@@ -52,7 +65,10 @@ function find(dirs, depth = 3) {
     try { list = fs.readdirSync(dir, { withFileTypes: true }) } catch { return }
     for (const e of list) {
       const p = path.join(dir, e.name)
-      if (e.isFile() && kindOf(e.name)) found.set(p.toLowerCase(), p)
+      // Programs from a package manager, and Flatpak's, are links
+      const mac = /\.app$/i.test(e.name)
+      if (kindOf(e.name) && (mac ? e.isDirectory() : e.isFile() || (e.isSymbolicLink() && fs.existsSync(p)))) found.set(p.toLowerCase(), p)
+      else if (mac) continue
       else if (e.isDirectory() && left > 0 && !/^(node_modules|\..*|\$.*)$/i.test(e.name)) walk(p, left - 1)
     }
   }
@@ -72,10 +88,17 @@ function machine(exe) {
 }
 
 // DeSmuME --------------------------------------------------------------------
+/** Under Wine the ini and the scripts hold Windows paths. Z: is the whole computer, C: is a folder of Wine's. */
+const toWine = (p) => (windows() ? p : 'Z:' + p.replace(/\//g, '\\'))
+const driveC = (exe) => /^.*\/drive_c(?=\/)/.exec(exe)?.[0] || path.join(sys.env.WINEPREFIX || path.join(sys.home, '.wine'), 'drive_c')
+function fromIni(exe, p) {
+  if (windows()) return path.resolve(path.dirname(exe), p.replace(/[\\/]/g, path.sep))
+  const drive = /^([a-z]):/i.exec(p), rest = p.slice(drive ? 2 : 0).replace(/\\/g, '/')
+  return !drive ? path.resolve(path.dirname(exe), rest) : drive[1].toLowerCase() === 'c' ? path.join(driveC(exe), rest) : path.join('/', rest)
+}
 const desmumeIni = (exe) => path.join(path.dirname(exe), 'desmume.ini')
 function luaFolder(exe, ini) {
-  const set = getKey(ini, 'PathSettings', 'Lua') || '.\\Lua'
-  return path.isAbsolute(set) ? set : path.join(path.dirname(exe), set.replace(/[\\/]/g, path.sep))
+  return fromIni(exe, getKey(ini, 'PathSettings', 'Lua') || '.\\Lua')
 }
 /** Every DS game the player opened before, and the games lying next to those. */
 function games(exe, ini) {
@@ -83,7 +106,7 @@ function games(exe, ini) {
   for (let i = 0; i < 10; i++) {
     const rom = getKey(ini, 'General', `Recent Rom ${i}`)
     if (!rom) continue
-    const full = path.resolve(path.dirname(exe), rom.replace(/[\\/]/g, path.sep))
+    const full = fromIni(exe, rom)
     out.add(path.basename(full).replace(/\.[^.]*$/, ''))
     dirs.add(path.dirname(full))
   }
@@ -94,7 +117,7 @@ function games(exe, ini) {
   }
   return [...out]
 }
-const starter = (script) => `${MARK}\r\ndofile([==[${script}]==])\r\n`
+const starter = (script) => `${MARK}\r\ndofile([==[${toWine(script)}]==])\r\n`
 
 function linkDesmume(exe, script, dll) {
   const iniFile = desmumeIni(exe), before = read(iniFile)
@@ -125,11 +148,37 @@ function unlinkDesmume(exe) {
 const isDesmumeLinked = (exe) => getKey(read(desmumeIni(exe)), 'Scripting', 'AutoLoad') === '1'
 
 // mGBA -----------------------------------------------------------------------
+/** Mac and Linux: ~/.config, or a Flatpak's own */
+const configHome = (exe) => {
+  const id = /^(io\.mgba\.mGBA|org\.azahar_emu\.Azahar)$/i.exec(path.basename(exe))?.[0]
+  return id ? path.join(sys.home, '.var', 'app', id, 'config') : sys.env.XDG_CONFIG_HOME || path.join(sys.home, '.config')
+}
 const mgbaIni = (exe, appData) => {
   const dir = path.dirname(exe)
+  if (!windows()) return path.join(fs.existsSync(path.join(dir, 'portable.ini')) ? dir : path.join(configHome(exe), 'mgba'), 'qt.ini')
   return path.join(fs.existsSync(path.join(dir, 'portable.ini')) ? dir : path.join(appData, 'mGBA'), 'qt.ini')
 }
-const canAutorun = (exe) => fs.readFileSync(exe).includes('autorunSettings')
+/** Newer versions hold the name of the setting. An AppImage is compressed, so there the version decides. */
+const versions = new Map()
+function canAutorun(exe) {
+  if (/\.app$/i.test(exe)) {
+    const dir = path.join(exe, 'Contents', 'MacOS')
+    return fs.readdirSync(dir).some((f) => fs.readFileSync(path.join(dir, f)).includes('autorunSettings'))
+  }
+  if (/\.appimage$/i.test(exe)) {
+    if (!versions.has(exe)) {
+      let v = /(\d+)\.(\d+)/.exec(path.basename(exe))
+      try { v ??= /(\d+)\.(\d+)/.exec(execFileSync(exe, ['--version'], { timeout: 5000, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })) } catch {}
+      versions.set(exe, !v || Number(v[1]) > 0 || Number(v[2]) >= 11)
+    }
+    return versions.get(exe)
+  }
+  if (path.basename(exe) === 'io.mgba.mGBA') {
+    const app = path.join(path.dirname(exe), '..', '..', 'app', 'io.mgba.mGBA', 'current', 'active', 'files', 'bin')
+    return ['mgba-qt', 'mgba'].some((f) => { try { return fs.readFileSync(path.join(app, f)).includes('autorunSettings') } catch { return false } })
+  }
+  return fs.readFileSync(exe).includes('autorunSettings')
+}
 
 /** One startup script the way Qt's QSettings stores mGBA's own ScriptInfo type. Every byte is escaped, so no quoting rules apply. */
 function autorunEntry(script) {
@@ -172,6 +221,12 @@ const isMgbaLinked = (exe, appData) => autorunList(read(mgbaIni(exe, appData))).
 
 // Azahar ---------------------------------------------------------------------
 const azaharIni = (exe, appData) => {
+  const config = path.join(configHome(exe), 'azahar-emu', 'qt-config.ini')
+  if (sys.platform === 'darwin') { // Azahar prefers the Linux folders there if any of them exists
+    const old = [path.dirname(config), path.join(sys.env.XDG_DATA_HOME || path.join(sys.home, '.local', 'share'), 'azahar-emu'), path.join(sys.env.XDG_CACHE_HOME || path.join(sys.home, '.cache'), 'azahar-emu')]
+    return old.some((d) => fs.existsSync(d)) ? config : path.join(sys.home, 'Library', 'Application Support', 'Azahar', 'config', 'qt-config.ini')
+  }
+  if (!windows()) return config
   const own = path.join(path.dirname(exe), 'user')
   return path.join(fs.existsSync(own) ? own : path.join(appData, 'Azahar'), 'config', 'qt-config.ini')
 }
@@ -181,7 +236,9 @@ const isAzaharLinked = (exe, appData) => {
   return getKey(ini, 'Debugging', RPC) === 'true' && getKey(ini, 'Debugging', RPC + '\\default') !== 'true'
 }
 /** Windows does not let anyone write to a program that is running. */
-const isRunning = (exe) => { try { fs.closeSync(fs.openSync(exe, 'r+')); return false } catch (e) { return e.code === 'EBUSY' } }
+const isRunning = (exe) => {
+  if (!windows()) try { return execFileSync('ps', ['-A', '-o', 'comm='], { encoding: 'utf8' }).split('\n').some((l) => /^azahar/i.test(path.basename(l.trim()))) } catch { return false }
+  try { fs.closeSync(fs.openSync(exe, 'r+')); return false } catch (e) { return e.code === 'EBUSY' } }
 /** Azahar writes all its settings when it closes, so a change made while it is open would be lost. */
 function setAzahar(exe, appData, on) {
   if (isRunning(exe)) return { running: true }
@@ -214,8 +271,11 @@ function installScript(home, text) {
 }
 const scriptFor = (home, kind) => path.join(home, kind, SCRIPT)
 
+/** How to open it: program and arguments */
+const opener = (exe) => /\.app$/i.test(exe) ? ['open', [exe]] : !windows() && /\.exe$/i.test(exe) ? ['wine', [exe]] : [exe, []]
+
 module.exports = {
-  MARK, find, kindOf, machine, getKey, setKey, unescape, autorunEntry, autorunList, canAutorun, mgbaIni,
+  MARK, sys, opener, isRunning, find, kindOf, machine, getKey, setKey, unescape, autorunEntry, autorunList, canAutorun, mgbaIni,
   linkDesmume, refreshDesmume, unlinkDesmume, isDesmumeLinked, linkMgba, unlinkMgba, isMgbaLinked, setAzahar, isAzaharLinked,
   linkHome, current, installScript, scriptFor
 }

@@ -1,0 +1,28 @@
+Nuzlocke Tracker for Linux (64-bit, x86)
+========================================
+
+To start
+1. Unpack the archive where the app should stay:   tar -xf Nuzlocke-Tracker-Linux.tar.xz
+2. Run it from a terminal once:                    "./Nuzlocke Tracker/nuzlocke-tracker"
+   After that it is also in your applications menu.
+Ubuntu 23.10 and newer block the browser sandbox that the app uses. If so, the app says it once in the
+terminal and shows the two commands that allow it for this app.
+
+To connect an emulator
+The app asks for it the first time. Later it is in the menu under "Tracker", "Connect your emulator".
+Close the emulator first.
+  - mGBA 0.11 or newer for Game Boy Advance games (package, AppImage or Flatpak)
+  - Azahar for 3DS games (new, not yet tried with a real game)
+  - DS games: DeSmuME for Linux cannot load scripts, so it can't connect. The Windows version, DeSmuME 0.9.13
+    64-bit, can when you run it with Wine. Unpack it into Downloads, Documents or Games, and the app finds it.
+After that it connects by itself. Each run asks once whether the open game belongs to it.
+
+Your runs
+Runs in the app and in your browser are stored separately. Move one with "Download save" and "Import saved game".
+
+To update
+Unpack the newest archive over the old folder. Your runs stay.
+
+To remove
+Delete the folder and ~/.local/share/applications/nuzlocke-tracker.desktop. Your runs are kept in
+~/.config/Nuzlocke Tracker.
