@@ -4,6 +4,7 @@ build
 # Written by scripts/build-app.mjs
 static/api
 static/games
+static/license.txt
 static/assets/css
 src/lib/data/games.json
 src/lib/data/charts.json

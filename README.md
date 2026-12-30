@@ -1,6 +1,6 @@
 # Nuzlocke Tracker
 
-A fork of [nuzlocke.app](https://github.com/Bassel-T/nuzlocke.app) (BSD 3-Clause, see `LICENSE`) with the same look, plus:
+A fork of [nuzlocke.app](https://github.com/Bassel-T/nuzlocke.app) with the same look, plus:
 
 - an ability for every Pokemon, chosen from what it can really have in that game
 - encounters listed only once they are really obtainable, with later ones marked (Rustboro's fossil comes after the 4th gym)
@@ -36,4 +36,10 @@ Needs Node 20 or newer.
 - Extra sprites: `scripts/collect/own_sprites.py`, then `extra_icons.mjs` and `extra_sheet.py` (Pokémon and items the original sheets lack), `boss_pictures.py` (trainers).
 - `src/calc`, `src/link`, `static/lua`: damage calculator and emulator link
 
-Games still on the original lists get corrected typings and abilities, but their rod and Surf encounters are not split by gym and they have no TM or item lists yet.
+## License
+
+Copyright (C) 2026 the Nuzlocke Tracker contributors. This program is free software under the GNU General Public License, version 3 (`LICENSE`). Anyone may use, change and share it, but whoever shares a version, changed or not, must share its source code under the same license.
+
+The parts that come from the original nuzlocke.app are Copyright (c) 2021, Diego Ballesteros, and were published under the BSD 3-Clause License. Its notice is kept in `LICENSE-nuzlocke.app`. Versions of this repository from before 2026-12-30 were published under that license too.
+
+Pokémon names and pictures belong to Nintendo, Creatures Inc. and GAME FREAK inc., and the pictures from hacks to their authors. The license does not cover them.

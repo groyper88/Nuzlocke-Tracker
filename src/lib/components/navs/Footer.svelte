@@ -17,6 +17,7 @@
 
   <span class='mb-2 inline-block'>Based on <a class=underline href='https://github.com/Bassel-T/nuzlocke.app' rel=noreferrer target=_blank>nuzlocke.app</a>, made by <strong>Domtronn</strong> and maintained by <strong>Bassel</strong></span>
   <br />
+  Free software: <a class=underline href='https://github.com/groyper88/Nuzlocke-Tracker' rel=noreferrer target=_blank>source code</a>, <a class=underline href='{base}/license.txt' rel=external target=_blank>GPL 3 license</a>.
   <a href='{base}/privacy-policy'>Privacy Policy</a>. <a href='{base}/credit'>Credits</a>.
   <br class='hidden md:block' />
   Pokémon images & names © 1995-2024 Nintendo/Creatures Inc./GAME FREAK inc. TM

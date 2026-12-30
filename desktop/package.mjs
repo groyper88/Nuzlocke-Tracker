@@ -15,10 +15,10 @@ const [out] = await packager({
   extendInfo: { NSLocalNetworkUsageDescription: 'Only for soul-link runs: connects to your partner\'s tracker when you both agree.' },
   ignore: [/^\/(test|dist|readme)($|\/)/, /^\/package\.mjs$/, /^\/package-lock\.json$/, /^\/nuzlocke-tracker\.sh$/, /^\/icon\.icns$/, /^\/\.gitignore$/]
 })
-// Next to the program: how to start it, and the tracker's own license (LICENSE there is Electron's)
+// Next to the program: how to start it, and the tracker's own licenses (LICENSE there is Electron's)
 const text = fs.readFileSync(path.join(here, 'readme', { win32: 'windows', linux: 'linux', darwin: 'mac' }[platform] + '.txt'), 'utf8')
 fs.writeFileSync(path.join(out, 'READ ME FIRST.txt'), platform === 'win32' ? text.replace(/\r?\n/g, '\r\n') : text)
-fs.copyFileSync(path.join(here, '..', 'LICENSE'), path.join(out, `LICENSE ${NAME}.txt`))
+fs.copyFileSync(path.join(here, 'site', 'license.txt'), path.join(out, `LICENSE ${NAME}.txt`))
 if (platform === 'linux') {
   fs.copyFileSync(path.join(here, 'icon.png'), path.join(out, 'icon.png'))
   fs.copyFileSync(path.join(here, 'nuzlocke-tracker.sh'), path.join(out, 'nuzlocke-tracker'))

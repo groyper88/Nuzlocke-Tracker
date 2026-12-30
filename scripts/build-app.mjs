@@ -349,4 +349,13 @@ for (const n of new Set(Object.values(games).filter((g) => !g.splitData).map((g)
 const clean = new CleanCSS({ level: 1 })
 for (const [n, f] of Object.entries({ badges: '_badges.css', pokemon: '_pokemon.css', 'pokemon-blazingem': '_pokemon-blazingem.css', 'pokemon-radicalred': '_pokemon-radicalred.css', items: 'items.css' }))
   write(`static/assets/css/${n}.css`, clean.minify([f, `_${n}-extra.css`].filter((x) => fs.existsSync(`src/styles/${x}`)).map((x) => fs.readFileSync(`src/styles/${x}`, 'utf8')).join('\n')).styles.replace(/url\(\/assets\/img\//g, 'url(../img/')) // next to the images, wherever the site is hosted
+write('static/license.txt', `Nuzlocke Tracker. Copyright (C) 2026 the Nuzlocke Tracker contributors.
+Free software under the GNU General Public License, version 3 (below), without any warranty.
+Source code: https://github.com/groyper88/Nuzlocke-Tracker
+
+Parts come from nuzlocke.app, under this license:
+
+${fs.readFileSync('LICENSE-nuzlocke.app', 'utf8')}
+
+${fs.readFileSync('LICENSE', 'utf8')}`)
 console.log(`built ${Object.keys(games).length} games (${own.map((g) => g.id).join(', ')} with split data); corrected ${log.types} boss Pokémon typings, ${log.moves} boss moves and ${log.stats} stat blocks in the older games; moved Rustboro fossils in ${log.fossils.join(', ')}`)
