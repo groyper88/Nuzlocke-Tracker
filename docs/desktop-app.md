@@ -40,7 +40,7 @@ The first time a run meets a game, the player confirms that they belong together
 
 ## The download on the website
 `.github/workflows/pages.yml` builds the Windows and Linux apps from the same code each time the site is published, and puts them on the site itself. These links always lead to the newest version, in https://groyper88.github.io/Nuzlocke-Tracker/download/:
-`Nuzlocke-Tracker-Windows.zip`, `Nuzlocke-Tracker-Linux.tar.xz` and `Nuzlocke-Tracker-Mac.dmg`. Only a Mac can build the last one, and GitHub's Macs are not always available, so `mac.yml` builds it separately and the newest one that passed its tests is used.
+`Nuzlocke-Tracker-Windows.zip`, `Nuzlocke-Tracker-Linux.tar.xz` and `Nuzlocke-Tracker-Mac.dmg`. Only a Mac can build the last one, and GitHub's Macs are not always available, so `mac.yml` builds it separately. The site takes the newest one that passed on the Intel Mac and did not fail on the Apple one.
 
 - After publishing, the same workflow downloads the file and checks that the zip is whole. If the app can't be built, nothing is published and the last site stays.
 - Raise `version` in `desktop/package.json` when something in `desktop/` changes.

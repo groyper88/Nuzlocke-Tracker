@@ -21,7 +21,6 @@ permissions:
 
 jobs:
   build:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -50,13 +49,17 @@ jobs:
           XZ_OPT="-T3 -6" tar --owner=0 --group=0 -cJf ../../build/download/Nuzlocke-Tracker-Linux.tar.xz nuzlocke-tracker
           wait $zip
         working-directory: desktop/dist
-      # mac.yml makes this one. Its files are kept for 90 days; after that, or if GitHub has none, the one on the site now stays.
+      # mac.yml makes this one, after its tests. The newest is used in whose run no test failed; a Mac that GitHub never gave us
+      # doesn't count as failed. Files are kept for 90 days; after that the one on the site now stays.
       - name: The newest Mac app
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          f=Nuzlocke-Tracker-Mac.dmg
-          run=$(gh run list -w mac.yml -b main -s success -L 1 --json databaseId -q '.[0].databaseId' || true)
+          f=Nuzlocke-Tracker-Mac.dmg; run=
+          for r in $(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=download-mac&per_page=50" -q '.artifacts | sort_by(.created_at) | reverse | .[] | select(.expired == false and .workflow_run.head_branch == "main") | .workflow_run.id' || true); do
+            [ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$r/jobs" -q '[.jobs[] | select(.conclusion == "failure")] | length')" = 0 ] && run=$r && break
+          done
+          echo "Mac app from run: ${run:-none}"
           { [ -n "$run" ] && gh run download "$run" -n download-mac -D build/download; } ||
             curl -fsSL -o "build/download/$f" "${{ steps.pages.outputs.base_url }}/download/$f" ||
             { rm -f "build/download/$f"; echo "::warning::There is no Mac app yet"; }
