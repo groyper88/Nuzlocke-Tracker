@@ -8,7 +8,7 @@ A fork of [nuzlocke.app](https://github.com/Bassel-T/nuzlocke.app) with the same
 - typings, type charts and moves per game, so no Fairy before gen 6 unless a hack adds it
 - an exact damage calculator, and an optional link to DeSmuME or mGBA (`docs/live-link.md`)
 - a soul-link tab with both players' Pokemon for runs played in Tetherwalk, in the desktop app (`docs/soul-link.md`)
-- an optional Windows and Linux app that shows this site and connects to the emulator by itself (`docs/desktop-app.md`)
+- an optional app for Windows, Mac and Linux that shows this site and connects to the emulator by itself (`docs/desktop-app.md`)
 
 Static site, no server or accounts. Runs are saved in the browser and can be exported.
 
