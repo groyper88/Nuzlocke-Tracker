@@ -2,7 +2,7 @@
   "name": "nuzlocke-tracker-desktop",
   "productName": "Nuzlocke Tracker",
   "private": true,
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "The Nuzlocke Tracker website in its own window, connected to your emulator or Pokemon Insurgence by itself",
   "license": "GPL-3.0-only",
   "main": "main.cjs",

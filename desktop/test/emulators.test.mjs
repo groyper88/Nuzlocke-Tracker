@@ -33,6 +33,23 @@ test('DeSmuME: every known game gets a starter, and the player\'s own scripts st
   assert.equal(E.isDesmumeLinked(exe), false)
 })
 
+test('mGBA: repairs the list after an older mGBA broke it', () => {
+  const d = tmp(), exe = path.join(d, 'mGBA.exe'), ini = path.join(d, 'qt.ini'), script = 'C:\\link\\nuzlocke-link.lua'
+  const theirs = E.autorunEntry('C:/scripts/other.lua'), ours = E.autorunEntry(script), list = () => E.autorunList(fs.readFileSync(ini, 'latin1'))
+  put(exe, 'xx autorunSettings xx'); put(path.join(d, 'portable.ini'))
+  put(ini, `[autorunSettings]\n0=@Invalid()\n1=@Invalid()\n2=${ours}\n`) // as found on a player's computer
+  assert.equal(E.isMgbaLinked(exe, d), false)
+  assert.equal(E.repairMgba(exe, script, d), true)
+  assert.deepEqual(list(), [ours])
+  assert.equal(E.isMgbaLinked(exe, d), true)
+  assert.equal(E.repairMgba(exe, script, d), false)
+  put(ini, `[autorunSettings]\n0=${theirs}\n1=@Invalid()\n`)
+  assert.equal(E.linkMgba(exe, script, d).restart, true)
+  assert.deepEqual(list(), [theirs, ours])
+  put(ini, `[autorunSettings]\n0=${theirs}\n`) // the player took ours out
+  assert.equal(E.repairMgba(exe, script, d), false)
+})
+
 test('mGBA: adds itself to the startup scripts next to the player\'s own', () => {
   const d = tmp(), exe = path.join(d, 'mGBA.exe'), ini = path.join(d, 'qt.ini')
   put(exe, 'xx autorunSettings xx'); put(path.join(d, 'portable.ini'))

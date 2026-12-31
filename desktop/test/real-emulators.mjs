@@ -87,6 +87,17 @@ for (const exe of mgbas) await check(async () => {
   await play('mgba', exe, [rom], 'mgba', 'BNZE')
   await play('mgba-again', exe, [rom], 'mgba', 'BNZE') // mGBA has rewritten its settings by now
   assert.equal(E.isMgbaLinked(exe, process.env.APPDATA), true)
+  // An older mGBA on the same computer breaks the list when it saves its settings
+  const older = mgbas.find((f) => /0\.10|old/.test(f)), ini = E.mgbaIni(exe, process.env.APPDATA)
+  if (older && E.mgbaIni(older, process.env.APPDATA) === ini) {
+    const p = start(older, [rom]); await wait(8000); stop(p); await wait(1500)
+    const broke = !E.isMgbaLinked(exe, process.env.APPDATA)
+    if (!broke) fs.writeFileSync(ini, E.setKey(fs.readFileSync(ini, 'latin1'), 'autorunSettings', '0', '@Invalid()'), 'latin1')
+    console.log('older mGBA broke the list by itself:', broke, E.autorunList(fs.readFileSync(ini, 'latin1')).map((e) => e.slice(0, 12)))
+    assert.equal(E.isMgbaLinked(exe, process.env.APPDATA), false)
+    assert.equal(E.repairMgba(exe, E.scriptFor(home, 'mgba'), process.env.APPDATA), true)
+    await play('mgba-repaired', exe, [rom], 'mgba', 'BNZE')
+  }
   E.unlinkMgba(exe, process.env.APPDATA)
   assert.equal(E.isMgbaLinked(exe, process.env.APPDATA), false)
 })
