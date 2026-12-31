@@ -14,7 +14,7 @@
   import { Toggle, Radio, Button, Icon, IconButton, PIcon } from '$c/core'
   import { Settings, X } from '$icons'
 
-  import { getSetting, settingsData, settingsDefault } from './_data'
+  import { getSetting, settingAt, settingsData, settingsDefault } from './_data'
   import { Themes } from '$lib/data/colors.ts'
 
   let game,
@@ -29,17 +29,16 @@
     parse((saves) => {
       if (!browser) return
       game = saves[$activeGame]
-      const s = (game.settings || '').split('')
-      const sd = settingsDefault.split('')
-
       settings = [...settingsData].map((setting) => ({
         ...setting,
-        state: +(s?.[setting.index] || sd?.[setting.index])
+        state: settingAt(game.settings, setting.index)
       }))
     })($savedGames)
   })
 
+  // The greenscreen is not saved with the run
   $: settingHash = [...settings]
+    .filter((i) => i.index !== 999)
     .sort((a, b) => a.index - b.index)
     .map((i) => +i.state)
     .join('')

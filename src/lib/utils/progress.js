@@ -12,6 +12,19 @@ export const currentSplit = (route = [], data = {}) => {
   }, 0)
 }
 
+/** The routes that only open after the next gym, and who that is. Games without split data are cut at each gym leader. */
+export const laterRoutes = (route = [], data = {}) => {
+  let n = 0
+  const list = route.some((r) => r.split !== undefined) ? route : route.map((r) => {
+    const ends = r.type === 'gym' && r.group === 'gym-leader'
+    return { ...r, ends, split: ends ? n++ : n }
+  })
+  const now = currentSplit(list, data)
+  const names = (open) => list.filter((r) => r.type === 'route' && r.split <= now === open).map((r) => r.name)
+  const open = new Set(names(true))
+  return { boss: list.find((r) => r.ends && r.split === now)?.boss, names: new Set(names(false).filter((x) => !open.has(x))) }
+}
+
 /** Everything a route can give, what is open now first */
 export const allEncounters = (route) => (route.encounters || []).concat(...(route.unlocks || []).map((u) => u.encounters))
 

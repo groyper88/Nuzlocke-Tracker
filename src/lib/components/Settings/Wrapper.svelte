@@ -1,5 +1,5 @@
 <script>
-  import { settingsDefault, getSetting } from './_data'
+  import { getSetting, settingAt } from './_data'
   import { parse, activeGame, savedGames } from '$lib/store'
 
   export let id, on = undefined, condition = true
@@ -7,7 +7,7 @@
 
   savedGames.subscribe(parse(saves => {
     const { settings } = saves[$activeGame] || {}
-    setting = (settings || settingsDefault)[getSetting(id)]
+    setting = settingAt(settings, getSetting(id))
   }))
 </script>
 

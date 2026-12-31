@@ -8,12 +8,13 @@
 
   import { GameRoute, GymGuide, RunGuide, Search } from '$lib/components/Game'
   import { LinkButton, LinkPanel, SoulLink, SoulPanel } from '$lib/components/Live'
-  import { Settings } from '$lib/components/Settings'
+  import { Settings, Wrapper as SettingWrapper } from '$lib/components/Settings'
   import { canSoul, soul } from '$lib/soul'
 
   import Icon from '@iconify/svelte/dist/OfflineIcon.svelte'
   import { Arrow, Hide } from '$icons'
 
+  import { laterRoutes } from '$utils/progress'
   import deferStyles from '$lib/utils/defer-styles'
   import debounce from '$lib/utils/debounce'
 
@@ -52,6 +53,9 @@
     { label: 'Planned', val: 'planned' },
     { label: 'Missed', val: 'missed' }
   ]
+
+  // Setting: the Missed list leaves out what opens after the next gym
+  let onlyOpen = 0
 
   let bossFilter = 'all'
   const bossFilters = [
@@ -141,6 +145,8 @@
 {#await setup()}
   <Loader />
 {:then route}
+  {@const later = onlyOpen ? laterRoutes(route, gameData) : null}
+  <SettingWrapper id="missed-reachable" bind:setting={onlyOpen} />
   <div
     id="game_el"
     out:fade|local={{ duration: 250 }}
@@ -189,6 +195,20 @@
               </span>
             {/if}
 
+            {#if filter === 'route' && routeFilter === 'missed' && later?.names.size}
+              <span
+                transition:slide={{ duration: 250 }}
+                class="-mb-4 inline-block text-sm leading-5 tracking-tight dark:text-gray-400"
+              >
+                <Icon
+                  inline={true}
+                  height="1.2em"
+                  icon={Hide}
+                  class="-mt-1 mr-1 inline-block fill-current"
+                />Later routes are hidden until {later.boss ? `${later.boss} is marked as beaten` : 'you get there'}
+              </span>
+            {/if}
+
             {#if filter === 'upcoming'}
               <span
                 transition:slide={{ duration: 250 }}
@@ -229,7 +249,7 @@
         <GameRoute
           {route}
           {search}
-          filters={{ main: filter, boss: bossFilter, route: routeFilter }}
+          filters={{ main: filter, boss: bossFilter, route: routeFilter, later: later?.names }}
           bind:this={routeEl}
           className="-mt-8 sm:mt-0 {['guide', 'soul'].includes(filter) ? '!hidden' : ''}"
           game={{ data: gameData, store: gameStore, key: gameKey }}

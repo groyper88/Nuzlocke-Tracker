@@ -142,8 +142,24 @@ try {
   await p.locator('#guide-roark h5').first().waitFor()
   await shot('guide')
 
+  // Setting: the Missed list stops at the next gym
+  const inMissed = async () => { await p.click('text=Routes'); await p.click('text=Missed'); await p.waitForTimeout(400); return p.locator('li.location:visible').evaluateAll((l) => l.map((x) => x.id.slice(6))) }
+  const setting = async (id) => { await p.click('button[title="Open game settings"]'); await p.locator(`label.switch:has(#${id})`).click(); await shot('settings'); await p.keyboard.press('Escape'); await p.waitForTimeout(400) }
+  const bySplit = (n) => route.filter((r) => r.type === 'route' && r.split <= n && !['Starter', 'Route 201', 'Route 202'].includes(r.name)).map((r) => r.name)
+  assert.deepEqual(await inMissed(), bySplit(99), 'off: every route without a catch')
+  // A run saved by an older version has "NaN" where the new settings are kept
+  await p.evaluate(() => { localStorage['nuzlocke.saves'] = localStorage['nuzlocke.saves'].replace(/\|01110100[^|]*\|/, '|01110100NaN|') })
+  await p.reload()
+  await setting('missed-reachable')
+  assert.deepEqual(await inMissed(), bySplit(0))
+  await p.locator('text=Later routes are hidden until Roark is marked as beaten').waitFor()
+  await shot('missed')
+  assert.equal(await p.evaluate(() => localStorage['nuzlocke.saves'].match(/\|(\d+)\|\d+$/)[1]), '0111010011')
+
   // Beating Roark opens what the second split adds
   await p.evaluate((old) => { const k = 'nuzlocke.' + localStorage.nuzlocke, d = JSON.parse(localStorage[k]); d[old] = { id: 1, pokemon: 'drifloon', status: 1, location: old }; d.__teams = [{ id: 'leader-roark', name: 'Roark', group: 'gym-leader', type: 'rock', team: [] }]; localStorage[k] = JSON.stringify(d) }, later.name + ' (static)')
+  await p.reload()
+  assert.deepEqual(await inMissed(), bySplit(1).filter((n) => n !== later.name + ' (static)'))
   await p.reload()
   await field(later.name, 'Encounter').click()
   await p.waitForFunction((n) => document.querySelectorAll('.results li').length === n, all)
@@ -167,6 +183,11 @@ try {
   await p.locator('text=Connected to your game').waitFor()
   await p.locator('aside >> text=attacking').first().waitFor()
   await shot('link')
+  await setting('live-calc')
+  assert.equal(await p.locator('aside >> text=attacking').count(), 0, 'the live calculator can be turned off')
+  assert(await p.locator('text=Connected to your game').count(), 'and the link stays')
+  await setting('live-calc')
+  await p.locator('aside >> text=attacking').first().waitFor()
   // The first partner finds its own row, although the game names a town
   await p.waitForFunction(() => JSON.parse(localStorage['nuzlocke.' + localStorage.nuzlocke]).Starter?.pokemon === 'turtwig')
   const linked = (await save())['Route 201']

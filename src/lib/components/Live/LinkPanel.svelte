@@ -10,6 +10,7 @@
   import { LINKABLE, autoConnect, canLink, inDesktopApp, live, place, skip } from '$lib/live'
   import { loadCalc } from '$utils/damage'
   import { regionise, capitalise } from '$utils/string'
+  import { Wrapper as SettingWrapper } from '$lib/components/Settings'
   import Battle from './Battle.svelte'
 
   let data = {}
@@ -87,7 +88,9 @@
     {/each}
 
     {#if $live.data?.battle}
-      <Battle {game} battle={$live.data.battle} gameMoves={$live.data.gameMoves} />
+      <SettingWrapper id="live-calc" on="1">
+        <Battle {game} battle={$live.data.battle} gameMoves={$live.data.gameMoves} />
+      </SettingWrapper>
     {/if}
 
     {#if wrong.length}

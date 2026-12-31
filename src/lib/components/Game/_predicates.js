@@ -25,7 +25,7 @@ export const hideRouteF = (data) => {
     if (hidden.includes(name)) return true // Hide the route if it's hidden
     if (filters.main !== 'route') return false
     if (filters.route === 'planned') return !planned.includes(name) // Filter locations that are not planned
-    if (filters.route === 'missed') return filled.includes(name) // Filter locations that are filled
+    if (filters.route === 'missed') return filled.includes(name) || !!filters.later?.has(name) // Filter locations that are filled, or not open yet
 
     return false // Don't filter route
   }
