@@ -197,6 +197,9 @@ function autorunList(ini) {
   const list = []
   for (let i = 0; ; i++) { const v = getKey(ini, 'autorunSettings', String(i)); if (v === null) return list; list.push(v) }
 }
+// An older mGBA uses the same settings file but does not know this kind of entry, and saves it as "@Invalid()". The newer one then
+// stops reading the list there, so no script behind it runs.
+const isBroken = (entry) => /^"?@Invalid\(\)"?$/.test(entry)
 const isOurs = (entry) => unescape(entry).includes(SCRIPT)
 function writeAutorun(iniFile, list) {
   const text = read(iniFile) || '', lines = text.split(/\r?\n/), s = sectionOf(lines, 'autorunSettings')
@@ -209,15 +212,22 @@ function linkMgba(exe, script, appData) {
   if (!canAutorun(exe)) return { old: true }
   const iniFile = mgbaIni(exe, appData), list = autorunList(read(iniFile)), want = autorunEntry(script)
   const right = list.filter(isOurs)
-  if (right.length === 1 && unescape(right[0]) === unescape(want)) return { restart: false }
-  writeAutorun(iniFile, [...list.filter((e) => !isOurs(e)), want])
+  if (!list.some(isBroken) && right.length === 1 && unescape(right[0]) === unescape(want)) return { restart: false }
+  writeAutorun(iniFile, [...list.filter((e) => !isOurs(e) && !isBroken(e)), want])
   return { restart: true }
 }
 function unlinkMgba(exe, appData) {
   const iniFile = mgbaIni(exe, appData), list = autorunList(read(iniFile))
   if (list.some(isOurs)) writeAutorun(iniFile, list.filter((e) => !isOurs(e)))
 }
-const isMgbaLinked = (exe, appData) => autorunList(read(mgbaIni(exe, appData))).some(isOurs)
+const isMgbaLinked = (exe, appData) => {
+  const list = autorunList(read(mgbaIni(exe, appData))), broken = list.findIndex(isBroken)
+  return (broken < 0 ? list : list.slice(0, broken)).some(isOurs)
+}
+/** Puts our entry back after an older mGBA broke the list. True if it did. A list the player emptied stays empty. */
+function repairMgba(exe, script, appData) {
+  return autorunList(read(mgbaIni(exe, appData))).some(isBroken) && !!linkMgba(exe, script, appData).restart
+}
 
 // Azahar ---------------------------------------------------------------------
 const azaharIni = (exe, appData) => {
@@ -276,6 +286,6 @@ const opener = (exe) => /\.app$/i.test(exe) ? ['open', [exe]] : !windows() && /\
 
 module.exports = {
   MARK, sys, toWine, opener, isRunning, find, kindOf, machine, getKey, setKey, unescape, autorunEntry, autorunList, canAutorun, mgbaIni,
-  linkDesmume, refreshDesmume, unlinkDesmume, isDesmumeLinked, linkMgba, unlinkMgba, isMgbaLinked, setAzahar, isAzaharLinked,
+  linkDesmume, refreshDesmume, unlinkDesmume, isDesmumeLinked, linkMgba, unlinkMgba, isMgbaLinked, repairMgba, setAzahar, isAzaharLinked,
   linkHome, current, installScript, scriptFor
 }

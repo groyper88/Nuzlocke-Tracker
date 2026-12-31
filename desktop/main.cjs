@@ -115,11 +115,21 @@ async function startHelper() {
   const { start } = await import(pathToFileURL(path.join(LOCAL, '3ds', 'nuzlocke-link-3ds.mjs')).href)
   start({ dir, say: () => {} })
 }
+let told = false
+function tellRepaired() {
+  if (told || !win) return
+  told = true
+  dialog.showMessageBox(win, {
+    type: 'info', title: 'mGBA is connected again', message: 'mGBA had lost its connection to the tracker. It is repaired now.',
+    detail: 'If mGBA is open, save in your game, then close mGBA and open it again.\n\nThis happens when an older mGBA is opened on this computer, because both versions share their settings. Always use the newer one.'
+  }).catch(() => {})
+}
 /** A game the player opens for the first time gets its starter file within seconds, ready for the next time it opens. */
 function refresh() {
   for (const exe of load().emulators) {
     // It gets a folder of its own when the player starts version 2 for the first time
     if (exe === INSURGENCE && insurgenceScript) { try { if (!I.isLinked()) I.link(insurgenceScript) } catch (e) { console.error(e.message) } continue }
+    if (E.kindOf(path.basename(exe)) === 'mgba') { try { if (fs.existsSync(exe) && E.repairMgba(exe, E.scriptFor(home(), 'mgba'), appData())) tellRepaired() } catch (e) { console.error(e.message) } continue }
     if (E.kindOf(path.basename(exe)) !== 'desmume' || !fs.existsSync(exe) || !linked(exe)) continue
     try { E.refreshDesmume(exe, E.scriptFor(home(), 'desmume')) } catch (e) { console.error(e.message) }
   }
