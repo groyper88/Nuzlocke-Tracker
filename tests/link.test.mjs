@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import fs from 'node:fs'
 import fengari from 'fengari'
-import { decode, levelFromExp } from '../src/link/decode.ts'
+import { decode, levelFromExp, small } from '../src/link/decode.ts'
 import { HACK_SLOTS } from '../src/link/hacks.ts'
 import { mergeLinked } from '../src/link/merge.ts'
 import { watch } from '../src/link/connect.ts'
@@ -242,4 +242,14 @@ test('watch: skips half-written files, reports live and waiting', async () => {
   const s = await watch({ getFile: async () => ({ lastModified: mod, text: async () => body }) }, { gameId: 'platinum-kaizo', onData: (d) => log.push(d.party[0].nickname), onStatus: (x) => log.push(x.state) }, 5)
   await new Promise((r) => setTimeout(r, 40)); assert(!log.includes('Bidoof')); body = text; mod = Date.now(); await new Promise((r) => setTimeout(r, 40)); s.stop()
   assert.deepEqual(log.slice(-2), ['Bidoof', 'live'])
+})
+test('a 58-byte boxed Pokemon: moves of 10 bits, then EVs, place and IVs', () => {
+  const m = new Uint8Array(58), moves = [230, 16, 1005, 450]
+  let bits = 0n; moves.forEach((v, i) => (bits |= BigInt(v) << BigInt(i * 10))); for (let i = 0; i < 5; i++) m[39 + i] = Number((bits >> BigInt(i * 8)) & 255n)
+  w(m, 28, 2, 415); w(m, 32, 4, 923); m[37] = 70; [0, 0, 2, 1, 0, 1].forEach((v, i) => (m[44 + i] = v)); m[51] = 136; w(m, 54, 4, ivWord(IV) + 2 ** 31)
+  const b = small(new DataView(m.buffer)), at = (o) => b.getUint16(o, true)
+  assert.deepEqual([at(0), b.getUint32(4, true), b.getUint8(9)], [415, 923, 70])
+  assert.deepEqual([12, 14, 16, 18].map(at), moves)
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map((i) => b.getUint8(24 + i)), [0, 0, 2, 1, 0, 1])
+  assert.equal(b.getUint8(37), 136); assert.equal(b.getUint32(40, true), ivWord(IV) + 2 ** 31)
 })

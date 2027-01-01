@@ -32,12 +32,12 @@ Load `src/calc/damage.ts` with a dynamic import: `@smogon/calc` is large.
 | Diamond/Pearl | DeSmuME | Written from published addresses. Untested. |
 | Emerald, Emerald Kaizo | mGBA 0.10+ | First battle checked, weather and screens included. |
 | FireRed 1.0, Gaia 3.2 | mGBA | First battle checked. Gaia does not scramble its Pokemon. LeafGreen, Ruby and Sapphire are written but untested. |
-| Unbound 2.1 | mGBA | Six party Pokemon match their summary screens; boxes and a wild battle checked. |
+| Unbound 2.1 | mGBA | Six party Pokemon match their summary screens; a wild battle checked. Boxed Pokemon: level, moves, EVs, IVs and place checked on 3 in a real save (2027-01-01; before that, all but name and level were read wrongly). |
 | Run & Bun 1.07, Inclement Emerald 1.13, Emerald Seaglass 3.0, Emerald Rogue 2.2.1-EX | mGBA | First battle checked. The script cannot read weather and screens here (`battle.field` is null); the player sets them. |
 | Elite Redux 2.5 and 2.65 beta 2 | mGBA | First battle checked, all four abilities included. Mega, regional and Redux forms have stats but no name in the game, so they get the name of the Pokemon with the same Pokedex number and their own stats, types and abilities. It has its own packed format (`monBare`). Weather and screens are set by the player. IVs are always 31, with a switch for 0 Speed. |
 | SuperMarioMon 1.5.1 Anniversary | mGBA | First battle checked (2026-12-29): its own creatures (numbers 906 to 1072), moves, items and place names are read, and two hits did what the calculator says. The game shortens names, so `src/link/mariomon.ts` lists the app's ids. Weather and screens are set by the player; the changing extra effect of Hammer Throw and the abilities Chaos Emeralds and Transmutate are not calculated. |
 | New Generations (April 7 2024) | mGBA | First battle checked on a copy. Its moves, types and stats agree with our data file. The game writes Psyduck and Golduck over each other; `src/link/gba.ts` puts that right by their stats. |
-| Radical Red 4.1 | mGBA | First battle checked. |
+| Radical Red 4.1 | mGBA | First battle checked. Boxes use the same record as Unbound (same code in the game), not tried with a boxed Pokemon. Sevii, Galar and boosted forms are named by number (`src/link/radicalred.ts`). |
 | X, Y, Omega Ruby, Alpha Sapphire, Sun, Moon, Ultra Sun, Ultra Moon and hacks of them | Azahar | Built, tested only against a simulated Azahar (`tests/link-3ds.test.mjs`). The addresses come from other trackers. Nobody has run it with a real game yet. |
 | Insurgence 2 | none, see below | Checked in the real game: party, boxes and a wild battle. |
 | Insurgence 1.2 | none, see below | From the save file, each time the player saves. |

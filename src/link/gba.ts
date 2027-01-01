@@ -1,5 +1,6 @@
 /** Learns how a Game Boy Advance game stores its data, by comparing the tables found in the cartridge with the official games. */
 import { FIRST, FIRST_NAME, MARIOMON } from './mariomon.ts'
+import { RED_COUNT, RED_FORMS, RED_LAST } from './radicalred.ts'
 import type { GameMove, GameSpecies } from './types.ts'
 
 export interface DexTables {
@@ -162,6 +163,7 @@ export function learn(rom: RomTables, chars: Record<string, string>, dex: DexTab
     })
     return top[0]
   })
+  if (species.length === RED_COUNT && species[RED_COUNT - 1] === RED_LAST) for (const [n, id] of Object.entries(RED_FORMS)) species[+n] = id
 
   let gameMoves: GbaGame['gameMoves'] = null
   if (rom.movedata) {

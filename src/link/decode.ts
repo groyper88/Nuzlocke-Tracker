@@ -203,10 +203,11 @@ function open3(raw: DataView, size: number, plain: boolean): Raw3 | null | undef
   ;[...'ABCD'].forEach((k, i) => { for (let j = 0; j < 12; j++) blocks.setUint8(i * 12 + j, u8(d, order.indexOf(k) * 12 + j)) })
   return { raw, pid, blocks }
 }
-/** Boxed Pokemon in Complete Fire Red Upgrade hacks: 58 bytes, without move PP, and with 10 bytes less in front. */
-function small(raw: DataView): DataView {
+/** Boxed Pokemon in Complete Fire Red Upgrade hacks: 58 bytes. The four moves take 10 bits each, and PP, contest stats and ribbons are left out. */
+export function small(raw: DataView): DataView {
   const out = new DataView(new ArrayBuffer(48)), copy = (from: number, to: number, n: number) => { for (let i = 0; i < n; i++) out.setUint8(to + i, u8(raw, from + i)) }
-  copy(28, 0, 11); copy(39, 12, 8); copy(47, 24, 6); copy(53, 37, 5)
+  copy(28, 0, 11); copy(44, 24, 6); copy(50, 36, 8)
+  for (let i = 0; i < 4; i++) out.setUint16(12 + i * 2, (u16(raw, 39 + i) >>> (i * 2)) & 1023, true)
   return out
 }
 /** How a game packs the numbers inside those blocks. */
