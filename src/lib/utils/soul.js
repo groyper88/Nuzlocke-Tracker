@@ -53,8 +53,9 @@ export const applyFeed = ({ feed, save, rows, find, own = [] }) => {
   for (const link of feed.links || []) {
     if (!link.area) continue
     const mine = find(link.me), was = pairs.get(link.area)
-    // The game says a starter was met on the route where it was given; the tracker has a row of its own for it
-    const isStarter = [link.me, link.partner].some((m) => m?.name && starters.has(find(m)?.evoline)) && byPlace.has('starter') && /^(route101|pallettown)$/.test(norm(link.area))
+    // The game says a starter was met where it was given (Radical Red: "Oaks Lab"); the tracker has a row of its own for it.
+    // The first pair of a run is the starter too when the tracker does not know its place.
+    const isStarter = [link.me, link.partner].some((m) => m?.name && starters.has(find(m)?.evoline)) && byPlace.has('starter') && (/^(route101|pallettown|oakslab)$/.test(norm(link.area)) || (link === feed.links[0] && !byPlace.has(norm(link.area))))
     const key = isStarter ? 'Starter' : byPlace.get(norm(link.area)) || null
     // A half that is missing now (partner offline, a Pokémon traded away) keeps what was last seen
     pairs.set(link.area, { area: link.area, key, me: half(link.me, find) || was?.me || null, partner: half(link.partner, find) || was?.partner || null })

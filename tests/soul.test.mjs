@@ -109,3 +109,9 @@ test('Radical Red: no natures and cut names in the feed', () => {
   assert.equal(shortened('Fletchindr', ['fletchinder', 'fletchling']), 'fletchinder')
   assert.equal(shortened('Pidgey', ['pidgeyotto']), null)
 })
+
+test("Radical Red: the starter from Oak's lab goes to the starter's row", () => {
+  const f = feed(); f.links = [{ ...f.links[0], area: 'Oaks Lab' }]
+  const s = run({}, f)
+  assert.ok(s.Starter?.pokemon); assert.equal(s.__soul.pairs[0].key, 'Starter')
+})

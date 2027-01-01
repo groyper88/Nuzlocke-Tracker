@@ -240,7 +240,7 @@ try {
     const mon = (species, name, pid) => ({ egg: false, gender: 'male', held_item: 0, hp: 20, item_name: '', level: 5, max: 20, name, nature: '', nature_id: -1, nick: name.toUpperCase(), pid, shiny: false, species, status: [], type_ids: [], types: [] })
     answer.me = { ...blank, area: 'Route 1', party: [mon(4, 'Charmander', 53), mon(19, 'Rattata', 1000)] }
     answer.partner = { ...blank, label: 'Partner', party: [mon(1, 'Bulbasaur', 77)] }
-    answer.links = [{ area: 'Pallet Town', me: { species: 4, name: 'Charmander', level: 5, fallen: false }, partner: { species: 1, name: 'Bulbasaur', level: 5, fallen: false } }, { area: 'Route 1', me: { species: 19, name: 'Rattata', level: 3, fallen: false }, partner: {} }]
+    answer.links = [{ area: 'Oaks Lab', me: { species: 4, name: 'Charmander', level: 5, fallen: false }, partner: { species: 1, name: 'Bulbasaur', level: 5, fallen: false } }, { area: 'Route 1', me: { species: 19, name: 'Rattata', level: 3, fallen: false }, partner: {} }]
     await p.locator('text=Use this game for this run').click()
     await p.waitForFunction(() => { const s = JSON.parse(localStorage['nuzlocke.' + localStorage.nuzlocke]); return s.Starter?.pokemon === 'charmander' && s.Starter.nature === 'adamant' && s['Route 1']?.pokemon === 'rattata' && s.__soul?.partner?.party?.[0]?.pokemon === 'bulbasaur' })
     await boxes(p); await p.locator('text=Live from Tetherwalk').waitFor(); await p.locator('main >> text=Charmander').first().waitFor()
