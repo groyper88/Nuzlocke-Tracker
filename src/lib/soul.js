@@ -5,7 +5,7 @@ import { fetchData, fetchRoute } from '$utils/fetchers'
 import { Expanded as Games } from '$lib/data/games.js'
 import { normalise } from '$utils/string'
 import { applyFeed, fromShare, isSameRun, norm, ownIds, shortened, toShare } from '$utils/soul'
-import { newest, readSave, readState } from '$utils/gen3-save'
+import { newest, readRed, readSave, readState } from '$utils/gen3-save'
 
 /** Tetherwalk (https://github.com/tetherwalk/tetherwalk) plays these. Its feed only reaches the desktop app, not a website. */
 const SOUL_GAMES = 'emerald em firered fr leafgreen lg radical-red radical-red-hardcore radred radred_hard'.split(' ')
@@ -25,32 +25,33 @@ export const sharing = writable({ state: 'off' })
 export const canShare = () => browser && !!window.nuzlockeDesktop?.share
 let run = 0, accepted = false
 
-/** Vanilla games are read by the game's own species number, which works in every language. Radical Red numbers its own way, so by name. */
+/** By the game's own species number, which works in every language. Radical Red has its own numbers. */
 const finder = async (gameKey) => {
-  const [dex, tables] = await Promise.all([fetchData(), import('../link/tables.json')])
+  const isRed = gameKey.startsWith('rad')
+  const [dex, tables, numbers] = await Promise.all([fetchData(), import('../link/tables.json'), isRed && import('../link/radicalred.json')])
+  const t = isRed ? { ...tables.default.gen3, ...numbers.default } : tables.default.gen3
   // Megas share their Pokémon's name, so what is called exactly that wins
   const all = Object.values(dex.aliasMap)
   const names = new Map([...all.map((p) => [norm(p.name), p]), ...all.map((p) => [norm(p.alias), p])])
-  const own = gameKey.startsWith('rad') ? [] : tables.default.gen3.species
   const known = [...names.keys()], short = new Map()
   const guess = (name) => { if (!short.has(name)) short.set(name, names.get(shortened(name, known))); return short.get(name) }
-  const find = (m) => (m && (dex.aliasMap[normalise(own[m.species] || '')] || dex.aliasMap[normalise(m.name || '')] || names.get(norm(m.name)) || (m.name && guess(m.name)))) || null
-  return { find, tables: own.length ? tables.default.gen3 : null }
+  const find = (m) => (m && (dex.aliasMap[normalise(t.species[m.species] || '')] || dex.aliasMap[normalise(m.name || '')] || names.get(norm(m.name)) || (m.name && guess(m.name)))) || null
+  return { find, read: (bytes) => (isRed ? readRed(bytes, t) : readSave(bytes, t) || readState(bytes, t)) || [] }
 }
 
-/** The player's Pokémon from Tetherwalk's save and checkpoint files. Radical Red arranges its save in its own way, so not for that one. */
-const saveReader = (tables, find) => {
+/** The player's Pokémon from Tetherwalk's save and checkpoint files. Of Radical Red only the checkpoints, because it arranges its save in its own way. */
+const saveReader = (read, find) => {
   const files = new Map()
   let next = 0
   return async (ids) => {
-    if (!tables || !window.nuzlockeDesktop.tetherwalkSaves) return { mons: [] }
+    if (!window.nuzlockeDesktop.tetherwalkSaves) return { mons: [] }
     if (Date.now() >= next) {
       next = Date.now() + 5000
       const found = await window.nuzlockeDesktop.tetherwalkSaves([...files.keys()])
       for (const f of found) {
         if (f.data) {
           const bytes = Uint8Array.from(atob(f.data), (c) => c.charCodeAt(0))
-          files.set(f.id, { mons: readSave(bytes, tables) || readState(bytes, tables) || [] })
+          files.set(f.id, { mons: read(bytes) })
         }
         if (files.has(f.id)) files.get(f.id).at = f.at || 0 // app 0.4.0 does not say when
       }
@@ -66,9 +67,9 @@ export const startSoul = async (gameId, gameKey) => {
   const me = ++run
   accepted = false
   const store = getGameStore(gameId)
-  const [{ find, tables }, route] = await Promise.all([finder(gameKey), fetchRoute(Games[gameKey].pid)])
+  const [{ find, read }, route] = await Promise.all([finder(gameKey), fetchRoute(Games[gameKey].pid)])
   const rows = route.map((r, id) => ({ ...r, id })).filter((r) => r.type === 'route')
-  const readOwn = saveReader(tables, find)
+  const readOwn = saveReader(read, find)
   const use = async (feed) => {
     const known = JSON.parse(get(store) || '{}').__soul?.ids || []
     const own = await readOwn([...new Set([...known, ...ownIds(feed)])]).catch((e) => (console.error(e), { mons: [] }))

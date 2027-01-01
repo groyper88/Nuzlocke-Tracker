@@ -1,6 +1,6 @@
 /**
  * Reads the Pokémon out of a Ruby, Sapphire, Emerald, FireRed or LeafGreen save file (128 KB). Layout: pret/pokeemerald and pret/pokefirered.
- * Hacks that rearrange their save, such as Radical Red, fail the checks and give null.
+ * Hacks that rearrange their save, such as Radical Red, fail the checks and give null (for that one: readRed).
  */
 const SECTOR = 4096, SECTORS = 14, SIGNATURE = 0x08012025
 // How much of each sector the checksum covers: party in 1, boxes in 5 to 13
@@ -97,6 +97,44 @@ export const readState = (bytes, t) => {
     return party.filter((m) => !m.egg)
   }
   return null
+}
+
+/**
+ * Radical Red 4.1 from an emulator checkpoint. Its engine (Complete Fire Red Upgrade) scrambles nothing and has no checksum, so every
+ * number has to make sense instead. Boxed Pokémon are 58 bytes; the first 19 of its 25 boxes lie where FireRed has its boxes.
+ * t: the gen 3 letters and places plus the numbers of src/link/radicalred.json.
+ */
+const RED = { count: 0x02024029, party: 0x02024284, boxes: 0x02029318, boxed: 19 * 30 }
+const red = (d, o, t, party) => {
+  const pid = d.getUint32(o, true)
+  if (!pid) return null
+  const G = o + (party ? 32 : 28), E = o + (party ? 56 : 44), M = o + (party ? 68 : 50)
+  const num = d.getUint16(G, true), species = t.species[num], exp = d.getUint32(G + 4, true), level = party ? d.getUint8(o + 84) : null
+  const numbers = [0, 1, 2, 3].map((i) => (party ? d.getUint16(o + 44 + i * 2, true) : (d.getUint16(o + 39 + i, true) >>> (i * 2)) & 1023))
+  const evs = [0, 1, 2, 3, 4, 5].map((i) => d.getUint8(E + i)), held = d.getUint16(G + 2, true)
+  if (!species || exp > 1640000 || !numbers[0] || numbers.some((n) => n >= t.moves.length) || held >= t.items.length || evs.reduce((a, b) => a + b) > 510 || (party && !(level >= 1 && level <= 100))) return null
+  const word = d.getUint32(M + 4, true), iv = (n) => (word >>> (n * 5)) & 31, [first, second, hidden] = t.speciesAbilities[num]
+  const ability = word >>> 31 && hidden ? hidden : pid & 1 && second ? second : first
+  let nickname = ''
+  for (let i = 0; i < 10; i++) { const c = d.getUint8(o + 8 + i); if (c === 0xff) break; nickname += t.chars[c] ?? '?' }
+  return {
+    pid, species, nickname, nature: NATURES[pid % 25], ability: t.abilities[ability], abilitySlot: [...new Set([first, second, hidden].filter(Boolean))].indexOf(ability), egg: !!((word >>> 30) & 1), exp,
+    ivs: { hp: iv(0), atk: iv(1), def: iv(2), spe: iv(3), spa: iv(4), spd: iv(5) },
+    evs: { hp: evs[0], atk: evs[1], def: evs[2], spe: evs[3], spa: evs[4], spd: evs[5] },
+    moves: numbers.map((n) => t.moves[n]).filter(Boolean), item: t.items[held] || null, friendship: d.getUint8(G + 9),
+    metLocation: t.locations[d.getUint8(M + 1)] || null, metLevel: d.getUint16(M + 2, true) & 127, level, party
+  }
+}
+export const readRed = (bytes, t) => {
+  if (bytes.byteLength < STATE) return null
+  const d = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+  if ((d.getUint32(0, true) & 0xffffff00) >>> 0 !== 0x01000000) return null
+  const count = d.getUint8(EWRAM + RED.count)
+  if (!count || count > 6) return null
+  const party = Array.from({ length: count }, (_, i) => red(d, EWRAM + RED.party + i * 100, t, true))
+  if (!party.every(Boolean)) return null
+  const boxed = Array.from({ length: RED.boxed }, (_, i) => red(d, EWRAM + RED.boxes + i * 58, t, false))
+  return party.concat(boxed).filter((m) => m && !m.egg)
 }
 
 /** files: [{ at, mons }] of one game, at = when each was written. Every Pokémon as the newest file has it. */

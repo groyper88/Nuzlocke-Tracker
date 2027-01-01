@@ -72,6 +72,7 @@ export const applyFeed = ({ feed, save, rows, find, own = [] }) => {
     const m = (met && party.find((x) => x.pid === met.pid)) || (!met && twins.length === 1 && linked.length === 1 && (entry?.personality === undefined || entry.personality === twins[0].pid) ? twins[0] : null)
     const known = met || (m && family.find((o) => o.pid === m.pid))
     const nick = m?.nick || known?.nickname, nature = [known?.nature, natureOf(m)].find((n) => NATURES.includes(n?.toLowerCase())), level = m?.level || known?.level || entry?.level
+    // Radical Red gives some abilities one number and two names (Insomnia, Vital Spirit), so there the slot decides when the name does not
     const slots = mine.abilities?.[0] || []
     // Without empty values, as the encounter row writes them. Otherwise the two would overwrite each other for ever.
     const next = nonnull({
@@ -79,7 +80,7 @@ export const applyFeed = ({ feed, save, rows, find, own = [] }) => {
       status: entry?.pokemon && entry.status ? entry.status : CAPTURED,
       ...(m || known ? { personality: (m || known).pid } : {}), ...(level ? { level } : {}), ...(nature ? { nature: nature.toLowerCase() } : {}),
       ...(nick && ![norm(mine.name), norm(mine.alias), norm(known?.species)].includes(norm(nick)) ? { nickname: nick } : {}),
-      ...(known ? { ivs: known.ivs, evs: known.evs, moves: known.moves, item: known.item, friendship: known.friendship, ...(slots.length ? { ability: slots[known.abilitySlot] || slots[0] } : {}) } : {})
+      ...(known ? { ivs: known.ivs, evs: known.evs, moves: known.moves, item: known.item, friendship: known.friendship, ...(slots.length ? { ability: (known.ability && slots.find((a) => norm(a) === norm(known.ability))) || slots[known.abilitySlot] || slots[0] } : {}) } : {})
     })
     if (JSON.stringify(next) !== JSON.stringify(entry)) changes[key] = next
   }

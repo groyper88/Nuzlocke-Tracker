@@ -8,7 +8,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { createRequire } from 'node:module'
 import { _electron } from '../../node_modules/playwright-core/index.mjs'
-import { pokemon, saveFile, stateFile } from '../../tests/gen3-sav.mjs'
+import { pokemon, redPokemon, redState, saveFile, stateFile } from '../../tests/gen3-sav.mjs'
 const E = createRequire(import.meta.url)('../emulators.cjs'), { isLocal } = createRequire(import.meta.url)('../share.cjs')
 
 const [exe, dir] = process.argv.slice(2)
@@ -245,6 +245,12 @@ try {
     await p.waitForFunction(() => { const s = JSON.parse(localStorage['nuzlocke.' + localStorage.nuzlocke]); return s.Starter?.pokemon === 'charmander' && s.Starter.nature === 'adamant' && s['Route 1']?.pokemon === 'rattata' && s.__soul?.partner?.party?.[0]?.pokemon === 'bulbasaur' })
     await boxes(p); await p.locator('text=Live from Tetherwalk').waitFor(); await p.locator('main >> text=Charmander').first().waitFor()
     if (dir) { await p.waitForTimeout(600); await p.screenshot({ path: path.join(dir, 'radical-red.png') }) }
+    const red = { ...t, ...JSON.parse(fs.readFileSync(path.join(root, '..', 'src', 'link', 'radicalred.json'), 'utf8')) }, spots = path.join(points, '..', 'c'.repeat(40))
+    fs.mkdirSync(spots, { recursive: true })
+    fs.writeFileSync(path.join(spots, '0a1b2c3d-13.ss'), redState({ party: [redPokemon(red, { ...base, pid: 53, species: 'charmander', nick: 'Ember', moves: ['scratch', 'dragon-dance'], hidden: 1, level: 5 }), redPokemon(red, { ...base, pid: 1000, species: 'rattata', nick: 'Rat', moves: ['tackle'], level: 3 })] }))
+    await p.waitForFunction(() => { const s = JSON.parse(localStorage['nuzlocke.' + localStorage.nuzlocke]).Starter; return s?.ability === 'Solar Power' && s.ivs?.spd === 26 && s.evs?.atk === 252 && s.moves?.[1] === 'dragon-dance' }, null, { timeout: 20000 })
+    await p.locator('text=Abilities, moves, IVs and EVs are from').waitFor()
+    if (dir) await p.screenshot({ path: path.join(dir, 'radical-red-details.png') })
     Object.assign(answer, JSON.parse(before)); await p.evaluate((id) => localStorage.setItem('nuzlocke', id), emerald)
   }
   // Without Tetherwalk the last known pairs stay
