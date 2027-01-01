@@ -24,7 +24,7 @@ What listens, when, and what can be read or written (`desktop/share.cjs`):
 ## In the code
 - `src/lib/utils/soul.js`: feed to pairs, without browser code. `src/lib/soul.js`: polling, once a second on the run's page. `SoulPanel.svelte`: which run the game belongs to, and the notes about the fallen. `SoulLink.svelte`: the tab. `SoulShare.svelte`: the code. `PartnerBox.svelte`: the partner's tab in the Box. `src/lib/utils/gen3-save.js`: the save reader.
 - The save key `__soul` holds both parties, the pairs and `ids`, the player's own personality values, which tell runs apart. The partner's Pokemon are never saved as encounters. The player's own fill empty areas only. `__soul.buried` and `__soul.kept` remember who was marked dead and what was undone; `__soul.box` is the partner's shared list.
-- `species` in the feed is the game's own number, although its documentation says National Dex. The two differ for Hoenn Pokemon (Treecko is 277). Radical Red numbers its own way, so there the name decides.
+- `species` in the feed is the game's own number, although its documentation says National Dex. The two differ for Hoenn Pokemon (Treecko is 277). Radical Red numbers its own way, so there the name decides (the game cuts names to ten letters, such as "Crabominbl"; `shortened`). Its natures are missing from the feed and come from the personality value.
 - A starter is met on Route 101 or in Pallet Town for the game, but goes to the tracker's "Starter" row.
 - With Tetherwalk's death rules off, a Pokemon at 0 HP counts as fainted, not lost.
 
@@ -32,4 +32,4 @@ What listens, when, and what can be read or written (`desktop/share.cjs`):
 - While another window is in front, the desktop app's page pauses its animations (`resting` in the app layout).
 
 ## Tested
-`tests/soul.test.mjs`, `tests/gen3-save.test.mjs`, `desktop/test/*.test.mjs` and the end of `desktop/test/app.mjs`, where two copies of the app pair with a code on one computer. The answer in `tests/tetherwalk-feed.json` came from Tetherwalk's own server code (main, 2026-12-29) fed with two made-up games; the save files are built by `tests/gen3-sav.mjs`. Not tried yet: a real game with two players, two computers, a real Tetherwalk save or checkpoint, and Radical Red.
+`tests/soul.test.mjs`, `tests/gen3-save.test.mjs`, `desktop/test/*.test.mjs` and the end of `desktop/test/app.mjs`, where two copies of the app pair with a code on one computer. The answer in `tests/tetherwalk-feed.json` came from Tetherwalk's own server code (main, 2026-12-29) fed with two made-up games; the save files are built by `tests/gen3-sav.mjs`. Not tried yet: a real game with two players, two computers, a real Tetherwalk save or checkpoint. Radical Red: on a player's PC the feed of a game without a Pokemon yet was seen (empty party, state `empty`); with a party only with made-up answers.

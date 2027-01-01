@@ -8,6 +8,7 @@
   import { Button, PIcon } from '$c/core'
   import { activeGame, getGameStore, patch, read } from '$lib/store'
   import { LINKABLE, autoConnect, canLink, inDesktopApp, live, place, skip } from '$lib/live'
+  import { isSoulGame } from '$lib/soul'
   import { loadCalc } from '$utils/damage'
   import { regionise, capitalise } from '$utils/string'
   import { Wrapper as SettingWrapper } from '$lib/components/Settings'
@@ -33,7 +34,7 @@
     : s.state === 'live' ? 'Connected to your game'
     : s.state === 'saved' ? `Read from your save file of ${new Date(s.time).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}. It updates each time you save in the game.`
     : s.state === 'waiting' && insurgence ? 'Waiting for Insurgence. Start the game, or save in it once.'
-    : s.state === 'waiting' ? `Waiting for the game. Check that it is running${inDesktopApp() ? ' and connected in the Tracker menu' : ` and the ${LINKABLE[game]?.emulator === 'Azahar' ? 'helper is started' : 'script is loaded'}`}.`
+    : s.state === 'waiting' ? `Waiting for the game. Check that it is running${inDesktopApp() ? ' and connected in the Tracker menu' : ` and the ${LINKABLE[game]?.emulator === 'Azahar' ? 'helper is started' : 'script is loaded'}`}.${inDesktopApp() && isSoulGame(game) ? ' Playing in Tetherwalk instead? Turn on "Serve the OBS view on this computer" there, in Settings, OBS view.' : ''}`
     : s.state === 'lost' ? `The connection was lost: ${s.reason}`
     : PROBLEMS[s.problem]
 

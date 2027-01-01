@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import test from 'node:test'
-import { applyFeed, deaths, fromShare, isSameRun, norm, noteDeaths, pairState, partnerBox, toShare, undoDeath } from '../src/lib/utils/soul.js'
+import { applyFeed, deaths, fromShare, isSameRun, norm, noteDeaths, pairState, partnerBox, shortened, toShare, undoDeath } from '../src/lib/utils/soul.js'
 
 // Answer of Tetherwalk's own feed server (0.1.0-alpha.5) for two made-up Emerald games
 const feed = () => JSON.parse(fs.readFileSync(new URL('tetherwalk-feed.json', import.meta.url)))
@@ -99,4 +99,13 @@ test('nothing empty is written, so the page and the feed never overwrite each ot
   assert.deepEqual(applyFeed({ feed: feed(), save: once, rows, find, own: [mine] }), {})
   const odd = feed(); odd.me.party[0].nature = 'Hart' // a game in another language
   assert.equal(run({}, odd).Starter.nature, undefined)
+})
+
+test('Radical Red: no natures and cut names in the feed', () => {
+  const f = feed(); f.me.party[0].nature = ''; f.me.party[0].pid = 53 // 53 % 25 = 3
+  const s = run({}, f)
+  assert.deepEqual([s.Starter.nature, s.__soul.me.party[0].nature], ['adamant', 'Adamant'])
+  assert.equal(shortened('Crabominbl', ['crabominable', 'crabrawler', 'corviknight']), 'crabominable')
+  assert.equal(shortened('Fletchindr', ['fletchinder', 'fletchling']), 'fletchinder')
+  assert.equal(shortened('Pidgey', ['pidgeyotto']), null)
 })

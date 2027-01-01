@@ -8,6 +8,17 @@ export const norm = (s = '') => s.toLowerCase().replace(/â™€/g, ' f').replace(/â
 const DEAD = 5, CAPTURED = 1
 const NATURES = 'bashful docile hardy quirky serious adamant brave lonely naughty bold impish lax relaxed modest mild quiet rash calm careful gentle sassy hasty jolly naive timid'.split(' ')
 
+const BY_NUMBER = 'hardy lonely brave adamant naughty bold docile relaxed impish lax timid hasty serious jolly naive modest mild quiet bashful rash calm gentle sassy careful quirky'.split(' ')
+/** Tetherwalk sends no nature for Radical Red, but the personality value says it. */
+const natureOf = (m) => m?.nature || (m?.pid && !m.egg && m.name ? BY_NUMBER[m.pid % 25] : '')
+/** Radical Red cuts names to ten letters by leaving some out ("Crabominbl"). The one name that fits, or null. */
+export const shortened = (name, names) => {
+  const p = norm(name)
+  if (p.length < 8) return null
+  const fits = names.filter((n) => { let i = 0; for (const c of n) if (c === p[i]) i++; return n[0] === p[0] && n.length > p.length && n.length <= p.length + 4 && i === p.length })
+  return fits.length === 1 ? fits[0] : null
+}
+
 /** Personality values of the player's own party: they tell one save from another. */
 export const ownIds = (feed) => (feed?.me?.party || []).filter((m) => m.pid && !m.egg).map((m) => m.pid)
 
@@ -18,9 +29,10 @@ export const isSameRun = (save, feed) => {
 }
 
 const half = (m, find) => (m?.name || m?.species ? { pokemon: find(m)?.alias || null, name: m.name || '', level: m.level, fallen: !!m.fallen } : null)
+const capital = (s) => s.charAt(0).toUpperCase() + s.slice(1)
 const member = (m, find) => ({
   pokemon: m.egg ? null : find(m)?.alias || null, name: m.egg ? 'Egg' : m.name, nickname: m.egg ? '' : m.nick, level: m.level, hp: m.hp, max: m.max,
-  nature: m.nature || '', item: m.item_name || '', shiny: !!m.shiny, status: m.status || []
+  nature: capital(natureOf(m)), item: m.item_name || '', shiny: !!m.shiny, status: m.status || []
 })
 const side = (s, find) => ({ label: s.label, area: s.area, badges: s.badges, party: (s.party || []).map((m) => member(m, find)) })
 
@@ -59,7 +71,7 @@ export const applyFeed = ({ feed, save, rows, find, own = [] }) => {
     const met = family.find((o) => o.pid === entry?.personality) || family.find((o) => norm(o.metLocation || '') === norm(link.area) && o.metLevel === link.me.level)
     const m = (met && party.find((x) => x.pid === met.pid)) || (!met && twins.length === 1 && linked.length === 1 && (entry?.personality === undefined || entry.personality === twins[0].pid) ? twins[0] : null)
     const known = met || (m && family.find((o) => o.pid === m.pid))
-    const nick = m?.nick || known?.nickname, nature = [known?.nature, m?.nature].find((n) => NATURES.includes(n?.toLowerCase())), level = m?.level || known?.level || entry?.level
+    const nick = m?.nick || known?.nickname, nature = [known?.nature, natureOf(m)].find((n) => NATURES.includes(n?.toLowerCase())), level = m?.level || known?.level || entry?.level
     const slots = mine.abilities?.[0] || []
     // Without empty values, as the encounter row writes them. Otherwise the two would overwrite each other for ever.
     const next = nonnull({

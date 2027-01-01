@@ -21,12 +21,13 @@
   const change = (f) => getGameStore($activeGame).update(patch(f(data)))
 </script>
 
-{#if data?.__soul && ($soul.tried || $soul.state === 'idle' || (live && $soul.state === 'live'))}
+{#if ['idle', 'empty'].includes($soul.state) || (data?.__soul && ($soul.tried || (live && $soul.state === 'live')))}
   <p class="flex items-baseline gap-x-2 rounded-lg border-2 border-gray-200 px-4 py-3 text-sm dark:border-gray-600">
     <span class="h-2 w-2 shrink-0 rounded-full {$soul.state === 'live' ? 'bg-green-400' : 'bg-orange-400'}" />
     <span>
       {#if $soul.state === 'live'}Live from Tetherwalk.{#if $soul.details}&nbsp;Abilities, moves, IVs and EVs are from {time($soul.details)}.{/if}
       {:else if $soul.state === 'idle'}Tetherwalk is running. Open your game in it for live updates.
+      {:else if $soul.state === 'empty'}Connected to Tetherwalk, but your party is empty so far. Your Pokémon appear here as soon as you have your first one.
       {:else}Nothing updates, because Tetherwalk isn't answering. Open it on this computer and turn on Settings, OBS view, "Serve the OBS view on this computer".{/if}
     </span>
   </p>

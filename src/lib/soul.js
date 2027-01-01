@@ -4,7 +4,7 @@ import { getGameStore, patch } from '$lib/store'
 import { fetchData, fetchRoute } from '$utils/fetchers'
 import { Expanded as Games } from '$lib/data/games.js'
 import { normalise } from '$utils/string'
-import { applyFeed, fromShare, isSameRun, norm, ownIds, toShare } from '$utils/soul'
+import { applyFeed, fromShare, isSameRun, norm, ownIds, shortened, toShare } from '$utils/soul'
 import { newest, readSave, readState } from '$utils/gen3-save'
 
 /** Tetherwalk (https://github.com/tetherwalk/tetherwalk) plays these. Its feed only reaches the desktop app, not a website. */
@@ -18,7 +18,7 @@ const PORT = 'nuzlocke.tetherwalk.port', DEFAULT_PORT = 38125
 export const readPort = () => Number(localStorage.getItem(PORT)) || DEFAULT_PORT
 export const savePort = (p) => localStorage.setItem(PORT, String(p))
 
-/** state: off (no answer from Tetherwalk), idle (no game open), ask (a game this run has not met), live */
+/** state: off (no answer from Tetherwalk), idle (no game open), empty (a game without a Pokémon yet), ask (a game this run has not met), live */
 export const soul = writable({ state: 'off' })
 /** The direct connection to the partner's tracker: { state: off | waiting | connected, role, code, problem } */
 export const sharing = writable({ state: 'off' })
@@ -32,7 +32,9 @@ const finder = async (gameKey) => {
   const all = Object.values(dex.aliasMap)
   const names = new Map([...all.map((p) => [norm(p.name), p]), ...all.map((p) => [norm(p.alias), p])])
   const own = gameKey.startsWith('rad') ? [] : tables.default.gen3.species
-  const find = (m) => (m && (dex.aliasMap[normalise(own[m.species] || '')] || dex.aliasMap[normalise(m.name || '')] || names.get(norm(m.name)))) || null
+  const known = [...names.keys()], short = new Map()
+  const guess = (name) => { if (!short.has(name)) short.set(name, names.get(shortened(name, known))); return short.get(name) }
+  const find = (m) => (m && (dex.aliasMap[normalise(own[m.species] || '')] || dex.aliasMap[normalise(m.name || '')] || names.get(norm(m.name)) || (m.name && guess(m.name)))) || null
   return { find, tables: own.length ? tables.default.gen3 : null }
 }
 
@@ -83,7 +85,8 @@ export const startSoul = async (gameId, gameKey) => {
     if (me !== run) return
     try {
       if (!feed) soul.set({ state: 'off', tried: true })
-      else if (!feed.live || !ownIds(feed).length) soul.set({ state: 'idle' })
+      else if (!feed.live) soul.set({ state: 'idle' })
+      else if (!ownIds(feed).length) soul.set({ state: 'empty' })
       else if (isSameRun(JSON.parse(get(store) || '{}'), feed)) { accepted = false; await use(feed) }
       else if (accepted) await use(feed)
       else soul.set({ state: 'ask', team: feed.me.party.filter((m) => !m.egg).map((m) => m.nick || m.name), accept: () => { accepted = true; use(feed) } })

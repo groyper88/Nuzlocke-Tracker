@@ -295,7 +295,7 @@
         </div>
 
         {#if gameKey && canSoul(gameKey)}<SoulPanel game={gameKey} {data} live />{/if}
-        {#if gameKey && $soul.state !== 'live'}<LinkPanel game={gameKey} quiet={!!data.__soul} />{/if}
+        {#if gameKey && $soul.state !== 'live'}<LinkPanel game={gameKey} quiet={!!data.__soul || $soul.state !== 'off'} />{/if}
         {#if data.__soul}
           {@const label = data.__soul.partner?.label || 'Partner'}
           <Tabs name="whose-box" tabs={[{ label: 'My box', val: 'mine' }, { label: `${label}'s box`, val: 'partner' }]} bind:selected={whose} />

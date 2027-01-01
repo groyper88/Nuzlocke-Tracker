@@ -32,6 +32,7 @@
       {:else if $soul.state === 'live'}Connected to Tetherwalk{$soul.partner ? '' : ". Your partner isn't connected, so their side shows what was last seen"}
       {:else if $soul.state === 'ask'}Tetherwalk has a game open that this run hasn't met. Choose "Use this game for this run" above if it is this one.
       {:else if $soul.state === 'idle'}Tetherwalk is running. Open your game in it.
+      {:else if $soul.state === 'empty'}Connected to Tetherwalk, but your party is empty so far.
       {:else}Tetherwalk isn't answering{info ? ', so this shows what was last seen' : ''}.{/if}
     </p>
     {#if !old && $soul.state === 'off'}
