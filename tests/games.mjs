@@ -108,6 +108,8 @@ const check = async (id) => {
       for (let i = 0; i < n; i++) await teams.selectOption(String(i))
     }
     assert(!/NaN|undefined/.test(await p.locator('main').innerText()), 'no broken numbers')
+    // A team member with the same move twice once left its rows behind
+    assert((await p.locator('main ul li span.w-28').count()) <= 8, 'no moves left over from another Pokemon')
     if (dir) { await p.waitForTimeout(500); await p.screenshot({ path: `${dir}/${id}-calc.png` }) }
     assert.deepEqual([...new Set(errs)], [])
     return `ok    ${id}`

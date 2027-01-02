@@ -22,7 +22,7 @@
   }
 
   const signed = (n) => (n > 0 ? `+${n}` : `−${-n}`)
-  const order = (v) => (v > 0 ? 'Goes before moves of lower priority, however fast the other Pokémon is' : v < 0 ? 'Goes after moves of higher priority, however fast this Pokémon is' : 'The faster Pokémon goes first')
+  const order = (v) => (v > 0 ? 'Goes before moves of lower priority, however fast the other Pokémon is' : 'Goes after moves of higher priority, however fast this Pokémon is')
   const withPriority = (r) => (r.type ? { ...r, prio: calc.priorityOf(calc.game, attacker, defender, r.id, options.gameMoves) } : r)
   $: rows = moves.filter((m) => m).map((id) => withPriority(row(id, attacker, defender, options)))
   const row = (id, attacker, defender, options) => {
@@ -50,18 +50,14 @@
   </h5>
 
   <ul class="flex flex-col gap-y-2 text-sm">
-    {#each rows as r (r.id)}
+    {#each rows as r, i (i + r.id)}
       <li class="flex flex-wrap items-center gap-x-2">
         <span class="w-28 font-medium">{r.name}</span>
         {#if r.type}<TypeBadge type={r.type.toLowerCase()} />{/if}
         {#if r.category}<TypeBadge type={r.category.toLowerCase()} />{/if}
-        {#if r.prio}
-          <span
-            class="prio"
-            class:early={r.prio.value > 0}
-            class:late={r.prio.value < 0}
-          >
-            {r.prio.value ? `Priority ${signed(r.prio.value)}` : 'No priority'}
+        {#if r.prio?.value}
+          <span class="prio">
+            Priority {signed(r.prio.value)}
             {#key r}<Tooltip>{[order(r.prio.value), ...r.prio.notes].join('. ')}</Tooltip>{/key}
           </span>
         {/if}
@@ -91,12 +87,6 @@
 
 <style lang="postcss">
   .prio {
-    @apply relative cursor-help whitespace-nowrap rounded px-1.5 py-0.5 text-xs text-gray-500 dark:text-gray-400;
-  }
-  .prio.early {
-    @apply bg-yellow-300 font-medium text-gray-900;
-  }
-  .prio.late {
-    @apply bg-gray-500 font-medium text-white;
+    @apply relative cursor-help whitespace-nowrap rounded px-1.5 py-0.5 text-xs bg-yellow-300 font-medium text-gray-900;
   }
 </style>

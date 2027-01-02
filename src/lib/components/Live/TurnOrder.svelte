@@ -27,7 +27,7 @@
     }
   })()
   $: special = [myMoves, foeMoves].map((moves, i) =>
-    moves.filter((m) => calc.game.dex.moves[norm(m)]).map((id) => {
+    [...new Set(moves)].filter((m) => calc.game.dex.moves[norm(m)]).map((id) => {
       const p = calc.priorityOf(calc.game, mons[i], mons[1 - i], id, gameMoves)
       return { name: calc.game.dex.moves[norm(id)].name, value: p.value, blocked: p.notes.some((n) => n.startsWith('blocked')) }
     })
