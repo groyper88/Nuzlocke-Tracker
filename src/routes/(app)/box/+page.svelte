@@ -9,9 +9,10 @@
   import { LinkPanel, PartnerBox, SoulPanel } from '$lib/components/Live'
   import { canSoul, soul } from '$lib/soul'
   import { Tabs } from '$c/core'
-  import { Settings } from '$lib/components/Settings'
+  import { Settings, Wrapper as SettingWrapper } from '$lib/components/Settings'
+  import { saveSetting } from '$lib/components/Settings/save'
   import { Loader, PIcon, IconButton, Tooltip, Toggle, Icon } from '$c/core'
-  import { Ball, Plus, Minus, Shiny, X, Deceased, External } from '$icons'
+  import { Ball, Plus, Minus, Shiny, X, Deceased, External, Lightbulb } from '$icons'
 
   import TypeBadge from '$lib/components/type-badge.svelte'
   import TypeLogo from '$lib/components/type-logo.svelte'
@@ -38,8 +39,10 @@
 
   import { UNOWN, createImgUrl } from '$utils/rewrites'
   import { evolveAbility, innatesOf } from '$utils/ability'
-  import { fetchAbilities, fetchLearnsets } from '$utils/fetchers'
+  import { fetchAbilities, fetchLearnsets, fetchTips } from '$utils/fetchers'
   import { toDb } from '$utils/link'
+  import { base } from '$app/paths'
+  import deferStyles from '$utils/defer-styles'
   import { summarise } from '$utils/badges'
 
   const region = getContext('region')
@@ -64,6 +67,8 @@
     const [, k, gameId] = readdata()
     gameKey = k
     fetchLearnsets(gameKey).then((d) => (dex = d))
+    deferStyles(`${base}/assets/css/items.css`)
+    fetchTips(gameKey).then((t) => (hasTips = !!t))
     types = typesFor(gameKey)
     fetchAbilities(gameKey).then((a) => (abilityText = a))
     gameStore = getGameStore(gameId)
@@ -194,6 +199,11 @@
       open(m.default, { game: gameKey, store: gameStore, pokemon: Pokemon[p.pokemon], key: locid(p) })
     )
 
+  /** How to use this Pokémon in this run. Only where we have the game's boss teams. */
+  let hasTips = false, tipsOn
+  const openTips = (p) => () =>
+    import('$lib/components/TipsSheet.svelte').then((m) => open(m.default, { game: gameKey, pokemon: Pokemon[p.pokemon], saved: p, data }))
+
   let EvoModal
   const openEvoModal = async (args) => {
     if (EvoModal) open(EvoModal, args)
@@ -286,11 +296,17 @@
           <Settings class="absolute right-0" />
 
           <div
-            class="mt-0 mr-8 flex gap-x-2 max-md:flex-grow max-md:justify-end md:flex-row-reverse"
+            class="mt-0 mr-8 flex gap-x-2 max-md:flex-grow max-md:flex-col max-md:items-end max-md:gap-y-1 max-md:whitespace-nowrap max-md:pr-3 md:flex-row-reverse"
           >
             <Toggle id="minimal" bind:state={minimal}>
               <small>Hide stats</small>
             </Toggle>
+            {#if hasTips}
+              <SettingWrapper id="pokemon-tips" bind:setting={tipsOn} />
+              <Toggle id="tips" state={!!tipsOn} on:change={(e) => saveSetting('pokemon-tips', e.target.checked)}>
+                <small>Tips</small>
+              </Toggle>
+            {/if}
           </div>
         </div>
 
@@ -449,8 +465,18 @@
 
             <span
               use:drag={{ data: p, effect: 'add', hideImg: true }}
-              class="snap-start"
+              class="relative snap-start"
             >
+              {#if hasTips && tipsOn}
+                <button
+                  class="tips absolute -top-4 -right-3 z-[45] flex h-8 w-8 items-center justify-center rounded-full border border-gray-200 bg-white text-orange-500 shadow-md transition hover:scale-110 dark:border-gray-700 dark:bg-gray-800 dark:text-orange-400"
+                  title="Tips for {Pokemon[p.pokemon].name}"
+                  aria-label="Tips for {Pokemon[p.pokemon].name}"
+                  on:click|stopPropagation={openTips(p)}
+                >
+                  <Icon inline icon={Lightbulb} class="fill-current text-lg" />
+                </button>
+              {/if}
               <PIcon
                 class="data-drag-img invisible absolute -left-20 -top-20 -z-20"
                 name={p.pokemon}

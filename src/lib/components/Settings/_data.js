@@ -4,7 +4,7 @@ import { Themes } from '$lib/data/colors.ts'
 /**
   0 Permadeath
  */
-export const settingsDefault = '0111010010'
+export const settingsDefault = '01110100101'
 
 export const settingsData = [
   { index: 1, name: 'Encounter suggestions', help: 'Show a prefiltered list of possible encounters - You should turn this off for randomized runs' },
@@ -15,6 +15,7 @@ export const settingsData = [
   { index: 4, id: 'team-caps', name: 'Team Size Caps', help: 'Display team size restriction information for Gym Leader battles' },
   { index: 8, id: 'live-calc', name: 'Live Damage Calculator', help: 'Show the damage of each move during battles while your emulator is connected' },
   { index: 9, id: 'missed-reachable', name: 'Missed: only this split', help: 'The Missed list only shows routes you can get before the next gym' },
+  { index: 10, id: 'pokemon-tips', name: 'Pokémon tips', help: 'Show a light bulb on each Box card, with how to use that Pokémon in this run' },
   { index: 999,
     name: 'Greenscreen',
     help: 'Greenscreen to make editing screenshots easier. <span class="max-md:hidden"><kbd>Alt+Click</kbd> theme to quickly toggle this.</span>',

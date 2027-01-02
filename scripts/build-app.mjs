@@ -7,6 +7,7 @@ import { Dex } from '@pkmn/dex'
 import { Generations } from '@pkmn/data'
 import { validate } from './validate.mjs'
 import { norm, resolve } from './build-data.mjs'
+import { writeTips } from './tips.mjs'
 
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'))
 const write = (f, d) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, typeof d === 'string' ? d : JSON.stringify(d)) }
@@ -108,6 +109,10 @@ const repairImage = (key, g, id, b) => {
 }
 const own = fs.readdirSync('data/games').filter((f) => f.endsWith('.json')).sort().map((f) => read(`data/games/${f}`))
   .concat(fs.readdirSync('data/generated').filter((f) => f.endsWith('.json')).map((f) => read(`data/generated/${f}`)))
+// @pkmn/dex only knows Sword and Shield's move lists for gen 8; these are Brilliant Diamond and Shining Pearl's own (Pokemon Showdown's gen8bdsp, MIT)
+for (const g of own.filter((g) => /^(brilliant-diamond|shining-pearl)-version$/.test(g.id)))
+  for (const [id, l] of Object.entries(read('data/bdsp-learnsets.json')))
+    g.changes.species[id] = { learnset: l.learnset.map(([level, move]) => ({ level, move })), tms: l.tms, ...g.changes.species[id] }
 // Runs saved under an original key must keep the data they were started with
 for (const g of own) if (originalGames[g.id]) throw new Error(`data/games/${g.id}.json needs another id: the original app already uses it`)
 const replaced = Object.fromEntries(own.flatMap((g) => [g.replaces ?? []].flat().map((k) => [k, g.id])))
@@ -367,4 +372,7 @@ Parts come from nuzlocke.app, under this license:
 ${fs.readFileSync('LICENSE-nuzlocke.app', 'utf8')}
 
 ${fs.readFileSync('LICENSE', 'utf8')}`)
+// ---------- what the tips in the Box need (ratings, notes, strategies)
+await writeTips()
+
 console.log(`built ${Object.keys(games).length} games (${own.map((g) => g.id).join(', ')} with split data); corrected ${log.types} boss Pokémon typings, ${log.moves} boss moves and ${log.stats} stat blocks in the older games; moved Rustboro fossils in ${log.fossils.join(', ')}`)

@@ -14,7 +14,8 @@
     box = []
 
   export let boss = {},
-    summary = {}
+    summary = {},
+    held = null
 
   function sumStats(pokes) {
     return pokes.reduce((acc, it) => acc + it.total, 0)
@@ -53,6 +54,7 @@
     name={boss.name}
     {box}
     {team}
+    {held}
   >
     <svelte:fragment slot="tabs">
       <slot name="tabs" />

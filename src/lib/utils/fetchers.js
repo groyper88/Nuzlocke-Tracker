@@ -93,6 +93,15 @@ export const fetchLearnsets = async (game) => {
   return learnsets[game]
 }
 
+const tips = {}
+/** Ratings, notes and strategies for the tips in the Box. Null for games that have none. */
+export const fetchTips = async (game) => {
+  if (!browser || !Games[game]?.splitData) return null
+  const { pid } = Games[game]
+  if (!tips[pid]) tips[pid] = fetch(`${DATA}/tips/${pid}.json`).then((res) => (res.ok ? res.json() : null)).catch(() => null)
+  return tips[pid]
+}
+
 const guides = {}
 /** What opens in each split. Only games with split data have one. */
 export const fetchGuide = async (game) => {

@@ -46,6 +46,19 @@ export const levelMoves = (game, species, level) => {
   return [...new Set(known.reverse())].slice(0, 4).reverse()
 }
 
+/** The calculator for the tips: average damage in percent, or nothing when it does not know the move */
+export const exactFor = ({ damage, game }) => {
+  const mon = (f) => ({ species: f.id, level: f.level, nature: title(f.nature), abilities: f.raw ? f.raw.abilities : f.abilities, item: f.item || null, ivs: f.ivs, evs: f.evs })
+  return (a, d, move) => {
+    try {
+      const r = damage(game, mon(a), mon(d), move)
+      return (r.minPercent + r.maxPercent) / 2
+    } catch (e) {
+      return 0
+    }
+  }
+}
+
 /** Swaps the compare screen's rough numbers for real ones: items, abilities, natures, IVs and EVs all count. */
 export const preciseCalc = async (key, bossId, starter, box, boss, estimate) => {
   const calc = await loadCalc(key)
