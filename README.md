@@ -5,6 +5,7 @@ A fork of [nuzlocke.app](https://github.com/Bassel-T/nuzlocke.app) with the same
 - an ability for every Pokemon, chosen from what it can really have in that game
 - encounters listed only once they are really obtainable, with later ones marked 
 - a "Before each split" tab with the encounters, TMs and items that open before each gym
+- a "Missed items" tab: what was not picked up before each gym, ticked by the running game where its flags are known (docs/live-link.md)
 - typings, type charts and moves per game, so no Fairy before gen 6 unless a hack adds it
 - an exact damage calculator, and an optional link to DeSmuME, mGBA or Pokemon Insurgence (`docs/live-link.md`)
 - a soul-link tab with both players' Pokemon for runs played in Tetherwalk, in the desktop app (`docs/soul-link.md`)
@@ -34,6 +35,7 @@ Needs Node 20 or newer.
 - `scripts/build-app.mjs`: turns both into the files the app loads. Runs before `dev` and `build`; its output is not committed.
 - `scripts/audit.mjs`: lists what each game still lacks (sprites, items, TMs, encounters, boss teams). Run it after `npm run data`.
 - Extra sprites: `scripts/collect/own_sprites.py`, then `extra_icons.mjs` and `extra_sheet.py` (Pokémon and items the original sheets lack), `boss_pictures.py` (trainers).
+- `data/item-flags`: which event flag of a game means which item, made by `scripts/collect/item_flags` (`spots.py`, then `match.mjs`). Run `match.mjs` again when a game's item list changes.
 - `src/calc`, `src/link`, `static/lua`: damage calculator and emulator link
 
 ## License

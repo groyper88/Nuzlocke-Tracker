@@ -7,6 +7,7 @@ import { Dex } from '@pkmn/dex'
 import { Generations } from '@pkmn/data'
 import { validate } from './validate.mjs'
 import { norm, resolve } from './build-data.mjs'
+import { isBought, itemKey } from '../src/lib/utils/items.js'
 
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'))
 const write = (f, d) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, typeof d === 'string' ? d : JSON.stringify(d)) }
@@ -192,6 +193,8 @@ const groupOf = (b, g) => {
   if (/^Team |Commander|Admin|Executive|Boss$|^Team leader/.test(t) || /^(commander|cyrus|archie|maxie|admin|giovanni|executive)(-|$)/.test(id)) return 'evil-team'
   return 'mini-boss'
 }
+const itemIcons = new Set([...(fs.readFileSync('src/styles/items.css', 'utf8') + fs.readFileSync('src/styles/_items-extra.css', 'utf8')).matchAll(/\.pkitem-([a-z0-9-]+)/g)].map((m) => m[1]))
+const itemIcon = (i, type) => (/^[th]m\d/i.test(i.item) ? type && `${type}-tm` : [kebab(i.item), kebab(itemName(i.item))].find((n) => itemIcons.has(n))) || 'poke-ball'
 const itemName = (id) => { const x = Dex.items.get(id); return x.exists ? x.name : /^[th]m\d+$/.test(id) ? id.toUpperCase() : id.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ').replace(/^Hp Up$/, 'HP Up').replace(/^Pp /, 'PP ').replace(/ Tv$/, ' TV') }
 const tidy = (s) => s.replace(/\bHq\b/, 'HQ')
 
@@ -323,13 +326,16 @@ for (const g of own) {
   }
 
   // "Before each split": everything that opens in one split
+  const flagFile = `data/item-flags/${g.id}.json`, itemFlags = fs.existsSync(flagFile) ? read(flagFile) : null
+  const comesBack = new Set(itemFlags?.loose)
+  if (itemFlags) { write(`static/api/items/${g.id}.json`, itemFlags); games[g.id].itemFlags = true }
   const areaName = Object.fromEntries(g.areas.map((a) => [a.id, a.name]))
   write(`static/api/guide/${g.id}.json`, {
     splits: g.splits.map((s) => ({
-      id: s.id, name: s.name, boss: s.boss, levelCap: s.levelCap,
+      id: s.id, name: s.name, boss: s.boss, levelCap: s.levelCap, ...(s.grantsOnClear?.some((x) => /^(badge|power-star)-/.test(x)) ? { badge: true } : {}),
       areas: g.areas.map((a) => ({ name: a.name, pools: a.pools.filter((p) => p.from === s.id).map((p) => ({ method: p.method, confidence: p.confidence, ...(p.note ? { note: p.note } : {}), ...(p.requires.length ? { requires: p.requires } : {}),
         mons: p.mons.map((m) => ({ id: aliasOf(m.species), name: find(m.species)?.label ?? nameOf(m.species), rate: m.rate, min: m.min, max: m.max, ...(m.time ? { time: m.time } : {}) })) })) })).filter((a) => a.pools.length),
-      items: g.items.filter((i) => i.from === s.id).map((i) => ({ item: itemName(i.item), kind: i.kind, area: areaName[i.area] ?? i.area, how: i.how, qty: i.qty, confidence: i.confidence, ...(i.requires.length ? { requires: i.requires } : {}), ...(i.move ? { move: mv(i.move) } : {}) }))
+      items: g.items.filter((i) => i.from === s.id).map((i) => ({ key: itemKey(i), ...(isBought(i) || comesBack.has(itemKey(i)) ? { loose: true } : {}), sprite: itemIcon(i, i.move && mv(i.move).type), item: itemName(i.item), kind: i.kind, area: areaName[i.area] ?? i.area, how: i.how, qty: i.qty, confidence: i.confidence, ...(i.requires.length ? { requires: i.requires } : {}), ...(i.move ? { move: mv(i.move) } : {}) }))
     }))
   })
   if (g.run === 'generated') write(`static/api/guide/${g.id}.json`, runGuide(g, { aliasOf, mv }))

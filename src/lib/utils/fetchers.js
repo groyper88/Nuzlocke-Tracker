@@ -101,3 +101,11 @@ export const fetchGuide = async (game) => {
   if (!guides[pid]) guides[pid] = fetch(`${DATA}/guide/${pid}.json`).then((res) => res.json())
   return guides[pid]
 }
+
+/** Which event flags of the game mean that an item was taken. Null where nobody has worked that out. */
+const itemFlags = {}
+export const fetchItemFlags = async (game) => {
+  if (!browser || !Games[game]?.itemFlags) return null
+  const { pid } = Games[game]
+  return (itemFlags[pid] ??= fetch(`${DATA}/items/${pid}.json`).then((res) => res.json()))
+}

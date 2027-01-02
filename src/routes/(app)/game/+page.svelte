@@ -6,7 +6,7 @@
 
   import { Loader, Tabs } from '$lib/components/core'
 
-  import { GameRoute, GymGuide, RunGuide, Search } from '$lib/components/Game'
+  import { GameRoute, GymGuide, ItemTracker, RunGuide, Search } from '$lib/components/Game'
   import { LinkButton, LinkPanel, SoulLink, SoulPanel } from '$lib/components/Live'
   import { Settings, Wrapper as SettingWrapper } from '$lib/components/Settings'
   import { canSoul, soul } from '$lib/soul'
@@ -14,7 +14,9 @@
   import Icon from '@iconify/svelte/dist/OfflineIcon.svelte'
   import { Arrow, Hide } from '$icons'
 
-  import { laterRoutes } from '$utils/progress'
+  import { currentSplit, laterRoutes } from '$utils/progress'
+  import { trackItems } from '$utils/items'
+  import { fetchGuide } from '$utils/fetchers'
   import deferStyles from '$lib/utils/defer-styles'
   import debounce from '$lib/utils/debounce'
 
@@ -41,10 +43,17 @@
     { label: 'Routes', val: 'route' },
     { label: 'Bosses', val: 'bosses' },
     { label: 'Upcoming', val: 'upcoming' },
+    // Emerald Rogue draws its items anew every run, so there is no list to miss something of
+    ...(Games[gameKey]?.splitData && !generated ? [{ label: missed ? `Missed items (${missed})` : 'Missed items', val: 'items' }] : []),
     { label: generated ? 'This run' : 'Before each split', val: 'guide' },
     // Only for runs played in Tetherwalk
     ...(canSoul(gameKey) || gameData?.__soul ? [{ label: 'Soul link', val: 'soul' }] : [])
   ]
+
+  let guide
+  $: if (gameKey && !generated) fetchGuide(gameKey).then((g) => (guide = g))
+  $: itemSplits = guide && route && gameData ? trackItems(guide, gameData, currentSplit(route, gameData)) : []
+  $: missed = itemSplits.filter((s) => s.state === 'past').reduce((n, s) => n + s.left.length, 0)
 
   let routeFilter = 'all'
   let routeFilters = [
@@ -242,6 +251,8 @@
           <RunGuide {search} game={gameKey} data={gameData} store={gameStore} />
         {:else if filter === 'guide'}
           <GymGuide {route} {search} game={gameKey} data={gameData} />
+        {:else if filter === 'items'}
+          <ItemTracker {search} splits={itemSplits} game={gameKey} data={gameData} store={gameStore} />
         {:else if filter === 'soul'}
           <SoulLink {search} game={gameKey} data={gameData} />
         {/if}
@@ -251,7 +262,7 @@
           {search}
           filters={{ main: filter, boss: bossFilter, route: routeFilter, later: later?.names }}
           bind:this={routeEl}
-          className="-mt-8 sm:mt-0 {['guide', 'soul'].includes(filter) ? '!hidden' : ''}"
+          className="-mt-8 sm:mt-0 {['guide', 'items', 'soul'].includes(filter) ? '!hidden' : ''}"
           game={{ data: gameData, store: gameStore, key: gameKey }}
           progress={latestnav(route, gameData).id}
         />

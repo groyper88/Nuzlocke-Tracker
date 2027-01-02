@@ -139,3 +139,29 @@ export const readRed = (bytes, t) => {
 
 /** files: [{ at, mons }] of one game, at = when each was written. Every Pokémon as the newest file has it. */
 export const newest = (files) => [...new Map([...files].sort((a, b) => a.at - b.at).flatMap((f) => f.mons.map((m) => [m.pid, m]))).values()]
+
+// Where each game points to its first save block in memory (the second address is a later release), and where its event flags are in it
+const FLAGS = { emerald: { pointers: [0x03005d8c], at: 0x1270 }, firered: { pointers: [0x03005008, 0x03004f58], at: 0xee0 } }
+const FLAG_BYTES = 0x12c, MORE_FLAGS = 0x0203b174
+/**
+ * The event flags in a checkpoint or, for the official games, a save file: { at, bytes, more }, as the live link has them, or null.
+ * kind: emerald, firered (and LeafGreen) or red (Radical Red, which keeps extra flags elsewhere).
+ */
+export const readFlags = (bytes, kind) => {
+  const d = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength), g = FLAGS[kind === 'red' ? 'firered' : kind]
+  const cut = (from, n) => bytes.slice(from, from + n)
+  if (bytes.byteLength >= STATE && (d.getUint32(0, true) & 0xffffff00) >>> 0 === 0x01000000) {
+    for (const p of g.pointers) {
+      const at = d.getUint32(IWRAM + p, true)
+      if (at >= 0x02000000 && at + g.at + FLAG_BYTES <= 0x02040000) return { at: g.at, bytes: cut(EWRAM + at + g.at, FLAG_BYTES), more: kind === 'red' ? cut(EWRAM + MORE_FLAGS, 0x200) : null }
+    }
+    return null
+  }
+  if (kind === 'red' || bytes.byteLength < 2 * SECTORS * SECTOR) return null
+  const [a, b] = [half(d, 0), half(d, SECTORS * SECTOR)], s = a && b ? (((a.count - b.count) | 0) > 0 ? a : b) : a || b
+  if (!s) return null
+  // The first save block runs on through sectors 1 to 4, 3968 bytes in each
+  const out = new Uint8Array(FLAG_BYTES)
+  for (let i = 0; i < FLAG_BYTES; i++) { const o = g.at + i; out[i] = bytes[s.at[1 + Math.floor(o / 3968)] + (o % 3968)] }
+  return { at: g.at, bytes: out, more: null }
+}

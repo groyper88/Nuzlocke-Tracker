@@ -14,11 +14,12 @@ export const pokemon = (t, { pid, ot = 0x12345678, species, nick, item = 0, exp 
   b[84] = level ?? 0
   return b
 }
-export const saveFile = ({ party, boxed, firered = false, counter = 7 }) => {
+export const saveFile = ({ party, boxed, firered = false, counter = 7, flags }) => {
   const f = Buffer.alloc(131072, 0xff), size = [3884, 3968, 3968, 3968, 3848, ...Array(8).fill(3968), 2000]
   const data = size.map((n) => Buffer.alloc(3968)), pc = Buffer.alloc(9 * 3968), at = firered ? 0x34 : 0x234
   data[0].writeUInt32LE(firered ? 1 : 0xabcdef01, 0xac)
   data[1].writeUInt32LE(party.length, at); party.forEach((p, i) => p.copy(data[1], at + 4 + i * 100))
+  if (flags) { const o = flags[0] + (flags[1] >> 3); data[1 + Math.floor(o / 3968)][o % 3968] |= 1 << (flags[1] & 7) }
   boxed.forEach(([n, p]) => p.copy(pc, 4 + n * 80, 0, 80))
   for (let i = 0; i < 9; i++) pc.copy(data[5 + i], 0, i * 3968, (i + 1) * 3968)
   const half = counter % 2

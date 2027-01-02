@@ -135,6 +135,11 @@ test('mGBA: Emerald party, with abilities and moves learned from the cartridge',
   assert.deepEqual([m.species, m.nickname, m.abilities, m.item, m.level, m.metLocation], ['zigzagoon', 'ZIGGY', ['pickup'], 'leftovers', 9, 'Route 101']); assert.deepEqual(m.ivs, IV); assert.deepEqual(m.evs, EV)
   assert.equal(d.gameMoves.cut.type, 'Grass'); assert.equal(d.gameMoves.surf.type, 'Water'); assert.equal(d.gameSpecies.zigzagoon.baseStats.spe, 60)
 })
+test('mGBA: the event flags tell which items were taken', () => {
+  const r = cartridge(new Ram(), 'BPEE'); r.num(0x020244e9, 1, 1); r.put(0x020244ec, mon3(ZIG)); r.num(0x03005d8c, 4, 0x02010000); r.num(0x02010000 + 0x1270 + 125, 1, 4)
+  const { flags } = good(script('mgba', r).frames(240))
+  assert.deepEqual([flags.at, flags.bytes.length, flags.bytes[125], flags.more], [0x1270, 0x12c, 4, null])
+})
 const SB = { trainer: 0x02008000, places: 0x02009000, boxes: 0x0200d000 }
 const pointers = (r) => { r.num(0x03004000, 4, SB.places); r.num(0x03004004, 4, SB.trainer); r.num(0x03004008, 4, SB.boxes) }
 test('mGBA: a rebuilt hack keeps everything somewhere else; party and boxes are found', () => {

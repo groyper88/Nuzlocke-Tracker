@@ -43,6 +43,15 @@ Load `src/calc/damage.ts` with a dynamic import: `@smogon/calc` is large.
 | Insurgence 1.2 | none, see below | From the save file, each time the player saves. |
 | Switch games | - | Not possible: no emulator we can point to shares its memory. |
 
+## Missed items
+
+Every item that can be taken once has an event flag in the game. The script sends the stretch of memory with the flags (`flags` in the file); `data/item-flags/<game>.json` says which flag is which item; `src/lib/utils/items.js` turns the two into ticks for the "Missed items" tab. In Tetherwalk runs the same flags come out of its checkpoints and saves (`readFlags` in `src/lib/utils/gen3-save.js`), because its feed has no items.
+
+- Items that tick themselves, of those that can be missed: Radical Red and Hardcore 428 of 463, FireRed and LeafGreen 316 of 322, New Generations 293 of 308, Gaia 297 of 321, Emerald 321 of 345, Emerald Kaizo 305 of 328, Inclement Emerald 401 of 559, Run & Bun 263 of 284, Emerald Seaglass 347 of 380, SuperMarioMon 245 of 275. The others are marked "by hand".
+- By hand only: Unbound (its map data is scrambled), the GBA games we have no file of (Elite Redux, Glazed, Blazing Emerald, Fire Red Omega, Ruby and Sapphire), and all DS and later games. Emerald Rogue has no such tab, because its items are new every run.
+- Left out of the list: what shops and prize corners sell, and hidden items that come back.
+- Checked in the emulator (2027-01-02): nothing ticked in a new game of every one of these games; items picked up in Radical Red, FireRed, New Generations, Gaia, Emerald, Emerald Kaizo, Run & Bun, Inclement Emerald and SuperMarioMon ticked the right entry. In Seaglass only the new game was checked. Not tried: a real Tetherwalk checkpoint.
+
 ## 3DS
 Lua is not available in Azahar. It has a memory server instead (Emulation > Configure > Debug > Enable RPC server, off by default), which a web page cannot reach. `static/3ds/nuzlocke-link-3ds.mjs` is a small helper without dependencies that asks this server and writes the same `nuzlocke-link.json`.
 

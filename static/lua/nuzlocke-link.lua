@@ -7,6 +7,7 @@ local VERSION = 1
 local TICK = 30          -- frames between looks at the party (half a second)
 local BOX_REST = 300     -- frames between full reads of the PC boxes
 local BOX_SLICE = 4096   -- bytes of PC boxes read in one frame, so the game never stutters
+local FLAG_REST = 300     -- frames between looks at which items were taken, in games where that stretch of memory also counts steps
 local HEARTBEAT = 300    -- frames after which the file is rewritten even if nothing changed
 
 -- Emulator differences ------------------------------------------------------
@@ -681,6 +682,10 @@ local rebuilt = {
     local p = spot.boxes and api.u32(spot.boxes)
     return p and inEwram(p) and p + 4 or nil
   end,
+  -- Every rebuilt hack keeps its event flags somewhere else in this stretch; the tracker knows where.
+  flags = function()
+    if spot.boxes then return spot.boxes - 8, 0xE00, 0xE00, FLAG_REST end
+  end,
   battle = function()
     if not spot.main then findMain() end
     if not spot.party or (spot.main and math.floor(api.u8(spot.main + 0x439) / 2) % 2 == 0) then return end
@@ -712,6 +717,11 @@ local function fixed(o)
       local p = api.u32(o.storagePtr)
       if inEwram(p) then return p + 4 end
     end,
+    -- The pointer to the save block with the event flags is two before the one to the boxes. Hacks with the Complete Fire Red Upgrade have more flags elsewhere.
+    flags = function()
+      if not o.flagsAt or boxList == nil then return end
+      return o.storagePtr - 8, o.flagsAt, 0x12C, TICK, boxList and 0x0203B174 or nil
+    end,
     battle = function()
       if math.floor(api.u8(o.inBattle) / 2) % 2 == 0 then return end
       local n = countMons(o.enemy, 100)
@@ -723,9 +733,9 @@ local function fixed(o)
     end
   }
 end
-local emerald = fixed({ count = 0x020244E9, party = 0x020244EC, enemy = 0x02024744, storagePtr = 0x03005D94, inBattle = 0x030022C0 + 0x439,
+local emerald = fixed({ count = 0x020244E9, party = 0x020244EC, enemy = 0x02024744, storagePtr = 0x03005D94, flagsAt = 0x1270, inBattle = 0x030022C0 + 0x439,
   mons = 0x02024084, battlers = 0x0202406C, weather = 0x020243CC, side = 0x0202428E })
-local firered = fixed({ count = 0x02024029, party = 0x02024284, enemy = 0x0202402C, storagePtr = 0x03005010, inBattle = 0x030030F0 + 0x439,
+local firered = fixed({ count = 0x02024029, party = 0x02024284, enemy = 0x0202402C, storagePtr = 0x03005010, flagsAt = 0xEE0, inBattle = 0x030030F0 + 0x439,
   mons = 0x02023BE4, battlers = 0x02023BCC, weather = 0x02023F1C, side = 0x02023DDE })
 local ruby = fixed({ count = 0x03004350, party = 0x03004360, enemy = 0x030045C0, storage = 0x020300A4, inBattle = 0x03001770 + 0x43D,
   mons = 0x02024A80, battlers = 0x02024A68, weather = 0x02024DB8, side = 0x02024C7A })
@@ -834,6 +844,20 @@ local function stepBoxes()
   end
 end
 
+-- Event flags: one bit for everything that happens once, such as taking an item.
+local flagsSeen, flagsNext = nil, 0
+local function flagsJson(game)
+  if not game.flags then return "null" end
+  if frameCount >= flagsNext then
+    local ptr, at, len, rest, more = game.flags()
+    local p = ptr and api.u32(ptr)
+    if not p or not inEwram(p) or p + at + len > 0x02040000 then return flagsSeen or "null" end
+    flagsNext = frameCount + rest
+    flagsSeen = '{"at":' .. at .. ',"d":"' .. api.hex(p + at, len) .. '"' .. (more and ',"more":"' .. api.hex(more, 0x200) .. '"' or "") .. "}"
+  end
+  return flagsSeen
+end
+
 local function onFrame()
   frameCount = frameCount + 1
   if not api.ready() then return end
@@ -848,6 +872,7 @@ local function onFrame()
   if g ~= game or c ~= code then
     game, code, rom, finder, boxList, spot = g, c, nil, nil, nil, {}
     last.boxes, box.at, box.off, box.parts, box.wait = nil, nil, 0, {}, 0
+    flagsSeen, flagsNext = nil, 0
     if game then api.say("Nuzlocke link: reading " .. code .. " as " .. game.family .. ".")
     elseif code then api.say("Nuzlocke link: this game (" .. code .. ") is not supported.") end
   end
@@ -860,6 +885,7 @@ local function onFrame()
     body = '"code":"' .. code .. '","family":"' .. game.family .. '","party":' .. (at and monsJson(at, n, size) or "null")
       .. ',"battle":' .. (at and battleJson(game) or "null")
       .. ',"boxes":' .. (last.boxes and '"' .. last.boxes .. '"' or "null")
+      .. ',"flags":' .. (at and n > 0 and flagsJson(game) or "null")
       .. (game.boxPad and ',"boxPad":' .. game.boxPad or "") .. (game.gba and (boxList and ',"boxSize":' .. SMALL or spot.size == BARE and ',"boxSize":' .. BARE_BOX) or "") .. ',"rom":' .. (rom or "null")
   end
   if body ~= written or frameCount - lastWrite >= HEARTBEAT then save(body) end

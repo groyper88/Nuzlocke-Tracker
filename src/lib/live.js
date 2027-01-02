@@ -2,9 +2,10 @@ import { browser } from '$app/environment'
 import { get, writable } from 'svelte/store'
 import { getGameStore, patch } from '$lib/store'
 import { toMons, toSave, newMon } from '$utils/live-save'
-import { fetchAbilities, fetchData, fetchRoute } from '$utils/fetchers'
+import { fetchAbilities, fetchData, fetchItemFlags, fetchRoute } from '$utils/fetchers'
 import { Expanded as Games } from '$lib/data/games.js'
 import { normalise } from '$utils/string'
+import { noteTaken, takenItems } from '$utils/items'
 
 /** Games the emulator script can read, and whether that has been seen working in the real game. */
 const linkable = (emulator, tested, keys) => keys.split(' ').map((k) => [k, { emulator, tested }])
@@ -33,8 +34,8 @@ const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '')
 
 const apply = (gameId, gameKey) => async (data) => {
   const store = getGameStore(gameId)
-  const [{ mergeLinked }, route, dex, abilities] = await Promise.all([
-    import('../link/merge.ts'), fetchRoute(Games[gameKey].pid), fetchData(), fetchAbilities(gameKey)
+  const [{ mergeLinked }, route, dex, abilities, itemTable] = await Promise.all([
+    import('../link/merge.ts'), fetchRoute(Games[gameKey].pid), fetchData(), fetchAbilities(gameKey), fetchItemFlags(gameKey)
   ])
   const save = JSON.parse(get(store) || '{}')
   const find = (s) => dex.aliasMap[normalise(s)] || Object.values(dex.aliasMap).find((p) => norm(p.alias) === norm(s) || norm(p.name) === norm(s))
@@ -62,6 +63,7 @@ const apply = (gameId, gameKey) => async (data) => {
   }
   const team = Object.entries(res.mons).filter(([k, m]) => m.party && m.personality !== undefined && (save[k]?.pokemon || changes[k]) && save[k]?.status !== 5).map(([k]) => k).slice(0, 6)
   if (team.length && [...team].sort().join() !== [...(save.__team || [])].sort().join()) changes.__team = team
+  Object.assign(changes, noteTaken(save, takenItems(itemTable, data.flags)))
   if (Object.keys(changes).length) store.update(patch(changes))
 
   live.update((l) => ({

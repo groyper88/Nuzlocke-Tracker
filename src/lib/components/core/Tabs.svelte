@@ -18,7 +18,7 @@
       class:active={active === i}
       class="cursor-pointer text-base transition-colors {labelClassName}"
     >
-      <input type="radio" bind:group={active} {name} value={i} />
+      <input type="radio" bind:group={active} {name} value={i} on:change={(e) => e.target.parentElement.scrollIntoView({ block: 'nearest', inline: 'center' })} />
       <span>{typeof tab === 'string' ? tab : tab.label}</span>
     </label>
   {/each}

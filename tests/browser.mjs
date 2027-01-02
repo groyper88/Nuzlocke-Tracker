@@ -143,7 +143,7 @@ try {
   await shot('guide')
 
   // Setting: the Missed list stops at the next gym
-  const inMissed = async () => { await p.click('text=Routes'); await p.click('text=Missed'); await p.waitForTimeout(400); return p.locator('li.location:visible').evaluateAll((l) => l.map((x) => x.id.slice(6))) }
+  const inMissed = async () => { await p.click('text=Routes'); await p.click('text="Missed"'); await p.waitForTimeout(400); return p.locator('li.location:visible').evaluateAll((l) => l.map((x) => x.id.slice(6))) }
   const setting = async (id) => { await p.click('button[title="Open game settings"]'); await p.locator(`label.switch:has(#${id})`).click(); await shot('settings'); await p.keyboard.press('Escape'); await p.waitForTimeout(400) }
   const bySplit = (n) => route.filter((r) => r.type === 'route' && r.split <= n && !['Starter', 'Route 201', 'Route 202'].includes(r.name)).map((r) => r.name)
   assert.deepEqual(await inMissed(), bySplit(99), 'off: every route without a catch')
@@ -171,6 +171,16 @@ try {
   await field('Route 201', 'Nickname').waitFor()
   await shot('phone')
   assert.equal(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false, 'no sideways scroll on a phone')
+
+  // Missed items: ticked by hand in a game whose flags are not known
+  await p.setViewportSize({ width: 1400, height: 950 })
+  await p.locator('label', { hasText: /^\s*Missed items/ }).click()
+  const item = p.locator('[data-testid=items] [role=checkbox]').first(), name = await item.getAttribute('aria-label')
+  await item.click()
+  await p.waitForFunction(() => Object.values(JSON.parse(localStorage['nuzlocke.' + localStorage.nuzlocke]).__items?.hand || {})[0] === true)
+  await p.locator('label', { hasText: 'Everything' }).click()
+  assert.equal(await p.locator(`[data-testid=items] [role=checkbox][aria-label="${name}"][aria-checked=true]`).count() > 0, true, 'a ticked item stays in the whole list')
+  await shot('items')
 
   // The emulator link, fed a file the real script wrote from a fake game
   const file = fs.readFileSync('tests/link-file.json', 'utf8')

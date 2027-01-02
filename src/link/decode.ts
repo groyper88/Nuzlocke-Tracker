@@ -35,6 +35,7 @@ const FORMS: Record<string, string[]> = {
   meloetta: ['meloetta', 'meloetta-pirouette']
 }
 
+const bytesOf = (s: string) => new Uint8Array(fromHex(s).buffer)
 export function fromHex(s: string): DataView {
   const out = new Uint8Array(s.length >> 1)
   for (let i = 0; i < out.length; i++) out[i] = parseInt(s.substr(i * 2, 2), 16)
@@ -583,5 +584,6 @@ function decodeGba(f: any, code: string, tables: Tables): LinkResult {
     const act = [0, 1, 2, 3].map((i) => (b.battlers && i >= b.battlers ? null : (f.party.size === BARE ? activeBare : active3)(g, cut(d, i * b.step, b.step), i % 2 ? foes : party.mons)))
     battle = battleOf([act[0], act[2]], [act[1], act[3]], foes, b.field === null ? null : { weather: weather3(b.field), gravity: false, sides: { player: side3(b.sides[0]), foe: side3(b.sides[1]) } })
   }
-  return { ok: true, data: { seq: f.seq, code, party: party.mons, boxes: boxes && boxes.mons, battle, gameMoves: g.gameMoves, gameSpecies: g.gameSpecies } }
+  return { ok: true, data: { seq: f.seq, code, party: party.mons, boxes: boxes && boxes.mons, battle, gameMoves: g.gameMoves, gameSpecies: g.gameSpecies,
+    flags: f.flags ? { at: f.flags.at, bytes: bytesOf(f.flags.d), more: f.flags.more ? bytesOf(f.flags.more) : null } : null } }
 }
