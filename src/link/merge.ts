@@ -23,17 +23,21 @@ export interface MergeResult {
 }
 /**
  * Applies what the game says to a run. `mons` is keyed by area id. Pokemon marked dead are never changed.
- * starter: the area of the first partner, and whether a Pokemon can be one. The game names a normal town as its meeting place.
+ * starter: the area of the first partner, how likely a Pokemon is one (0 = not, 1 = likeliest), and whether two are of one family.
+ * The game names a normal town as its meeting place.
  */
 export function mergeLinked(mons: Record<string, Mon>, linked: LinkedMon[], areas: Area[], make: (areaId: string) => Mon,
-  starter?: { id: string; is: (l: LinkedMon, areaId?: string) => boolean }): MergeResult {
+  starter?: { id: string; rank: (l: LinkedMon, areaId?: string) => number; same: (a: string, b: string) => boolean }): MergeResult {
   const out = { ...mons }, res: MergeResult = { mons: out, updated: [], added: [], unplaced: [], fainted: [] }
   const byPlace = new Map<string, string>()
   for (const a of areas) { byPlace.set(norm(a.name), a.id); if (!byPlace.has(norm(a.id))) byPlace.set(norm(a.id), a.id) }
   // One that is saved already stays where it is, and so does what the player wrote in the starter's row
-  const partner = starter && !out[starter.id]?.species
-    ? linked.filter((l) => !l.isEgg && !Object.values(out).some((m) => m.personality === l.personality) && starter.is(l, l.metLocation ? byPlace.get(norm(l.metLocation)) : undefined))
-      .sort((a, b) => a.metLevel - b.metLevel)[0]
+  // (unless that is this same family, chosen by hand before the game was connected)
+  const own = starter && out[starter.id]
+  const partner = starter && (!own?.species || own.personality === undefined)
+    ? linked.filter((l) => !l.isEgg && !Object.values(out).some((m) => m.personality === l.personality) && (!own?.species || starter.same(own.species, l.species)))
+      .map((l) => ({ l, rank: starter.rank(l, l.metLocation ? byPlace.get(norm(l.metLocation)) : undefined) })).filter((c) => c.rank)
+      .sort((a, b) => a.rank - b.rank || a.l.metLevel - b.l.metLevel)[0]?.l
     : undefined
   const taken = new Set<string>()
   const free = ([k, m]: [string, Mon], l: LinkedMon) => !taken.has(k) && m.personality === undefined && norm(m.species) === norm(l.species)
