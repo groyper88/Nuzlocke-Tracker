@@ -1244,6 +1244,7 @@
   "volcanion": {"learnset":[{"move":"flare-blitz","level":1},{"move":"take-down","level":1},{"move":"mist","level":8},{"move":"haze","level":11},{"move":"flame-charge","level":15},{"move":"water-pulse","level":21},{"move":"stomp","level":28},{"move":"scald","level":32},{"move":"body-slam","level":46},{"move":"hydro-pump","level":50},{"move":"flare-blitz","level":58},{"move":"overheat","level":65},{"move":"explosion","level":76}]}
  },
  "moves": {
+  "endure": {"priority":3},
   "cut": {"type":"Bug","power":60,"accuracy":100},
   "jump-kick": {"pp":25},
   "submission": {"pp":25},

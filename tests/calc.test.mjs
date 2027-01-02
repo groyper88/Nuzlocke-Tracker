@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { readFileSync } from 'node:fs'
 import { calculate, Generations, Pokemon, Move } from '@smogon/calc'
 import { resolve } from '../scripts/build-data.mjs'
 import { damage, compareWithGame } from '../src/calc/damage.ts'
@@ -90,4 +91,28 @@ test('SuperMarioMon: its own creatures and moves that hit several times', async 
   const of = (m, o) => damage(g, mon('chain-chomp'), mon('mew'), m, o), one = of('hammer-throw', { hits: 1 }).max
   assert(one > 0); assert.equal(of('boomerang').max, one * 2); assert.equal(of('fire-ball').max, one * 3); assert.equal(of('hammer-throw', { hits: 5 }).max, one * 5)
   assert.match(of('boomerang').notes.join(), /twice/)
+})
+
+test('moves that ignore power do their real damage', () => {
+  const load = (id) => JSON.parse(readFileSync(new URL(`../static/games/${id}.json`, import.meta.url)))
+  const g = load('heartgold'), foe = { species: 'machop', level: 30 }, me = { species: 'rattata', level: 30 }
+  const full = damage(g, me, { ...foe, hp: 999 }, 'seismic-toss')
+  assert.equal(full.min, 30)
+  const half = damage(g, me, { ...foe, hp: 41 }, 'super-fang')
+  assert.deepEqual([half.min, half.max], [20, 20])
+  assert.deepEqual(half.ko, [0, 0, 0, 0]) // 41, 21, 11, 6, 3
+  assert.equal(damage(g, me, { ...foe, hp: 1 }, 'super-fang').ko[0], 1)
+  assert.equal(damage(g, me, { species: 'gastly', level: 30 }, 'super-fang').max, 0)
+  assert.ok(damage(load('red-version'), me, { species: 'gastly', level: 30 }, 'super-fang').max > 0) // Gen 1 hits Ghosts
+  const wave = damage(g, me, foe, 'psywave')
+  assert.deepEqual([wave.min, wave.max], [15, 45])
+  assert.equal(damage(g, me, { species: 'umbreon', level: 30 }, 'psywave').max, 0)
+  assert.equal(damage(g, { ...me, hp: 10 }, { ...foe, hp: 50 }, 'endeavor').max, 40)
+  assert.equal(damage(g, { ...me, hp: 50 }, { ...foe, hp: 10 }, 'endeavor').max, 0)
+  assert.equal(damage(g, me, foe, 'fissure').varies, 'Knocks out if it hits')
+  assert.ok(damage(g, me, foe, 'counter').varies)
+  assert.equal(damage(g, me, { species: 'gastly', level: 30 }, 'tackle').varies, undefined)
+  const weak = (level) => damage(load('elite-redux'), { ...me, level }, foe, 'dragon-rage').max
+  assert.ok(weak(60) > weak(10)) // an ordinary attack there
+  assert.equal(damage(g, me, foe, 'dragon-rage').max, 40)
 })

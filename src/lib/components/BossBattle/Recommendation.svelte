@@ -1,8 +1,9 @@
 <script>
-  import { PIcon } from '$c/core'
+  import { PIcon, Tooltip } from '$c/core'
   import { capitalise, regionise } from '$utils/string'
 
-  export let name, i
+  /** The held item to give it for this fight */
+  export let name, i, held = null
   // export const weakPct = null
   // export const immunePct = null,
   // export const resistPct
@@ -26,6 +27,14 @@
 
   <p class="-mt-4 flex h-full flex-col justify-start">
     <b>{regionise(capitalise(name))}</b>
+
+    {#if held}
+      <span class="held mt-1 flex max-w-[7rem] cursor-help flex-col items-center text-center leading-4">
+        <PIcon type="item" name={held.item} />
+        {held.name}
+        <Tooltip>{held.name} {held.why}. {held.area}</Tooltip>
+      </span>
+    {/if}
 
     <!-- <span><b>Resists:</b> <i>{fmtPct(resistPct)}</i></span> -->
     <!-- {#if weakPct > 0}<span><b>Weak:</b> <i>{fmtPct(weakPct)}</i></span>{/if} -->

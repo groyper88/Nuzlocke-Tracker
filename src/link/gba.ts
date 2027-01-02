@@ -175,8 +175,9 @@ export function learn(rom: RomTables, chars: Record<string, string>, dex: DexTab
     const acc = fit([8, 7], (v, m) => v === m[3], ref.filter((x) => x.m[3])), pp = fit([8], (v, m) => v === m[4])
     const fast = ref.filter((x) => x.m[6] !== 0)
     const signed = (v: number, bits: number) => (v >= 1 << (bits - 1) ? v - (1 << bits) : v)
-    // The exact priorities changed between generations; which moves go first or last did not.
-    const prio = [8, 4].map((bits) => { const b = best(z, [bits], (f) => ref.reduce((n, x) => { const s = Math.sign(signed(get(M, x.row, f), bits)); return n + (s === Math.sign(x.m[6]) ? (s ? 1 : 0) : -1) }, 0)); return { ...b, share: b.hits / (fast.length || 1) } }).reduce((a, b) => (b.hits > a.hits ? b : a))
+    // The exact priorities changed between generations; which moves go first or last mostly did not. The exact number counts extra,
+    // or a field read one bit too high (every value halved) would pass in a hack that changed many of them.
+    const prio = [8, 4].map((bits) => { const b = best(z, [bits], (f) => ref.reduce((n, x) => { const v = signed(get(M, x.row, f), bits), s = Math.sign(v); return n + (s === Math.sign(x.m[6]) ? (s ? (v === x.m[6] ? 3 : 1) : 0) : -1) }, 0)); return { ...b, share: b.hits / (fast.length || 1) } }).reduce((a, b) => (b.hits > a.hits ? b : a))
     // Physical, special or status: learn which number means which, and only believe it when nearly every move agrees.
     const CATS = ['Physical', 'Special', 'Status'] as const
     let cat: { f: Field; map: (typeof CATS)[number][]; hits: number } | null = null

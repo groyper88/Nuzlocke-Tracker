@@ -1,0 +1,561 @@
+{
+ "general": {
+  "rules": [
+   "The AI rarely guesses a switch. Go back and forth between two Pokémon that are immune to or resist each other's problems.",
+   "Always plan for a critical hit and for the lowest damage roll.",
+   "A move that misses one time in five will miss in the fight that matters. Prefer the one that always hits.",
+   "Have two answers to each big threat, never one.",
+   "Where bag items are banned, a held item is the only healing in the fight."
+  ],
+  "sources": [
+   {
+    "label": "Nuzlocke University: general tips",
+    "url": "https://nuzlockeuniversity.ca/"
+   },
+   {
+    "label": "r/nuzlocke wiki",
+    "url": "https://www.reddit.com/r/nuzlocke/wiki/index/"
+   }
+  ]
+ },
+ "groups": [
+  {
+   "games": [
+    "radical-red",
+    "radical-red-hardcore"
+   ],
+   "rules": [
+    "Bag items are banned in boss fights, so held items are the only healing you get there.",
+    "Used berries and other one-time held items come back after trainer battles, so use them every fight.",
+    "TMs can be used again and again.",
+    "Bosses have perfect IVs and trained EVs, and the last bosses pick from several teams, so build for types and not for one exact team.",
+    "Eviolite and the berries that halve a super effective hit are among the best items here."
+   ],
+   "picks": {
+    "clodsire": "Guides like it for Misty, since Water Absorb blocks her main moves.",
+    "wooperpaldea": "Guides like its evolution for Misty, since Water Absorb blocks her main moves."
+   },
+   "sources": [
+    {
+     "label": "Radical Red 4.1 Nuzlocke guide",
+     "url": "https://pokemonradicalred.net/radical-red-4-1-nuzlocke-guide.html"
+    },
+    {
+     "label": "Nuzlocke Atlas: Radical Red",
+     "url": "https://nuzlockeatlas.com/radical-red/"
+    }
+   ]
+  },
+  {
+   "games": [
+    "run-and-bun"
+   ],
+   "rules": [
+    "TMs work once, so decide who gets each one before you teach it.",
+    "A held item that is used up is gone for good.",
+    "Several maps have weather that never ends. Plan the team around it.",
+    "Bring Fighting types for Roxanne and Norman.",
+    "Bring a Ground type for Wattson, but watch his Levitate Pokémon."
+   ],
+   "picks": {
+    "mudkip": "The starter most guides recommend for this hack.",
+    "meditite": "Guides single it out for Brawly.",
+    "ferroseed": "Guides single out Ferrothorn for Wallace.",
+    "joltik": "Guides single out this line for Wallace."
+   },
+   "sources": [
+    {
+     "label": "Nuzlify: Run & Bun",
+     "url": "https://nuzlify.com/guides/run-and-bun"
+    }
+   ]
+  },
+  {
+   "games": [
+    "emerald-kaizo"
+   ],
+   "rules": [
+    "No items in battle is the usual rule, so collect every Sitrus Berry, Lum Berry and Leftovers.",
+    "Flannery's whole team uses Solar Beam, so Water and Ground types are not safe there.",
+    "Many fights are doubles. Protect and spread moves are worth a slot.",
+    "A few optional trainers are level 99 or 100. Walk around them."
+   ],
+   "picks": {
+    "mudkip": "The starter most guides recommend for this hack."
+   },
+   "sources": [
+    {
+     "label": "Nuzlify: Emerald Kaizo",
+     "url": "https://nuzlify.com/guides/emerald-kaizo"
+    }
+   ]
+  },
+  {
+   "games": [
+    "platinum-kaizo"
+   ],
+   "rules": [
+    "Every trainer runs a competitive set, often with a berry that halves your best hit, so count on needing two hits.",
+    "Runs most often end at Roark, Fantina, the rivals and Cynthia. Save your best plans for those.",
+    "Hyper Beam and Outrage have recoil in this hack."
+   ],
+   "picks": {},
+   "sources": [
+    {
+     "label": "Runlocke: Platinum Kaizo",
+     "url": "https://runlocke.com/docs/platinum-kaizo"
+    }
+   ]
+  },
+  {
+   "games": [
+    "renegade-platinum"
+   ],
+   "rules": [
+    "Wild Munchlax can hold Leftovers, so look for one early.",
+    "Focus Sashes are sold at Veilstone. Put them on frail sweepers.",
+    "The Elite Four choose between teams, so build for types and not for one exact team."
+   ],
+   "picks": {
+    "piplup": "The starter most guides recommend for this hack.",
+    "feebas": "Guides rate Milotic among the best, and say Feebas is guaranteed in Mt. Coronet B1F.",
+    "umbreon": "Guides use it as the answer to Fantina.",
+    "eevee": "Guides use Umbreon as the answer to Fantina.",
+    "poliwag": "Guides like Poliwrath for gyms 5 to 7.",
+    "mudkip": "Guides like Marshtomp with an Expert Belt for Roark.",
+    "anorith": "Guides like it for Gardenia.",
+    "slakoth": "Guides like Slaking with a Choice Band for removing one target per switch."
+   },
+   "sources": [
+    {
+     "label": "Nuzlocke University: Renegade Platinum",
+     "url": "https://nuzlockeuniversity.ca/2020/09/22/the-definitive-guide-to-a-renegade-platinum-nuzlocke/"
+    },
+    {
+     "label": "Nuzlify: Renegade Platinum",
+     "url": "https://nuzlify.com/guides/renegade-platinum"
+    }
+   ]
+  },
+  {
+   "games": [
+    "unbound-vanilla",
+    "unbound-difficult",
+    "unbound-expert",
+    "unbound-insane"
+   ],
+   "rules": [
+    "Every gym has its own rule, such as fog, inverse type matchups, types that are switched off or Pokémon that are devolved. Read it before you pick a team.",
+    "On Expert and Insane, train EVs. The bosses do.",
+    "Many bosses are doubles."
+   ],
+   "picks": {
+    "gible": "The starter most guides recommend here.",
+    "larvitar": "Guides call it the hard mode starter, since it takes so long to grow.",
+    "sandshrewalola": "Guides call it the best answer to Mirskle when it sets up with Hone Claws."
+   },
+   "sources": [
+    {
+     "label": "Nuzlify: Unbound",
+     "url": "https://nuzlify.com/guides/unbound"
+    },
+    {
+     "label": "Pokébound: Nuzlocke guide",
+     "url": "https://pokeboundverse.com/nuzlocke-guide"
+    }
+   ]
+  },
+  {
+   "games": [
+    "blaze-black-2-volt-white-2-redux",
+    "blaze-black-2-volt-white-2-redux-challenge"
+   ],
+   "rules": [
+    "Many bosses are doubles or triples, so moves that hit both foes are worth a lot.",
+    "Get the Muscle Band before Cheren."
+   ],
+   "picks": {
+    "tepig": "The starter most guides recommend for this hack."
+   },
+   "sources": [
+    {
+     "label": "Nuzlify guides",
+     "url": "https://nuzlify.com/guides"
+    }
+   ]
+  },
+  {
+   "games": [
+    "elite-redux"
+   ],
+   "rules": [
+    "Every Pokémon has several abilities at once. Read all of them, yours and the foe's, before each fight.",
+    "Beat the gym trainers first. That removes the boosts the leader gets."
+   ],
+   "picks": {
+    "ledyba": "Players call Ledian one of the best early finds here.",
+    "zigzagoon": "Players like Linoone with Agility here.",
+    "seedot": "Players rate Shiftry highly here.",
+    "pumpkaboo": "Players rate Gourgeist highly here.",
+    "vulpix": "Players rate Ninetales highly here.",
+    "caterpie": "Players rate Butterfree highly in the early game here.",
+    "chimchar": "Players say Monferno is weak here, so do not count on it in the middle of the game."
+   },
+   "sources": [
+    {
+     "label": "Smogon thread: Elite Redux",
+     "url": "https://www.smogon.com/forums/threads/3760132/"
+    }
+   ]
+  },
+  {
+   "games": [
+    "emerald"
+   ],
+   "rules": [
+    "Norman's Slaking loafs every other turn. Protect or switch on the turns it attacks.",
+    "Tate and Liza are a double battle. Surf hits both, and Levitate makes Earthquake safe next to a partner.",
+    "In this generation the type decides whether a move is physical or special."
+   ],
+   "picks": {
+    "mudkip": "The starter most guides recommend for Hoenn."
+   },
+   "sources": [
+    {
+     "label": "Nuzlify: Emerald",
+     "url": "https://nuzlify.com/guides/emerald"
+    }
+   ]
+  },
+  {
+   "games": [
+    "ruby-version",
+    "sapphire-version"
+   ],
+   "rules": [
+    "Norman's Slaking loafs every other turn. Protect or switch on the turns it attacks.",
+    "Tate and Liza are a double battle. Surf hits both of their Pokémon.",
+    "In this generation the type decides whether a move is physical or special."
+   ],
+   "picks": {
+    "mudkip": "The starter most guides recommend for Hoenn."
+   },
+   "sources": [
+    {
+     "label": "Nuzlify: Ruby and Sapphire",
+     "url": "https://nuzlify.com/guides/ruby-sapphire"
+    }
+   ]
+  },
+  {
+   "games": [
+    "firered",
+    "leafgreen"
+   ],
+   "rules": [
+    "Bulbasaur makes the first three gyms easy, and the Elite Four takes more planning.",
+    "In this generation the type decides whether a move is physical or special."
+   ],
+   "picks": {
+    "bulbasaur": "The starter most guides recommend for Kanto."
+   },
+   "sources": [
+    {
+     "label": "Nuzlify: FireRed and LeafGreen",
+     "url": "https://nuzlify.com/guides/firered-leafgreen"
+    }
+   ]
+  },
+  {
+   "games": [
+    "red-version",
+    "blue-version",
+    "yellow-version"
+   ],
+   "rules": [
+    "There are no held items or abilities in this generation, so levels, types and moves decide everything.",
+    "Critical hits depend on Speed. Fast Pokémon land them often, and so do fast foes.",
+    "TMs work once."
+   ],
+   "picks": {
+    "bulbasaur": "The starter most guides recommend for Kanto."
+   },
+   "sources": [
+    {
+     "label": "Nuzlify: Red and Blue",
+     "url": "https://nuzlify.com/guides/red-blue"
+    }
+   ]
+  },
+  {
+   "games": [
+    "gold-version",
+    "silver-version",
+    "crystal-version"
+   ],
+   "rules": [
+    "Whitney's Miltank ends many runs. Use female Pokémon against Attract, a Fighting type such as the Machop you can trade for, and switch to reset Rollout.",
+    "TMs work once."
+   ],
+   "picks": {
+    "cyndaquil": "The starter most guides recommend for Johto.",
+    "machop": "The one you can trade for in Goldenrod is the classic answer to Whitney."
+   },
+   "sources": [
+    {
+     "label": "Nuzlify: Gold and Silver",
+     "url": "https://nuzlify.com/guides/gold-silver"
+    }
+   ]
+  },
+  {
+   "games": [
+    "heartgold",
+    "soulsilver"
+   ],
+   "rules": [
+    "Whitney's Miltank ends many runs. Use female Pokémon against Attract, a Fighting type such as the Machop you can trade for, and switch to reset Rollout.",
+    "TMs work once."
+   ],
+   "picks": {
+    "cyndaquil": "The starter most guides recommend for Johto.",
+    "machop": "The one you can trade for in Goldenrod is the classic answer to Whitney."
+   },
+   "sources": [
+    {
+     "label": "Nuzlify: HeartGold and SoulSilver",
+     "url": "https://nuzlify.com/guides/heartgold-soulsilver"
+    }
+   ]
+  },
+  {
+   "games": [
+    "sacred-gold-storm-silver"
+   ],
+   "rules": [
+    "Whitney's Miltank is still the first real wall. Bring a Fighting type and switch to reset Rollout.",
+    "TMs work once."
+   ],
+   "picks": {},
+   "sources": []
+  },
+  {
+   "games": [
+    "diamond",
+    "pearl"
+   ],
+   "rules": [
+    "Cynthia's Garchomp is 4x weak to Ice. Keep an Ice move on something that outspeeds it or survives a hit.",
+    "TMs work once."
+   ],
+   "picks": {
+    "chimchar": "The starter most guides recommend for Sinnoh."
+   },
+   "sources": [
+    {
+     "label": "Nuzlify: Diamond and Pearl",
+     "url": "https://nuzlify.com/guides/diamond-pearl"
+    }
+   ]
+  },
+  {
+   "games": [
+    "platinum"
+   ],
+   "rules": [
+    "Cynthia's Garchomp is 4x weak to Ice. Keep an Ice move on something that outspeeds it or survives a hit.",
+    "TMs work once."
+   ],
+   "picks": {
+    "chimchar": "The starter most guides recommend for Sinnoh."
+   },
+   "sources": [
+    {
+     "label": "Nuzlify: Platinum",
+     "url": "https://nuzlify.com/guides/platinum"
+    }
+   ]
+  },
+  {
+   "games": [
+    "brilliant-diamond-version",
+    "shining-pearl-version"
+   ],
+   "rules": [
+    "The Elite Four and Cynthia use real competitive sets, far above the rest of the game.",
+    "Cynthia's Garchomp holds a Yache Berry, so one Ice move will not be enough."
+   ],
+   "picks": {
+    "chimchar": "The starter most guides recommend for Sinnoh."
+   },
+   "sources": [
+    {
+     "label": "Nuzlify: Brilliant Diamond and Shining Pearl",
+     "url": "https://nuzlify.com/guides/brilliant-diamond-shining-pearl"
+    }
+   ]
+  },
+  {
+   "games": [
+    "black-version",
+    "white-version"
+   ],
+   "rules": [
+    "TMs can be used again and again.",
+    "Alder's Volcarona must go down before it uses Quiver Dance. Rock moves do four times the damage."
+   ],
+   "picks": {
+    "tepig": "The starter most guides recommend for Unova."
+   },
+   "sources": [
+    {
+     "label": "Nuzlify: Black and White",
+     "url": "https://nuzlify.com/guides/black-white"
+    }
+   ]
+  },
+  {
+   "games": [
+    "black-2-version",
+    "white-2-version",
+    "black-2-version-challenge",
+    "white-2-version-challenge"
+   ],
+   "rules": [
+    "TMs can be used again and again.",
+    "Challenge Mode raises levels and gives bosses better items, so check each team again if you switch."
+   ],
+   "picks": {
+    "tepig": "The starter most guides recommend for Unova."
+   },
+   "sources": [
+    {
+     "label": "Nuzlify: Black 2 and White 2",
+     "url": "https://nuzlify.com/guides/black-2-white-2"
+    }
+   ]
+  },
+  {
+   "games": [
+    "x-version",
+    "y-version"
+   ],
+   "rules": [
+    "TMs can be used again and again.",
+    "Decide before you start whether Mega Evolution and the Exp. Share are allowed. Both make the game much easier."
+   ],
+   "picks": {
+    "froakie": "The starter most guides recommend for Kalos."
+   },
+   "sources": [
+    {
+     "label": "Nuzlify: X and Y",
+     "url": "https://nuzlify.com/guides/x-y"
+    }
+   ]
+  },
+  {
+   "games": [
+    "omega-ruby",
+    "alpha-sapphire"
+   ],
+   "rules": [
+    "TMs can be used again and again.",
+    "Norman's Slaking loafs every other turn. Protect or switch on the turns it attacks.",
+    "Decide before you start whether Mega Evolution is allowed."
+   ],
+   "picks": {
+    "mudkip": "The starter most guides recommend for Hoenn."
+   },
+   "sources": [
+    {
+     "label": "Nuzlify: Omega Ruby and Alpha Sapphire",
+     "url": "https://nuzlify.com/guides/omega-ruby-alpha-sapphire"
+    }
+   ]
+  },
+  {
+   "games": [
+    "sun-version",
+    "moon-version"
+   ],
+   "rules": [
+    "Totem Pokémon start with a boost and call help. Knock out helpers that heal first.",
+    "TMs can be used again and again."
+   ],
+   "picks": {
+    "rowlet": "The starter most guides recommend for Alola."
+   },
+   "sources": [
+    {
+     "label": "Nuzlify: Sun and Moon",
+     "url": "https://nuzlify.com/guides/sun-moon"
+    }
+   ]
+  },
+  {
+   "games": [
+    "ultra-sun-version",
+    "ultra-moon-version"
+   ],
+   "rules": [
+    "Ultra Necrozma ends more runs than any other fight. Bring Steel and Dark types, a Focus Sash and a plan for two knockouts.",
+    "Totem Pokémon start with a boost and call help. Knock out helpers that heal first."
+   ],
+   "picks": {
+    "rowlet": "The starter most guides recommend for Alola."
+   },
+   "sources": [
+    {
+     "label": "Nuzlify: Ultra Sun and Ultra Moon",
+     "url": "https://nuzlify.com/guides/ultra-sun-ultra-moon"
+    }
+   ]
+  },
+  {
+   "games": [
+    "sword-version",
+    "shield-version"
+   ],
+   "rules": [
+    "Leaders Dynamax their last Pokémon. Protect and your own Dynamax use up its three turns."
+   ],
+   "picks": {
+    "magikarp": "Often named among the best picks for Galar.",
+    "snorlax": "Often named among the best picks for Galar.",
+    "munchlax": "Snorlax is often named among the best picks for Galar.",
+    "chansey": "Blissey is often named among the best picks for Galar.",
+    "zigzagoongalar": "Obstagoon is often named among the best picks for Galar.",
+    "rookidee": "Corviknight is often named among the best picks for Galar."
+   },
+   "sources": [
+    {
+     "label": "Sportskeeda: Sword and Shield picks",
+     "url": "https://www.sportskeeda.com/esports/5-best-pokemon-use-sword-shield-nuzlocke"
+    }
+   ]
+  },
+  {
+   "games": [
+    "scarlet-version",
+    "violet-version"
+   ],
+   "rules": [
+    "You can go anywhere, so set a level cap per badge and follow the order of the splits.",
+    "Leaders Terastallize their last Pokémon, which changes its type. Plan for the new one."
+   ],
+   "picks": {
+    "fuecoco": "Often named the best starter for Paldea.",
+    "flamigo": "Often named among the best picks for Paldea.",
+    "mimikyu": "Often named among the best picks for Paldea.",
+    "mankey": "Annihilape is often named among the best picks for Paldea."
+   },
+   "sources": [
+    {
+     "label": "CharlieIntel: Scarlet and Violet picks",
+     "url": "https://www.charlieintel.com/pokemon/best-pokemon-to-use-in-scarlet-violet-nuzlocke-challenge-217752/"
+    }
+   ]
+  }
+ ]
+}

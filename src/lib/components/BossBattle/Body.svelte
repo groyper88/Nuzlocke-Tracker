@@ -2,7 +2,7 @@
   import { Recommendation, BoxTeam, Advice } from './'
 
   import TypeLogo from '$c/type-logo.svelte'
-  import { Icon, Tooltip, Accordion } from '$c/core'
+  import { Icon, PIcon, Tooltip, Accordion } from '$c/core'
   import { Info } from '$icons'
 
   import { summarise } from '$utils/types'
@@ -12,7 +12,9 @@
     team = [],
     box = [],
     recommendations = [],
-    advice = {}
+    advice = {},
+    /** Held items for this fight: { box: by Pokémon, team: (team) => list } */
+    held = null
 </script>
 
 <div
@@ -85,7 +87,7 @@
         <div class="md:min-w-1/2 w-full md:flex-1">
           <ul class="my-2 flex justify-around gap-x-6 md:justify-start">
             {#each recommendations.slice(0, 3) as poke, i}
-              <Recommendation {...poke} {i} />
+              <Recommendation {...poke} {i} held={held?.best(recommendations.slice(0, 3).map((r) => box.find((b) => b.alias === r.name)?.original))[i]} />
             {/each}
           </ul>
           {#if advice.dmgclass}
@@ -101,6 +103,26 @@
             </p>
           {/if}
         </div>
+
+        {#if held && team.length}
+          {@const items = held.best(team.map((t) => t.original))}
+          <div class="order-last mt-4 w-full" data-held-items>
+            <h2 class="mb-2">Held items for your team</h2>
+            <ul class="flex flex-col gap-y-1 text-xs">
+              {#each team as t, n}
+                <li class="flex items-center gap-x-2">
+                  <PIcon name={t.alias} class="-my-2 shrink-0 scale-75" />
+                  {#if items[n]}
+                    <PIcon type="item" name={items[n].item} class="shrink-0" />
+                    <span class="min-w-0 flex-1"><b>{items[n].name}</b>: {items[n].why}. <i class="opacity-70">{items[n].area}</i></span>
+                  {:else}
+                    <span class="min-w-0 flex-1 opacity-70">Nothing worth giving to it before this fight</span>
+                  {/if}
+                </li>
+              {/each}
+            </ul>
+          </div>
+        {/if}
 
         <div class="md:min-w-1/2 flex w-full flex-col justify-start md:flex-1">
           <Advice types={advice.weak}>

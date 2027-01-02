@@ -5,6 +5,7 @@
 
   import { loadCalc } from '$utils/damage'
   import DamageList from './DamageList.svelte'
+  import TurnOrder from './TurnOrder.svelte'
 
   let calc
   loadCalc(game).then((c) => (calc = c))
@@ -47,6 +48,9 @@
   <div class="mt-4 grid gap-6 md:grid-cols-2">
     {#each battle.player as me}
       {#each battle.foe as foe}
+        <div class="md:col-span-2">
+          <TurnOrder {calc} mine={me} foe={known(foe)} myMoves={me.moves} foeMoves={foe.moves} field={{ weather: manual ? weather : battle.weather, sides: [battle.sides?.player, battle.sides?.foe] }} {gameMoves} />
+        </div>
         <DamageList {calc} attacker={me} defender={known(foe)} moves={me.moves} options={{ field: field('foe'), gameMoves }} />
         <DamageList {calc} attacker={known(foe)} defender={me} moves={foe.moves} options={{ field: field('player'), gameMoves }} />
       {/each}

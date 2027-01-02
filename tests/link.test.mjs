@@ -240,7 +240,7 @@ test('merge: the first partner goes to the starter row, not to the town it was g
   const areas = [{ id: 'Starter', name: 'Starter' }, { id: 'Aspertia City', name: 'Aspertia City' }, { id: 'Route 20', name: 'Route 20' }]
   const [a] = good(script('desmume', platinum([mon4(BID)])).frames(30)).party
   const osha = { ...a, personality: 5, species: 'oshawott', nickname: 'Otto', metLocation: 'Aspertia City', metLevel: 5 }
-  const starter = { id: 'Starter', is: (l, at) => /oshawott|dewott/.test(l.species) && at !== 'Route 20' }
+  const starter = { id: 'Starter', rank: (l, at) => +(/oshawott|dewott/.test(l.species) && at !== 'Route 20'), same: (a, b) => a === b || /oshawott|dewott/.test(a) && /oshawott|dewott/.test(b) }
   const run = (mons, linked) => mergeLinked(mons, linked, areas, newMon, starter)
   let r = run({}, [osha]); assert.deepEqual(Object.keys(r.mons), ['Starter'])
   assert.deepEqual(run(r.mons, [osha]).mons, r.mons)
@@ -248,6 +248,8 @@ test('merge: the first partner goes to the starter row, not to the town it was g
   const old = mergeLinked({}, [osha], areas, newMon).mons; assert.deepEqual(Object.keys(run(old, [osha]).mons), ['Aspertia City'], 'a saved one stays')
   assert.deepEqual(Object.keys(run({}, [{ ...osha, metLocation: 'Route 20' }]).mons), ['Route 20'], 'caught where it lives')
   const own = { Starter: { ...newMon(), species: 'tepig', status: 'captured' } }; assert.equal(run(own, [osha]).mons.Starter.species, 'tepig', 'what the player wrote stays')
+  const hand = run({ Starter: { ...newMon(), species: 'oshawott', status: 'captured' } }, [{ ...osha, species: 'dewott' }]).mons
+  assert.deepEqual([Object.keys(hand), hand.Starter.species, hand.Starter.personality], [['Starter'], 'dewott', 5], 'chosen by hand first, then connected')
 })
 test('merge: a new catch is added, and level, moves, EVs and real stats follow the game', () => {
   const areas = [{ id: 'route-201', name: 'Route 201' }, { id: 'lake', name: 'Lake Verity' }]

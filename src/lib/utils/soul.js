@@ -3,6 +3,7 @@
  * No Svelte and no browser here, so tests/soul.test.mjs can check it.
  */
 import { nonnull } from './obj.js'
+import { isHandout } from './starter.js'
 
 export const norm = (s = '') => s.toLowerCase().replace(/♀/g, ' f').replace(/♂/g, ' m').normalize('NFD').replace(/[^a-z0-9]/g, '')
 const DEAD = 5, CAPTURED = 1
@@ -54,8 +55,11 @@ export const applyFeed = ({ feed, save, rows, find, own = [] }) => {
     if (!link.area) continue
     const mine = find(link.me), was = pairs.get(link.area)
     // The game says a starter was met where it was given (Radical Red: "Oaks Lab"); the tracker has a row of its own for it.
-    // The first pair of a run is the starter too when the tracker does not know its place.
-    const isStarter = [link.me, link.partner].some((m) => m?.name && starters.has(find(m)?.evoline)) && byPlace.has('starter') && (/^(route101|pallettown|oakslab)$/.test(norm(link.area)) || (link === feed.links[0] && !byPlace.has(norm(link.area))))
+    // The first pair of a run is the starter too when the tracker does not know its place, and while it is the only one, whatever it is.
+    const unknown = !byPlace.has(norm(link.area)), first = link === feed.links[0]
+    const isFamily = [link.me, link.partner].some((m) => m?.name && starters.has(find(m)?.evoline))
+    const isStarter = byPlace.has('starter') && (was?.key === 'Starter' || (isFamily && (isHandout(link.area) || (first && unknown)))
+      || (feed.links.length === 1 && party.length === 1 && (isHandout(link.area) || unknown)))
     const key = isStarter ? 'Starter' : byPlace.get(norm(link.area)) || null
     // A half that is missing now (partner offline, a Pokémon traded away) keeps what was last seen
     pairs.set(link.area, { area: link.area, key, me: half(link.me, find) || was?.me || null, partner: half(link.partner, find) || was?.partner || null })

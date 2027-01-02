@@ -115,5 +115,6 @@ export * as Icon from '@iconify/svelte/dist/OfflineIcon.svelte'
 
 // ---- TODO:
 
+export { default as Lightbulb } from '@iconify-icons/mdi/lightbulb-on'
 export { default as Calculator } from '@iconify-icons/mdi/calculator'
 export { default as Connect } from '@iconify-icons/mdi/link-variant'

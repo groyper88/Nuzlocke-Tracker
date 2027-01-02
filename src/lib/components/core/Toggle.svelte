@@ -7,7 +7,7 @@
 </label>
 
 <label class=switch>
-  <input {id} bind:checked={state} type=checkbox />
+  <input {id} bind:checked={state} on:change type=checkbox />
   <span />
 </label>
 

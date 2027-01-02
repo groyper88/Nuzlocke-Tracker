@@ -10,8 +10,9 @@ export const loadCalc = async (key) => {
   if (!cache[key])
     cache[key] = Promise.all([
       import('../../calc/damage.ts'),
+      import('../../calc/order.ts'),
       fetch(`${base}/games/${Games[key].pid}.json`).then((r) => r.json())
-    ]).then(([m, game]) => ({ ...m, game }))
+    ]).then(([m, order, game]) => ({ ...m, ...order, game }))
   return cache[key]
 }
 
@@ -44,6 +45,19 @@ export const fromBoss = (m) => ({
 export const levelMoves = (game, species, level) => {
   const known = (game.dex.species[dexId(species)]?.learnset || []).filter(([l, m]) => l <= level && game.dex.moves[m]).map(([, m]) => m)
   return [...new Set(known.reverse())].slice(0, 4).reverse()
+}
+
+/** The calculator for the tips: average damage in percent, or nothing when it does not know the move */
+export const exactFor = ({ damage, game }) => {
+  const mon = (f) => ({ species: f.id, level: f.level, nature: title(f.nature), abilities: f.raw ? f.raw.abilities : f.abilities, item: f.item || null, ivs: f.ivs, evs: f.evs })
+  return (a, d, move) => {
+    try {
+      const r = damage(game, mon(a), mon(d), move)
+      return (r.minPercent + r.maxPercent) / 2
+    } catch (e) {
+      return 0
+    }
+  }
 }
 
 /** Swaps the compare screen's rough numbers for real ones: items, abilities, natures, IVs and EVs all count. */

@@ -21,7 +21,9 @@
   } from '$lib/store'
 
   import calcAdvice from '$utils/advice'
-  import { preciseCalc } from '$utils/damage'
+  import { loadCalc, preciseCalc } from '$utils/damage'
+  import { fetchTips } from '$utils/fetchers'
+  import { heldFor } from '$lib/tips/engine.js'
   import { toList, regionise, capitalise } from '$utils/string'
   import { locid } from '$utils/pokemon'
   import { nonnull } from '$utils/obj'
@@ -117,6 +119,12 @@
 
   let loading = true
   let analysisResult
+  // Held items for this fight, out of what the game really gives before it
+  const heldItems = async (key, starter) => {
+    const [calc, tips] = await Promise.all([loadCalc(key), fetchTips(key)])
+    if (!calc?.game.bosses.some((b) => b.id === boss.id) || calc.game.baseGen < 2 || !calc.game.items?.length) return null
+    return { best: (mons) => { const l = mons.filter((m) => m?.pokemon), r = heldFor(calc.game, l, boss.id, { starter, tips }); return mons.map((m) => r[l.indexOf(m)] ?? null) } }
+  }
   onMount(async () => {
     setup(async (save, boxData) => {
       const boxMons = await fetchPkmnSet(boxData)
@@ -128,7 +136,9 @@
         console.error(e)
         return advice.calc
       })
+      const held = await heldItems(key, readStarter(save)).catch((e) => console.error(e))
       analysisResult = {
+        held,
         ...advice,
         calc,
         box: boxMons,
@@ -205,6 +215,7 @@
     box={analysisResult.box}
     gym={analysisResult.gym}
     summary={analysisResult.summary}
+    held={analysisResult.held}
   >
     <Tabs slot="tabs" bind:active={tab} {tabs} />
     <Actions

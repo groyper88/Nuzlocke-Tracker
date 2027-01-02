@@ -4,6 +4,7 @@ import { getGameStore, patch } from '$lib/store'
 import { toMons, toSave, newMon } from '$utils/live-save'
 import { fetchAbilities, fetchData, fetchItemFlags, fetchRoute } from '$utils/fetchers'
 import { Expanded as Games } from '$lib/data/games.js'
+import { starterRule } from '$utils/starter'
 import { normalise } from '$utils/string'
 import { noteTaken, takenItems } from '$utils/items'
 
@@ -47,14 +48,9 @@ const apply = (gameId, gameKey) => async (data) => {
   const before = toMons(save)
   const linked = data.party.concat(data.boxes || [])
 
-  // The game calls the first partner's meeting place a normal town, so it is matched on species instead,
-  // unless that place really has this family to offer
-  const line = (s) => find(s)?.evoline
-  const starter = rows.find((r) => r.name === 'Starter')
-  const starters = new Set((starter?.encounters || []).map(line).filter((l) => l !== undefined))
-  const offers = (r) => (r?.encounters || []).concat(Object.keys(r?.how || {}), (r?.unlocks || []).flatMap((u) => u.encounters))
-  const isStarter = (l, area) => !(save.__skipLink || []).includes(l.personality) && starters.has(line(l.species)) && !offers(rows.find((r) => r.name === area)).some((e) => line(e) === line(l.species))
-  const res = mergeLinked(before, linked, areas, newMon, starter && { id: 'Starter', is: isStarter })
+  const known = Object.values(before).some((p) => p.personality !== undefined)
+  const starter = starterRule({ rows, family: (s) => find(s)?.evoline, skipped: save.__skipLink, alone: !known && linked.filter((l) => !l.isEgg).length === 1 })
+  const res = mergeLinked(before, linked, areas, newMon, starter)
   const rest = res.unplaced.filter((l) => !(save.__skipLink || []).includes(l.personality))
   const changes = {}
   for (const key of res.added.concat(res.updated)) {
@@ -70,7 +66,7 @@ const apply = (gameId, gameKey) => async (data) => {
     ...l, data, fainted: res.fainted,
     unplaced: rest.map((mon) => {
       const pokemon = find(mon.species)
-      return { mon, pokemon, suggest: pokemon && starters.has(pokemon.evoline) && !(changes.Starter || save.Starter)?.pokemon ? 'Starter' : null }
+      return { mon, pokemon, suggest: pokemon && starter?.starters.has(pokemon.evoline) && !(changes[starter.id] || save[starter.id])?.pokemon ? starter.id : null }
     }),
     free: rows.filter((r) => !(save[r.name]?.pokemon || changes[r.name])).map((r) => r.name)
   }))
