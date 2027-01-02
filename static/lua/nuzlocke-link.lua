@@ -95,7 +95,9 @@ local function heap(global)
 end
 local function plus(base, n) return base and base + n end
 
+-- `save` says where the event flags (one bit for everything that happens once) and the badges are, counted from the first Pokemon of the party.
 local platinum = {
+  save = { at = 0xF4C, len = 0x16C, badges = { -0x1E } },
   family = "platinum", codes = { CPU = true }, boxLen = 136 * 540,
   party = function() return dsParty(plus(ndsPtr(0x02101D2C), 0xD094), 236) end,
   boxes = function() return plus(ndsPtr(0x021C0794), 0xCF44) end,
@@ -108,6 +110,8 @@ local diamond = {
   battle = function() return gen4Battle(heap(0x02000B70), 0x0223BB38, 0x48580, 0x4CD88) end
 }
 local heartgold = {
+  -- Sacred Gold and Storm Silver use flags far behind the official ones
+  save = { at = 0x102C, len = 0x800, badges = { -0x1A, -0x15 } },
   family = "heartgold", codes = { IPK = true, IPG = true }, boxLen = 0x1000 * 18, boxPad = 16,
   party = function() return dsParty(plus(heap(0x02000BA8), 0xA8), 236) end,
   boxes = function() return plus(heap(0x02000BA8), 0xF710) end,
@@ -119,7 +123,7 @@ local ACTIVE5 = { [0] = 1, [1] = 2, [2] = 3, [3] = 1 }   -- single, double, trip
 local function gen5(family, codes, at)
   local function party() return dsParty(plus(at.base(), at.party), 220) end
   return {
-    family = family, codes = codes, boxLen = 0x1000 * 24, boxPad = 16, party = party,
+    family = family, codes = codes, boxLen = 0x1000 * 24, boxPad = 16, party = party, save = at.save,
     boxes = function() return plus(at.base(), at.party - 0x18A08) end,
     battle = function()
       local flag = api.u16(at.flag)
@@ -150,9 +154,9 @@ local function gen5(family, codes, at)
     end
   }
 end
-local BW = { party = 0x349B4, enemy = 0x6B254, trainers = 0x69838, mode = 0xA62F8 }
-local B2W2 = { party = 0x19728, enemy = 0x53B70, trainers = 0x526A8, mode = 0x900A0 }
-local function with(t, flag, base) return { party = t.party, enemy = t.enemy, trainers = t.trainers, mode = t.mode, flag = flag, base = base } end
+local BW = { party = 0x349B4, enemy = 0x6B254, trainers = 0x69838, mode = 0xA62F8, save = { at = 0x7574, len = 0x180, badges = { 0x83FC } } }
+local B2W2 = { party = 0x19728, enemy = 0x53B70, trainers = 0x526A8, mode = 0x900A0, save = { at = 0x7456, len = 0x180, badges = { 0x82FC } } }
+local function with(t, flag, base) return { party = t.party, enemy = t.enemy, trainers = t.trainers, mode = t.mode, save = t.save, flag = flag, base = base } end
 local sequel = function() return ndsPtr(0x02000024) end
 local black = gen5("black", { IRB = true }, with(BW, 0x021D0798, function() return 0x02200000 end))
 local white = gen5("black", { IRA = true }, with(BW, 0x021D07B8, function() return 0x02200020 end))
@@ -719,6 +723,7 @@ local function fixed(o)
     end,
     -- The pointer to the save block with the event flags is two before the one to the boxes. Hacks with the Complete Fire Red Upgrade have more flags elsewhere.
     flags = function()
+      if o.block then return o.block, o.flagsAt, 0x12C, TICK, nil, true end
       if not o.flagsAt or boxList == nil then return end
       return o.storagePtr - 8, o.flagsAt, 0x12C, TICK, boxList and 0x0203B174 or nil
     end,
@@ -737,7 +742,7 @@ local emerald = fixed({ count = 0x020244E9, party = 0x020244EC, enemy = 0x020247
   mons = 0x02024084, battlers = 0x0202406C, weather = 0x020243CC, side = 0x0202428E })
 local firered = fixed({ count = 0x02024029, party = 0x02024284, enemy = 0x0202402C, storagePtr = 0x03005010, flagsAt = 0xEE0, inBattle = 0x030030F0 + 0x439,
   mons = 0x02023BE4, battlers = 0x02023BCC, weather = 0x02023F1C, side = 0x02023DDE })
-local ruby = fixed({ count = 0x03004350, party = 0x03004360, enemy = 0x030045C0, storage = 0x020300A4, inBattle = 0x03001770 + 0x43D,
+local ruby = fixed({ count = 0x03004350, party = 0x03004360, enemy = 0x030045C0, storage = 0x020300A4, flagsAt = 0x1220, block = 0x02025734, inBattle = 0x03001770 + 0x43D,
   mons = 0x02024A80, battlers = 0x02024A68, weather = 0x02024DB8, side = 0x02024C7A })
 -- Emerald's own move table is still in place in hacks that edit the finished game, such as Emerald Kaizo.
 local function emeraldInPlace()
@@ -846,11 +851,24 @@ end
 
 -- Event flags: one bit for everything that happens once, such as taking an item.
 local flagsSeen, flagsNext = nil, 0
-local function flagsJson(game)
+local function flagsJson(game, party)
+  local own = game.save
+  if own then
+    if frameCount >= flagsNext then
+      local n = 0
+      for _, at in ipairs(own.badges) do
+        local b = api.u8(party + at)
+        while b > 0 do n = n + b % 2; b = math.floor(b / 2) end
+      end
+      flagsNext = frameCount + 60
+      flagsSeen = '{"at":0,"badges":' .. n .. ',"d":"' .. api.hex(party + own.at, own.len) .. '"}'
+    end
+    return flagsSeen
+  end
   if not game.flags then return "null" end
   if frameCount >= flagsNext then
-    local ptr, at, len, rest, more = game.flags()
-    local p = ptr and api.u32(ptr)
+    local ptr, at, len, rest, more, fixedBlock = game.flags()
+    local p = ptr and (fixedBlock and ptr or api.u32(ptr))
     if not p or not inEwram(p) or p + at + len > 0x02040000 then return flagsSeen or "null" end
     flagsNext = frameCount + rest
     flagsSeen = '{"at":' .. at .. ',"d":"' .. api.hex(p + at, len) .. '"' .. (more and ',"more":"' .. api.hex(more, 0x200) .. '"' or "") .. "}"
@@ -885,7 +903,7 @@ local function onFrame()
     body = '"code":"' .. code .. '","family":"' .. game.family .. '","party":' .. (at and monsJson(at, n, size) or "null")
       .. ',"battle":' .. (at and battleJson(game) or "null")
       .. ',"boxes":' .. (last.boxes and '"' .. last.boxes .. '"' or "null")
-      .. ',"flags":' .. (at and n > 0 and flagsJson(game) or "null")
+      .. ',"flags":' .. (at and n > 0 and flagsJson(game, at) or "null")
       .. (game.boxPad and ',"boxPad":' .. game.boxPad or "") .. (game.gba and (boxList and ',"boxSize":' .. SMALL or spot.size == BARE and ',"boxSize":' .. BARE_BOX) or "") .. ',"rom":' .. (rom or "null")
   end
   if body ~= written or frameCount - lastWrite >= HEARTBEAT then save(body) end

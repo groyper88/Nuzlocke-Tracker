@@ -35,7 +35,7 @@ Needs Node 20 or newer.
 - `scripts/build-app.mjs`: turns both into the files the app loads. Runs before `dev` and `build`; its output is not committed.
 - `scripts/audit.mjs`: lists what each game still lacks (sprites, items, TMs, encounters, boss teams). Run it after `npm run data`.
 - Extra sprites: `scripts/collect/own_sprites.py`, then `extra_icons.mjs` and `extra_sheet.py` (Pokémon and items the original sheets lack), `boss_pictures.py` (trainers).
-- `data/item-flags`: which event flag of a game means which item, made by `scripts/collect/item_flags` (`spots.py`, then `match.mjs`). Run `match.mjs` again when a game's item list changes.
+- `data/item-flags`: which event flag of a game means which item, made by `scripts/collect/item_flags` (`spots.py` for GBA, `spots_ds4.py` and `spots_ds5.py` for DS games, then `match.mjs`). Run `match.mjs` again when a game's item list changes.
 - `src/calc`, `src/link`, `static/lua`: damage calculator and emulator link
 
 ## License

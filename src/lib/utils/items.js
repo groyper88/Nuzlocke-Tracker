@@ -12,19 +12,19 @@ const bit = (bytes, n) => ((bytes[n >> 3] ?? 0) >> (n & 7)) & 1
 
 /**
  * What the running game says: which items of the list were taken, and how many badges there are.
- * table: static/api/items/<game>.json (made by scripts/collect/item_flags). flags: { at, bytes, more } out of the game's memory.
+ * table: static/api/items/<game>.json (made by scripts/collect/item_flags). flags: { at, bytes, more, badges? } out of the game's memory; a table without `badges` is of a DS game, where the link counts them.
  * Null when the flags are not where this game has them, so that nothing is ever ticked by mistake.
  */
 export const takenItems = (table, flags) => {
   if (!table || !flags) return null
   const from = table.at - flags.at, last = Math.max(...Object.values(table.items).flatMap((f) => (Array.isArray(f) ? f.slice(1) : f)).filter((n) => n < (table.ext ?? Infinity)))
-  if (from < 0 || from + (last >> 3) >= flags.bytes.length || (table.ext && !flags.more)) return null
+  if ((table.badges === undefined) !== (flags.badges !== undefined) || from < 0 || from + (last >> 3) >= flags.bytes.length || (table.ext && !flags.more)) return null
   const set = (n) => (table.ext && n >= table.ext ? bit(flags.more, n - table.ext) : bit(flags.bytes.subarray(from), n))
   // [2, 40, 41, 42] is the second of three things alike: taken once two of their flags are set
   const has = (f) => (Array.isArray(f) ? f.slice(1).filter(set).length >= f[0] : !!set(f))
   return {
     got: Object.keys(table.items).filter((k) => has(table.items[k])),
-    badges: [0, 1, 2, 3, 4, 5, 6, 7].filter((i) => set(table.badges + i)).length
+    badges: flags.badges ?? [0, 1, 2, 3, 4, 5, 6, 7].filter((i) => set(table.badges + i)).length
   }
 }
 

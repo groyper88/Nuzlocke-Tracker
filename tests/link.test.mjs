@@ -140,6 +140,26 @@ test('mGBA: the event flags tell which items were taken', () => {
   const { flags } = good(script('mgba', r).frames(240))
   assert.deepEqual([flags.at, flags.bytes.length, flags.bytes[125], flags.more], [0x1270, 0x12c, 4, null])
 })
+test('mGBA: Ruby and Sapphire keep the event flags at one fixed place', () => {
+  const r = cartridge(new Ram(), 'AXVE'); r.num(0x03004350, 1, 1); r.put(0x03004360, mon3(ZIG)); r.num(0x02025734 + 0x1220 + 75, 1, 4)
+  const { flags } = JSON.parse(script('mgba', r).frames(240))
+  assert.deepEqual([flags.at, flags.d.length, parseInt(flags.d.slice(150, 152), 16), flags.more], [0x1220, 0x258, 4, undefined])
+})
+test('DeSmuME: the event flags and the badges of every DS game', () => {
+  // where the first Pokemon, the flags and the badges were found in the running games
+  const five = (code, first, flags, badges) => { const r = new Ram(); r.text(0x027ffe0c, code); r.num(0x02000024, 4, 0x02200000); r.num(first - 8, 4, 6); r.num(first - 4, 4, 1); return [r, flags, badges] }
+  const pt = platinum([mon4(BID)]), G = SAVE + 0xd094 - 0xa0
+  const hg = new Ram(); hg.text(0x027ffe0c, 'IPKE'); hg.num(0x02000ba8, 4, HEAP); hg.num(HEAP + 0x20, 4, HEAP + 0x1000); hg.num(HEAP + 0x10a0, 4, 6); hg.num(HEAP + 0x10a4, 4, 1); hg.put(HEAP + 0x10a8, mon4(BID))
+  const H = HEAP + 0x1010, all = [[pt, G + 0xfec, [G + 0x82]], [hg, H + 0x10c4, [H + 0x7e, H + 0x83]],
+    five('IRBO', 0x022349b4, 0x022349b4 + 0x7574, [0x022349b4 + 0x83fc]), five('IRAO', 0x022349d4, 0x022349d4 + 0x7574, [0x022349d4 + 0x83fc]),
+    five('IREO', 0x02219728, 0x02219728 + 0x7456, [0x02219728 + 0x82fc]), five('IRDO', 0x02219728, 0x02219728 + 0x7456, [0x02219728 + 0x82fc])]
+  for (const [i, [r, flags, badges]] of all.entries()) {
+    r.num(flags + 125, 1, 4); badges.forEach((b) => r.num(b, 1, 7))
+    const { flags: f } = JSON.parse(script('desmume', r).frames(60))
+    assert.deepEqual([f.at, f.badges, parseInt(f.d.slice(250, 252), 16)], [0, 3 * badges.length, 4], `game ${i}`)
+  }
+  assert.deepEqual([good(script('desmume', pt).frames(60)).flags.badges, good(script('desmume', pt).frames(60)).flags.bytes[125]], [3, 4])
+})
 const SB = { trainer: 0x02008000, places: 0x02009000, boxes: 0x0200d000 }
 const pointers = (r) => { r.num(0x03004000, 4, SB.places); r.num(0x03004004, 4, SB.trainer); r.num(0x03004008, 4, SB.boxes) }
 test('mGBA: a rebuilt hack keeps everything somewhere else; party and boxes are found', () => {

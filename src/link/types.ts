@@ -63,10 +63,10 @@ export interface LinkData {
   gameMoves: Record<string, GameMove> | null
   /** Game Boy Advance games only: DS games do not keep this table in memory. */
   gameSpecies: Record<string, GameSpecies> | null
-  /** Game Boy Advance games only: the game's event flags, for which items were taken. */
+  /** The game's event flags, for which items were taken. Not in 3DS games. */
   flags?: FlagBytes | null
 }
-/** A stretch of the first save block starting `at` bytes in, and the 0x200 bytes of extra flags of Complete Fire Red Upgrade hacks. */
-export interface FlagBytes { at: number; bytes: Uint8Array; more: Uint8Array | null }
+/** A stretch of the first save block starting `at` bytes in, and the 0x200 bytes of extra flags of Complete Fire Red Upgrade hacks. DS games: all flags, `at` 0, and the number of badges, which are no flags there. */
+export interface FlagBytes { at: number; bytes: Uint8Array; more: Uint8Array | null; badges?: number }
 export type LinkProblem = 'no-game' | 'unsupported-game' | 'unreadable'
 export type LinkResult = { ok: true; data: LinkData } | { ok: false; problem: LinkProblem; code: string }

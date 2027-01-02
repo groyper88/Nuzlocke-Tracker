@@ -8,7 +8,8 @@ import { saveFile, stateFile } from './gen3-sav.mjs'
 
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8')), games = fs.readdirSync('data/item-flags').map((f) => f.slice(0, -5))
 const set = (b, ...flags) => { for (const n of flags) b[n >> 3] |= 1 << (n & 7); return b }
-const flagsOf = (t, ...flags) => ({ at: t.at, bytes: set(new Uint8Array(0x200), ...flags.filter((n) => !t.ext || n < t.ext)), more: t.ext ? set(new Uint8Array(0x200), ...flags.filter((n) => n >= t.ext).map((n) => n - t.ext)) : null })
+// A table without `badges` is of a DS game: the link counts the badges itself
+const flagsOf = (t, ...flags) => ({ at: t.at, ...(t.badges === undefined ? { badges: 0 } : {}), bytes: set(new Uint8Array(0x800), ...flags.filter((n) => !t.ext || n < t.ext)), more: t.ext ? set(new Uint8Array(0x200), ...flags.filter((n) => n >= t.ext).map((n) => n - t.ext)) : null })
 
 test('every flag belongs to an item that is in the game list', () => {
   for (const id of games) {
@@ -31,6 +32,9 @@ test('two things alike need two flags; badges are counted', () => {
   assert.equal(takenItems(t, { at: 100, bytes: new Uint8Array(3) }), null, 'and that end too early')
   assert.equal(takenItems({ ...t, ext: 0x900 }, { at: 100, bytes: new Uint8Array(99) }), null, 'and without the extra ones')
   assert.equal(takenItems(null, flagsOf(t)), null)
+  const ds = { at: 0, items: { a: 9 } }
+  assert.deepEqual(takenItems(ds, { ...flagsOf(ds, 9), badges: 3 }), { got: ['a'], badges: 3 }, 'DS games send the number of badges')
+  assert.equal(takenItems(ds, { ...flagsOf(ds, 9), badges: undefined }), null, 'flags of another kind of game')
 })
 test('the game only writes news, and never overrules the player', () => {
   const taken = { got: ['a'], badges: 1 }, save = noteTaken({}, taken)
@@ -50,8 +54,8 @@ test('what shops sell is no missed item, what people give in them is', () => {
   for (const how of ['Hidden', 'Given in the Poke Mart', 'On the ground']) assert(!isBought({ kind: 'item', how }), how)
   assert(isBought({ kind: 'mart', how: '' }))
 })
-test('every game with badge flags has its eight gyms in the guide', () => {
-  for (const id of games) assert.equal(read(`static/api/guide/${id}.json`).splits.filter((s) => s.badge).length, 8, id)
+test('every game with item flags has its gyms in the guide', () => {
+  for (const id of games) assert.equal(read(`static/api/guide/${id}.json`).splits.filter((s) => s.badge).length, /gold|silver/.test(id) ? 16 : 8, id)
 })
 for (const kind of ['emerald', 'firered']) test(`a checkpoint and a save give the same flags (${kind})`, () => {
   const firered = kind === 'firered', at = firered ? 0xee0 : 0x1270, f = stateFile({ party: [], boxed: [], firered }), ew = 0x21000 + 0x5000

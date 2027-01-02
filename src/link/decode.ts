@@ -561,7 +561,7 @@ export function decode(text: string, tables: Tables, slots: HackSlots = {}): Lin
     battle = battleOf([act[0], act[2]], [act[1], act[3]], foes, { weather: weather4(b.field), gravity: !!(b.field & 0x7000), sides: { player: side4(b.sides[0]), foe: side4(b.sides[1]) } })
     if (battle && b.moves) gameMoves = moves4(c, fromHex(b.moves))
   }
-  return { ok: true, data: { seq: f.seq, code, party: party.mons, boxes: boxes && boxes.mons, battle, gameMoves, gameSpecies: null } }
+  return { ok: true, data: { seq: f.seq, code, party: party.mons, boxes: boxes && boxes.mons, battle, gameMoves, gameSpecies: null, flags: flagBytes(f.flags) } }
 }
 /** `field` is null when the link cannot read weather and side effects in this game; the player sets them. */
 function battleOf(mine: (ActiveMon | null)[], theirs: (ActiveMon | null)[], foeParty: LinkedMon[], field: Pick<Battle, 'weather' | 'gravity' | 'sides'> | null): Battle | null {
@@ -570,6 +570,8 @@ function battleOf(mine: (ActiveMon | null)[], theirs: (ActiveMon | null)[], foeP
   return { player, foe, foeParty, ...(field ?? { weather: '' as Weather, gravity: false, sides: { player: side4(0), foe: side4(0) }, manualField: true }) }
 }
 const isRunAndBun = (rom: any) => rom.stats?.d.length / 2 / rom.stats?.size === 1238 && rom.movedata?.d.length / 2 / rom.movedata?.size === 780
+const flagBytes = (f: any) => (f ? { at: f.at, bytes: bytesOf(f.d), more: f.more ? bytesOf(f.more) : null, ...(f.badges == null ? {} : { badges: f.badges }) } : null)
+
 function decodeGba(f: any, code: string, tables: Tables): LinkResult {
   if (!f.party || !f.rom) return { ok: false, problem: 'no-game', code } // title screen, or the script is still looking through the cartridge
   const g = learn(f.rom, tables.gen3.chars, tables.dex)
@@ -585,5 +587,5 @@ function decodeGba(f: any, code: string, tables: Tables): LinkResult {
     battle = battleOf([act[0], act[2]], [act[1], act[3]], foes, b.field === null ? null : { weather: weather3(b.field), gravity: false, sides: { player: side3(b.sides[0]), foe: side3(b.sides[1]) } })
   }
   return { ok: true, data: { seq: f.seq, code, party: party.mons, boxes: boxes && boxes.mons, battle, gameMoves: g.gameMoves, gameSpecies: g.gameSpecies,
-    flags: f.flags ? { at: f.flags.at, bytes: bytesOf(f.flags.d), more: f.flags.more ? bytesOf(f.flags.more) : null } : null } }
+    flags: flagBytes(f.flags) } }
 }

@@ -1,5 +1,6 @@
 """Where every one-time item of a GBA game is, with the event flag the game sets when it is taken. Only reads the game file.
-Usage: python3 -I spots.py <game.gba> <out.json> [where the list of map groups is, hex; FireRed and its hacks: 3526a8, the default]"""
+Usage: python3 -I spots.py <game.gba> <out.json> [where the list of map groups is, hex; FireRed and its hacks: 3526a8, the default]
+For a hack that builds that list while it runs (Unbound): scan:<hex> <FireRed.gba>, every map header after that place in the file that is not one of FireRed's own"""
 import sys,json,struct
 from collections import Counter
 rom,out=sys.argv[1:3]
@@ -69,21 +70,33 @@ def gifts(o):
             near=(after[:1] or before[-1:] or [None])[0]
             res.append((it,q,near,s,near in asked))
     return res
-base=int(sys.argv[3],16) if len(sys.argv)>3 else 0x3526A8
+scan=int(sys.argv[3][5:],16) if len(sys.argv)>3 and sys.argv[3].startswith('scan:') else None
+base=int(sys.argv[3],16) if len(sys.argv)>3 and scan is None else 0x3526A8
 def good(h):
     if h is None or h%4 or h+28>N:return False
     l=P(h)
     return l is not None and l+24<N and P(h+4) is not None and 1<=u32(l)<=400 and 1<=u32(l+4)<=400
+def header(h):
+    """strict test for a map header found by scanning: layout with borders and tiles, tables with a sane number of entries"""
+    l=P(h)
+    if l is None or l%4 or (P(h+8) is None and u32(h+8)) or l+24>N or not(1<=u32(l)<=300 and 1<=u32(l+4)<=300) or None in(P(l+8),P(l+12),P(l+16),P(l+20)):return False
+    e=P(h+4)
+    return e is not None and e%4==0 and all(d[e+k]<=(64 if k==0 else 100) and (d[e+k]==0 or P(e+4+4*k) is not None) for k in range(4))
 groups=[]
-while len(groups)<120 and P(base+4*len(groups)) is not None:groups.append(P(base+4*len(groups)))
-S=sorted(set(groups+[base]))
+own=open(sys.argv[4],'rb').read() if scan is not None else b''
+def unchanged(h):
+    e=P(h+4);return own[h:h+28]==d[h:h+28] and own[e:e+20]==d[e:e+20]
+if scan is not None:groups=[[h for h in range(scan,N-28,4) if d[h+3] in(8,9) and d[h+7] in(8,9) and d[h+11] in(0,8,9) and header(h) and not unchanged(h)]]
+while scan is None and len(groups)<120 and P(base+4*len(groups)) is not None:groups.append(P(base+4*len(groups)))
+S=sorted(set(groups+[base])) if scan is None else []
 spots=[];maps=0
 for g,a in enumerate(groups):
-    lim=next((x for x in S if x>a),a+800);n=0
-    while a+4*n<lim and P(a+4*n) is not None:
-        h=P(a+4*n)
+    found=a if scan is not None else None
+    lim=next((x for x in S if x>a),a+800) if found is None else 0;n=0
+    while n<len(found) if found is not None else a+4*n<lim and P(a+4*n) is not None:
+        h=P(a+4*n) if found is None else found[n]
         if not good(h):n+=1;continue
-        e=P(h+4);maps+=1;no,nw,nc,nb=d[e:e+4];po,pw,pc,pb=[P(e+4+4*k) for k in range(4)];sec=d[h+20];M=dict(g=g,n=n,sec=sec,floor=struct.unpack('b',d[h+26:h+27])[0] if fr else 0)
+        e=P(h+4);maps+=1;no,nw,nc,nb=d[e:e+4];po,pw,pc,pb=[P(e+4+4*k) for k in range(4)];sec=d[h+20];M=dict(g=g,n=n if found is None else h,sec=sec,floor=struct.unpack('b',d[h+26:h+27])[0] if fr else 0)
         if po is not None:
             for i in range(no):
                 q=po+24*i;s=P(q+16)
@@ -99,7 +112,7 @@ for g,a in enumerate(groups):
             for i in range(nb):
                 q=pb+12*i
                 if d[q+5]==7:
-                    it=u16(q+8);f=(u8(q+10)+1000) if fr else u16(q+10)+0x1F4
+                    it=u16(q+8);f=(u8(q+10)+1000) if fr else u16(q+10)+(0x258 if code[:3] in('AXV','AXP') else 0x1F4)
                     spots.append(dict(M,how='hidden',item=it,qty=max(1,d[q+11]&127) if fr else 1,flag=f,x=u16(q),y=u16(q+2)))
                 elif d[q+5]<5 and P(q+8) is not None:
                     for it,qt,f,_,ask in G(P(q+8)):spots.append(dict(M,how='sign',item=it,qty=qt,flag=f,asked=ask))
