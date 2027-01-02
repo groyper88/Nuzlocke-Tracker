@@ -3,7 +3,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { contextOf, heldFor, norm, startOf, tipsFor } from '../src/lib/tips/engine.js'
-import { fightText, moveWhy, noteFor, roleText, sourceOf, whenText } from '../src/lib/tips/words.js'
+import { fightText, howText, moveWhy, noteFor, roleText, sourceOf, whenText } from '../src/lib/tips/words.js'
 import { NOTES, mentions } from '../scripts/tips.mjs'
 
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'))
@@ -17,12 +17,13 @@ test('every game with boss teams has tips', () => {
 
 for (const id of ids) test(id, () => {
   const [game, tips] = load(id), ctx = contextOf(game), all = Object.keys(tips.ratings)
+  for (const s of Object.values(game.dex.species)) for (const e of s.evos || []) assert(!/undefined|null|NaN/.test(howText(e)), `${s.name}: ${e.how}`)
   assert(all.length > 50, 'ratings')
   for (let n = 0; n < 8; n++) {
     const mon = all[Math.floor((n * all.length) / 8)], from = startOf(ctx, mon)
     for (const split of new Set([from, ctx.last])) {
       const t = tipsFor(game, { pokemon: mon, moves: [], level: 5 }, { split, starter: 'water', tips })
-      const text = [whenText(t), roleText(t), ...noteFor(t, tips).text, ...t.moves.map((m) => `${moveWhy(t, m)} ${sourceOf(m)}`), ...t.held.concat(t.laterItems).map((h) => `${h.name} ${h.why} ${h.area}`), ...t.laterTms.map(sourceOf), ...t.fights.map((f) => fightText(t, f))].join('\n')
+      const text = [whenText(t), roleText(t), ...noteFor(t, tips).text, ...t.moves.map((m) => `${moveWhy(t, m)} ${sourceOf(m)}`), ...t.held.concat(t.laterItems).map((h) => `${h.name} ${h.why} ${h.area}`), ...t.laterTms.map(sourceOf), ...t.evos.map(howText), ...t.fights.map((f) => fightText(t, f))].join('\n')
       assert(!/undefined|NaN|null|Infinity|\[object/.test(text), `${mon}: ${text}`)
       assert(t.moves.length <= 4)
       for (const m of t.moves) {

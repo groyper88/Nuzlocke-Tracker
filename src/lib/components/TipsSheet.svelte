@@ -9,7 +9,7 @@
   import { Expanded as Games } from '$lib/data/games.js'
   import { readStarter } from '$lib/store'
   import { SHOWN, tipsFor } from '$lib/tips/engine.js'
-  import { VERDICT, cap, fightText, moveWhy, noteFor, roleText, sourceOf, whenText } from '$lib/tips/words.js'
+  import { VERDICT, cap, fightText, howText, moveWhy, noteFor, roleText, sourceOf, whenText } from '$lib/tips/words.js'
   import { exactFor, loadCalc } from '$utils/damage'
   import { fetchRoute, fetchTips } from '$utils/fetchers'
   import { currentSplit } from '$utils/progress'
@@ -129,7 +129,7 @@
     {#if t.evos.length}
       <h2>Evolution</h2>
       <p>
-        {#each t.evos as e, i}{i ? ' ' : ''}{e.name}: {e.how}{Number.isFinite(e.at) ? (e.at <= t.split ? ', possible now' : `, possible ${when(e.at)}`) : ''}.{/each}
+        {#each t.evos as e, i}{i ? ' ' : ''}{e.name}: {howText(e)}{Number.isFinite(e.at) ? (e.at <= t.split ? ', possible now' : `, possible ${when(e.at)}`) : ''}.{/each}
       </p>
     {/if}
 

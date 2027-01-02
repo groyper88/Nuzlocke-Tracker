@@ -69,3 +69,7 @@ export const sourceOf = (m, known) => {
 }
 export const moveWhy = (t, m) => (m.kind === 'help' ? cap(MOVE_TRAITS[m.id]?.short ?? 'helps the team') : m.good?.length ? `Good against ${names(m.good)}` : 'Its best attack for now')
 export const cap = (s = '') => s.charAt(0).toUpperCase() + s.slice(1)
+
+const HOW = { 'atk gt def': 'Attack above Defense', 'atk lt def': 'Defense above Attack', 'atk eq def': 'Attack equal to Defense', silcoon: 'decided by chance', cascoon: 'decided by chance', 'nature amped': 'with some natures', 'nature low key': 'with the other natures' }
+/** How it evolves, without the game data's own shorthand */
+export const howText = (e) => e.how.replace(/\(([^()]+)\)/, (all, x) => `(${HOW[x] || x})`)
