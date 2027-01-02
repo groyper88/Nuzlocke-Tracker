@@ -1348,6 +1348,11 @@
   "landorus-therian": {"learnset":[{"move":"rock-throw","level":1},{"move":"leer","level":5},{"move":"block","level":10},{"move":"bulldoze","level":14},{"move":"rock-tomb","level":17},{"move":"swords-dance","level":20},{"move":"imprison","level":23},{"move":"rock-slide","level":26},{"move":"earth-power","level":29},{"move":"extrasensory","level":32},{"move":"stone-edge","level":35},{"move":"hammer-arm","level":38},{"move":"sandstorm","level":41},{"move":"earthquake","level":44},{"move":"outrage","level":47},{"move":"fissure","level":50}],"tms":["calm-mind","toxic","bulk-up","hidden-power","hyper-beam","protect","frustration","smack-down","earthquake","return","dig","psychic","brick-break","sludge-wave","sludge-bomb","sandstorm","rock-tomb","facade","rest","focus-blast","weather-ball","hurricane","brutal-swing","explosion","giga-impact","rock-polish","stone-edge","swords-dance","bulldoze","rock-slide","grass-knot","u-turn","substitute","rock-smash","fly","strength"]}
  },
  "moves": {
+  "follow-me": {"priority":2},
+  "wonder-room": {"priority":0},
+  "magic-room": {"priority":0},
+  "rage-powder": {"priority":2},
+  "ally-switch": {"priority":2},
   "power-up-punch": {"power":50},
   "fire-punch": {"pp":10},
   "ice-punch": {"pp":10},
@@ -1399,7 +1404,7 @@
   "glare": {"accuracy":100},
   "poison-gas": {"accuracy":100,"pp":20},
   "leech-life": {"power":80,"pp":10},
-  "esper-wing": {"power":70},
+  "esper-wing": {"power":70,"priority":1},
   "spore": {"pp":10},
   "psywave": {"accuracy":100},
   "acid-armor": {"pp":20},

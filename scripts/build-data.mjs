@@ -21,6 +21,8 @@ export async function resolve(g){
       evos:(s.evos??[]).filter(e=>gen.species.get(e)).map(e=>({to:norm(e),how:evoText(gen.species.get(e))})),learnset:level.sort((a,b)=>a[0]-b[0]),tms}
   }
   for(const m of gen.moves)moves[m.id]={name:m.name,type:m.type,category:m.category,power:m.basePower,accuracy:m.accuracy===true?null:m.accuracy,pp:m.pp,priority:m.priority,desc:m.shortDesc||m.desc}
+  // Endure shares Protect's +3 in the generation 3 and 4 games (read from Emerald, FireRed, Gaia's and Storm Silver's own tables); the dex says 4
+  if((g.baseGen===3||g.baseGen===4)&&moves.endure)moves.endure={...moves.endure,priority:3}
   for(const k of g.changes.removedMoves??[])delete moves[norm(k)]
   for(const a of gen.abilities)abilities[a.id]={name:a.name,desc:a.shortDesc||a.desc}
   for(const[k,c]of Object.entries(g.changes.moves)){const id=norm(k);moves[id]={...(moves[id]??fromAny(id)),...c,changed:Object.keys(c)}}

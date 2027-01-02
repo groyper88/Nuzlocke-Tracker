@@ -5,6 +5,7 @@
   import AutoComplete from '$c/core/AutoCompleteV2.svelte'
   import CalcSide from '$lib/components/Live/CalcSide.svelte'
   import DamageList from '$lib/components/Live/DamageList.svelte'
+  import TurnOrder from '$lib/components/Live/TurnOrder.svelte'
   import { getGameStore, read, readdata, readBox, readStarter } from '$lib/store'
   import { dexId, fromBoss, fromSave, levelMoves, loadCalc } from '$utils/damage'
   import { openVariants, variantIndex } from '../../../calc/variants.js'
@@ -152,6 +153,7 @@
     </div>
 
     {#if mine && foe}
+      <TurnOrder {calc} mine={clean(mine)} foe={clean(foe)} {myMoves} {foeMoves} field={{ weather }} />
       <div class="grid gap-10 md:grid-cols-2">
         <DamageList {calc} attacker={clean(mine)} defender={clean(foe)} moves={myMoves} {options} />
         <DamageList {calc} attacker={clean(foe)} defender={clean(mine)} moves={foeMoves} {options} />

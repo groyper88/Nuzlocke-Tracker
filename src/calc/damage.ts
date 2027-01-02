@@ -55,6 +55,8 @@ export interface DamageResult {
   maxPercent: number
   /** Chance from 0 to 1 that this move knocks out from the current HP in 1, 2, 3 and 4 uses. Ignores healing, recoil and chip damage. */
   ko: [number, number, number, number]
+  /** For a move whose damage is not known beforehand (Counter, Fissure, Magnitude): what to show instead of a number. */
+  varies?: string
   /** What the calculator had to assume, in plain words. Show these. */
   notes: string[]
 }
@@ -70,6 +72,22 @@ const OWN_MOVES: Record<string, { multihit: number | number[]; note: string }> =
   boomerang: { multihit: 2, note: 'Boomerang hits twice' },
   fireball: { multihit: 3, note: 'Fire Ball hits up to 3 times (counted as 3 unless you set it)' },
   icetoss: { multihit: 3, note: 'Ice Toss hits up to 3 times (counted as 3 unless you set it)' }
+}
+
+const HALVES = ['superfang', 'naturesmadness', 'ruination']
+/** Some hacks give these a power, which makes them ordinary attacks. */
+const SET_DAMAGE = ['sonicboom', 'dragonrage']
+const ONE_HIT = ['fissure', 'guillotine', 'horndrill', 'sheercold']
+/** Moves that ignore power: the possible damage to a target with h HP left, or null for an ordinary move. */
+function fixedDamage(id: string, power: number, gen: number, level: number, userHp: number): ((h: number) => number[]) | null {
+  if (power > 1) return null // some hacks turned these into ordinary attacks
+  if (HALVES.includes(id)) return (h) => [Math.max(1, Math.floor(h / 2))]
+  if (id === 'endeavor') return (h) => [Math.max(0, h - userHp)]
+  if (id !== 'psywave') return null
+  const steps = gen <= 2 ? Array.from({ length: Math.max(1, Math.ceil(level * 1.5) - 1) }, (_, i) => i + 1)
+    : gen <= 4 ? Array.from({ length: 11 }, (_, i) => Math.floor((level * (50 + i * 10)) / 100))
+    : Array.from({ length: 101 }, (_, i) => Math.floor((level * (50 + i)) / 100))
+  return () => steps.map((n) => Math.max(1, n))
 }
 
 /** A generation whose species, moves and type chart are this game's. */
@@ -103,7 +121,7 @@ export function generationOf(g: CalcGame): any {
 }
 export const categoryByType = (t: string) => (['Fire', 'Water', 'Grass', 'Electric', 'Ice', 'Psychic', 'Dragon', 'Dark'].includes(t) ? 'Special' : 'Physical')
 
-function toPokemon(g: CalcGame, gen: any, m: CalcMon, ability: string | undefined, who: string, notes: Set<string>): Pokemon {
+export function toPokemon(g: CalcGame, gen: any, m: CalcMon, ability: string | undefined, who: string, notes: Set<string>): Pokemon {
   const id = norm(m.species), sp = g.dex.species[id]
   if (!sp) throw new Error(`${m.species} is not in ${g.id}`)
   const read = !m.ivs && m.stats // the game shows its stats but not what they are made of
@@ -184,6 +202,14 @@ export function damage(g: CalcGame, attacker: CalcMon, defender: CalcMon, moveId
     const a = toPokemon(g, gen, attacker, aa, 'Attacker', notes), d = toPokemon(g, gen, defender, da, 'Defender', notes)
     const double = quirk?.defenderHalf && defender.hp !== undefined && defender.hp * 2 <= d.rawStats.hp
     const hits: number[][] = []
+    const fixed = fixedDamage(id, power, g.baseGen, attacker.level, Math.min(attacker.hp ?? a.rawStats.hp, a.rawStats.hp))
+    if (fixed) {
+      // An ordinary attack of the same type tells whether the target is immune. Gen 1 ignores that here.
+      const probe = new Move(gen, id, { ability: a.ability, item: a.item, overrides: { type, category, basePower: 50, name: listed.name + WEIRD } as any })
+      const immune = g.baseGen > 1 && !hitsOf(calculate(gen, a, d, probe, field()).damage).some((h) => h.some((n) => n > 0))
+      const at = immune ? () => [0] : fixed, rolls = at(Math.min(defender.hp ?? d.rawStats.hp, d.rawStats.hp))
+      return { hits: [rolls], at, avg: rolls.reduce((x, y) => x + y, 0) / rolls.length, maxHp: d.rawStats.hp }
+    }
     for (const p of powers) {
       let bp = double ? p * 2 : p
       const item = a.item, ability = a.ability
@@ -195,12 +221,12 @@ export function damage(g: CalcGame, attacker: CalcMon, defender: CalcMon, moveId
       }
       const m = new Move(gen, id, {
         isCrit: o.crit, hits: quirk?.powers ? 1 : o.hits, ability: a.ability, item: a.item,
-        overrides: { type, category, basePower: bp, ...(quirk?.plain ? { name: listed.name + WEIRD, multihit: undefined } : {}) } as any
+        overrides: { type, category, basePower: bp, ...(quirk?.plain || power > 1 && SET_DAMAGE.includes(id) ? { name: listed.name + WEIRD, multihit: undefined } : {}) } as any
       })
       hits.push(...hitsOf(calculate(gen, a, d, m, field()).damage))
       a.item = item; a.ability = ability
     }
-    return { hits, avg: hits.reduce((s, h) => s + h.reduce((x, y) => x + y, 0) / h.length, 0), maxHp: d.rawStats.hp }
+    return { hits, at: null as null | ((h: number) => number[]), avg: hits.reduce((s, h) => s + h.reduce((x, y) => x + y, 0) / h.length, 0), maxHp: d.rawStats.hp }
   }
   let best: ReturnType<typeof run> | null = null
   for (const da of defAbilities) {
@@ -208,7 +234,7 @@ export function damage(g: CalcGame, attacker: CalcMon, defender: CalcMon, moveId
     for (const aa of atkAbilities) { const r = run(aa, da); if (!top || r.avg > top.avg) top = r }
     if (!best || top!.avg < best.avg) best = top
   }
-  const { hits, maxHp } = best!, dist = combine(hits), totals = [...dist.keys()].sort((x, y) => x - y)
+  const { hits, at, maxHp } = best!, dist = combine(hits), totals = [...dist.keys()].sort((x, y) => x - y)
   const hp = Math.min(defender.hp ?? maxHp, maxHp), min = totals[0], max = totals[totals.length - 1]
   const types = defender.types?.length ? defender.types : g.dex.species[norm(defender.species)].types
   const pct = (n: number) => Math.floor((n * 1000) / maxHp) / 10
@@ -216,11 +242,13 @@ export function damage(g: CalcGame, attacker: CalcMon, defender: CalcMon, moveId
   let left = new Map([[hp, 1]]), done = 0
   for (let i = 0; i < 4; i++) {
     const next = new Map<number, number>()
-    for (const [h, p] of left) for (const [dmg, q] of dist) { if (dmg >= h) done += p * q; else next.set(h - dmg, (next.get(h - dmg) ?? 0) + p * q) }
+    for (const [h, p] of left) for (const [dmg, q] of at ? combine([at(h)]) : dist) { if (dmg >= h) done += p * q; else next.set(h - dmg, (next.get(h - dmg) ?? 0) + p * q) }
     left = next; ko.push(Math.min(1, Math.round(done * 1e6) / 1e6))
   }
+  const effectiveness = types.reduce((x, t) => x * (g.dex.chart[type]?.[t] ?? 1), 1)
+  const varies = at || max > 0 || power > 1 || category === 'Status' || !effectiveness ? undefined : ONE_HIT.includes(id) ? 'Knocks out if it hits' : 'No set power, damage not calculated'
   return {
-    move: listed.name, type, category, power, effectiveness: types.reduce((x, t) => x * (g.dex.chart[type]?.[t] ?? 1), 1),
+    move: listed.name, type, category, power, effectiveness, ...(varies && { varies }),
     rolls: hits.length === 1 ? [...hits[0]].sort((x, y) => x - y) : totals, min, max, minPercent: pct(min), maxPercent: pct(max), ko: ko as DamageResult['ko'], notes: [...notes]
   }
 }
