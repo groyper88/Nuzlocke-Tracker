@@ -30,6 +30,7 @@ Needs Node 20 or newer.
 
 - `data/games/<id>.json`: games with split-aware data (`docs/data-format.md`)
 - `data/generated/<id>.json`: games that are drawn anew every run (Emerald Rogue); the player adds each place and leader in the "This run" tab
+- `data/tips/`: the tips in the Box. `pokemon-<gen>.txt` has the written note of each family, `games.json` each game's rules, picks and sources, `tiers.json` the Smogon in-game tier lists, `sets.json` common sets (made by `scripts/tips-sets.mjs`). The ratings are worked out by `src/lib/tips/engine.js`; `scripts/tips.mjs` leaves out every sentence that is not true in a game.
 - `data/original/`: the original app's lists for every other game. `typing.json` says which hacks have Fairy.
 - `scripts/build-app.mjs`: turns both into the files the app loads. Runs before `dev` and `build`; its output is not committed.
 - `scripts/audit.mjs`: lists what each game still lacks (sprites, items, TMs, encounters, boss teams). Run it after `npm run data`.
@@ -43,3 +44,5 @@ Copyright (C) 2026 the Nuzlocke Tracker contributors. This program is free softw
 The parts that come from the original nuzlocke.app are Copyright (c) 2021, Diego Ballesteros, and were published under the BSD 3-Clause License. Its notice is kept in `LICENSE-nuzlocke.app`. Versions of this repository from before 2026-12-30 were published under that license too.
 
 Pokémon names and pictures belong to Nintendo, Creatures Inc. and GAME FREAK inc., and the pictures from hacks to their authors. The license does not cover them.
+
+`data/tips/sets.json` is made from [pkmn/smogon](https://github.com/pkmn/smogon) and [pkmn/randbats](https://github.com/pkmn/randbats), and `data/bdsp-learnsets.json` from [Pokémon Showdown](https://github.com/smogon/pokemon-showdown), all under the MIT license.
