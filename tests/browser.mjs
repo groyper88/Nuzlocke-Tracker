@@ -154,7 +154,7 @@ try {
   assert.deepEqual(await inMissed(), bySplit(0))
   await p.locator('text=Later routes are hidden until Roark is marked as beaten').waitFor()
   await shot('missed')
-  assert.equal(await p.evaluate(() => localStorage['nuzlocke.saves'].match(/\|(\d+)\|\d+$/)[1]), '0111010011')
+  assert.equal(await p.evaluate(() => localStorage['nuzlocke.saves'].match(/\|(\d+)\|\d+$/)[1]), '01110100111')
 
   // Beating Roark opens what the second split adds
   await p.evaluate((old) => { const k = 'nuzlocke.' + localStorage.nuzlocke, d = JSON.parse(localStorage[k]); d[old] = { id: 1, pokemon: 'drifloon', status: 1, location: old }; d.__teams = [{ id: 'leader-roark', name: 'Roark', group: 'gym-leader', type: 'rock', team: [] }]; localStorage[k] = JSON.stringify(d) }, later.name + ' (static)')
