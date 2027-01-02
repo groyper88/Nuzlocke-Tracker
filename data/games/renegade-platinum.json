@@ -982,6 +982,7 @@
   "rotom-mow": {"learnset":[{"move":"trick","level":1},{"move":"snatch","level":1},{"move":"astonish","level":1},{"move":"thunder-wave","level":1},{"move":"thunder-shock","level":4},{"move":"confuse-ray","level":7},{"move":"shock-wave","level":10},{"move":"double-team","level":13},{"move":"ominous-wind","level":16},{"move":"uproar","level":19},{"move":"substitute","level":22},{"move":"charge-beam","level":25},{"move":"will-o-wisp","level":28},{"move":"discharge","level":31},{"move":"shadow-ball","level":34},{"move":"charge","level":37},{"move":"thunderbolt","level":40},{"move":"dark-pulse","level":43},{"move":"pain-split","level":46},{"move":"thunder","level":49}],"tms":["toxic","hidden-power","sunny-day","light-screen","protect","rain-dance","frustration","thunderbolt","thunder","return","shadow-ball","double-team","reflect","shock-wave","facade","secret-power","rest","thief","snatch","endure","will-o-wisp","flash","thunder-wave","psych-up","dark-pulse","sleep-talk","swagger","substitute"]}
  },
  "moves": {
+  "follow-me": {"priority":3},
   "cut": {"type":"Grass","power":60,"accuracy":100,"pp":25},
   "fly": {"power":100,"accuracy":100},
   "bubble-beam": {"power":75,"pp":15},

@@ -10,8 +10,9 @@ export const loadCalc = async (key) => {
   if (!cache[key])
     cache[key] = Promise.all([
       import('../../calc/damage.ts'),
+      import('../../calc/order.ts'),
       fetch(`${base}/games/${Games[key].pid}.json`).then((r) => r.json())
-    ]).then(([m, game]) => ({ ...m, game }))
+    ]).then(([m, order, game]) => ({ ...m, ...order, game }))
   return cache[key]
 }
 

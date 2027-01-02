@@ -96,6 +96,7 @@ const check = async (id) => {
     await p.evaluate((m) => { const k = 'nuzlocke.' + localStorage.nuzlocke, d = JSON.parse(localStorage[k]); d.Starter = { id: 1, pokemon: m, status: 1, nature: 'Hardy', location: 'Starter' }; localStorage[k] = JSON.stringify(d) }, mon)
     await p.goto(site + '/calc')
     await p.locator('text=attacking').first().waitFor()
+    await p.locator('[data-turn-order]').waitFor()
     const fight = p.locator('main select').first()
     for (const boss of g.bosses) {
       await fight.selectOption(boss.id)
